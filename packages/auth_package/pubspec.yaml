@@ -1,0 +1,19 @@
+name: auth_package
+description: Auth package package.
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0-339.0.dev <4.0.0'
+
+dependencies:
+  firebase_auth: ^5.5.2
+  flutter:
+    sdk: flutter
+  flutter_facebook_auth: ^7.1.1
+  google_sign_in: ^6.3.0
+  riverpod: ^2.0.0
+  twitter_login: ^4.4.2
+
+dev_dependencies:
+  very_good_analysis: ^7.0.0

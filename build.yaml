@@ -1,0 +1,49 @@
+global_options:
+  json_serializable:
+    options:
+      explicit_to_json: true
+
+targets:
+  $default:  # Main app target
+    sources:
+      - lib/**
+    builders:
+      auto_route_generator:auto_route_generator:
+        generate_for:
+          - lib/features/**_page.dart
+          - lib/features/router/**_router.dart
+      auto_route_generator:auto_router_generator: # this for @AutoRouterConfig
+        generate_for:
+          - lib/features/router/**.dart
+
+      realm:realm_generator:
+        enabled: false
+
+      source_gen|combining_builder:
+        enabled: true
+        options:
+          build_extensions:
+            '^lib/features/{{}}.dart': 'lib/generated/features/{{}}.g.dart'
+            '^lib/core/{{}}.dart': 'lib/generated/core/{{}}.g.dart'
+
+      freezed|freezed:
+        enabled: true
+        generate_for:
+          include:
+            - lib/**_mixin.dart
+            - lib/**_provider.dart
+            - lib/**_event.dart
+            - lib/**_state.dart
+        options:
+          build_extensions:
+            '^lib/{{}}.dart': 'lib/generated/{{}}.freezed.dart'
+
+      riverpod:
+        enabled: true
+        generate_for:
+          include:
+            - lib/core/**/*.dart
+            - lib/features/**/provider/*.dart
+            - lib/features/**/providers/*.dart
+          exclude:
+            - lib/core/navigation/*.dart

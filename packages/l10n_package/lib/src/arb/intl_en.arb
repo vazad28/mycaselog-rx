@@ -1,0 +1,11 @@
+{
+  "termsAndPrivacyPolicyPreText": "By signing in, you agree to our ",
+  "termsAndPrivacyPolicyLinkText": "terms of Use and Privacy Policy",
+  "noData": "No Data",
+  "errorLoadingData": "Error loading data",
+  "ok": "ok",
+  "welcomeToMycaselog": "Welcome to MyCaselog",
+  "selectSignInOption": "Please select sign in option to continue",
+  "appTitle": "Mycaselog",
+  "signOut": "Sign Out"
+}

@@ -1,0 +1,25 @@
+global_options:
+  json_serializable:
+    options:
+      explicit_to_json: true
+
+targets:
+  $default:  # Main app target
+    builders:
+      json_serializable:
+        enabled: true
+        generate_for:
+          include:
+            - 'lib/src/models/**.dart'
+          exclude:
+            - '**/*.g.dart'
+            - '**/*.realm.dart'
+
+      realm:realm_generator:
+        enabled: true
+        generate_for:
+          include:
+            - 'lib/src/models/**.dart'
+          exclude:
+            - '**/*.g.dart'
+            - '**/*.realm.dart'

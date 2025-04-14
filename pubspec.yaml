@@ -1,0 +1,68 @@
+name: mycaselog
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.0-171.0.dev
+
+dependencies:
+  animations: ^2.0.11
+  cloud_firestore: ^5.6.6
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  realm: ^20.0.1
+  flutter_adaptive_scaffold: ^0.3.2
+  data_package:
+    path: packages/data_package
+  auth_package:
+    path: packages/auth_package
+  l10n_package:
+    path: packages/l10n_package
+  ui_package:
+    path: packages/ui_package
+  utils_package:
+    path: packages/utils_package
+  flutter_riverpod: ^2.0.0 # For Riverpod in the app
+  #go_router: ^10.0.0
+  freezed_annotation: ^3.0.0
+  riverpod_annotation: ^2.6.1
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  intl: ^0.20.2
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.3
+  logger: ^2.5.0
+  auto_route: ^10.0.1
+  intl_utils: ^2.8.10
+  firebase_storage: ^12.4.5
+
+dependency_overrides:
+  source_gen: ^1.1.0
+  freezed_annotation: ^2.2.0
+  dart_style: ^2.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^7.0.0
+  freezed: ^3.0.0
+  build_runner: ^2.4.15
+  riverpod_generator: ^2.6.3
+  analyzer: ^6.0.0
+  json_serializable: 6.7.1
+  auto_route_generator: ^10.0.1
+
+flutter:
+  uses-material-design: true
+
+#dart run intl_utils:generate
+flutter_intl: 
+  arb_dir: packages/l10n_package/lib/src/arb
+  class_name: S
+  main_locale: en
+  output_dir: packages/l10n_package/lib/src/arb_gen
+  enabled: true
+  use_deferred_loading: false
