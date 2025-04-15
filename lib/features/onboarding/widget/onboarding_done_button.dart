@@ -10,7 +10,7 @@ class OnboardingDoneButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ElevatedButton(
       onPressed: () {
-        ref.watch(authFlowProvider.notifier).onOnboardingCompleted();
+        ref.watch(authStateProvider.notifier).onOnboardingCompleted();
       },
       child: Text('Get Started'.toUpperCase()),
     );

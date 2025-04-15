@@ -2,9 +2,9 @@ part of 'providers.dart';
 
 @riverpod
 DataConfig dataConfig(Ref ref) {
-  final authState = ref.watch(authStateProvider);
+  final authUser = ref.watch(authUserProvider);
   final appDir = ref.watch(appDirPathProvider);
-  return DataConfig(authState.value, appDir); // null if anonymous
+  return DataConfig(authUser, appDir); // null if anonymous
 }
 
 /// Provides a Realm instance based on the current DataConfig and allows updating.

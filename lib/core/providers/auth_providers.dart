@@ -10,21 +10,31 @@ FirebaseAuth firebaseAuthInstance(Ref ref) {
 AuthService authService(Ref ref) => AuthService();
 
 @riverpod
-Stream<AuthUser> authState(Ref ref) {
+Stream<AuthUser> authUserStream(Ref ref) {
   final authService = ref.watch(authServiceProvider);
   return authService.authStateChanges;
 }
 
-enum AuthFlowState { authenticated, unauthenticated, unboarded }
+@riverpod
+AuthUser authUser(Ref ref) {
+  final asyncValue = ref.watch(authUserStreamProvider);
+
+  return asyncValue.maybeWhen(
+    data: (value) => value,
+    orElse: () => AuthUser.anonymous,
+  );
+}
+
+enum AuthStatus { authenticated, unauthenticated, unboarded }
 
 @Riverpod(keepAlive: true)
-class AuthFlow extends _$AuthFlow with ExceptionHandlingMixin {
+class AuthState extends _$AuthState with ExceptionHandlingMixin {
   late final AuthService _authService;
   late final AuthUser _authUser;
   late StreamSubscription<AuthUser> _userSubscription;
 
   @override
-  AuthFlowState build() {
+  AuthStatus build() {
     _authService = ref.read(authServiceProvider);
     _authUser = AuthUser.anonymous;
     _userSubscription = _authService.authStateChanges.listen(_userChanged);
@@ -40,16 +50,13 @@ class AuthFlow extends _$AuthFlow with ExceptionHandlingMixin {
     state = _getAuthState(user);
   }
 
-  AuthFlowState _getAuthState(AuthUser user) {
+  AuthStatus _getAuthState(AuthUser user) {
     return user.isAnonymous && !isUserOnBoarded
-        ? AuthFlowState.unboarded
+        ? AuthStatus.unboarded
         : user.isAnonymous || !user.isEmailVerified
-        ? AuthFlowState.unauthenticated
-        : AuthFlowState.authenticated;
+        ? AuthStatus.unauthenticated
+        : AuthStatus.authenticated;
   }
-
-  // Example: expose current user
-  AuthUser? get user => ref.watch(authStateProvider).value;
 
   // Example: expose current user
   bool get isUserOnBoarded =>
@@ -57,33 +64,23 @@ class AuthFlow extends _$AuthFlow with ExceptionHandlingMixin {
       false;
 
   void onOnboardingCompleted() {
-    if (state == AuthFlowState.unboarded) {
+    if (state == AuthStatus.unboarded) {
       ref
           .watch(sharedPrefsProvider)
           .setBool(SharedPrefsKeys.hasOnboarded, true);
 
       _authUser == AuthUser.anonymous
-          ? state = AuthFlowState.unauthenticated
-          : state = AuthFlowState.authenticated;
+          ? state = AuthStatus.unauthenticated
+          : state = AuthStatus.authenticated;
     }
   }
 
   Future<void> onLogoutRequested() async {
-    // We are disabling notifications when a user logs out because
-    // the user should not receive any notifications when logged out.
-    // unawaited(_notificationsRepository.toggleNotifications(enable: false));
-    //unawaited(_authService.signOut());
-    //final router = ref.read(mycaselogRouterProvider);
     try {
       await _authService.signOut();
-
-      // only navigate after logout succeeded
-      //await router.replace(const SigninRoute());
     } on Exception catch (e, st) {
       e.logException(st);
     }
-
-    //ref.invalidate(mycaselogRouterProvider);
   }
 }
 
@@ -91,14 +88,11 @@ class AuthFlow extends _$AuthFlow with ExceptionHandlingMixin {
 class AuthStateListener extends _$AuthStateListener with ChangeNotifier {
   @override
   void build() {
-    // Listen to authState and react when it changes
-    ref.listen<AuthFlowState>(authFlowProvider, (previous, next) {
+    // Listen to authFlow and react when it changes
+    ref.listen<AuthStatus>(authStateProvider, (previous, next) {
       // do something on change
-      logger.i('AuthFlowState changed $next');
+      logger.i('AuthStatus changed $next');
       notifyListeners();
     });
   }
-
-  // Example: expose current user
-  AuthUser? get user => ref.watch(authStateProvider).value;
 }

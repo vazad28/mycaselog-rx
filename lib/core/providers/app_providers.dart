@@ -1,10 +1,5 @@
 part of './providers.dart';
 
-// @Riverpod(keepAlive: true)
-// AppRouter mycaselogRouter(Ref ref) {
-//   return AppRouter(ref: ref);
-// }
-
 /// Provides the AppInitializer for managing app startup and user changes.
 @Riverpod(keepAlive: true) // AppInitializer likely needs to persist
 class AppInitializer extends _$AppInitializer {
@@ -12,12 +7,10 @@ class AppInitializer extends _$AppInitializer {
   Future<void> build() async {} // Required build method
 
   Future<void> initializeApp() async {
-    final authState = ref.read(authStateProvider);
-
-    final user = authState.value; // null if anonymous
+    final authUser = ref.read(authUserProvider);
     final appDir = ref.watch(appDirPathProvider);
 
-    final dataConfig = DataConfig(user, appDir);
+    final dataConfig = DataConfig(authUser, appDir);
     final realmConfig = dataConfig.getRealmConfig();
     final realm = Realm(realmConfig);
 

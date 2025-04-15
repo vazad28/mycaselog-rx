@@ -8,7 +8,7 @@ import '../../core/app_vars.dart';
 import '../../core/exceptions/exceptions.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/async_widgets.dart';
-import '../router/app_router.dart';
+import '../router/provider/router_provider.dart';
 
 class MycaselogApp extends ConsumerWidget with ExceptionHandlingMixin {
   const MycaselogApp({super.key});
@@ -17,13 +17,13 @@ class MycaselogApp extends ConsumerWidget with ExceptionHandlingMixin {
   Widget build(BuildContext context, WidgetRef ref) {
     final currentTheme = ref.watch(currentThemeProvider(context));
 
-    ref.listen(authStateProvider, (previous, next) {
+    ref.listen(authUserStreamProvider, (previous, next) {
       ref.read(appInitializerProvider.notifier).onUserChange(next.value);
     });
 
     final materialApp = MaterialApp.router(
       routerConfig: ref
-          .read(appRouterProvider)
+          .read(mycaselogRouterProvider)
           .config(
             reevaluateListenable: ref.watch(authStateListenerProvider.notifier),
             //navigatorObservers: () => [AppRouterObserver()],

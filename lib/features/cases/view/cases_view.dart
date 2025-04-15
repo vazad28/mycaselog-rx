@@ -3,10 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 
 import '../../../core/providers/providers.dart';
-import '../cases.dart';
 
 class CasesView extends ConsumerWidget {
-  const CasesView({Key? key}) : super(key: key);
+  const CasesView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

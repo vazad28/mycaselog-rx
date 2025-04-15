@@ -68,6 +68,25 @@ class NotFoundRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [NotesPage]
+class NotesRoute extends PageRouteInfo<void> {
+  const NotesRoute({List<PageRouteInfo>? children})
+      : super(
+          NotesRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'NotesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const NotesPage();
+    },
+  );
+}
+
+/// generated route for
 /// [OnboardingPage]
 class OnboardingRoute extends PageRouteInfo<void> {
   const OnboardingRoute({List<PageRouteInfo>? children})
@@ -169,6 +188,25 @@ class SplashRouteArgs {
   String toString() {
     return 'SplashRouteArgs{message: $message, key: $key}';
   }
+}
+
+/// generated route for
+/// [StatsPage]
+class StatsRoute extends PageRouteInfo<void> {
+  const StatsRoute({List<PageRouteInfo>? children})
+      : super(
+          StatsRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'StatsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const StatsPage();
+    },
+  );
 }
 
 /// generated route for

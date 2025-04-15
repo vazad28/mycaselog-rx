@@ -47,6 +47,8 @@ firebase.json
 .pubspec.lock
 .mason
 mason-lock.json
+**/.DS_Store
+lib/generated/**
 
 #extra folder
 /ios

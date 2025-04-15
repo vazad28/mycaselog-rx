@@ -42,22 +42,55 @@ final authServiceProvider = AutoDisposeProvider<AuthService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthServiceRef = AutoDisposeProviderRef<AuthService>;
-String _$authStateHash() => r'33d48471769798faf6bf1cacd24d7a4258bb76ac';
+String _$authUserStreamHash() => r'3ece9a23aa1c25a94e47ed1fdb338e2481eccfaa';
 
-/// See also [authState].
-@ProviderFor(authState)
-final authStateProvider = AutoDisposeStreamProvider<AuthUser>.internal(
-  authState,
-  name: r'authStateProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$authStateHash,
+/// See also [authUserStream].
+@ProviderFor(authUserStream)
+final authUserStreamProvider = AutoDisposeStreamProvider<AuthUser>.internal(
+  authUserStream,
+  name: r'authUserStreamProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$authUserStreamHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-typedef AuthStateRef = AutoDisposeStreamProviderRef<AuthUser>;
+typedef AuthUserStreamRef = AutoDisposeStreamProviderRef<AuthUser>;
+String _$authUserHash() => r'5634bce7cbc0a3ad21b38a28d9bf2e52314cb351';
+
+/// See also [authUser].
+@ProviderFor(authUser)
+final authUserProvider = AutoDisposeProvider<AuthUser>.internal(
+  authUser,
+  name: r'authUserProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$authUserHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef AuthUserRef = AutoDisposeProviderRef<AuthUser>;
+String _$dataConfigHash() => r'd537c858682ba8ffe7ae0da4f77599e6b145786a';
+
+/// See also [dataConfig].
+@ProviderFor(dataConfig)
+final dataConfigProvider = AutoDisposeProvider<DataConfig>.internal(
+  dataConfig,
+  name: r'dataConfigProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$dataConfigHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef DataConfigRef = AutoDisposeProviderRef<DataConfig>;
 String _$appDirPathHash() => r'14a17662bd0eaccbffc8ed81e35e1860b968cbeb';
 
 /// app dir path
@@ -110,22 +143,6 @@ final syncServiceProvider = AutoDisposeProvider<SyncService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef SyncServiceRef = AutoDisposeProviderRef<SyncService>;
-String _$dataConfigHash() => r'c11018927f5103bc9f359cdedb38e7a19fc40762';
-
-/// See also [dataConfig].
-@ProviderFor(dataConfig)
-final dataConfigProvider = AutoDisposeProvider<DataConfig>.internal(
-  dataConfig,
-  name: r'dataConfigProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$dataConfigHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DataConfigRef = AutoDisposeProviderRef<DataConfig>;
 String _$sharedPrefsHash() => r'1fdd0079e02fc97b3f57735c5d6f007185909d5b';
 
 /// SharedPreferences provider
@@ -295,21 +312,56 @@ class _CurrentThemeProviderElement extends AutoDisposeProviderElement<ThemeData>
   BuildContext get context => (origin as CurrentThemeProvider).context;
 }
 
-String _$authFlowHash() => r'f4f5fac0e8c93a818c219cf0c34a35e9df4baedc';
+String _$casesRepositoryHash() => r'73390872b20d30cadc98ad846f015bc445030666';
 
-/// See also [AuthFlow].
-@ProviderFor(AuthFlow)
-final authFlowProvider = NotifierProvider<AuthFlow, AuthFlowState>.internal(
-  AuthFlow.new,
-  name: r'authFlowProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$authFlowHash,
+/// See also [casesRepository].
+@ProviderFor(casesRepository)
+final casesRepositoryProvider = AutoDisposeProvider<CasesRepository>.internal(
+  casesRepository,
+  name: r'casesRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$casesRepositoryHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
-typedef _$AuthFlow = Notifier<AuthFlowState>;
-String _$authStateListenerHash() => r'bd24802735c7e433fa1ba15d9136bde17502870a';
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef CasesRepositoryRef = AutoDisposeProviderRef<CasesRepository>;
+String _$appInitializerHash() => r'a3b66c88d015c65ce1d64fc5cef03e86774b609b';
+
+/// Provides the AppInitializer for managing app startup and user changes.
+///
+/// Copied from [AppInitializer].
+@ProviderFor(AppInitializer)
+final appInitializerProvider =
+    AsyncNotifierProvider<AppInitializer, void>.internal(
+  AppInitializer.new,
+  name: r'appInitializerProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$appInitializerHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$AppInitializer = AsyncNotifier<void>;
+String _$authStateHash() => r'2cf24f17546d802dbdc81dc0ca80dd95de524e03';
+
+/// See also [AuthState].
+@ProviderFor(AuthState)
+final authStateProvider = NotifierProvider<AuthState, AuthStatus>.internal(
+  AuthState.new,
+  name: r'authStateProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$authStateHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$AuthState = Notifier<AuthStatus>;
+String _$authStateListenerHash() => r'4ddc8f434f6e6bfa3836a9f29ad252aff5a62d94';
 
 /// See also [AuthStateListener].
 @ProviderFor(AuthStateListener)
@@ -359,23 +411,5 @@ final themeNotifierProvider =
 );
 
 typedef _$ThemeNotifier = AutoDisposeNotifier<CurrentTheme>;
-String _$appInitializerHash() => r'a9378c315ce12f4e141591306cb2217c1a44f4f0';
-
-/// Provides the AppInitializer for managing app startup and user changes.
-///
-/// Copied from [AppInitializer].
-@ProviderFor(AppInitializer)
-final appInitializerProvider =
-    AsyncNotifierProvider<AppInitializer, void>.internal(
-  AppInitializer.new,
-  name: r'appInitializerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$appInitializerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef _$AppInitializer = AsyncNotifier<void>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

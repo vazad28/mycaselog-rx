@@ -74,9 +74,9 @@ Future<void> main() async {
 
 //   @override
 //   Widget build(BuildContext context, WidgetRef ref) {
-//     final authUserState = ref.watch(authFlowProvider);
+//     final authUserState = ref.watch(authStateProvider);
 
-//     return authUserState == AuthFlowState.authenticated
+//     return authUserState == AuthStatus.authenticated
 //         ? onAuthenticated(context)
 //         : needsAuthentication(context);
 //   }
