@@ -4,7 +4,10 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:twitter_login/twitter_login.dart';
 
 import '../models/auth_user.dart';
+part 'auth_exception.dart';
 
+/// Auth Service call for calling sign in methods for
+/// different OAUTH providers
 class AuthService {
   final firebase_auth.FirebaseAuth _firebaseAuth =
       firebase_auth.FirebaseAuth.instance;
@@ -17,47 +20,83 @@ class AuthService {
 
   // Google Sign-In
   Future<void> signInWithGoogle() async {
-    final googleSignIn = GoogleSignIn();
-    final googleUser = await googleSignIn.signIn();
-    if (googleUser == null) return;
+    try {
+      final googleSignIn = GoogleSignIn();
+      final googleUser = await googleSignIn.signIn();
+      if (googleUser == null) {
+        throw SignInCancelled();
+      }
 
-    final googleAuth = await googleUser.authentication;
-    final credential = firebase_auth.GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
-      idToken: googleAuth.idToken,
-    );
-    await _firebaseAuth.signInWithCredential(credential);
+      final googleAuth = await googleUser.authentication;
+      final credential = firebase_auth.GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+      await _firebaseAuth.signInWithCredential(credential);
+    } on SignInCancelled {
+      rethrow;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(
+        SignInFailure('Google sign in failure', error),
+        stackTrace,
+      );
+    }
   }
 
   // Facebook Sign-In (Fixed)
   Future<void> signInWithFacebook() async {
-    final loginResult = await FacebookAuth.instance.login();
-    if (loginResult.status != LoginStatus.success) return;
+    try {
+      final loginResult = await FacebookAuth.instance.login();
+      if (loginResult.status == LoginStatus.cancelled) {
+        throw SignInCancelled();
+      } else if (loginResult.status == LoginStatus.failed) {
+        throw SignInFailure(loginResult.message);
+      }
 
-    // Use tokenString instead of token
-    final credential = firebase_auth.FacebookAuthProvider.credential(
-      loginResult.accessToken!.tokenString,
-    );
+      final accessToken = loginResult.accessToken?.tokenString;
+      if (accessToken == null) {
+        throw SignInFailure('empty access token');
+      }
 
-    await _firebaseAuth.signInWithCredential(credential);
+      final credential =
+          firebase_auth.FacebookAuthProvider.credential(accessToken);
+
+      await _firebaseAuth.signInWithCredential(credential);
+    } on SignInCancelled {
+      rethrow;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(
+        SignInFailure('FaceBook sign in failure', error),
+        stackTrace,
+      );
+    }
   }
 
   // X (Twitter) Sign-In
   Future<void> signInWithTwitter() async {
-    final twitterLogin = TwitterLogin(
-      apiKey: 'your-twitter-api-key',
-      apiSecretKey: 'your-twitter-api-secret',
-      redirectURI: 'your-redirect-uri',
-    );
-    final authResult = await twitterLogin.login();
-    if (authResult.status != TwitterLoginStatus.loggedIn) return null;
+    try {
+      final twitterLogin = TwitterLogin(
+        apiKey: 'your-twitter-api-key',
+        apiSecretKey: 'your-twitter-api-secret',
+        redirectURI: 'your-redirect-uri',
+      );
+      final authResult = await twitterLogin.login();
+      if (authResult.status != TwitterLoginStatus.loggedIn) return;
 
-    final credential = firebase_auth.TwitterAuthProvider.credential(
-      accessToken: authResult.authToken!,
-      secret: authResult.authTokenSecret!,
-    );
+      final credential = firebase_auth.TwitterAuthProvider.credential(
+        accessToken: authResult.authToken!,
+        secret: authResult.authTokenSecret!,
+      );
 
-    await _firebaseAuth.signInWithCredential(credential);
+      await _firebaseAuth.signInWithCredential(credential);
+    } on SignInCancelled {
+      rethrow;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(
+        SignInFailure('Twitter sign in failure', error),
+        stackTrace,
+      );
+    }
   }
 
   // Sign out

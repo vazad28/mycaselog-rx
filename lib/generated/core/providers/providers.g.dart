@@ -295,47 +295,11 @@ class _CurrentThemeProviderElement extends AutoDisposeProviderElement<ThemeData>
   BuildContext get context => (origin as CurrentThemeProvider).context;
 }
 
-String _$mycaselogRouterHash() => r'6124b220148f46bbf859da754d39fff75f31ed19';
-
-/// See also [mycaselogRouter].
-@ProviderFor(mycaselogRouter)
-final mycaselogRouterProvider = Provider<AppRouter>.internal(
-  mycaselogRouter,
-  name: r'mycaselogRouterProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$mycaselogRouterHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef MycaselogRouterRef = ProviderRef<AppRouter>;
-String _$mycaselogAuthRouterHash() =>
-    r'b5d94df7498fb086bfbbd780aca4299ed80d943e';
-
-/// See also [mycaselogAuthRouter].
-@ProviderFor(mycaselogAuthRouter)
-final mycaselogAuthRouterProvider = Provider<AuthRouter>.internal(
-  mycaselogAuthRouter,
-  name: r'mycaselogAuthRouterProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$mycaselogAuthRouterHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef MycaselogAuthRouterRef = ProviderRef<AuthRouter>;
-String _$authFlowHash() => r'43c8cd3cf8ae1635f22abd6c129f71c6381fd317';
+String _$authFlowHash() => r'f4f5fac0e8c93a818c219cf0c34a35e9df4baedc';
 
 /// See also [AuthFlow].
 @ProviderFor(AuthFlow)
-final authFlowProvider =
-    AutoDisposeNotifierProvider<AuthFlow, AuthFlowState>.internal(
+final authFlowProvider = NotifierProvider<AuthFlow, AuthFlowState>.internal(
   AuthFlow.new,
   name: r'authFlowProvider',
   debugGetCreateSourceHash:
@@ -344,13 +308,13 @@ final authFlowProvider =
   allTransitiveDependencies: null,
 );
 
-typedef _$AuthFlow = AutoDisposeNotifier<AuthFlowState>;
-String _$authStateListenerHash() => r'6b8ff4c641de942b79f733081b02d2a7bedb0e3c';
+typedef _$AuthFlow = Notifier<AuthFlowState>;
+String _$authStateListenerHash() => r'bd24802735c7e433fa1ba15d9136bde17502870a';
 
 /// See also [AuthStateListener].
 @ProviderFor(AuthStateListener)
 final authStateListenerProvider =
-    AutoDisposeNotifierProvider<AuthStateListener, void>.internal(
+    NotifierProvider<AuthStateListener, void>.internal(
   AuthStateListener.new,
   name: r'authStateListenerProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -360,7 +324,7 @@ final authStateListenerProvider =
   allTransitiveDependencies: null,
 );
 
-typedef _$AuthStateListener = AutoDisposeNotifier<void>;
+typedef _$AuthStateListener = Notifier<void>;
 String _$realmNotifierHash() => r'210d07e9901bedd43a0e2976bb56af1678e9236a';
 
 /// Provides a Realm instance based on the current DataConfig and allows updating.

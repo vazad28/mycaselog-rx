@@ -23,8 +23,11 @@ class MycaselogApp extends ConsumerWidget with ExceptionHandlingMixin {
 
     final materialApp = MaterialApp.router(
       routerConfig: ref
-          .read(mycaselogRouterProvider)
-          .config(navigatorObservers: () => [AppRouterObserver()]),
+          .read(appRouterProvider)
+          .config(
+            reevaluateListenable: ref.watch(authStateListenerProvider.notifier),
+            //navigatorObservers: () => [AppRouterObserver()],
+          ),
       scaffoldMessengerKey: AppVars.appScaffoldMessengerKey,
       theme: currentTheme,
       localizationsDelegates: const [

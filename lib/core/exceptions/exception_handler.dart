@@ -44,11 +44,16 @@ extension ExceptionHandling on Exception {
     );
   }
 
-  void showExceptionSnackBar(BuildContext context, {StackTrace? stackTrace}) {
+  void showExceptionSnackBar(
+    BuildContext context, {
+    StackTrace? stackTrace,
+    String? message,
+  }) {
     final exception = toAppException(stackTrace);
+
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(exception.message)));
+    ).showSnackBar(SnackBar(content: Text(message ?? exception.message)));
   }
 
   void logException([StackTrace? stackTrace]) {

@@ -13,6 +13,7 @@ import '../splash/not_found_page.dart';
 import '../splash/splash_page.dart';
 import 'view/tab_shell_page.dart';
 
+part './router_observer.dart';
 part 'app_router.gr.dart';
 part 'routers/cases_router.dart';
 part 'routers/media_router.dart';
@@ -20,90 +21,102 @@ part 'routers/settings_router.dart';
 
 const String replaceInRouteName = 'Page|Screen,Route';
 
+// Provide AppRouter with guard dependency injected from Riverpod
+final appRouterProvider = Provider<AppRouter>((ref) {
+  return AppRouter(
+    globalGuard: AuthStateRedirectGuard(ref),
+    homeGuard: HomeRouteAuthGuard(ref),
+  );
+});
+
 @AutoRouterConfig(replaceInRouteName: replaceInRouteName)
 class AppRouter extends RootStackRouter {
-  @override
-  RouteType get defaultRouteType => const RouteType.adaptive();
+  AppRouter({required this.globalGuard, required this.homeGuard});
+
+  final AuthStateRedirectGuard globalGuard;
+  final HomeRouteAuthGuard homeGuard;
 
   @override
-  final List<AutoRoute> routes = [
-    AutoRoute(
-      path: '/',
-      page: TabsShellRoute.page,
-      initial: true,
-      children: [
-        casesRoute, // Imported from cases_routes.dart
-        mediaRoute, // Imported from media_routes.dart
-        settingsRoute, // Imported from settings_routes.dart
-      ],
-    ),
-  ];
-}
-
-class AuthRouter extends RootStackRouter {
-  AuthRouter({required this.authGuard});
-
-  final AuthGuard authGuard;
+  List<AutoRouteGuard> get guards => [globalGuard];
 
   @override
   RouteType get defaultRouteType => const RouteType.adaptive();
 
   @override
-  List<AutoRoute> routes = [
+  List<AutoRoute> get routes => [
     AutoRoute(path: '/', initial: true, page: SplashRoute.page),
     AutoRoute(path: '/onboarding', page: OnboardingRoute.page),
     AutoRoute(path: '/signin', page: SigninRoute.page),
     AutoRoute(path: '/not_found_page', page: NotFoundRoute.page),
+    AutoRoute(
+      path: '/home',
+      guards: [homeGuard],
+      page: TabsShellRoute.page,
+      children: [casesRoute, mediaRoute, settingsRoute],
+    ),
   ];
-
-  @override
-  List<AutoRouteGuard> get guards => [authGuard];
 }
 
-class AuthGuard implements AutoRouteGuard {
-  AuthGuard(Ref ref) : _ref = ref;
-
-  final Ref _ref;
+class AuthStateRedirectGuard extends AutoRouteGuard {
+  AuthStateRedirectGuard(this.ref);
+  final Ref ref;
+  bool _navigating = false;
 
   @override
-  Future<void> onNavigation(
-    NavigationResolver resolver,
-    StackRouter router,
-  ) async {
-    final authFlowState = _ref.read(authFlowProvider);
+  void onNavigation(NavigationResolver resolver, StackRouter router) {
+    final authState = ref.read(authFlowProvider);
+    final currentRoute = router.current.name;
 
-    if (authFlowState == AuthFlowState.authenticated) {
-      resolver.next(); // allow navigation
-    } else {
-      resolver.next(false); // stop current resolution
+    if (_navigating) {
+      resolver.next();
+      return;
+    }
 
-      final target = switch (authFlowState) {
-        AuthFlowState.unauthenticated => const SigninRoute(),
-        AuthFlowState.unboarded => const OnboardingRoute(),
-        _ => const NotFoundRoute(),
-      };
+    void navigateTo(PageRouteInfo destination) {
+      _navigating = true;
+      router.replaceAll([destination]).whenComplete(() {
+        _navigating = false;
+      });
+    }
 
-      if (resolver.route.name != target.routeName) {
-        await resolver.redirectUntil(target, replace: true);
-      }
+    switch (authState) {
+      case AuthFlowState.authenticated:
+        if (currentRoute != TabsShellRoute.name) {
+          navigateTo(const TabsShellRoute());
+        } else {
+          resolver.next();
+        }
+
+      case AuthFlowState.unboarded:
+        if (currentRoute != OnboardingRoute.name) {
+          navigateTo(const OnboardingRoute());
+        } else {
+          resolver.next();
+        }
+
+      case AuthFlowState.unauthenticated:
+        if (currentRoute != SigninRoute.name) {
+          navigateTo(const SigninRoute());
+        } else {
+          resolver.next();
+        }
     }
   }
 }
 
-class AppRouterObserver extends AutoRouterObserver {
-  @override
-  void didPush(Route route, Route? previousRoute) {
-    logger.i('New route pushed: ${route.settings.name}');
-  }
+class HomeRouteAuthGuard extends AutoRouteGuard {
+  final Ref ref;
 
-  // only override to observer tab routes
-  @override
-  void didInitTabRoute(TabPageRoute route, TabPageRoute? previousRoute) {
-    logger.i('Tab route visited: ${route.name}');
-  }
+  HomeRouteAuthGuard(this.ref);
 
   @override
-  void didChangeTabRoute(TabPageRoute route, TabPageRoute previousRoute) {
-    logger.i('Tab route re-visited: ${route.name}');
+  void onNavigation(NavigationResolver resolver, StackRouter router) {
+    final authState = ref.read(authFlowProvider);
+
+    if (authState == AuthFlowState.authenticated) {
+      resolver.next();
+    } else {
+      router.replaceAll([const SigninRoute()]);
+    }
   }
 }

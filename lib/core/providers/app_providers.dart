@@ -1,14 +1,9 @@
 part of './providers.dart';
 
-@Riverpod(keepAlive: true)
-AppRouter mycaselogRouter(Ref ref) {
-  return AppRouter();
-}
-
-@Riverpod(keepAlive: true)
-AuthRouter mycaselogAuthRouter(Ref ref) {
-  return AuthRouter(authGuard: AuthGuard(ref));
-}
+// @Riverpod(keepAlive: true)
+// AppRouter mycaselogRouter(Ref ref) {
+//   return AppRouter(ref: ref);
+// }
 
 /// Provides the AppInitializer for managing app startup and user changes.
 @Riverpod(keepAlive: true) // AppInitializer likely needs to persist

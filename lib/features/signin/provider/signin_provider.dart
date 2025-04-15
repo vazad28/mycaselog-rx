@@ -1,24 +1,26 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:utils_package/utils_package.dart';
 
 import '../../../core/exceptions/exceptions.dart';
 import '../../../core/providers/providers.dart';
-import 'signin_state.dart';
 
 part '../../../generated/features/signin/provider/signin_provider.g.dart';
+
+class SignIn {}
 
 @riverpod
 class SigninNotifier extends _$SigninNotifier with ExceptionHandlingMixin {
   @override
-  SigninState build() {
-    return const SigninStateInitial();
+  StateOf<SignIn> build() {
+    return const StateOf<SignIn>.init();
   }
 
   Future<void> signinWithGoogle() async {
-    state = const SigninStateLoading();
+    state = const StateOf<SignIn>.loading();
     try {
       await ref.watch(authServiceProvider).signInWithGoogle();
     } on Exception catch (e, st) {
-      state = SigninStateFailure(e);
+      state = StateOf<SignIn>.failure(e);
       e.logException(st);
     }
   }

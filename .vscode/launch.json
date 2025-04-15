@@ -1,0 +1,125 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "mycaselog",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "mycaselog (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "mycaselog (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "auth_package",
+            "cwd": "packages/auth_package",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "auth_package (profile mode)",
+            "cwd": "packages/auth_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "auth_package (release mode)",
+            "cwd": "packages/auth_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "data_package",
+            "cwd": "packages/data_package",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "data_package (profile mode)",
+            "cwd": "packages/data_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "data_package (release mode)",
+            "cwd": "packages/data_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "l10n_package",
+            "cwd": "packages/l10n_package",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "l10n_package (profile mode)",
+            "cwd": "packages/l10n_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "l10n_package (release mode)",
+            "cwd": "packages/l10n_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "ui_package",
+            "cwd": "packages/ui_package",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "ui_package (profile mode)",
+            "cwd": "packages/ui_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "ui_package (release mode)",
+            "cwd": "packages/ui_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "utils_package",
+            "cwd": "packages/utils_package",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "utils_package (profile mode)",
+            "cwd": "packages/utils_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "utils_package (release mode)",
+            "cwd": "packages/utils_package",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}

@@ -15,9 +15,9 @@ Stream<AuthUser> authState(Ref ref) {
   return authService.authStateChanges;
 }
 
-enum AuthFlowState { init, authenticated, unauthenticated, unboarded }
+enum AuthFlowState { authenticated, unauthenticated, unboarded }
 
-@riverpod
+@Riverpod(keepAlive: true)
 class AuthFlow extends _$AuthFlow with ExceptionHandlingMixin {
   late final AuthService _authService;
   late final AuthUser _authUser;
@@ -68,17 +68,26 @@ class AuthFlow extends _$AuthFlow with ExceptionHandlingMixin {
     }
   }
 
-  void onLogoutRequested() {
+  Future<void> onLogoutRequested() async {
     // We are disabling notifications when a user logs out because
     // the user should not receive any notifications when logged out.
     // unawaited(_notificationsRepository.toggleNotifications(enable: false));
-    unawaited(_authService.signOut());
+    //unawaited(_authService.signOut());
+    //final router = ref.read(mycaselogRouterProvider);
+    try {
+      await _authService.signOut();
 
-    ref.invalidate(mycaselogRouterProvider);
+      // only navigate after logout succeeded
+      //await router.replace(const SigninRoute());
+    } on Exception catch (e, st) {
+      e.logException(st);
+    }
+
+    //ref.invalidate(mycaselogRouterProvider);
   }
 }
 
-@riverpod
+@Riverpod(keepAlive: true)
 class AuthStateListener extends _$AuthStateListener with ChangeNotifier {
   @override
   void build() {
