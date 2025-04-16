@@ -12,7 +12,7 @@ class AppException implements Exception {
   final StackTrace? stackTrace;
 
   @override
-  String toString() => "$runtimeType [$code]: $message";
+  String toString() => '[$code]: $message';
 }
 
 class NetworkException extends AppException {
@@ -40,11 +40,10 @@ class StorageException extends AppException {
 }
 
 class UnknownException extends AppException {
-  final Object original;
-
   UnknownException(
     this.original, {
     super.code = 'unknown_error',
     super.stackTrace,
   }) : super(message: original.toString());
+  final Object original;
 }

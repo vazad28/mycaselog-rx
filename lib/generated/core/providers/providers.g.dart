@@ -91,6 +91,24 @@ final dataConfigProvider = AutoDisposeProvider<DataConfig>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef DataConfigRef = AutoDisposeProviderRef<DataConfig>;
+String _$firestoreHash() => r'0e25e335c5657f593fc1baf3d9fd026e70bca7fa';
+
+/// firestore instance provider
+///
+/// Copied from [firestore].
+@ProviderFor(firestore)
+final firestoreProvider = AutoDisposeProvider<FirebaseFirestore>.internal(
+  firestore,
+  name: r'firestoreProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$firestoreHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef FirestoreRef = AutoDisposeProviderRef<FirebaseFirestore>;
 String _$appDirPathHash() => r'14a17662bd0eaccbffc8ed81e35e1860b968cbeb';
 
 /// app dir path
@@ -127,22 +145,67 @@ final appDirProvider = AutoDisposeFutureProvider<Directory>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AppDirRef = AutoDisposeFutureProviderRef<Directory>;
-String _$syncServiceHash() => r'33e3fe1a475402fd34aa8ba08629383067d4c8cd';
+String _$realmCollectionsHash() => r'bba3dfe2058d8114e071a3aa112a573f8d2b07c5';
 
-/// See also [syncService].
-@ProviderFor(syncService)
-final syncServiceProvider = AutoDisposeProvider<SyncService>.internal(
-  syncService,
-  name: r'syncServiceProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$syncServiceHash,
+/// ////////////////////////////////////////////////////////////////////
+/// Registries
+/// ////////////////////////////////////////////////////////////////////
+///
+/// Copied from [realmCollections].
+@ProviderFor(realmCollections)
+final realmCollectionsProvider = AutoDisposeProvider<RealmCollections>.internal(
+  realmCollections,
+  name: r'realmCollectionsProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$realmCollectionsHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-typedef SyncServiceRef = AutoDisposeProviderRef<SyncService>;
+typedef RealmCollectionsRef = AutoDisposeProviderRef<RealmCollections>;
+String _$firestoreCollectionsHash() =>
+    r'5d26fe855ea89e04965961d6fcdddae1cb8633cb';
+
+/// See also [firestoreCollections].
+@ProviderFor(firestoreCollections)
+final firestoreCollectionsProvider =
+    AutoDisposeProvider<FirestoreCollections>.internal(
+  firestoreCollections,
+  name: r'firestoreCollectionsProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$firestoreCollectionsHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef FirestoreCollectionsRef = AutoDisposeProviderRef<FirestoreCollections>;
+String _$casesRepositoryHash() => r'501d90b884b002544256316aaf7701d0684fae0f';
+
+/// ////////////////////////////////////////////////////////////////////
+/// Sync Service Provider
+/// ////////////////////////////////////////////////////////////////////
+///
+/// Copied from [casesRepository].
+@ProviderFor(casesRepository)
+final casesRepositoryProvider = AutoDisposeProvider<CasesRepository>.internal(
+  casesRepository,
+  name: r'casesRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$casesRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef CasesRepositoryRef = AutoDisposeProviderRef<CasesRepository>;
 String _$sharedPrefsHash() => r'1fdd0079e02fc97b3f57735c5d6f007185909d5b';
 
 /// SharedPreferences provider
@@ -312,23 +375,6 @@ class _CurrentThemeProviderElement extends AutoDisposeProviderElement<ThemeData>
   BuildContext get context => (origin as CurrentThemeProvider).context;
 }
 
-String _$casesRepositoryHash() => r'73390872b20d30cadc98ad846f015bc445030666';
-
-/// See also [casesRepository].
-@ProviderFor(casesRepository)
-final casesRepositoryProvider = AutoDisposeProvider<CasesRepository>.internal(
-  casesRepository,
-  name: r'casesRepositoryProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$casesRepositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CasesRepositoryRef = AutoDisposeProviderRef<CasesRepository>;
 String _$appInitializerHash() => r'a3b66c88d015c65ce1d64fc5cef03e86774b609b';
 
 /// Provides the AppInitializer for managing app startup and user changes.
@@ -377,7 +423,7 @@ final authStateListenerProvider =
 );
 
 typedef _$AuthStateListener = Notifier<void>;
-String _$realmNotifierHash() => r'210d07e9901bedd43a0e2976bb56af1678e9236a';
+String _$realmNotifierHash() => r'de391588b44337c2c49d3181b93ddaf9ec8e29b0';
 
 /// Provides a Realm instance based on the current DataConfig and allows updating.
 ///
@@ -395,6 +441,24 @@ final realmNotifierProvider =
 );
 
 typedef _$RealmNotifier = AutoDisposeNotifier<Realm>;
+String _$connectivityNotifierHash() =>
+    r'1d9ec74e671a2f973ba69674b2ea446697390a44';
+
+/// See also [ConnectivityNotifier].
+@ProviderFor(ConnectivityNotifier)
+final connectivityNotifierProvider = AutoDisposeAsyncNotifierProvider<
+    ConnectivityNotifier, InternetConnectionStatus>.internal(
+  ConnectivityNotifier.new,
+  name: r'connectivityNotifierProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$connectivityNotifierHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$ConnectivityNotifier
+    = AutoDisposeAsyncNotifier<InternetConnectionStatus>;
 String _$themeNotifierHash() => r'9b82fba4ad77f80b68ad109c2a46f9e2ebbcb5f4';
 
 /// See also [ThemeNotifier].

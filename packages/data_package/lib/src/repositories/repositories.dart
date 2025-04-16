@@ -1,2 +1,2 @@
-export './base_repository.dart';
+export '../domain/repository.dart';
 export './cases_repository.dart';

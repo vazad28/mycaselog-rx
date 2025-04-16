@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:realm/realm.dart';
 
-import '../models.dart';
+import '../../../data_package.dart';
 
 part 'case_model.g.dart';
 part 'case_model.realm.dart';
@@ -62,6 +62,7 @@ class _CaseModel {
   late String? templateID;
   @Indexed()
   late int removed = 0;
+  @override
   late int timestamp = 0;
   late _PatientModel? patientModel;
   late List<$TemplateFieldModel> fieldsData = [];

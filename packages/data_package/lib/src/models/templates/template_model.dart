@@ -1,11 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:realm/realm.dart';
 
-import '../model_utils.dart';
-import 'template_field_model.dart';
+import '../../../data_package.dart';
 
-part 'template_model.realm.dart';
 part 'template_model.g.dart';
+part 'template_model.realm.dart';
 
 enum TemplateModelProps {
   templateID,
@@ -32,7 +31,8 @@ class _TemplateModel {
   late List<$TemplateFieldModel> fields = [];
   late bool shared = false;
   late int? createdAt = 0;
-  late int? timestamp = 0;
+  @override
+  late int timestamp = 0;
   late int? removed = 0;
 
   TemplateModel toUnmanaged() {

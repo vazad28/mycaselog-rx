@@ -4,7 +4,7 @@ import 'package:flutter_quill/flutter_quill.dart' as quill;
 import 'package:json_annotation/json_annotation.dart';
 import 'package:realm/realm.dart';
 
-import '../models.dart';
+import '../../../data_package.dart';
 
 part 'note_model.realm.dart';
 part 'note_model.g.dart';
@@ -25,6 +25,7 @@ class _NoteModel {
   String? noteText;
   int removed = 0;
   int createdAt = 0;
+  @override
   int timestamp = 0;
 
   NoteModel toUnmanaged() {

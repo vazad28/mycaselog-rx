@@ -22,6 +22,8 @@ dependencies:
   ulid: ^2.0.1
   equatable: ^2.0.7
   flutter_quill: ^11.2.0
+  logger: ^2.5.0
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   very_good_analysis: ^7.0.0

@@ -21,7 +21,12 @@ class RealmNotifier extends _$RealmNotifier {
     return realmInstance;
   }
 
-  void updateRealm(Realm newRealm) {
-    state = newRealm;
-  }
+  void updateRealm(Realm newRealm) => state = newRealm;
+}
+
+/// firestore instance provider
+@riverpod
+FirebaseFirestore firestore(Ref ref) {
+  // Firestore instance for accessing the database
+  return FirebaseFirestore.instance;
 }

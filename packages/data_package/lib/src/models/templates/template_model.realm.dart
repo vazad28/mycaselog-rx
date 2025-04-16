@@ -20,7 +20,7 @@ class TemplateModel extends _TemplateModel
     Iterable<TemplateFieldModel> fields = const [],
     bool shared = false,
     int? createdAt = 0,
-    int? timestamp = 0,
+    int timestamp = 0,
     int? removed = 0,
   }) {
     if (!_defaultsSet) {
@@ -96,9 +96,9 @@ class TemplateModel extends _TemplateModel
   set createdAt(int? value) => RealmObjectBase.set(this, 'createdAt', value);
 
   @override
-  int? get timestamp => RealmObjectBase.get<int>(this, 'timestamp') as int?;
+  int get timestamp => RealmObjectBase.get<int>(this, 'timestamp') as int;
   @override
-  set timestamp(int? value) => RealmObjectBase.set(this, 'timestamp', value);
+  set timestamp(int value) => RealmObjectBase.set(this, 'timestamp', value);
 
   @override
   int? get removed => RealmObjectBase.get<int>(this, 'removed') as int?;
@@ -171,7 +171,7 @@ class TemplateModel extends _TemplateModel
           collectionType: RealmCollectionType.list),
       SchemaProperty('shared', RealmPropertyType.bool),
       SchemaProperty('createdAt', RealmPropertyType.int, optional: true),
-      SchemaProperty('timestamp', RealmPropertyType.int, optional: true),
+      SchemaProperty('timestamp', RealmPropertyType.int),
       SchemaProperty('removed', RealmPropertyType.int, optional: true),
     ]);
   }();

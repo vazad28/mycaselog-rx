@@ -18,7 +18,7 @@ _TemplateModel _$TemplateModelFromJson(Map<String, dynamic> json) =>
           .toList()
       ..shared = json['shared'] as bool
       ..createdAt = json['createdAt'] as int?
-      ..timestamp = json['timestamp'] as int?
+      ..timestamp = json['timestamp'] as int
       ..removed = json['removed'] as int?;
 
 Map<String, dynamic> _$TemplateModelToJson(_TemplateModel instance) =>
