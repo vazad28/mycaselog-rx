@@ -14,18 +14,8 @@ RealmCollections realmCollections(Ref ref) {
 FirestoreCollections firestoreCollections(Ref ref) {
   final authUser = ref.watch(authUserProvider);
   final firestore = ref.watch(firestoreProvider);
-  final connectivityChecker =
-      ref.watch(connectivityNotifierProvider.notifier).isConnected;
-  return FirestoreCollections(
-    firestore: firestore,
-    userID: authUser.id,
-    connectivityChecker: connectivityChecker,
-  );
+  return FirestoreCollections(firestore: firestore, userID: authUser.id);
 }
-
-/// ////////////////////////////////////////////////////////////////////
-/// Sync Service Provider
-/// ////////////////////////////////////////////////////////////////////
 
 // @riverpod
 // SyncService syncNotifier(Ref ref) {
@@ -34,6 +24,10 @@ FirestoreCollections firestoreCollections(Ref ref) {
 //     noteSyncManager: SyncManager<NoteModel>(),
 //   );
 // }
+
+/// ////////////////////////////////////////////////////////////////////
+/// Repositories Providers
+/// ////////////////////////////////////////////////////////////////////
 
 @riverpod
 CasesRepository casesRepository(Ref ref) {

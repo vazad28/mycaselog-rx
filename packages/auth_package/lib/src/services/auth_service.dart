@@ -4,7 +4,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:twitter_login/twitter_login.dart';
 
 import '../models/auth_user.dart';
-part 'auth_exception.dart';
+part 'auth_failure.dart';
 
 /// Auth Service call for calling sign in methods for
 /// different OAUTH providers
@@ -37,7 +37,7 @@ class AuthService {
       rethrow;
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(
-        SignInFailure('Google sign in failure', error),
+        SignInFailure(),
         stackTrace,
       );
     }
@@ -55,7 +55,7 @@ class AuthService {
 
       final accessToken = loginResult.accessToken?.tokenString;
       if (accessToken == null) {
-        throw SignInFailure('empty access token');
+        throw SignInFailure('Empty access token');
       }
 
       final credential =
@@ -66,7 +66,7 @@ class AuthService {
       rethrow;
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(
-        SignInFailure('FaceBook sign in failure', error),
+        SignInFailure('FaceBook sign in failure'),
         stackTrace,
       );
     }
@@ -93,7 +93,7 @@ class AuthService {
       rethrow;
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(
-        SignInFailure('Twitter sign in failure', error),
+        SignInFailure('Twitter sign in failure'),
         stackTrace,
       );
     }

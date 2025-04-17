@@ -1,5 +1,4 @@
+export 'domain/app_theme_config.dart';
 export 'app_theme.dart';
-export 'current_theme.dart';
-export 'theme_constants.dart';
-export 'theme_extensions.dart';
-export 'theme_util.dart';
+export 'theme_extension.dart';
+export 'domain/material_theme.dart';

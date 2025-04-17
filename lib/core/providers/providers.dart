@@ -16,14 +16,13 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../data_manager/data_config.dart';
-import '../exceptions/exceptions.dart';
-import '../exceptions/logger.dart';
+import '../failure/app_failure.dart';
+import '../failure/logger.dart';
 
 part '../../generated/core/providers/providers.g.dart';
 part 'app_init_provider.dart';
 part 'auth_providers.dart';
-part 'data_providers.dart';
+part 'db_providers.dart';
 part 'misc_providers.dart';
 part 'repository_providers.dart';
 part 'storage_providers.dart';

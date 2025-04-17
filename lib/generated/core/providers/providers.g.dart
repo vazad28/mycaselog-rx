@@ -167,7 +167,7 @@ final realmCollectionsProvider = AutoDisposeProvider<RealmCollections>.internal(
 // ignore: unused_element
 typedef RealmCollectionsRef = AutoDisposeProviderRef<RealmCollections>;
 String _$firestoreCollectionsHash() =>
-    r'5d26fe855ea89e04965961d6fcdddae1cb8633cb';
+    r'74e2d53c3b828a281df2a92b8bcda53b7b103efb';
 
 /// See also [firestoreCollections].
 @ProviderFor(firestoreCollections)
@@ -188,7 +188,7 @@ typedef FirestoreCollectionsRef = AutoDisposeProviderRef<FirestoreCollections>;
 String _$casesRepositoryHash() => r'501d90b884b002544256316aaf7701d0684fae0f';
 
 /// ////////////////////////////////////////////////////////////////////
-/// Sync Service Provider
+/// Repositories Providers
 /// ////////////////////////////////////////////////////////////////////
 ///
 /// Copied from [casesRepository].
@@ -224,7 +224,7 @@ final sharedPrefsProvider = Provider<SharedPreferences>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef SharedPrefsRef = ProviderRef<SharedPreferences>;
-String _$currentThemeHash() => r'4c3c33debb75c18bc8ad0dd4315954bd43353a46';
+String _$currentThemeHash() => r'b4b9845f192febf9d1f57add5bf9e5d7cac45d29';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -393,7 +393,7 @@ final appInitializerProvider =
 );
 
 typedef _$AppInitializer = AsyncNotifier<void>;
-String _$authStateHash() => r'2cf24f17546d802dbdc81dc0ca80dd95de524e03';
+String _$authStateHash() => r'8b03ecdb72b3cf75c16e2209992cabf774e9093c';
 
 /// See also [AuthState].
 @ProviderFor(AuthState)
@@ -459,21 +459,20 @@ final connectivityNotifierProvider = AutoDisposeAsyncNotifierProvider<
 
 typedef _$ConnectivityNotifier
     = AutoDisposeAsyncNotifier<InternetConnectionStatus>;
-String _$themeNotifierHash() => r'9b82fba4ad77f80b68ad109c2a46f9e2ebbcb5f4';
+String _$themeConfigHash() => r'b7f289edb7e1d1a7da62b8ae10fd755f243e43ef';
 
-/// See also [ThemeNotifier].
-@ProviderFor(ThemeNotifier)
-final themeNotifierProvider =
-    AutoDisposeNotifierProvider<ThemeNotifier, CurrentTheme>.internal(
-  ThemeNotifier.new,
-  name: r'themeNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$themeNotifierHash,
+/// See also [ThemeConfig].
+@ProviderFor(ThemeConfig)
+final themeConfigProvider =
+    AutoDisposeNotifierProvider<ThemeConfig, AppThemeConfig>.internal(
+  ThemeConfig.new,
+  name: r'themeConfigProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$themeConfigHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
-typedef _$ThemeNotifier = AutoDisposeNotifier<CurrentTheme>;
+typedef _$ThemeConfig = AutoDisposeNotifier<AppThemeConfig>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

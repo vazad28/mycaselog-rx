@@ -7,11 +7,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'core/exceptions/logger.dart';
-import 'core/providers/providers.dart';
-import 'features/main/bootstrap.dart';
-import 'features/main/mycaselog_app.dart';
+import 'core/failure/logger.dart';
 import 'firebase_options.dart';
+import 'main/bootstrap.dart';
+import 'main/mycaselog_app.dart';
 
 Future<void> main() async {
   // runZoneGuarder will run the body of this function in an error zone

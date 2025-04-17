@@ -11,7 +11,7 @@ class CasesFirestoreCollection extends FirestoreCollection<CaseModel> {
   final String userID;
 
   @override
-  String get path => '$root/$userID/${DbCollection.cases.name}';
+  String get path => getFirestoreDataPath(userID, DbCollection.cases.name);
 
   @override
   Future<void> upload(CaseModel model) async {

@@ -45,4 +45,8 @@ abstract class FirestoreCollection<T> {
 
   /// Returns the current server timestamp from Firestore
   //Future<int> getServerTimestamp();
+
+  /// Returns the Firestore base path for user data.
+  String getFirestoreDataPath(String userID, String collectionName) =>
+      '/data/$userID/$collectionName';
 }

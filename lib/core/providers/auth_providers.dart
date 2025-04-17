@@ -28,7 +28,7 @@ AuthUser authUser(Ref ref) {
 enum AuthStatus { authenticated, unauthenticated, unboarded }
 
 @Riverpod(keepAlive: true)
-class AuthState extends _$AuthState with ExceptionHandlingMixin {
+class AuthState extends _$AuthState {
   late final AuthService _authService;
   late final AuthUser _authUser;
   late StreamSubscription<AuthUser> _userSubscription;
@@ -44,18 +44,6 @@ class AuthState extends _$AuthState with ExceptionHandlingMixin {
     });
 
     return _getAuthState(_authUser);
-  }
-
-  void _userChanged(AuthUser user) {
-    state = _getAuthState(user);
-  }
-
-  AuthStatus _getAuthState(AuthUser user) {
-    return user.isAnonymous && !isUserOnBoarded
-        ? AuthStatus.unboarded
-        : user.isAnonymous || !user.isEmailVerified
-        ? AuthStatus.unauthenticated
-        : AuthStatus.authenticated;
   }
 
   // Example: expose current user
@@ -78,9 +66,21 @@ class AuthState extends _$AuthState with ExceptionHandlingMixin {
   Future<void> onLogoutRequested() async {
     try {
       await _authService.signOut();
-    } on Exception catch (e, st) {
-      e.logException(st);
+    } on AuthFailure catch (e, st) {
+      e.log(stackTrace: st);
     }
+  }
+
+  void _userChanged(AuthUser user) {
+    state = _getAuthState(user);
+  }
+
+  AuthStatus _getAuthState(AuthUser user) {
+    return user.isAnonymous && !isUserOnBoarded
+        ? AuthStatus.unboarded
+        : user.isAnonymous || !user.isEmailVerified
+        ? AuthStatus.unauthenticated
+        : AuthStatus.authenticated;
   }
 }
 

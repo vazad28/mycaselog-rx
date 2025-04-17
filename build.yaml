@@ -10,11 +10,11 @@ targets:
     builders:
       auto_route_generator:auto_route_generator:
         generate_for:
-          - lib/features/**_page.dart
-          - lib/features/router/**_router.dart
+          - lib/**_page.dart
+          - lib/router/**_router.dart
       auto_route_generator:auto_router_generator: # this for @AutoRouterConfig
         generate_for:
-          - lib/features/router/**.dart
+          - lib/router/**.dart
 
       realm:realm_generator:
         enabled: false
@@ -23,8 +23,7 @@ targets:
         enabled: true
         options:
           build_extensions:
-            '^lib/features/{{}}.dart': 'lib/generated/features/{{}}.g.dart'
-            '^lib/core/{{}}.dart': 'lib/generated/core/{{}}.g.dart'
+            '^lib/{{}}.dart': 'lib/generated/{{}}.g.dart'
 
       freezed|freezed:
         enabled: true
@@ -42,8 +41,5 @@ targets:
         enabled: true
         generate_for:
           include:
-            - lib/core/**/*.dart
-            - lib/features/**/provider/*.dart
-            - lib/features/**/providers/*.dart
-          exclude:
-            - lib/core/navigation/*.dart
+            - lib/**/provider/*.dart
+            - lib/**/providers/*.dart
