@@ -1,23 +1,10 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:realm/realm.dart';
-
-import '../../../data_package.dart';
+import '../model_utils.dart';
+import 'template_field_model.dart';
 
 part 'template_model.g.dart';
 part 'template_model.realm.dart';
-
-enum TemplateModelProps {
-  templateID,
-  title,
-  desc,
-  type,
-  speciality,
-  fields,
-  shared,
-  createdAt,
-  timestamp,
-  removed;
-}
 
 @RealmModel()
 @JsonSerializable(explicitToJson: true)
@@ -31,7 +18,6 @@ class _TemplateModel {
   late List<$TemplateFieldModel> fields = [];
   late bool shared = false;
   late int? createdAt = 0;
-  @override
   late int timestamp = 0;
   late int? removed = 0;
 
@@ -50,9 +36,6 @@ class _TemplateModel {
       removed: removed,
     );
   }
-
-  // static TemplateModel fromJson(Map<String, dynamic> json) =>
-  //     _$TemplateModelFromJson(json).toUnmanaged();
 
   Map<String, dynamic> toJson() => _$TemplateModelToJson(this);
 }

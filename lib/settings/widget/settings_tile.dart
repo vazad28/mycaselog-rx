@@ -17,9 +17,10 @@ class SettingsTile extends StatelessWidget {
 }
 
 class ToggleTile extends StatefulWidget {
+  const ToggleTile({required this.title, super.key, this.value = false});
+
   final String title;
   final bool value;
-  const ToggleTile({required this.title, this.value = false});
 
   @override
   State<ToggleTile> createState() => _ToggleTileState();

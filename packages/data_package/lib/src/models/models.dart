@@ -11,7 +11,6 @@ export 'stats/user_stats_model.dart';
 export 'subscription/subscription.dart';
 export 'support_data/support_data_model.dart';
 export 'sync/sync_metadata_model.dart';
-export 'templates/shared_template_model.dart';
 export 'templates/template_field_model.dart';
 export 'templates/template_model.dart';
 export 'timeline_item/timeline_item_model.dart';

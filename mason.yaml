@@ -15,4 +15,3 @@ bricks:
     git:
       url: "https://github.com/vazad28/my_mason_blicks.git"
       path: riverpod_form
-  model_freezed_json: ^0.1.0+1

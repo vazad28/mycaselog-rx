@@ -40,7 +40,7 @@ class DataConfig {
       NoteModel.schema,
       PatientModel.schema,
       SettingsModel.schema,
-      SharedTemplateModel.schema,
+      //SharedTemplateModel.schema,
       SupportDataModel.schema,
       SurgeryLocationModel.schema,
       TemplateFieldModel.schema,

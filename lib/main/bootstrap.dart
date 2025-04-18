@@ -92,8 +92,9 @@ class CustomError extends StatelessWidget {
           margin: const EdgeInsets.all(16), // Add some margin
           child: Padding(
             padding: const EdgeInsets.all(16), // Increased padding
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+            child: ListView(
+              shrinkWrap: true,
+
               children: [
                 const Icon(Icons.error_outline, color: Colors.white, size: 48),
                 const SizedBox(height: 16),

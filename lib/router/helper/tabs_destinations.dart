@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../app_router.dart';
+import '../app_router.gr.dart';
 
 String routeLabel(String routeName) {
   return routeName

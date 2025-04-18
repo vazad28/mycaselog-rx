@@ -10,15 +10,15 @@ $TemplateFieldModel _$$TemplateFieldModelFromJson(Map<String, dynamic> json) =>
     $TemplateFieldModel()
       ..fieldID = json['fieldID'] as String
       ..title = json['title'] as String?
+      ..description = json['description'] as String?
+      ..suffixText = json['suffixText'] as String?
       ..idx = json['idx'] as int
       ..isRequired = json['isRequired'] as bool
       ..options =
           (json['options'] as List<dynamic>).map((e) => e as String).toList()
-      ..defaultValue = json['defaultValue'] as String?
-      ..value = json['value'] as String?
-      ..inputMask = json['inputMask'] as String?
-      ..suffixText = json['suffixText'] as String?
-      ..fieldType = $enumDecode(_$FieldTypeEnumMap, json['fieldType'])
+      ..defaultValueJson = json['defaultValueJson'] as String?
+      ..fieldInputType =
+          $enumDecode(_$FieldInputTypeEnumMap, json['fieldInputType'])
       ..fieldDataType =
           $enumDecode(_$FieldDataTypeEnumMap, json['fieldDataType']);
 
@@ -27,27 +27,29 @@ Map<String, dynamic> _$$TemplateFieldModelToJson(
     <String, dynamic>{
       'fieldID': instance.fieldID,
       'title': instance.title,
+      'description': instance.description,
+      'suffixText': instance.suffixText,
       'idx': instance.idx,
       'isRequired': instance.isRequired,
       'options': instance.options,
-      'defaultValue': instance.defaultValue,
-      'value': instance.value,
-      'inputMask': instance.inputMask,
-      'suffixText': instance.suffixText,
-      'fieldType': _$FieldTypeEnumMap[instance.fieldType]!,
+      'defaultValueJson': instance.defaultValueJson,
+      'fieldInputType': _$FieldInputTypeEnumMap[instance.fieldInputType]!,
       'fieldDataType': _$FieldDataTypeEnumMap[instance.fieldDataType]!,
     };
 
-const _$FieldTypeEnumMap = {
-  FieldType.text: 'text',
-  FieldType.number: 'number',
-  FieldType.bool: 'bool',
-  FieldType.radio: 'radio',
-  FieldType.select: 'select',
+const _$FieldInputTypeEnumMap = {
+  FieldInputType.text: 'text',
+  FieldInputType.dropdown: 'dropdown',
+  FieldInputType.radio: 'radio',
+  FieldInputType.toggle: 'toggle',
+  FieldInputType.multiselect: 'multiselect',
+  FieldInputType.modal: 'modal',
 };
 
 const _$FieldDataTypeEnumMap = {
   FieldDataType.string: 'string',
-  FieldDataType.int: 'int',
-  FieldDataType.bool: 'bool',
+  FieldDataType.number: 'number',
+  FieldDataType.boolean: 'boolean',
+  FieldDataType.date: 'date',
+  FieldDataType.list: 'list',
 };

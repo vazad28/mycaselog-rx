@@ -62,10 +62,10 @@ class _CaseModel {
   late String? templateID;
   @Indexed()
   late int removed = 0;
-  @override
   late int timestamp = 0;
   late _PatientModel? patientModel;
-  late List<$TemplateFieldModel> fieldsData = [];
+  late String? fieldValuesJson;
+  //late List<$TemplateFieldModel> fieldsData = [];
   @JsonKey(includeFromJson: false, includeToJson: false)
   late List<_MediaModel> medias = [];
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -92,9 +92,10 @@ class _CaseModel {
       removed: removed,
       patientModel: patientModel?.toUnmanaged(),
       timestamp: timestamp,
-      fieldsData: fieldsData
-          .map((e) => TemplateFieldModelX.fromJson(e.toJson()))
-          .toList(),
+      fieldValuesJson: fieldValuesJson,
+      // fieldsData: fieldsData
+      //     .map((e) => TemplateFieldModelX.fromJson(e.toJson()))
+      //     .toList(),
       medias: medias.map((e) => MediaModelX.fromJson(e.toJson())).toList(),
       notes: notes.map((e) => TimelineNoteModelX.fromJson(e.toJson())).toList(),
     );

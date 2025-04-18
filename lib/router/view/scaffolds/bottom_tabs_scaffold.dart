@@ -1,10 +1,10 @@
-part of '../tab_shell_page.dart';
+part of '../tabs_shell_page.dart';
 
 class BottomTabScaffold extends ConsumerWidget {
   const BottomTabScaffold({
-    super.key,
     required this.tabsRouter,
     required this.child,
+    super.key,
   });
 
   final TabsRouter tabsRouter;
@@ -16,14 +16,13 @@ class BottomTabScaffold extends ConsumerWidget {
 
     return Scaffold(
       body: SafeArea(child: child),
-      bottomNavigationBar:
-          isBottomNavVisible
-              ? NavigationBar(
-                selectedIndex: tabsRouter.activeIndex,
-                onDestinationSelected: tabsRouter.setActiveIndex,
-                destinations: tabDestinations,
-              )
-              : null,
+      bottomNavigationBar: isBottomNavVisible
+          ? NavigationBar(
+              selectedIndex: tabsRouter.activeIndex,
+              onDestinationSelected: tabsRouter.setActiveIndex,
+              destinations: tabDestinations,
+            )
+          : null,
     );
   }
 }

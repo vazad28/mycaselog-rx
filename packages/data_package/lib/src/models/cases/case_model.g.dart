@@ -29,9 +29,7 @@ _CaseModel _$CaseModelFromJson(Map<String, dynamic> json) => _CaseModel()
   ..patientModel = json['patientModel'] == null
       ? null
       : _PatientModel.fromJson(json['patientModel'] as Map<String, dynamic>)
-  ..fieldsData = (json['fieldsData'] as List<dynamic>)
-      .map((e) => $TemplateFieldModel.fromJson(e as Map<String, dynamic>))
-      .toList();
+  ..fieldValuesJson = json['fieldValuesJson'] as String?;
 
 Map<String, dynamic> _$CaseModelToJson(_CaseModel instance) =>
     <String, dynamic>{
@@ -54,7 +52,7 @@ Map<String, dynamic> _$CaseModelToJson(_CaseModel instance) =>
       'removed': instance.removed,
       'timestamp': instance.timestamp,
       'patientModel': instance.patientModel?.toJson(),
-      'fieldsData': instance.fieldsData.map((e) => e.toJson()).toList(),
+      'fieldValuesJson': instance.fieldValuesJson,
     };
 
 _PatientModel _$PatientModelFromJson(Map<String, dynamic> json) =>

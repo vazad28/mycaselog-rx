@@ -1,4 +1,4 @@
-part of '../tab_shell_page.dart';
+part of '../tabs_shell_page.dart';
 
 class PanesTabsScaffold extends ConsumerWidget {
   const PanesTabsScaffold({
@@ -18,8 +18,7 @@ class PanesTabsScaffold extends ConsumerWidget {
           children: [
             NavigationRail(
               selectedIndex: tabsRouter.activeIndex,
-              onDestinationSelected:
-                  (index) => tabsRouter.setActiveIndex(index),
+              onDestinationSelected: tabsRouter.setActiveIndex,
               labelType: NavigationRailLabelType.all,
               destinations: const [
                 NavigationRailDestination(

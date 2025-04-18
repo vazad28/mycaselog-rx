@@ -4,33 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../app_router.dart';
+import '../helper/tabs_destinations.dart';
 import '../provider/bottom_bar_visibility_provider.dart';
-import 'tab_destinations.dart';
 
 part 'scaffolds/bottom_tabs_scaffold.dart';
 part 'scaffolds/hamburger_tabs_scaffold.dart';
 part 'scaffolds/panes_tabs_scaffold.dart';
 
 @RoutePage()
-class TabsShellPage extends ConsumerStatefulWidget {
-  const TabsShellPage({super.key});
+class TabsShellRoute extends ConsumerWidget {
+  const TabsShellRoute({super.key});
 
   @override
-  _TabsShellPageState createState() => _TabsShellPageState();
-}
-
-class _TabsShellPageState extends ConsumerState<TabsShellPage> {
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return AutoTabsRouter(
-      routes: const [
-        CasesRoute(), // index 0
-        MediaRoute(), // index 1
-        StatsRoute(), // index 2
-        NotesRoute(), // index 3
-        SettingsRoute(), // index 4
-      ],
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
         final mediaQuery = MediaQuery.of(context);

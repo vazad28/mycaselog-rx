@@ -1,4 +1,4 @@
-part of '../tab_shell_page.dart';
+part of '../tabs_shell_page.dart';
 
 class HamburgerTabScaffold extends StatelessWidget {
   const HamburgerTabScaffold({

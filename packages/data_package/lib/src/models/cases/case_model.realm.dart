@@ -31,7 +31,7 @@ class CaseModel extends _CaseModel
     int removed = 0,
     int timestamp = 0,
     PatientModel? patientModel,
-    Iterable<TemplateFieldModel> fieldsData = const [],
+    String? fieldValuesJson,
     Iterable<MediaModel> medias = const [],
     Iterable<TimelineNoteModel> notes = const [],
   }) {
@@ -65,8 +65,7 @@ class CaseModel extends _CaseModel
     RealmObjectBase.set(this, 'removed', removed);
     RealmObjectBase.set(this, 'timestamp', timestamp);
     RealmObjectBase.set(this, 'patientModel', patientModel);
-    RealmObjectBase.set<RealmList<TemplateFieldModel>>(
-        this, 'fieldsData', RealmList<TemplateFieldModel>(fieldsData));
+    RealmObjectBase.set(this, 'fieldValuesJson', fieldValuesJson);
     RealmObjectBase.set<RealmList<MediaModel>>(
         this, 'medias', RealmList<MediaModel>(medias));
     RealmObjectBase.set<RealmList<TimelineNoteModel>>(
@@ -185,12 +184,11 @@ class CaseModel extends _CaseModel
       RealmObjectBase.set(this, 'patientModel', value);
 
   @override
-  RealmList<TemplateFieldModel> get fieldsData =>
-      RealmObjectBase.get<TemplateFieldModel>(this, 'fieldsData')
-          as RealmList<TemplateFieldModel>;
+  String? get fieldValuesJson =>
+      RealmObjectBase.get<String>(this, 'fieldValuesJson') as String?;
   @override
-  set fieldsData(covariant RealmList<TemplateFieldModel> value) =>
-      throw RealmUnsupportedSetError();
+  set fieldValuesJson(String? value) =>
+      RealmObjectBase.set(this, 'fieldValuesJson', value);
 
   @override
   RealmList<MediaModel> get medias =>
@@ -239,7 +237,7 @@ class CaseModel extends _CaseModel
       'removed': removed.toEJson(),
       'timestamp': timestamp.toEJson(),
       'patientModel': patientModel.toEJson(),
-      'fieldsData': fieldsData.toEJson(),
+      'fieldValuesJson': fieldValuesJson.toEJson(),
       'medias': medias.toEJson(),
       'notes': notes.toEJson(),
     };
@@ -272,7 +270,7 @@ class CaseModel extends _CaseModel
           removed: fromEJson(ejson['removed'], defaultValue: 0),
           timestamp: fromEJson(ejson['timestamp'], defaultValue: 0),
           patientModel: fromEJson(ejson['patientModel']),
-          fieldsData: fromEJson(ejson['fieldsData'], defaultValue: const []),
+          fieldValuesJson: fromEJson(ejson['fieldValuesJson']),
           medias: fromEJson(ejson['medias'], defaultValue: const []),
           notes: fromEJson(ejson['notes'], defaultValue: const []),
         ),
@@ -311,9 +309,8 @@ class CaseModel extends _CaseModel
       SchemaProperty('timestamp', RealmPropertyType.int),
       SchemaProperty('patientModel', RealmPropertyType.object,
           optional: true, linkTarget: 'PatientModel'),
-      SchemaProperty('fieldsData', RealmPropertyType.object,
-          linkTarget: 'TemplateFieldModel',
-          collectionType: RealmCollectionType.list),
+      SchemaProperty('fieldValuesJson', RealmPropertyType.string,
+          optional: true),
       SchemaProperty('medias', RealmPropertyType.object,
           linkTarget: 'MediaModel', collectionType: RealmCollectionType.list),
       SchemaProperty('notes', RealmPropertyType.object,

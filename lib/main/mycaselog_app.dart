@@ -20,13 +20,13 @@ class MycaselogApp extends ConsumerWidget {
       ref.read(appInitializerProvider.notifier).onUserChange(next.value);
     });
 
+    //final _app_router = AppRouter();
     final materialApp = MaterialApp.router(
-      routerConfig: ref
-          .read(mycaselogRouterProvider)
-          .config(
+      routerConfig: ref.read(mycaselogRouterProvider).config(
             reevaluateListenable: ref.watch(authStateListenerProvider.notifier),
             //navigatorObservers: () => [AppRouterObserver()],
           ),
+      //routerConfig: _app_router.config(),
       scaffoldMessengerKey: AppVars.appScaffoldMessengerKey,
       theme: currentTheme,
       localizationsDelegates: const [
