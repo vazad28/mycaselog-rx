@@ -145,6 +145,22 @@ final appDirProvider = AutoDisposeFutureProvider<Directory>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AppDirRef = AutoDisposeFutureProviderRef<Directory>;
+String _$dataSourceHash() => r'77d4c777d0b1d61f63cab0b56b77bbfb321f6dcd';
+
+/// See also [dataSource].
+@ProviderFor(dataSource)
+final dataSourceProvider = AutoDisposeProvider<DataSource>.internal(
+  dataSource,
+  name: r'dataSourceProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$dataSourceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef DataSourceRef = AutoDisposeProviderRef<DataSource>;
 String _$realmCollectionsHash() => r'bba3dfe2058d8114e071a3aa112a573f8d2b07c5';
 
 /// ////////////////////////////////////////////////////////////////////
@@ -206,6 +222,95 @@ final casesRepositoryProvider = AutoDisposeProvider<CasesRepository>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef CasesRepositoryRef = AutoDisposeProviderRef<CasesRepository>;
+String _$templatesRepositoryHash() =>
+    r'78a987edc1be54cfce339bdf888ce490142b2fb4';
+
+/// See also [templatesRepository].
+@ProviderFor(templatesRepository)
+final templatesRepositoryProvider =
+    AutoDisposeProvider<TemplatesRepository>.internal(
+  templatesRepository,
+  name: r'templatesRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$templatesRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef TemplatesRepositoryRef = AutoDisposeProviderRef<TemplatesRepository>;
+String _$mediaRepositoryHash() => r'36b950fffa1f09c8602326244b4a3ba29b6cb1bb';
+
+/// See also [mediaRepository].
+@ProviderFor(mediaRepository)
+final mediaRepositoryProvider = AutoDisposeProvider<MediaRepository>.internal(
+  mediaRepository,
+  name: r'mediaRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$mediaRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef MediaRepositoryRef = AutoDisposeProviderRef<MediaRepository>;
+String _$notesRepositoryHash() => r'1bdd82bb9e736ca560ce6a90f516c52247df2329';
+
+/// See also [notesRepository].
+@ProviderFor(notesRepository)
+final notesRepositoryProvider = AutoDisposeProvider<NotesRepository>.internal(
+  notesRepository,
+  name: r'notesRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$notesRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef NotesRepositoryRef = AutoDisposeProviderRef<NotesRepository>;
+String _$settingsRepositoryHash() =>
+    r'74d1db9963d8bcf8496bc80fb9c459555f571146';
+
+/// See also [settingsRepository].
+@ProviderFor(settingsRepository)
+final settingsRepositoryProvider =
+    AutoDisposeProvider<SettingsRepository>.internal(
+  settingsRepository,
+  name: r'settingsRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$settingsRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef SettingsRepositoryRef = AutoDisposeProviderRef<SettingsRepository>;
+String _$userRepositoryHash() => r'a06cd309398bb7628180fe537e07d8d520ff5b53';
+
+/// See also [userRepository].
+@ProviderFor(userRepository)
+final userRepositoryProvider = AutoDisposeProvider<UserRepository>.internal(
+  userRepository,
+  name: r'userRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$userRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef UserRepositoryRef = AutoDisposeProviderRef<UserRepository>;
 String _$sharedPrefsHash() => r'1fdd0079e02fc97b3f57735c5d6f007185909d5b';
 
 /// SharedPreferences provider

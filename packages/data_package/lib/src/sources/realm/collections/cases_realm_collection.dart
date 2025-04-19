@@ -2,7 +2,7 @@
 
 import 'package:realm/realm.dart';
 
-import '../../../data_package.dart';
+import '../../../../data_package.dart';
 
 class CasesRealmCollection extends RealmCollection<CaseModel> {
   CasesRealmCollection(this.realm, this.userID);

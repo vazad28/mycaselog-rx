@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
+
+import '../../router/app_router.gr.dart';
 
 @RoutePage()
 class TemplatesPage extends StatelessWidget {
@@ -24,7 +27,7 @@ class TemplatesPage extends StatelessWidget {
             subtitle: Text(template['speciality'].toString()),
             onTap: () {
               // Navigate to AddTemplatePage for editing
-              Navigator.pushNamed(context, '/addTemplate', arguments: template);
+              //context.router.push(AddTemplateRoute(existingTemplate: template));
             },
           );
         },
@@ -32,7 +35,8 @@ class TemplatesPage extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           // Navigate to AddTemplatePage for creating new
-          Navigator.pushNamed(context, '/addTemplate');
+          context.router
+              .push(AddTemplateRoute(existingTemplate: TemplateModelX.zero()));
         },
         child: const Icon(Icons.add),
       ),

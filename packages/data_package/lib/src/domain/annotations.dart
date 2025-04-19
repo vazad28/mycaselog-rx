@@ -6,7 +6,8 @@ enum DbCollection {
   timelineNotes,
   templates,
   supportData,
-  settings
+  settings,
+  user
 }
 
 enum OrderByType {

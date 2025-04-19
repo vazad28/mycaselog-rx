@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../ui_package.dart';
 import 'theme.dart';
 
 class AppTheme {
@@ -38,5 +39,30 @@ class AppTheme {
         ),
         scaffoldBackgroundColor: colorScheme.surface,
         canvasColor: colorScheme.surface,
+      ).copyWith(
+        snackBarTheme: SnackBarThemeData(
+          elevation: 0,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(AppSpacing.lg)),
+          ),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: colorScheme.inverseSurface,
+          actionTextColor: colorScheme.primary,
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          floatingLabelBehavior: FloatingLabelBehavior.always,
+          contentPadding: const EdgeInsets.all(AppSpacing.lg),
+          border: OutlineInputBorder(
+            borderSide: BorderSide(
+              color: colorScheme.onSurface.withAlpha(50),
+            ),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(
+              color: colorScheme.onSurface.withAlpha(50),
+            ),
+          ),
+          hintStyle: TextStyle(color: colorScheme.onSurface.withAlpha(50)),
+        ),
       );
 }

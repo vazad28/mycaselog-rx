@@ -2,7 +2,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../../data_package.dart';
+import '../../../../data_package.dart';
 
 class CasesFirestoreCollection extends FirestoreCollection<CaseModel> {
   CasesFirestoreCollection(this.firestore, this.userID);
@@ -19,7 +19,7 @@ class CasesFirestoreCollection extends FirestoreCollection<CaseModel> {
       final docRef = firestore.doc('$path/${model.caseID}');
       await docRef.set(model.toJson(), SetOptions(merge: true));
     } on FirebaseException catch (e) {
-      throwMappedFirestoreFailure(e);
+      throw mappedFirestoreFailure(e);
     } catch (e) {
       // rethrow unknown exceptions as a fallback
       throw UnknownFirestoreFailure(e.toString());

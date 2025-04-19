@@ -38,7 +38,7 @@ class UnknownFirestoreFailure extends FirestoreFailure {
 }
 
 /// Helper function to throw the correct failure
-Never throwMappedFirestoreFailure(FirebaseException e) {
+Never mappedFirestoreFailure(FirebaseException e) {
   switch (e.code) {
     case 'unavailable':
     case 'deadline-exceeded':

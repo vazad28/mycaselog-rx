@@ -1,12 +1,12 @@
 import '../failure/app_failure.dart';
 
 mixin ProviderMixin {
-  Future<void> callAsyncFunction(
-    Future<void> Function() action, {
+  Future<void> guardedFuture(
+    Future action, {
     void Function(AppFailure e)? onAppFailure,
   }) async {
     try {
-      await action();
+      await action;
     } on AppFailure catch (e) {
       onAppFailure?.call(e);
     } on Exception catch (e, st) {

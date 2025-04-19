@@ -43,9 +43,6 @@ abstract class FirestoreCollection<T> {
   /// Downloads all changed documents since given timestamp
   Future<List<T>> downloadChangedSince(int lastSyncedTimestamp);
 
-  /// Returns the current server timestamp from Firestore
-  //Future<int> getServerTimestamp();
-
   /// Returns the Firestore base path for user data.
   String getFirestoreDataPath(String userID, String collectionName) =>
       '/data/$userID/$collectionName';
