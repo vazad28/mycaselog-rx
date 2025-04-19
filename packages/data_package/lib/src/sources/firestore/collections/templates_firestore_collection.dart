@@ -15,7 +15,7 @@ class TemplatesFirestoreCollection extends FirestoreCollection<TemplateModel> {
   @override
   Future<void> upload(TemplateModel model) async {
     try {
-      final docRef = firestore.doc('$path/${model.templateID}');
+      final docRef = firestore.doc('$path/${model.id}');
       await docRef.set(model.toJson(), SetOptions(merge: true));
     } on FirebaseException catch (e) {
       throw mappedFirestoreFailure(e);
@@ -28,7 +28,7 @@ class TemplatesFirestoreCollection extends FirestoreCollection<TemplateModel> {
   Future<void> uploadAll(List<TemplateModel> models) async {
     final batch = firestore.batch();
     for (final model in models) {
-      final docRef = firestore.doc('$path/${model.templateID}');
+      final docRef = firestore.doc('$path/${model.id}');
       batch.set(docRef, model.toJson(), SetOptions(merge: true));
     }
     await batch.commit();

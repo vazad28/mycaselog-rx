@@ -7,7 +7,7 @@ part 'case_model_equatable.g.dart';
 class CaseModelEquatable extends Equatable {
   const CaseModelEquatable({
     required this.fieldsData,
-    this.caseID,
+    this.id,
     this.patientModel,
     this.surgeryDate,
     this.createdAt,
@@ -32,7 +32,7 @@ class CaseModelEquatable extends Equatable {
     return _$CaseModelEquatableFromJson(json);
   }
 
-  final String? caseID;
+  final String? id;
   final PatientModelEquatable? patientModel;
   final int? surgeryDate;
   final int? createdAt;
@@ -55,7 +55,7 @@ class CaseModelEquatable extends Equatable {
 
   @override
   List<Object?> get props => [
-        caseID,
+        id,
         patientModel,
         surgeryDate,
         createdAt,
@@ -81,7 +81,7 @@ class CaseModelEquatable extends Equatable {
 @JsonSerializable(explicitToJson: false)
 class TemplateFieldModelEquatable extends Equatable {
   const TemplateFieldModelEquatable({
-    required this.fieldID,
+    required this.id,
     required this.title,
     required this.idx,
     required this.isRequired,
@@ -96,7 +96,7 @@ class TemplateFieldModelEquatable extends Equatable {
     return _$TemplateFieldModelEquatableFromJson(json);
   }
 
-  final String fieldID;
+  final String id;
   final String? title;
   final int idx;
   final bool isRequired;
@@ -108,7 +108,7 @@ class TemplateFieldModelEquatable extends Equatable {
 
   @override
   List<Object?> get props => [
-        fieldID,
+        id,
         title,
         idx,
         isRequired,
@@ -123,7 +123,7 @@ class TemplateFieldModelEquatable extends Equatable {
 @JsonSerializable(explicitToJson: false)
 class PatientModelEquatable extends Equatable {
   const PatientModelEquatable({
-    this.patientID,
+    this.id,
     this.crypt,
     this.initials,
     this.name,
@@ -139,7 +139,7 @@ class PatientModelEquatable extends Equatable {
     return _$PatientModelEquatableFromJson(json);
   }
 
-  final String? patientID;
+  final String? id;
   final String? crypt;
   final String? initials;
   final String? name;
@@ -152,7 +152,7 @@ class PatientModelEquatable extends Equatable {
 
   @override
   List<Object?> get props => [
-        patientID,
+        id,
         crypt,
         initials,
         name,

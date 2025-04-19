@@ -14,14 +14,13 @@ class MediaRealmCollection extends RealmCollection<MediaModel> {
   DbCollection get collection => DbCollection.media;
 
   @override
-  List<MediaModel> getAll() {
-    return realm.all<MediaModel>().toList();
+  RealmResults<MediaModel> getAll() {
+    return realm.all<MediaModel>();
   }
 
   @override
-  List<MediaModel> getChangedSince(int lastSyncedTimestamp) {
-    return realm
-        .query<MediaModel>(r'timestamp > $0', [lastSyncedTimestamp]).toList();
+  RealmResults<MediaModel> getChangedSince(int lastSyncedTimestamp) {
+    return realm.query<MediaModel>(r'timestamp > $0', [lastSyncedTimestamp]);
   }
 
   @override

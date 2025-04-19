@@ -12,7 +12,7 @@
 //   @PrimaryKey()
 //   late String noteID;
 //   late String authorID = 'unknown';
-//   late String caseID = 'unknown';
+//   late String id = 'unknown';
 //   @Indexed(RealmIndexType.fullText)
 //   late String? note;
 //   @Indexed()
@@ -23,7 +23,7 @@
 //     return TimelineNoteModel(
 //       noteID,
 //       authorID: authorID,
-//       caseID: caseID,
+//       id: id,
 //       note: note,
 //       createdAt: createdAt,
 //       timestamp: timestamp,
@@ -43,7 +43,7 @@
 //   Map<String, dynamic> toJson() => _$$TimelineNoteModelToJson(this);
 
 //   static TimelineNoteModel zero({
-//     required String caseID,
+//     required String id,
 //     required String authorID,
 //   }) {
 //     final timestamp = ModelUtils.getTimestamp;
@@ -51,7 +51,7 @@
 //     return TimelineNoteModel(
 //       ModelUtils.uniqueID,
 //       authorID: authorID,
-//       caseID: caseID,
+//       id: id,
 //       createdAt: timestamp,
 //       timestamp: timestamp,
 //     );

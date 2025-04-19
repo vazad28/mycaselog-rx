@@ -22,6 +22,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "addTemplate": MessageLookupByLibrary.simpleMessage("Add Template"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
       "Error loading data",
@@ -32,6 +33,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select sign in option to continue",
     ),
     "signOut": MessageLookupByLibrary.simpleMessage("Sign Out"),
+    "templates": MessageLookupByLibrary.simpleMessage("Templates"),
     "termsAndPrivacyPolicyLinkText": MessageLookupByLibrary.simpleMessage(
       "terms of Use and Privacy Policy",
     ),

@@ -18,7 +18,7 @@ Map<String, dynamic> _$SubscriptionToJson(Subscription instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': _$SubscriptionPlanEnumMap[instance.name]!,
-      'cost': instance.cost.toJson(),
+      'cost': instance.cost,
       'benefits': instance.benefits,
     };
 

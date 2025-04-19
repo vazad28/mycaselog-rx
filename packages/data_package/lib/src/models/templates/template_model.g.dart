@@ -8,7 +8,7 @@ part of 'template_model.dart';
 
 _TemplateModel _$TemplateModelFromJson(Map<String, dynamic> json) =>
     _TemplateModel()
-      ..templateID = json['templateID'] as String
+      ..id = json['id'] as String
       ..speciality = json['speciality'] as String
       ..title = json['title'] as String?
       ..desc = json['desc'] as String?
@@ -23,7 +23,7 @@ _TemplateModel _$TemplateModelFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$TemplateModelToJson(_TemplateModel instance) =>
     <String, dynamic>{
-      'templateID': instance.templateID,
+      'id': instance.id,
       'speciality': instance.speciality,
       'title': instance.title,
       'desc': instance.desc,

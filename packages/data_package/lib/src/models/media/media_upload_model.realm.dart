@@ -12,7 +12,7 @@ class MediaUploadModel extends _MediaUploadModel
   static var _defaultsSet = false;
 
   MediaUploadModel(
-    String mediaID, {
+    String id, {
     String? caseID,
     String fileUri = '',
     String? medium,
@@ -26,7 +26,7 @@ class MediaUploadModel extends _MediaUploadModel
         'uploadProgress': 0,
       });
     }
-    RealmObjectBase.set(this, 'mediaID', mediaID);
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'caseID', caseID);
     RealmObjectBase.set(this, 'fileUri', fileUri);
     RealmObjectBase.set(this, 'medium', medium);
@@ -38,9 +38,9 @@ class MediaUploadModel extends _MediaUploadModel
   MediaUploadModel._();
 
   @override
-  String get mediaID => RealmObjectBase.get<String>(this, 'mediaID') as String;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set mediaID(String value) => RealmObjectBase.set(this, 'mediaID', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String? get caseID => RealmObjectBase.get<String>(this, 'caseID') as String?;
@@ -89,7 +89,7 @@ class MediaUploadModel extends _MediaUploadModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'mediaID': mediaID.toEJson(),
+      'id': id.toEJson(),
       'caseID': caseID.toEJson(),
       'fileUri': fileUri.toEJson(),
       'medium': medium.toEJson(),
@@ -104,10 +104,10 @@ class MediaUploadModel extends _MediaUploadModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'mediaID': EJsonValue mediaID,
+        'id': EJsonValue id,
       } =>
         MediaUploadModel(
-          fromEJson(mediaID),
+          fromEJson(id),
           caseID: fromEJson(ejson['caseID']),
           fileUri: fromEJson(ejson['fileUri'], defaultValue: ''),
           medium: fromEJson(ejson['medium']),
@@ -124,7 +124,7 @@ class MediaUploadModel extends _MediaUploadModel
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, MediaUploadModel, 'MediaUploadModel', [
-      SchemaProperty('mediaID', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('caseID', RealmPropertyType.string, optional: true),
       SchemaProperty('fileUri', RealmPropertyType.string),
       SchemaProperty('medium', RealmPropertyType.string, optional: true),

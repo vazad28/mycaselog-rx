@@ -1,5 +1,7 @@
 // lib/src/domain/sync_source.dart
 
+import 'package:realm/realm.dart';
+
 import 'domain.dart';
 
 abstract class RealmCollection<T> {
@@ -7,11 +9,11 @@ abstract class RealmCollection<T> {
   DbCollection get collection;
 
   // Retrieves all models of type [T] from the data source.
-  List<T> getAll();
+  RealmResults<T> getAll();
 
   // Retrieves a list of models of type [T] that have been changed (created or updated)
   // since the provided [lastSyncedTimestamp]. The timestamp is typically a Unix timestamp.
-  List<T> getChangedSince(int lastSyncedTimestamp);
+  RealmResults<T> getChangedSince(int lastSyncedTimestamp);
 
   // Inserts a new [model] of type [T] into the data source or updates an existing one
   // if a model with the same identifier already exists.

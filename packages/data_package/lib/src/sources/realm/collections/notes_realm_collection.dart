@@ -14,14 +14,13 @@ class NotesRealmCollection extends RealmCollection<NoteModel> {
   DbCollection get collection => DbCollection.notes;
 
   @override
-  List<NoteModel> getAll() {
-    return realm.all<NoteModel>().toList();
+  RealmResults<NoteModel> getAll() {
+    return realm.all<NoteModel>();
   }
 
   @override
-  List<NoteModel> getChangedSince(int lastSyncedTimestamp) {
-    return realm
-        .query<NoteModel>(r'timestamp > $0', [lastSyncedTimestamp]).toList();
+  RealmResults<NoteModel> getChangedSince(int lastSyncedTimestamp) {
+    return realm.query<NoteModel>(r'timestamp > $0', [lastSyncedTimestamp]);
   }
 
   @override

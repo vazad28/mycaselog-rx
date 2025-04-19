@@ -1,6 +1,7 @@
-export './cases_repository.dart';
-export './media_repository.dart';
-export './notes_repository.dart';
-export './settings_repository.dart';
-export './templates_repository.dart';
-export './user_repository.dart';
+export 'repositories/cases_repository.dart';
+export 'repositories/media_repository.dart';
+export 'repositories/notes_repository.dart';
+export 'base_repository.dart';
+export 'repositories/settings_repository.dart';
+export 'repositories/templates_repository.dart';
+export 'repositories/user_repository.dart';

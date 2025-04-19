@@ -20,7 +20,7 @@ class CasesNotifier extends _$CasesNotifier {
 
   Future<void> addCase(CaseModel caseModel) async {
     try {
-      await ref.read(casesRepositoryProvider).save(caseModel);
+      await ref.read(repositoryProvider).casesRepository.save(caseModel);
     } on FirestoreFailure catch (e, st) {
       e.showFailureSnackBar(stackTrace: st);
     }

@@ -7,7 +7,7 @@ part of 'note_model.dart';
 // **************************************************************************
 
 _NoteModel _$NoteModelFromJson(Map<String, dynamic> json) => _NoteModel()
-  ..noteID = json['noteID'] as String
+  ..id = json['id'] as String
   ..authorID = json['authorID'] as String?
   ..title = json['title'] as String?
   ..note = json['note'] as String?
@@ -17,7 +17,7 @@ _NoteModel _$NoteModelFromJson(Map<String, dynamic> json) => _NoteModel()
 
 Map<String, dynamic> _$NoteModelToJson(_NoteModel instance) =>
     <String, dynamic>{
-      'noteID': instance.noteID,
+      'id': instance.id,
       'authorID': instance.authorID,
       'title': instance.title,
       'note': instance.note,

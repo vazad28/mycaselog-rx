@@ -10,7 +10,7 @@ part 'template_model.realm.dart';
 @JsonSerializable(explicitToJson: true)
 class _TemplateModel {
   @PrimaryKey()
-  late String templateID;
+  late String id;
   late String speciality = 'no_speciality';
   late String? title;
   late String? desc;
@@ -23,7 +23,7 @@ class _TemplateModel {
 
   TemplateModel toUnmanaged() {
     return TemplateModel(
-      templateID,
+      id,
       speciality: speciality,
       title: title,
       desc: desc,

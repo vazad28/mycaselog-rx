@@ -15,7 +15,7 @@ enum NoteModelProps { title, note }
 @JsonSerializable(explicitToJson: true)
 class _NoteModel {
   @PrimaryKey()
-  late String noteID;
+  late String id;
   String? authorID;
   @Indexed(RealmIndexType.fullText)
   String? title;
@@ -25,12 +25,11 @@ class _NoteModel {
   String? noteText;
   int removed = 0;
   int createdAt = 0;
-  @override
   int timestamp = 0;
 
   NoteModel toUnmanaged() {
     return NoteModel(
-      noteID,
+      id,
       authorID: authorID,
       title: title,
       note: note,

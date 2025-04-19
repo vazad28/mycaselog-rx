@@ -21,7 +21,7 @@ class SyncManager<T> {
         await syncMetadataSource.getLastSyncedTimestamp();
     final changedItems = realmCollection.getChangedSince(lastSyncedTimestamp);
     if (changedItems.isNotEmpty) {
-      await firestoreCollection.uploadAll(changedItems);
+      await firestoreCollection.uploadAll(changedItems.toList());
     }
   }
 

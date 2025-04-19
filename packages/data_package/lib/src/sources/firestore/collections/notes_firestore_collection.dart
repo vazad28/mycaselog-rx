@@ -16,7 +16,7 @@ class NotesFirestoreCollection extends FirestoreCollection<NoteModel> {
   @override
   Future<void> upload(NoteModel model) async {
     try {
-      final docRef = firestore.doc('$path/${model.noteID}');
+      final docRef = firestore.doc('$path/${model.id}');
       await docRef.set(model.toJson(), SetOptions(merge: true));
     } on FirebaseException catch (e) {
       throw mappedFirestoreFailure(e);
@@ -29,7 +29,7 @@ class NotesFirestoreCollection extends FirestoreCollection<NoteModel> {
   Future<void> uploadAll(List<NoteModel> models) async {
     final batch = firestore.batch();
     for (final model in models) {
-      final docRef = firestore.doc('$path/${model.noteID}');
+      final docRef = firestore.doc('$path/${model.id}');
       batch.set(docRef, model.toJson(), SetOptions(merge: true));
     }
     await batch.commit();

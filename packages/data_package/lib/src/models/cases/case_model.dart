@@ -8,7 +8,7 @@ part 'case_model.g.dart';
 part 'case_model.realm.dart';
 
 enum CaseModelProps {
-  caseID,
+  id,
   patientData,
   pcpModel,
   fieldsData,
@@ -40,7 +40,7 @@ enum BasicDataModelProps {
 @JsonSerializable(explicitToJson: true)
 class _CaseModel {
   @PrimaryKey()
-  late String caseID;
+  late String id;
   late int surgeryDate = 0;
   late int createdAt = 0;
   late String? anesthesia;
@@ -73,7 +73,7 @@ class _CaseModel {
 
   CaseModel toUnmanaged() {
     return CaseModel(
-      caseID,
+      id,
       surgeryDate: surgeryDate,
       createdAt: createdAt,
       anesthesia: anesthesia,
@@ -178,7 +178,7 @@ enum PatientDataModelProps {
 @JsonSerializable(explicitToJson: true)
 class _PatientModel {
   @PrimaryKey()
-  late String? patientID;
+  late String? id;
   late String? crypt;
   @Indexed(RealmIndexType.fullText)
   late String? initials;
@@ -193,7 +193,7 @@ class _PatientModel {
 
   PatientModel toUnmanaged() {
     return PatientModel(
-      patientID ?? ModelUtils.uniqueID,
+      id ?? ModelUtils.uniqueID,
       crypt: crypt,
       initials: initials,
       name: name,
@@ -290,7 +290,7 @@ enum MediaStatus {
 @JsonSerializable(explicitToJson: true)
 class _MediaModel {
   @PrimaryKey()
-  late String mediaID;
+  late String id;
   late String authorID;
   String caseID = 'unknown';
   late String? fileType;
@@ -322,7 +322,7 @@ class _MediaModel {
 
   MediaModel toUnmanaged() {
     return MediaModel(
-      mediaID,
+      id,
       authorID,
       fileType: fileType,
       fileName: fileName,
@@ -364,7 +364,7 @@ extension MediaModelX on MediaModel {
 @JsonSerializable(explicitToJson: true)
 class _TimelineNoteModel {
   @PrimaryKey()
-  late String noteID;
+  late String id;
   String authorID = 'unknown';
   String caseID = 'unknown';
   @Indexed(RealmIndexType.fullText)
@@ -380,7 +380,7 @@ class _TimelineNoteModel {
 
   TimelineNoteModel toUnmanaged() {
     return TimelineNoteModel(
-      noteID,
+      id,
       authorID: authorID,
       caseID: caseID,
       note: note,

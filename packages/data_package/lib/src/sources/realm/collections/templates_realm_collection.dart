@@ -14,14 +14,13 @@ class TemplatesRealmCollection extends RealmCollection<TemplateModel> {
   DbCollection get collection => DbCollection.templates;
 
   @override
-  List<TemplateModel> getAll() {
-    return realm.all<TemplateModel>().toList();
+  RealmResults<TemplateModel> getAll() {
+    return realm.all<TemplateModel>();
   }
 
   @override
-  List<TemplateModel> getChangedSince(int lastSyncedTimestamp) {
-    return realm.query<TemplateModel>(
-        r'timestamp > $0', [lastSyncedTimestamp]).toList();
+  RealmResults<TemplateModel> getChangedSince(int lastSyncedTimestamp) {
+    return realm.query<TemplateModel>(r'timestamp > $0', [lastSyncedTimestamp]);
   }
 
   @override

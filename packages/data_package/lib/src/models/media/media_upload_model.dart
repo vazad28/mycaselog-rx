@@ -7,7 +7,7 @@ part 'media_upload_model.realm.dart';
 @RealmModel()
 class _MediaUploadModel {
   @PrimaryKey()
-  late String mediaID;
+  late String id;
   late String? caseID;
   late String fileUri = '';
   late String? medium;

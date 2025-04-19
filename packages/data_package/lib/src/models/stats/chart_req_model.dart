@@ -6,7 +6,7 @@ enum StatsGroupBy { day, month, year }
 class ChartDataItem {
   ChartDataItem(this.label, this.data);
 
-  // list of caseIDs
+  // list of ids
   final Iterable<String> data;
 
   final String label;

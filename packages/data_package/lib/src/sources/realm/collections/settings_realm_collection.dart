@@ -14,14 +14,13 @@ class SettingsRealmCollection extends RealmCollection<SettingsModel> {
   DbCollection get collection => DbCollection.settings;
 
   @override
-  List<SettingsModel> getAll() {
-    return realm.all<SettingsModel>().toList();
+  RealmResults<SettingsModel> getAll() {
+    return realm.all<SettingsModel>();
   }
 
   @override
-  List<SettingsModel> getChangedSince(int lastSyncedTimestamp) {
-    return realm.query<SettingsModel>(
-        r'timestamp > $0', [lastSyncedTimestamp]).toList();
+  RealmResults<SettingsModel> getChangedSince(int lastSyncedTimestamp) {
+    return realm.query<SettingsModel>(r'timestamp > $0', [lastSyncedTimestamp]);
   }
 
   @override

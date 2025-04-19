@@ -14,14 +14,13 @@ class CasesRealmCollection extends RealmCollection<CaseModel> {
   DbCollection get collection => DbCollection.cases;
 
   @override
-  List<CaseModel> getAll() {
-    return realm.all<CaseModel>().toList();
+  RealmResults<CaseModel> getAll() {
+    return realm.all<CaseModel>();
   }
 
   @override
-  List<CaseModel> getChangedSince(int lastSyncedTimestamp) {
-    return realm
-        .query<CaseModel>(r'timestamp > $0', [lastSyncedTimestamp]).toList();
+  RealmResults<CaseModel> getChangedSince(int lastSyncedTimestamp) {
+    return realm.query<CaseModel>(r'timestamp > $0', [lastSyncedTimestamp]);
   }
 
   @override

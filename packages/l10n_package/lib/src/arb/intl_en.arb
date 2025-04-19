@@ -7,5 +7,7 @@
   "welcomeToMycaselog": "Welcome to MyCaselog",
   "selectSignInOption": "Please select sign in option to continue",
   "appTitle": "Mycaselog",
-  "signOut": "Sign Out"
+  "signOut": "Sign Out",
+  "templates": "Templates",
+  "addTemplate": "Add Template"
 }

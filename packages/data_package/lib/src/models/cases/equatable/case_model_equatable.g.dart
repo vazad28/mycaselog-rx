@@ -12,7 +12,7 @@ CaseModelEquatable _$CaseModelEquatableFromJson(Map<String, dynamic> json) =>
           .map((e) =>
               TemplateFieldModelEquatable.fromJson(e as Map<String, dynamic>))
           .toList(),
-      caseID: json['caseID'] as String?,
+      id: json['id'] as String?,
       patientModel: json['patientModel'] == null
           ? null
           : PatientModelEquatable.fromJson(
@@ -41,7 +41,7 @@ CaseModelEquatable _$CaseModelEquatableFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$CaseModelEquatableToJson(CaseModelEquatable instance) =>
     <String, dynamic>{
-      'caseID': instance.caseID,
+      'id': instance.id,
       'patientModel': instance.patientModel,
       'surgeryDate': instance.surgeryDate,
       'createdAt': instance.createdAt,
@@ -66,7 +66,7 @@ Map<String, dynamic> _$CaseModelEquatableToJson(CaseModelEquatable instance) =>
 TemplateFieldModelEquatable _$TemplateFieldModelEquatableFromJson(
         Map<String, dynamic> json) =>
     TemplateFieldModelEquatable(
-      fieldID: json['fieldID'] as String,
+      id: json['id'] as String,
       title: json['title'] as String?,
       idx: json['idx'] as int,
       isRequired: json['isRequired'] as bool,
@@ -81,7 +81,7 @@ TemplateFieldModelEquatable _$TemplateFieldModelEquatableFromJson(
 Map<String, dynamic> _$TemplateFieldModelEquatableToJson(
         TemplateFieldModelEquatable instance) =>
     <String, dynamic>{
-      'fieldID': instance.fieldID,
+      'id': instance.id,
       'title': instance.title,
       'idx': instance.idx,
       'isRequired': instance.isRequired,
@@ -95,7 +95,7 @@ Map<String, dynamic> _$TemplateFieldModelEquatableToJson(
 PatientModelEquatable _$PatientModelEquatableFromJson(
         Map<String, dynamic> json) =>
     PatientModelEquatable(
-      patientID: json['patientID'] as String?,
+      id: json['id'] as String?,
       crypt: json['crypt'] as String?,
       initials: json['initials'] as String?,
       name: json['name'] as String?,
@@ -110,7 +110,7 @@ PatientModelEquatable _$PatientModelEquatableFromJson(
 Map<String, dynamic> _$PatientModelEquatableToJson(
         PatientModelEquatable instance) =>
     <String, dynamic>{
-      'patientID': instance.patientID,
+      'id': instance.id,
       'crypt': instance.crypt,
       'initials': instance.initials,
       'name': instance.name,

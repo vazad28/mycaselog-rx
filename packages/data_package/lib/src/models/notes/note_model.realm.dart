@@ -12,7 +12,7 @@ class NoteModel extends _NoteModel
   static var _defaultsSet = false;
 
   NoteModel(
-    String noteID, {
+    String id, {
     String? authorID,
     String? title,
     String? note,
@@ -28,7 +28,7 @@ class NoteModel extends _NoteModel
         'timestamp': 0,
       });
     }
-    RealmObjectBase.set(this, 'noteID', noteID);
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'authorID', authorID);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'note', note);
@@ -41,9 +41,9 @@ class NoteModel extends _NoteModel
   NoteModel._();
 
   @override
-  String get noteID => RealmObjectBase.get<String>(this, 'noteID') as String;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set noteID(String value) => RealmObjectBase.set(this, 'noteID', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String? get authorID =>
@@ -95,7 +95,7 @@ class NoteModel extends _NoteModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'noteID': noteID.toEJson(),
+      'id': id.toEJson(),
       'authorID': authorID.toEJson(),
       'title': title.toEJson(),
       'note': note.toEJson(),
@@ -111,10 +111,10 @@ class NoteModel extends _NoteModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'noteID': EJsonValue noteID,
+        'id': EJsonValue id,
       } =>
         NoteModel(
-          fromEJson(noteID),
+          fromEJson(id),
           authorID: fromEJson(ejson['authorID']),
           title: fromEJson(ejson['title']),
           note: fromEJson(ejson['note']),
@@ -131,7 +131,7 @@ class NoteModel extends _NoteModel
     RealmObjectBase.registerFactory(NoteModel._);
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, NoteModel, 'NoteModel', [
-      SchemaProperty('noteID', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('authorID', RealmPropertyType.string, optional: true),
       SchemaProperty('title', RealmPropertyType.string,
           optional: true, indexType: RealmIndexType.fullText),

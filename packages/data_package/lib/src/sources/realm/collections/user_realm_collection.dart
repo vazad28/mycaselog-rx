@@ -14,14 +14,13 @@ class UsersRealmCollection extends RealmCollection<UserModel> {
   DbCollection get collection => DbCollection.user;
 
   @override
-  List<UserModel> getAll() {
-    return realm.all<UserModel>().toList();
+  RealmResults<UserModel> getAll() {
+    return realm.all<UserModel>();
   }
 
   @override
-  List<UserModel> getChangedSince(int lastSyncedTimestamp) {
-    return realm
-        .query<UserModel>(r'timestamp > $0', [lastSyncedTimestamp]).toList();
+  RealmResults<UserModel> getChangedSince(int lastSyncedTimestamp) {
+    return realm.query<UserModel>(r'timestamp > $0', [lastSyncedTimestamp]);
   }
 
   @override

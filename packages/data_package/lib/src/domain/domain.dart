@@ -1,6 +1,5 @@
 export './annotations.dart';
 export './collections.dart';
+export './data_source.dart';
 export './firestore_failure.dart';
-export './repository.dart';
-export './sync_manager.dart';
-export './sync_metadata_source.dart';
+export './sync_metadata.dart';

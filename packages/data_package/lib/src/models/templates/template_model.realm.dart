@@ -12,7 +12,7 @@ class TemplateModel extends _TemplateModel
   static var _defaultsSet = false;
 
   TemplateModel(
-    String templateID, {
+    String id, {
     String speciality = 'no_speciality',
     String? title,
     String? desc,
@@ -33,7 +33,7 @@ class TemplateModel extends _TemplateModel
         'removed': 0,
       });
     }
-    RealmObjectBase.set(this, 'templateID', templateID);
+    RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'speciality', speciality);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'desc', desc);
@@ -49,11 +49,9 @@ class TemplateModel extends _TemplateModel
   TemplateModel._();
 
   @override
-  String get templateID =>
-      RealmObjectBase.get<String>(this, 'templateID') as String;
+  String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
-  set templateID(String value) =>
-      RealmObjectBase.set(this, 'templateID', value);
+  set id(String value) => RealmObjectBase.set(this, 'id', value);
 
   @override
   String get speciality =>
@@ -119,7 +117,7 @@ class TemplateModel extends _TemplateModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'templateID': templateID.toEJson(),
+      'id': id.toEJson(),
       'speciality': speciality.toEJson(),
       'title': title.toEJson(),
       'desc': desc.toEJson(),
@@ -137,10 +135,10 @@ class TemplateModel extends _TemplateModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'templateID': EJsonValue templateID,
+        'id': EJsonValue id,
       } =>
         TemplateModel(
-          fromEJson(templateID),
+          fromEJson(id),
           speciality:
               fromEJson(ejson['speciality'], defaultValue: 'no_speciality'),
           title: fromEJson(ejson['title']),
@@ -161,7 +159,7 @@ class TemplateModel extends _TemplateModel
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, TemplateModel, 'TemplateModel', [
-      SchemaProperty('templateID', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('speciality', RealmPropertyType.string),
       SchemaProperty('title', RealmPropertyType.string, optional: true),
       SchemaProperty('desc', RealmPropertyType.string, optional: true),

@@ -16,7 +16,7 @@ class MediaFirestoreCollection extends FirestoreCollection<MediaModel> {
   @override
   Future<void> upload(MediaModel model) async {
     try {
-      final docRef = firestore.doc('$path/${model.mediaID}');
+      final docRef = firestore.doc('$path/${model.id}');
       await docRef.set(model.toJson(), SetOptions(merge: true));
     } on FirebaseException catch (e) {
       throw mappedFirestoreFailure(e);
@@ -29,7 +29,7 @@ class MediaFirestoreCollection extends FirestoreCollection<MediaModel> {
   Future<void> uploadAll(List<MediaModel> models) async {
     final batch = firestore.batch();
     for (final model in models) {
-      final docRef = firestore.doc('$path/${model.mediaID}');
+      final docRef = firestore.doc('$path/${model.id}');
       batch.set(docRef, model.toJson(), SetOptions(merge: true));
     }
     await batch.commit();
