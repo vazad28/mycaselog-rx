@@ -17,13 +17,27 @@ enum FieldDataType {
   list,
 }
 
+// enum FieldInputType {
+//   text,
+//   dropdown,
+//   radio,
+//   toggle,
+//   multiselect,
+//   modal,
+// }
+
 enum FieldInputType {
-  text,
-  dropdown,
-  radio,
-  toggle,
-  multiselect,
-  modal,
+  text('Single line Text'),
+  number('Numerical data'),
+  toggle('True or False'), // will use dropdown in UI
+  radio('Single Select'), // use modal custom widget
+  select('Multi select'); // use modal custom widget
+
+  const FieldInputType(this.description);
+  final String description;
+
+  // ignore: unnecessary_this
+  String get title => '$description (${this.name})';
 }
 
 @RealmModel()

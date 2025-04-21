@@ -125,11 +125,6 @@ class S {
     return Intl.message('Sign Out', name: 'signOut', desc: '', args: []);
   }
 
-  /// `Templates`
-  String get templates {
-    return Intl.message('Templates', name: 'templates', desc: '', args: []);
-  }
-
   /// `Add Template`
   String get addTemplate {
     return Intl.message(
@@ -138,6 +133,56 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Select action`
+  String get selectAction {
+    return Intl.message(
+      'Select action',
+      name: 'selectAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get newText {
+    return Intl.message('New', name: 'newText', desc: '', args: []);
+  }
+
+  /// `Template`
+  String get template {
+    return Intl.message('Template', name: 'template', desc: '', args: []);
+  }
+
+  /// `Add`
+  String get add {
+    return Intl.message('Add', name: 'add', desc: '', args: []);
+  }
+
+  /// `Field`
+  String get field {
+    return Intl.message('Field', name: 'field', desc: '', args: []);
+  }
+
+  /// `Speciality`
+  String get speciality {
+    return Intl.message('Speciality', name: 'speciality', desc: '', args: []);
+  }
+
+  /// `Type`
+  String get type {
+    return Intl.message('Type', name: 'type', desc: '', args: []);
+  }
+
+  /// `Title`
+  String get title {
+    return Intl.message('Title', name: 'title', desc: '', args: []);
+  }
+
+  /// `Description`
+  String get description {
+    return Intl.message('Description', name: 'description', desc: '', args: []);
   }
 }
 

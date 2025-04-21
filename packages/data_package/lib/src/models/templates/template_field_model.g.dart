@@ -39,11 +39,10 @@ Map<String, dynamic> _$$TemplateFieldModelToJson(
 
 const _$FieldInputTypeEnumMap = {
   FieldInputType.text: 'text',
-  FieldInputType.dropdown: 'dropdown',
-  FieldInputType.radio: 'radio',
+  FieldInputType.number: 'number',
   FieldInputType.toggle: 'toggle',
-  FieldInputType.multiselect: 'multiselect',
-  FieldInputType.modal: 'modal',
+  FieldInputType.radio: 'radio',
+  FieldInputType.select: 'select',
 };
 
 const _$FieldDataTypeEnumMap = {

@@ -1,46 +1,74 @@
 import 'package:flutter/material.dart';
 
 class MaterialTheme {
-  const MaterialTheme(this.textTheme);
+  const MaterialTheme({
+    required this.textTheme,
+    required this.primaryColor,
+    required this.secondaryColor,
+  });
 
   final TextTheme textTheme;
+  final Color primaryColor;
+  final Color secondaryColor;
 
-  static ColorScheme lightScheme() {
+  ColorScheme lightScheme() {
     return ColorScheme.fromSeed(
-      seedColor: const Color(0xFF034383),
+      seedColor: primaryColor,
+      secondary: secondaryColor,
     );
   }
 
-  static ColorScheme lightMediumContrastScheme() {
+  ColorScheme lightMediumContrastScheme() {
+    final mediumContrastPrimary = _adjustColorBrightness(primaryColor, -0.1);
+    final mediumContrastSecondary =
+        _adjustColorBrightness(secondaryColor, -0.1);
     return ColorScheme.fromSeed(
-      seedColor: const Color(0xFF094070),
+      seedColor: mediumContrastPrimary,
+      secondary: mediumContrastSecondary,
     );
   }
 
-  static ColorScheme lightHighContrastScheme() {
+  ColorScheme lightHighContrastScheme() {
+    final highContrastPrimary = _adjustColorBrightness(primaryColor, -0.2);
+    final highContrastSecondary = _adjustColorBrightness(secondaryColor, -0.2);
     return ColorScheme.fromSeed(
-      seedColor: const Color(0xff002341),
+      seedColor: highContrastPrimary,
+      secondary: highContrastSecondary,
     );
   }
 
-  static ColorScheme darkScheme() {
+  ColorScheme darkScheme() {
     return ColorScheme.fromSeed(
       brightness: Brightness.dark,
-      seedColor: const Color(0xFFB9880E),
+      seedColor: primaryColor,
+      secondary: secondaryColor,
     );
   }
 
-  static ColorScheme darkMediumContrastScheme() {
+  ColorScheme darkMediumContrastScheme() {
+    final mediumContrastPrimary = _adjustColorBrightness(primaryColor, 0.1);
+    final mediumContrastSecondary = _adjustColorBrightness(secondaryColor, 0.1);
     return ColorScheme.fromSeed(
       brightness: Brightness.dark,
-      seedColor: const Color(0xFFAC7C03),
+      seedColor: mediumContrastPrimary,
+      secondary: mediumContrastSecondary,
     );
   }
 
-  static ColorScheme darkHighContrastScheme() {
+  ColorScheme darkHighContrastScheme() {
+    final highContrastPrimary = _adjustColorBrightness(primaryColor, 0.2);
+    final highContrastSecondary = _adjustColorBrightness(secondaryColor, 0.2);
     return ColorScheme.fromSeed(
       brightness: Brightness.dark,
-      seedColor: const Color(0xFF936901),
+      seedColor: highContrastPrimary,
+      secondary: highContrastSecondary,
     );
+  }
+
+  // Helper function to adjust color brightness
+  static Color _adjustColorBrightness(Color color, double factor) {
+    final hsl = HSLColor.fromColor(color);
+    final newLightness = (hsl.lightness + factor).clamp(0.0, 1.0);
+    return hsl.withLightness(newLightness).toColor();
   }
 }

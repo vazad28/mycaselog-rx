@@ -8,6 +8,14 @@
   "selectSignInOption": "Please select sign in option to continue",
   "appTitle": "Mycaselog",
   "signOut": "Sign Out",
-  "templates": "Templates",
-  "addTemplate": "Add Template"
+  "addTemplate": "Add Template",
+  "selectAction": "Select action",
+  "newText": "New",
+  "template": "Template",
+  "add": "Add",
+  "field": "Field",
+  "speciality": "Speciality",
+  "type": "Type",
+  "title": "Title",
+  "description": "Description"
 }

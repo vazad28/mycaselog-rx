@@ -22,24 +22,32 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addTemplate": MessageLookupByLibrary.simpleMessage("Add Template"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
+    "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
       "Error loading data",
     ),
+    "field": MessageLookupByLibrary.simpleMessage("Field"),
+    "newText": MessageLookupByLibrary.simpleMessage("New"),
     "noData": MessageLookupByLibrary.simpleMessage("No Data"),
     "ok": MessageLookupByLibrary.simpleMessage("ok"),
+    "selectAction": MessageLookupByLibrary.simpleMessage("Select action"),
     "selectSignInOption": MessageLookupByLibrary.simpleMessage(
       "Please select sign in option to continue",
     ),
     "signOut": MessageLookupByLibrary.simpleMessage("Sign Out"),
-    "templates": MessageLookupByLibrary.simpleMessage("Templates"),
+    "speciality": MessageLookupByLibrary.simpleMessage("Speciality"),
+    "template": MessageLookupByLibrary.simpleMessage("Template"),
     "termsAndPrivacyPolicyLinkText": MessageLookupByLibrary.simpleMessage(
       "terms of Use and Privacy Policy",
     ),
     "termsAndPrivacyPolicyPreText": MessageLookupByLibrary.simpleMessage(
       "By signing in, you agree to our ",
     ),
+    "title": MessageLookupByLibrary.simpleMessage("Title"),
+    "type": MessageLookupByLibrary.simpleMessage("Type"),
     "welcomeToMycaselog": MessageLookupByLibrary.simpleMessage(
       "Welcome to MyCaselog",
     ),

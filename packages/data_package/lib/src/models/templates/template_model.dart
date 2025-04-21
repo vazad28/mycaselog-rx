@@ -11,12 +11,14 @@ part 'template_model.realm.dart';
 class _TemplateModel {
   @PrimaryKey()
   late String id;
-  late String speciality = 'no_speciality';
+  late String? userID;
+  late String speciality = 'none';
   late String? title;
   late String? desc;
   late String? type = 'surgery';
   late List<$TemplateFieldModel> fields = [];
   late bool shared = false;
+  late int version = 1;
   late int? createdAt = 0;
   late int timestamp = 0;
   late int? removed = 0;
@@ -24,6 +26,7 @@ class _TemplateModel {
   TemplateModel toUnmanaged() {
     return TemplateModel(
       id,
+      userID: userID,
       speciality: speciality,
       title: title,
       desc: desc,
@@ -31,6 +34,7 @@ class _TemplateModel {
       fields:
           fields.map((e) => TemplateFieldModelX.fromJson(e.toJson())).toList(),
       shared: shared,
+      version: version,
       createdAt: createdAt,
       timestamp: timestamp,
       removed: removed,
@@ -41,10 +45,11 @@ class _TemplateModel {
 }
 
 extension TemplateModelX on TemplateModel {
-  static TemplateModel zero() {
+  static TemplateModel zero({required String userID}) {
     final timestamp = ModelUtils.getTimestamp;
     final templateModel = TemplateModel(
       ModelUtils.uniqueID,
+      userID: userID,
       createdAt: timestamp,
       timestamp: timestamp,
     );

@@ -1,125 +1,32 @@
 part of 'providers.dart';
 
-/// Configures data storage paths for Realm and Firestore based on user ID.
-/// Configures data storage paths for Realm and Firestore based on user ID.
-class DataConfig {
-  DataConfig(this.user, this.appDir);
+@Riverpod(keepAlive: true)
+Future<RealmDatabase> realmDatabase(Ref ref) async {
+  final userFuture = ref.watch(authUserStreamProvider.future);
 
-  final AuthUser? user;
-  final String? appDir;
+  final user = await userFuture;
 
-  void _migrationCallback(Migration migration, int oldSchemaVersion) {
-    // Check if the migration is needed
-    if (oldSchemaVersion < 2) {
-      // Add the new property
-      // migration.newRealm.(
-      //   NoteModel.className,
-      //   'noteText',
-      //   RealmPropertyType.string, // or RealmPropertyType.stringNullable
-      //   nullable: true, // to make it nullable
-      // );
-    }
-  }
+  if (user.isAnonymous) ref.invalidateSelf();
 
-  /// Returns a Future&ltConfiguration&rt for the current user.
-  Configuration getRealmConfig() {
-    if (appDir == null) {
-      throw StateError('Application directory not initialized.');
-    }
+  final realmDb = await RealmDatabase.init(user);
 
-    final realmPath = '${appDir!}/realm_${user?.id ?? 'anonymous'}.realm';
+  ref.onDispose(realmDb.dispose);
 
-    if (user?.isAnonymous ?? true) {
-      return Configuration.local([], path: realmPath);
-    }
+  return realmDb;
+}
 
-    final schemas = <SchemaObject>[
-      AssistantModel.schema,
-      CaseModel.schema,
-      MediaModel.schema,
-      NoteModel.schema,
-      PatientModel.schema,
-      SettingsModel.schema,
-      //SharedTemplateModel.schema,
-      SupportDataModel.schema,
-      SurgeryLocationModel.schema,
-      TemplateFieldModel.schema,
-      TemplateModel.schema,
-      TimelineNoteModel.schema,
-      UserModel.schema,
-    ];
-
-    return Configuration.local(
-      schemas,
-      path: realmPath,
-      migrationCallback: _migrationCallback,
-      schemaVersion: 1,
-      shouldDeleteIfMigrationNeeded: true,
-    );
-  }
-
-  /// Checks if sync should be allowed.
-  bool get isSyncAllowed => !(user?.isAnonymous ?? true);
+@Riverpod(keepAlive: true)
+Collections db(Ref ref) {
+  final realmDatabase = ref.watch(realmDatabaseProvider).requireValue;
+  logger.i('creating collections provider');
+  return Collections(realmDatabase: realmDatabase);
 }
 
 @riverpod
-DataConfig dataConfig(Ref ref) {
-  final authUser = ref.watch(authUserProvider);
-  final appDir = ref.watch(appDirPathProvider);
-  return DataConfig(authUser, appDir); // null if anonymous
-}
+Future<void> appStartUp(Ref ref) async {
+  /// Load realm database
+  await ref.watch(realmDatabaseProvider.future);
 
-/// Provides a Realm instance based on the current DataConfig and allows updating.
-@riverpod
-class RealmNotifier extends _$RealmNotifier {
-  @override
-  Realm build() {
-    final dataConfigInstance = ref.watch(dataConfigProvider);
-    final config = dataConfigInstance.getRealmConfig();
-    final realmInstance = Realm(config);
-
-    ref.onDispose(realmInstance.close);
-
-    return realmInstance;
-  }
-
-  void updateRealm(Realm newRealm) => state = newRealm;
-}
-
-/// firestore instance provider
-@riverpod
-FirebaseFirestore firestore(Ref ref) {
-  return FirebaseFirestore.instance;
-}
-
-/// Provides the AppInitializer for managing app startup and user changes.
-@Riverpod(keepAlive: true) // AppInitializer likely needs to persist
-class AppInitializer extends _$AppInitializer {
-  @override
-  Future<void> build() async {} // Required build method
-
-  Future<void> initializeApp() async {
-    final authUser = ref.read(authUserProvider);
-    final appDir = ref.watch(appDirPathProvider);
-
-    final dataConfig = DataConfig(authUser, appDir);
-    final realmConfig = dataConfig.getRealmConfig();
-    final realm = Realm(realmConfig);
-
-    ref.read(realmNotifierProvider.notifier).updateRealm(realm);
-  }
-
-  Future<void> onUserChange(AuthUser? newUser) async {
-    final currentRealm = ref.read(realmNotifierProvider);
-
-    if (!currentRealm.isClosed) {
-      currentRealm.close();
-    }
-    final appDir = ref.watch(appDirPathProvider);
-    final dataConfig = DataConfig(newUser, appDir);
-    final realmConfig = dataConfig.getRealmConfig();
-
-    final newRealm = Realm(realmConfig);
-    ref.read(realmNotifierProvider.notifier).updateRealm(newRealm);
-  }
+  /// load setting provider
+  //await ref.watch(settingsNotifierProvider.notifier).init();
 }

@@ -17,12 +17,15 @@ final showActiveTemplatesProvider =
 /// Templates Events
 enum TemplateEvent { deactivate, delete, reactivate, share, unShare }
 
-@riverpod
-Stream<Iterable<TemplateModel>> templateList(Ref ref) {
-  final realm = ref.watch(realmNotifierProvider);
-  final results = realm.query<TemplateModel>('removed == 0');
-  return results.changes.map((event) => event.results);
-}
+// final filteredTemplatesProvider =
+//     StreamProvider<Iterable<TemplateModel>>((ref) {
+//   final showActiveOnly = ref.watch(showActiveTemplatesProvider);
+//   return ref.watch(templatesNotifierProvider.notifier).stream.map((templates) {
+//     return showActiveOnly
+//         ? templates.where((e) => e.removed == 0)
+//         : templates.where((e) => e.removed == 1);
+//   });
+// });
 
 @riverpod
 class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
@@ -31,8 +34,8 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
     final showActiveOnly = ref.watch(showActiveTemplatesProvider);
 
     return ref
-        .read(repositoryProvider)
-        .templatesRepository
+        .watch(dbProvider)
+        .templatesCollection
         .getAll()
         .changes
         .asyncMap((data) {
@@ -42,18 +45,26 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
     });
   }
 
-  Stream<Iterable<TemplateModel>> watchTemplates() {
-    final realm = ref.watch(realmNotifierProvider);
-    final results = realm.query<TemplateModel>('removed == 0');
-    return results.changes.map((event) => event.results);
-  }
-
   ///  add template to the database
   Future<void> addTemplate(TemplateModel templateModel) {
     return guardedFuture(
-        ref.read(repositoryProvider).templatesRepository.save(templateModel),
-        onAppFailure: (e) {
-      e.showFailureDialog();
+      ref.read(dbProvider).templatesCollection.add(templateModel),
+      onAppFailure: (e) {
+        e.showFailureDialog();
+      },
+    );
+  }
+
+  void changeTemplateStatus(
+      {required int status, required TemplateModel templateModel}) {
+    ref.read(dbProvider).templatesCollection.upsert(() {
+      return templateModel..removed = status;
+    });
+  }
+
+  void changeTemplateShareStatus(TemplateModel templateModel) {
+    ref.read(dbProvider).templatesCollection.upsert(() {
+      return templateModel..shared = !templateModel.shared;
     });
   }
 }

@@ -13,30 +13,19 @@ class TemplatesBottomAppBar extends ConsumerWidget
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Container(
-      color: context.colorScheme.surfaceContainerHighest,
-      height: kMinInteractiveDimension,
-      width: double.infinity,
-      child: Row(
-        children: [
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              'Showing Templates',
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-          ),
-          TextButton(
-            onPressed: () => ref
-                .watch(showActiveTemplatesProvider.notifier)
-                .update((cb) => !cb),
-            child: ref.watch(showActiveTemplatesProvider)
-                ? const Text('ACTIVE')
-                : const Text('IN-ACTIVE'),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
+    return SectionHeaderBar(
+      //leadingIcon: Icons.view_list,
+      title: 'Showing Templates',
+      trailingWidgets: [
+        TextButton(
+          onPressed: () => ref
+              .watch(showActiveTemplatesProvider.notifier)
+              .update((cb) => !cb),
+          child: ref.watch(showActiveTemplatesProvider)
+              ? const Text('ACTIVE')
+              : const Text('IN-ACTIVE'),
+        ),
+      ],
     );
   }
 }

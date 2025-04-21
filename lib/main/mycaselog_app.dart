@@ -16,10 +16,6 @@ class MycaselogApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final currentTheme = ref.watch(currentThemeProvider(context));
 
-    ref.listen(authUserStreamProvider, (previous, next) {
-      ref.read(appInitializerProvider.notifier).onUserChange(next.value);
-    });
-
     //final _app_router = AppRouter();
     final materialApp = MaterialApp.router(
       routerConfig: ref.read(mycaselogRouterProvider).config(
@@ -42,7 +38,7 @@ class MycaselogApp extends ConsumerWidget {
       onPopInvokedWithResult: (bool didPop, result) => {},
       child: TapOutsideUnfocus(
         child: AsyncValueWidget(
-          value: ref.watch(appInitializerProvider),
+          value: ref.watch(appStartUpProvider),
           data: (_) => materialApp,
           loading: _MyCaselogLoading(currentTheme: currentTheme),
         ),

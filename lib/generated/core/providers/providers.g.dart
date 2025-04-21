@@ -75,40 +75,55 @@ final authUserProvider = AutoDisposeProvider<AuthUser>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthUserRef = AutoDisposeProviderRef<AuthUser>;
-String _$dataConfigHash() => r'd537c858682ba8ffe7ae0da4f77599e6b145786a';
+String _$realmDatabaseHash() => r'd7e932a88e04c2a4bedd0aaabc4692e6485ec605';
 
-/// See also [dataConfig].
-@ProviderFor(dataConfig)
-final dataConfigProvider = AutoDisposeProvider<DataConfig>.internal(
-  dataConfig,
-  name: r'dataConfigProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$dataConfigHash,
+/// See also [realmDatabase].
+@ProviderFor(realmDatabase)
+final realmDatabaseProvider = FutureProvider<RealmDatabase>.internal(
+  realmDatabase,
+  name: r'realmDatabaseProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$realmDatabaseHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-typedef DataConfigRef = AutoDisposeProviderRef<DataConfig>;
-String _$firestoreHash() => r'0e25e335c5657f593fc1baf3d9fd026e70bca7fa';
+typedef RealmDatabaseRef = FutureProviderRef<RealmDatabase>;
+String _$dbHash() => r'95cc3e285b7a2f9cb6a7241c1ad5f9fd3ea9f135';
 
-/// firestore instance provider
-///
-/// Copied from [firestore].
-@ProviderFor(firestore)
-final firestoreProvider = AutoDisposeProvider<FirebaseFirestore>.internal(
-  firestore,
-  name: r'firestoreProvider',
+/// See also [db].
+@ProviderFor(db)
+final dbProvider = Provider<Collections>.internal(
+  db,
+  name: r'dbProvider',
   debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$firestoreHash,
+      const bool.fromEnvironment('dart.vm.product') ? null : _$dbHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-typedef FirestoreRef = AutoDisposeProviderRef<FirebaseFirestore>;
+typedef DbRef = ProviderRef<Collections>;
+String _$appStartUpHash() => r'76514fb85d2be30b3dee127d83aab1e36132236e';
+
+/// See also [appStartUp].
+@ProviderFor(appStartUp)
+final appStartUpProvider = AutoDisposeFutureProvider<void>.internal(
+  appStartUp,
+  name: r'appStartUpProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$appStartUpHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef AppStartUpRef = AutoDisposeFutureProviderRef<void>;
 String _$appDirPathHash() => r'14a17662bd0eaccbffc8ed81e35e1860b968cbeb';
 
 /// app dir path
@@ -145,78 +160,6 @@ final appDirProvider = AutoDisposeFutureProvider<Directory>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AppDirRef = AutoDisposeFutureProviderRef<Directory>;
-String _$realmCollectionsHash() => r'bba3dfe2058d8114e071a3aa112a573f8d2b07c5';
-
-/// ////////////////////////////////////////////////////////////////////
-/// Data Sources
-/// ////////////////////////////////////////////////////////////////////
-///
-/// Copied from [realmCollections].
-@ProviderFor(realmCollections)
-final realmCollectionsProvider = AutoDisposeProvider<RealmCollections>.internal(
-  realmCollections,
-  name: r'realmCollectionsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$realmCollectionsHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef RealmCollectionsRef = AutoDisposeProviderRef<RealmCollections>;
-String _$firestoreCollectionsHash() =>
-    r'74e2d53c3b828a281df2a92b8bcda53b7b103efb';
-
-/// See also [firestoreCollections].
-@ProviderFor(firestoreCollections)
-final firestoreCollectionsProvider =
-    AutoDisposeProvider<FirestoreCollections>.internal(
-  firestoreCollections,
-  name: r'firestoreCollectionsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$firestoreCollectionsHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef FirestoreCollectionsRef = AutoDisposeProviderRef<FirestoreCollections>;
-String _$dataSourceHash() => r'573c19cbfd7753153e7241d5e0f77fa64dfa81f5';
-
-/// See also [dataSource].
-@ProviderFor(dataSource)
-final dataSourceProvider = AutoDisposeProvider<DataSource>.internal(
-  dataSource,
-  name: r'dataSourceProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$dataSourceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DataSourceRef = AutoDisposeProviderRef<DataSource>;
-String _$repositoryHash() => r'05d0a9a900b3c65a6660aa138c38f6060bb735c5';
-
-/// See also [repository].
-@ProviderFor(repository)
-final repositoryProvider = AutoDisposeProvider<RepositoryRegistry>.internal(
-  repository,
-  name: r'repositoryProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$repositoryHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef RepositoryRef = AutoDisposeProviderRef<RepositoryRegistry>;
 String _$sharedPrefsHash() => r'1fdd0079e02fc97b3f57735c5d6f007185909d5b';
 
 /// SharedPreferences provider
@@ -416,42 +359,6 @@ final authStateListenerProvider =
 );
 
 typedef _$AuthStateListener = Notifier<void>;
-String _$realmNotifierHash() => r'de391588b44337c2c49d3181b93ddaf9ec8e29b0';
-
-/// Provides a Realm instance based on the current DataConfig and allows updating.
-///
-/// Copied from [RealmNotifier].
-@ProviderFor(RealmNotifier)
-final realmNotifierProvider =
-    AutoDisposeNotifierProvider<RealmNotifier, Realm>.internal(
-  RealmNotifier.new,
-  name: r'realmNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$realmNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef _$RealmNotifier = AutoDisposeNotifier<Realm>;
-String _$appInitializerHash() => r'a3b66c88d015c65ce1d64fc5cef03e86774b609b';
-
-/// Provides the AppInitializer for managing app startup and user changes.
-///
-/// Copied from [AppInitializer].
-@ProviderFor(AppInitializer)
-final appInitializerProvider =
-    AsyncNotifierProvider<AppInitializer, void>.internal(
-  AppInitializer.new,
-  name: r'appInitializerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$appInitializerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef _$AppInitializer = AsyncNotifier<void>;
 String _$connectivityNotifierHash() =>
     r'1d9ec74e671a2f973ba69674b2ea446697390a44';
 
@@ -470,7 +377,7 @@ final connectivityNotifierProvider = AutoDisposeAsyncNotifierProvider<
 
 typedef _$ConnectivityNotifier
     = AutoDisposeAsyncNotifier<InternetConnectionStatus>;
-String _$themeConfigHash() => r'b7f289edb7e1d1a7da62b8ae10fd755f243e43ef';
+String _$themeConfigHash() => r'5d1585b00a5462c95180cc9aef0a7ae707a60d87';
 
 /// See also [ThemeConfig].
 @ProviderFor(ThemeConfig)

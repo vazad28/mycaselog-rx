@@ -8,16 +8,16 @@ class ThemeConfig extends _$ThemeConfig {
 
     final themeJson = sharedPrefs.getString('currentTheme');
 
-    if (themeJson != null) {
-      final themeMap = jsonDecode(themeJson) as Map<String, dynamic>;
-      return AppThemeConfig.fromJson(themeMap);
-    } else {
-      // Example usage configuration
-      return AppThemeConfig(
-        seedColor: const Color(0xFF607D8B),
-        secondaryColor: const Color(0xFFCC7A29),
-      );
-    }
+    // if (themeJson != null) {
+    //   final themeMap = jsonDecode(themeJson) as Map<String, dynamic>;
+    //   return AppThemeConfig.fromJson(themeMap);
+    // }
+
+    // Example usage configuration
+    return AppThemeConfig(
+      seedColor: const Color(0xFF607D8B),
+      secondaryColor: const Color(0xFFCC7A29),
+    );
   }
 
   void setThemeMode(ThemeMode mode) {
@@ -49,20 +49,19 @@ ThemeData currentTheme(Ref ref, BuildContext context) {
   final theme = AppTheme(context, appThemeConfig);
 
   final currentTheme = switch (appThemeConfig.themeMode) {
-    ThemeMode.system =>
-      brightness == Brightness.light
-          ? theme.lightTheme()
-          : theme.darkTheme().copyWith(
-            cupertinoOverrideTheme: const CupertinoThemeData(
-              textTheme: CupertinoTextThemeData(), // This is required
+    ThemeMode.system => brightness == Brightness.light
+        ? theme.lightTheme()
+        : theme.darkTheme().copyWith(
+              cupertinoOverrideTheme: const CupertinoThemeData(
+                textTheme: CupertinoTextThemeData(), // This is required
+              ),
             ),
-          ),
     ThemeMode.light => theme.lightTheme(),
     ThemeMode.dark => theme.darkTheme().copyWith(
-      cupertinoOverrideTheme: const CupertinoThemeData(
-        textTheme: CupertinoTextThemeData(), // This is required
-      ),
-    ),
+          cupertinoOverrideTheme: const CupertinoThemeData(
+            textTheme: CupertinoTextThemeData(), // This is required
+          ),
+        ),
   };
   return currentTheme;
 }

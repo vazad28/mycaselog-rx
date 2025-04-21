@@ -13,27 +13,31 @@ class TemplateModel extends _TemplateModel
 
   TemplateModel(
     String id, {
-    String speciality = 'no_speciality',
+    String? userID,
+    String speciality = 'none',
     String? title,
     String? desc,
     String? type = 'surgery',
     Iterable<TemplateFieldModel> fields = const [],
     bool shared = false,
+    int version = 1,
     int? createdAt = 0,
     int timestamp = 0,
     int? removed = 0,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<TemplateModel>({
-        'speciality': 'no_speciality',
+        'speciality': 'none',
         'type': 'surgery',
         'shared': false,
+        'version': 1,
         'createdAt': 0,
         'timestamp': 0,
         'removed': 0,
       });
     }
     RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'userID', userID);
     RealmObjectBase.set(this, 'speciality', speciality);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'desc', desc);
@@ -41,6 +45,7 @@ class TemplateModel extends _TemplateModel
     RealmObjectBase.set<RealmList<TemplateFieldModel>>(
         this, 'fields', RealmList<TemplateFieldModel>(fields));
     RealmObjectBase.set(this, 'shared', shared);
+    RealmObjectBase.set(this, 'version', version);
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'timestamp', timestamp);
     RealmObjectBase.set(this, 'removed', removed);
@@ -52,6 +57,11 @@ class TemplateModel extends _TemplateModel
   String get id => RealmObjectBase.get<String>(this, 'id') as String;
   @override
   set id(String value) => RealmObjectBase.set(this, 'id', value);
+
+  @override
+  String? get userID => RealmObjectBase.get<String>(this, 'userID') as String?;
+  @override
+  set userID(String? value) => RealmObjectBase.set(this, 'userID', value);
 
   @override
   String get speciality =>
@@ -89,6 +99,11 @@ class TemplateModel extends _TemplateModel
   set shared(bool value) => RealmObjectBase.set(this, 'shared', value);
 
   @override
+  int get version => RealmObjectBase.get<int>(this, 'version') as int;
+  @override
+  set version(int value) => RealmObjectBase.set(this, 'version', value);
+
+  @override
   int? get createdAt => RealmObjectBase.get<int>(this, 'createdAt') as int?;
   @override
   set createdAt(int? value) => RealmObjectBase.set(this, 'createdAt', value);
@@ -118,12 +133,14 @@ class TemplateModel extends _TemplateModel
   EJsonValue toEJson() {
     return <String, dynamic>{
       'id': id.toEJson(),
+      'userID': userID.toEJson(),
       'speciality': speciality.toEJson(),
       'title': title.toEJson(),
       'desc': desc.toEJson(),
       'type': type.toEJson(),
       'fields': fields.toEJson(),
       'shared': shared.toEJson(),
+      'version': version.toEJson(),
       'createdAt': createdAt.toEJson(),
       'timestamp': timestamp.toEJson(),
       'removed': removed.toEJson(),
@@ -139,13 +156,14 @@ class TemplateModel extends _TemplateModel
       } =>
         TemplateModel(
           fromEJson(id),
-          speciality:
-              fromEJson(ejson['speciality'], defaultValue: 'no_speciality'),
+          userID: fromEJson(ejson['userID']),
+          speciality: fromEJson(ejson['speciality'], defaultValue: 'none'),
           title: fromEJson(ejson['title']),
           desc: fromEJson(ejson['desc']),
           type: fromEJson(ejson['type'], defaultValue: 'surgery'),
           fields: fromEJson(ejson['fields'], defaultValue: const []),
           shared: fromEJson(ejson['shared'], defaultValue: false),
+          version: fromEJson(ejson['version'], defaultValue: 1),
           createdAt: fromEJson(ejson['createdAt'], defaultValue: 0),
           timestamp: fromEJson(ejson['timestamp'], defaultValue: 0),
           removed: fromEJson(ejson['removed'], defaultValue: 0),
@@ -160,6 +178,7 @@ class TemplateModel extends _TemplateModel
     return const SchemaObject(
         ObjectType.realmObject, TemplateModel, 'TemplateModel', [
       SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('userID', RealmPropertyType.string, optional: true),
       SchemaProperty('speciality', RealmPropertyType.string),
       SchemaProperty('title', RealmPropertyType.string, optional: true),
       SchemaProperty('desc', RealmPropertyType.string, optional: true),
@@ -168,6 +187,7 @@ class TemplateModel extends _TemplateModel
           linkTarget: 'TemplateFieldModel',
           collectionType: RealmCollectionType.list),
       SchemaProperty('shared', RealmPropertyType.bool),
+      SchemaProperty('version', RealmPropertyType.int),
       SchemaProperty('createdAt', RealmPropertyType.int, optional: true),
       SchemaProperty('timestamp', RealmPropertyType.int),
       SchemaProperty('removed', RealmPropertyType.int, optional: true),
