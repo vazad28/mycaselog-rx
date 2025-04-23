@@ -19,5 +19,10 @@
   "title": "Title",
   "description": "Description",
   "cancel": "Cancel",
-  "yes": "Yes"
+  "yes": "Yes",
+  "theme": "Theme",
+  "setting": "Setting",
+  "general": "General",
+  "no": "No",
+  "option": "Option"
 }

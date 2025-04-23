@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
@@ -20,7 +19,7 @@ class TemplateListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialCard(
+    return MaterialCardTile(
       title: templateModel.title ?? S.of(context).noData,
       subtitle: templateModel.desc ?? '',
       onTap: () {

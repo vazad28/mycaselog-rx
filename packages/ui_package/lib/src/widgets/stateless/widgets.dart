@@ -2,6 +2,7 @@ export './app_logo.dart';
 export './labeled_divider.dart';
 export './loading.dart';
 export './material_card.dart';
+export './material_card_tile.dart';
 export './simple_card.dart';
 export './spinner.dart';
 export './tap_outside_unfocus.dart';

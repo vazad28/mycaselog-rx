@@ -13,7 +13,7 @@ class SettingsPage extends ConsumerWidget {
     return CustomScrollView(
       slivers: [
         const SettingsAppBar(),
-        //const SettingsView(),
+        const SettingsView(),
         SliverToBoxAdapter(
           child: SizedBox(
             height: MediaQuery.of(context).padding.bottom,

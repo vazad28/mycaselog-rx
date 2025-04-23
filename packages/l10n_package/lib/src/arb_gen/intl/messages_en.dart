@@ -31,13 +31,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Error loading data",
     ),
     "field": MessageLookupByLibrary.simpleMessage("Field"),
+    "general": MessageLookupByLibrary.simpleMessage("General"),
     "newText": MessageLookupByLibrary.simpleMessage("New"),
+    "no": MessageLookupByLibrary.simpleMessage("No"),
     "noData": MessageLookupByLibrary.simpleMessage("No Data"),
     "ok": MessageLookupByLibrary.simpleMessage("ok"),
+    "option": MessageLookupByLibrary.simpleMessage("Option"),
     "selectAction": MessageLookupByLibrary.simpleMessage("Select action"),
     "selectSignInOption": MessageLookupByLibrary.simpleMessage(
       "Please select sign in option to continue",
     ),
+    "setting": MessageLookupByLibrary.simpleMessage("Setting"),
     "signOut": MessageLookupByLibrary.simpleMessage("Sign Out"),
     "speciality": MessageLookupByLibrary.simpleMessage("Speciality"),
     "template": MessageLookupByLibrary.simpleMessage("Template"),
@@ -47,6 +51,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "termsAndPrivacyPolicyPreText": MessageLookupByLibrary.simpleMessage(
       "By signing in, you agree to our ",
     ),
+    "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "title": MessageLookupByLibrary.simpleMessage("Title"),
     "type": MessageLookupByLibrary.simpleMessage("Type"),
     "welcomeToMycaselog": MessageLookupByLibrary.simpleMessage(

@@ -1,6 +1,5 @@
+import 'package:assets_package/assets.gen.dart';
 import 'package:flutter/material.dart';
-
-import '../../../assets.gen.dart';
 
 class AppLogo extends StatelessWidget {
   const AppLogo({this.size = const Size(300, 300), super.key});
