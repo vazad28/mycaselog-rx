@@ -8,3 +8,4 @@ export './tap_outside_unfocus.dart';
 export './section_header_bar.dart';
 export './form_widgets.dart';
 export './fab_button.dart';
+export '../media/fadein_image_placeholder.dart';

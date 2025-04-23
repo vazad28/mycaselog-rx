@@ -18,7 +18,6 @@ Future<RealmDatabase> realmDatabase(Ref ref) async {
 @Riverpod(keepAlive: true)
 Collections db(Ref ref) {
   final realmDatabase = ref.watch(realmDatabaseProvider).requireValue;
-  logger.i('creating collections provider');
   return Collections(realmDatabase: realmDatabase);
 }
 

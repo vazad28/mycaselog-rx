@@ -30,11 +30,11 @@ class _CasesPageState extends ConsumerState<CasesPage> {
           footerTitle: 'Select',
           //footerAction: TextButton(onPressed: () {}, child: Text('Something')),
           options: [
-            SelectionOption(id: '1', label: 'Option A'),
-            SelectionOption(id: '2', label: 'Option B'),
-            SelectionOption(id: '3', label: 'Option C'),
+            'Option A',
+            'Option B',
+            'Option C',
           ],
-          selectedIds: selectedTags,
+          value: selectedTags,
           isMultiSelect: true,
           onChanged: (values) => setState(() => selectedTags = values),
         )));

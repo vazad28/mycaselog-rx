@@ -17,3 +17,19 @@ enum OrderByType {
   const OrderByType(this.type);
   final String type;
 }
+
+enum FieldDataType { string, number, boolean, date, list }
+
+enum FieldInputType {
+  text('Single line Text'),
+  toggle('True or False'), // will use dropdown in UI
+  dropdown('Quick single select'),
+  radio('Single Select'), // use modal custom widget
+  select('Multi select'); // use modal custom widget
+
+  const FieldInputType(this.description);
+  final String description;
+
+  // ignore: unnecessary_this
+  String get title => '$description (${this.name})';
+}

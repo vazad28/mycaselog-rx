@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  l10n_package:
+    path: ../l10n_package
   google_fonts: ^6.2.1
   flutter_svg: ^2.0.10
   recase: ^4.1.0

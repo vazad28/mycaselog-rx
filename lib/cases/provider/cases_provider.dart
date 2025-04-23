@@ -18,6 +18,14 @@ class CasesNotifier extends _$CasesNotifier {
     return const StateOf<CaseModel>.init();
   }
 
+  TemplateModel? getTemplate() {
+    try {
+      return ref.read(dbProvider).templatesCollection.getAll().first;
+    } on FirestoreFailure catch (e, st) {
+      e.showFailureSnackBar(stackTrace: st);
+    }
+  }
+
   Future<void> addCase(CaseModel caseModel) async {
     try {
       await ref.read(dbProvider).casesCollection.add(caseModel);

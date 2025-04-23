@@ -17,5 +17,7 @@
   "speciality": "Speciality",
   "type": "Type",
   "title": "Title",
-  "description": "Description"
+  "description": "Description",
+  "cancel": "Cancel",
+  "yes": "Yes"
 }

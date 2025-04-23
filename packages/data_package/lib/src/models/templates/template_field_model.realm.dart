@@ -19,7 +19,7 @@ class TemplateFieldModel extends $TemplateFieldModel
     int idx = 0,
     bool isRequired = false,
     Iterable<String> options = const [],
-    String? defaultValueJson,
+    String? defaultValue,
     String? fieldInputType,
     String? fieldDataType,
   }) {
@@ -37,7 +37,7 @@ class TemplateFieldModel extends $TemplateFieldModel
     RealmObjectBase.set(this, 'isRequired', isRequired);
     RealmObjectBase.set<RealmList<String>>(
         this, 'options', RealmList<String>(options));
-    RealmObjectBase.set(this, 'defaultValueJson', defaultValueJson);
+    RealmObjectBase.set(this, 'defaultValue', defaultValue);
     RealmObjectBase.set(this, 'fieldType', fieldInputType);
     RealmObjectBase.set(this, 'fieldDataType', fieldDataType);
   }
@@ -86,11 +86,11 @@ class TemplateFieldModel extends $TemplateFieldModel
       throw RealmUnsupportedSetError();
 
   @override
-  String? get defaultValueJson =>
-      RealmObjectBase.get<String>(this, 'defaultValueJson') as String?;
+  String? get defaultValue =>
+      RealmObjectBase.get<String>(this, 'defaultValue') as String?;
   @override
-  set defaultValueJson(String? value) =>
-      RealmObjectBase.set(this, 'defaultValueJson', value);
+  set defaultValue(String? value) =>
+      RealmObjectBase.set(this, 'defaultValue', value);
 
   @override
   String? get _fieldInputType =>
@@ -128,7 +128,7 @@ class TemplateFieldModel extends $TemplateFieldModel
       'idx': idx.toEJson(),
       'isRequired': isRequired.toEJson(),
       'options': options.toEJson(),
-      'defaultValueJson': defaultValueJson.toEJson(),
+      'defaultValue': defaultValue.toEJson(),
       'fieldType': _fieldInputType.toEJson(),
       'fieldDataType': _fieldDataType.toEJson(),
     };
@@ -149,7 +149,7 @@ class TemplateFieldModel extends $TemplateFieldModel
           idx: fromEJson(ejson['idx'], defaultValue: 0),
           isRequired: fromEJson(ejson['isRequired'], defaultValue: false),
           options: fromEJson(ejson['options'], defaultValue: const []),
-          defaultValueJson: fromEJson(ejson['defaultValueJson']),
+          defaultValue: fromEJson(ejson['defaultValue']),
           fieldInputType: fromEJson(ejson['fieldType']),
           fieldDataType: fromEJson(ejson['fieldDataType']),
         ),
@@ -170,8 +170,7 @@ class TemplateFieldModel extends $TemplateFieldModel
       SchemaProperty('isRequired', RealmPropertyType.bool),
       SchemaProperty('options', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
-      SchemaProperty('defaultValueJson', RealmPropertyType.string,
-          optional: true),
+      SchemaProperty('defaultValue', RealmPropertyType.string, optional: true),
       SchemaProperty('_fieldInputType', RealmPropertyType.string,
           mapTo: 'fieldType', optional: true),
       SchemaProperty('_fieldDataType', RealmPropertyType.string,

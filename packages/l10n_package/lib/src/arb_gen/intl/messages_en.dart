@@ -25,6 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addTemplate": MessageLookupByLibrary.simpleMessage("Add Template"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
+    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
       "Error loading data",
@@ -51,5 +52,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcomeToMycaselog": MessageLookupByLibrary.simpleMessage(
       "Welcome to MyCaselog",
     ),
+    "yes": MessageLookupByLibrary.simpleMessage("Yes"),
   };
 }

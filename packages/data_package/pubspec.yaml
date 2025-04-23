@@ -24,6 +24,8 @@ dependencies:
   flutter_quill: ^11.2.0
   logger: ^2.5.0
   shared_preferences: ^2.5.3
+  collection: ^1.19.1
+  path_provider: ^2.1.5
 
 dev_dependencies:
   very_good_analysis: ^7.0.0

@@ -1,57 +1,58 @@
 import 'package:flutter/material.dart';
-
-import '../../../ui_package.dart';
+import 'package:collection/collection.dart';
 import '../../utils/route_animations.dart';
+import '../../../ui_package.dart';
 
 class SelectionOption {
-  final String id;
   final String label;
+  final bool selected;
 
-  SelectionOption({required this.id, required this.label});
+  SelectionOption({required this.label, this.selected = false});
 }
 
 class SelectionField extends StatelessWidget {
-  final BuildContext rootContext; // Explicit context to use for dialog
+  final BuildContext rootContext;
   final String label;
-  final List<SelectionOption> options;
-  final List<String> selectedIds;
+  final List<String> value;
+  final List<String> options;
   final bool isMultiSelect;
   final ValueChanged<List<String>> onChanged;
   final String footerTitle;
   final Widget? footerAction;
 
-  const SelectionField(
+  SelectionField(
     this.rootContext, {
     super.key,
     required this.label,
+    this.value = const <String>[],
     required this.options,
-    required this.selectedIds,
     required this.onChanged,
     this.isMultiSelect = false,
     this.footerTitle = '',
     this.footerAction,
   });
 
-  String get displayValue {
-    final selectedLabels = options
-        .where((opt) => selectedIds.contains(opt.id))
-        .map((e) => e.label)
-        .toList();
-    return selectedLabels.join(', ');
-  }
+  List<String> get selected =>
+      value
+          // ?.split(',')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList() ??
+      [];
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () async {
         final route = buildSharedAxisDialogRoute<List<String>?>(
-            page: _SelectionDialogPage(
-          options: options,
-          selectedIds: selectedIds,
-          isMultiSelect: isMultiSelect,
-          footerTitle: footerTitle,
-          footerAction: footerAction,
-        ));
+          page: _SelectionDialogPage(
+            options: options,
+            selected: selected,
+            isMultiSelect: isMultiSelect,
+            footerTitle: footerTitle,
+            footerAction: footerAction,
+          ),
+        );
 
         final result = await Navigator.of(rootContext).push(route);
 
@@ -61,14 +62,15 @@ class SelectionField extends StatelessWidget {
       },
       child: InputDecorator(
         decoration: InputDecoration(
-            labelText: label,
-            border: const OutlineInputBorder(),
-            suffixIconConstraints: BoxConstraints.tight(Size(36, 24)),
-            suffixIcon: Icon(Icons.unfold_more)),
+          labelText: label,
+          border: const OutlineInputBorder(),
+          suffixIconConstraints: BoxConstraints.tight(Size(36, 24)),
+          suffixIcon: const Icon(Icons.unfold_more),
+        ),
         child: Text(
-          displayValue.isEmpty ? 'Select...' : displayValue,
+          (value.isEmpty) ? 'Select...' : value.join(','),
           style: TextStyle(
-            color: displayValue.isEmpty
+            color: (value?.isEmpty ?? true)
                 ? Theme.of(context).hintColor
                 : Theme.of(context).textTheme.bodyMedium?.color,
           ),
@@ -79,15 +81,15 @@ class SelectionField extends StatelessWidget {
 }
 
 class _SelectionDialogPage extends StatefulWidget {
-  final List<SelectionOption> options;
-  final List<String> selectedIds;
+  final List<String> options;
+  final List<String> selected;
   final bool isMultiSelect;
   final String footerTitle;
   final Widget? footerAction;
 
   const _SelectionDialogPage({
     required this.options,
-    required this.selectedIds,
+    required this.selected,
     required this.isMultiSelect,
     required this.footerTitle,
     this.footerAction,
@@ -98,40 +100,68 @@ class _SelectionDialogPage extends StatefulWidget {
 }
 
 class _SelectionDialogPageState extends State<_SelectionDialogPage> {
-  late List<String> _selectedIds;
+  late List<SelectionOption> _addedOptions;
+  late List<SelectionOption> _presetOptions;
+  late List<SelectionOption> _allOptions;
 
-  final List<SelectionOption> _addedOptions = [];
-  int _customIdCounter = 0;
-
-  List<SelectionOption> get _allOptions =>
-      [...widget.options, ..._addedOptions];
+  late List<String> _selectedLabels;
 
   @override
   void initState() {
     super.initState();
-    _selectedIds = List.from(widget.selectedIds);
+    _selectedLabels = [...widget.selected];
+
+    _presetOptions = widget.options
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .map((e) => SelectionOption(label: e))
+        .toList();
+
+    _addedOptions = widget.selected
+        .where((item) => !widget.options.contains(item))
+        .map((e) => SelectionOption(label: e))
+        .toList();
+
+    _updateAllOptions();
   }
 
-  void _onItemTapped(String id) {
+  void _updateAllOptions() {
+    final groupedOptions =
+        [..._presetOptions, ..._addedOptions].groupListsBy((e) => e.label);
+
+    final uniqueOptions =
+        groupedOptions.values.map((list) => list.first).toList();
+
+    _allOptions = uniqueOptions.map((e) {
+      return SelectionOption(
+        label: e.label,
+        selected: _selectedLabels.contains(e.label),
+      );
+    }).toList();
+  }
+
+  void _onItemTapped(String label) {
     setState(() {
       if (widget.isMultiSelect) {
-        _selectedIds.contains(id)
-            ? _selectedIds.remove(id)
-            : _selectedIds.add(id);
+        if (_selectedLabels.contains(label)) {
+          _selectedLabels.remove(label);
+        } else {
+          _selectedLabels.add(label);
+        }
       } else {
-        _selectedIds = [id];
-        Navigator.of(context).pop(_selectedIds);
+        _selectedLabels = [label];
+        Navigator.of(context).pop(_selectedLabels);
       }
+      _updateAllOptions();
     });
   }
 
-  bool _isCustomOption(SelectionOption option) =>
-      !_allOptions.take(widget.options.length).contains(option);
-
-  void _removeCustomOption(SelectionOption option) {
+  void _removeOption(String label) {
     setState(() {
-      _addedOptions.remove(option);
-      _selectedIds.remove(option.id);
+      final removed = _addedOptions.firstWhere((e) => e.label == label);
+      _selectedLabels.remove(removed.label);
+      _addedOptions.removeWhere((e) => e.label == label);
+      _updateAllOptions();
     });
   }
 
@@ -144,8 +174,8 @@ class _SelectionDialogPageState extends State<_SelectionDialogPage> {
         title: const Text("Add New Option"),
         content: TextField(
           controller: controller,
-          decoration: const InputDecoration(hintText: "Enter option name"),
           autofocus: true,
+          decoration: const InputDecoration(hintText: "Enter option name"),
         ),
         actions: [
           TextButton(
@@ -155,16 +185,20 @@ class _SelectionDialogPageState extends State<_SelectionDialogPage> {
           ElevatedButton(
             onPressed: () {
               final text = controller.text.trim();
-              if (text.isNotEmpty) {
-                setState(() {
-                  _customIdCounter++;
-                  _addedOptions.add(SelectionOption(
-                    id: "custom_${_customIdCounter}",
-                    label: text,
-                  ));
-                });
-                Navigator.of(context).pop();
+              if (text.isEmpty || text.contains(',')) return;
+              if (_addedOptions.contains(text)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Option already exist')));
+                return;
               }
+              setState(() {
+                _addedOptions.add(SelectionOption(
+                  label: text,
+                ));
+                _selectedLabels.add(text);
+                _updateAllOptions();
+              });
+              Navigator.of(context).pop();
             },
             child: const Text("Add"),
           ),
@@ -184,58 +218,70 @@ class _SelectionDialogPageState extends State<_SelectionDialogPage> {
             ),
             child: Center(
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.lg, vertical: AppSpacing.xlg),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Option list
-                    ...widget.options.map((option) {
-                      final isSelected = _selectedIds.contains(option.id);
+                    ..._allOptions.map((option) {
+                      final isSelected = _selectedLabels.contains(option.label);
+                      final isCustom = !widget.options.contains(option.label);
+
                       return ListTile(
                         title: Text(option.label),
-                        trailing: _isCustomOption(option)
-                            ? IconButton(
-                                icon: const Icon(Icons.close, size: 20),
-                                onPressed: () => _removeCustomOption(option),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isCustom)
+                              IconButton(
+                                icon: const Icon(Icons.close),
+                                onPressed: () => _removeOption(option.label),
                               )
-                            : (widget.isMultiSelect
+                            else
+                              const SizedBox(width: 48), // spacer
+                            widget.isMultiSelect
                                 ? Checkbox(
                                     value: isSelected,
-                                    onChanged: (_) => _onItemTapped(option.id),
+                                    onChanged: (_) =>
+                                        _onItemTapped(option.label),
                                   )
                                 : Radio<String>(
-                                    value: option.id,
-                                    groupValue: _selectedIds.isEmpty
+                                    value: option.label,
+                                    groupValue: _selectedLabels.isEmpty
                                         ? null
-                                        : _selectedIds.first,
-                                    onChanged: (_) => _onItemTapped(option.id),
-                                  )),
-                        onTap: _isCustomOption(option)
-                            ? null
-                            : () => _onItemTapped(option.id),
+                                        : _selectedLabels.first,
+                                    onChanged: (_) =>
+                                        _onItemTapped(option.label),
+                                  ),
+                          ],
+                        ),
+                        onTap: () => _onItemTapped(option.label),
                       );
                     }),
-
-                    const Divider(height: 32),
-
-                    // Buttons
+                    const SizedBox(height: AppSpacing.lg),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.add),
+                      label: const Text("Add Option"),
+                      onPressed: _showAddOptionDialog,
+                    ),
+                    const Divider(height: AppSpacing.xxlg),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         FabButton(
                           icon: Icons.close,
-                          fillColor: context.theme.colorScheme.surface,
+                          fillColor: context.colorScheme.surface,
                           onPressed: () => Navigator.of(context).pop(),
                         ),
-                        const SizedBox(width: AppSpacing.xxlg),
-                        if (widget.isMultiSelect)
-                          FabButton(
-                            onPressed: () =>
-                                Navigator.of(context).pop(_selectedIds),
-                            icon: Icons.check,
-                          ),
+                        if (widget.isMultiSelect) ...[
+                          const SizedBox(width: AppSpacing.xlg),
+                          if (widget.isMultiSelect)
+                            FabButton(
+                              icon: Icons.check,
+                              onPressed: () =>
+                                  Navigator.of(context).pop(_selectedLabels),
+                            ),
+                        ]
                       ],
                     ),
                   ],
@@ -245,11 +291,9 @@ class _SelectionDialogPageState extends State<_SelectionDialogPage> {
           ),
         ),
       ),
-
-      // Footer stays pinned
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg, vertical: AppSpacing.xlg),
+            horizontal: AppSpacing.xlg, vertical: AppSpacing.xxxlg),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -261,12 +305,6 @@ class _SelectionDialogPageState extends State<_SelectionDialogPage> {
                   ),
             ),
             if (widget.footerAction != null) widget.footerAction!,
-            if (widget.footerAction == null)
-              FabButton(
-                onPressed: _showAddOptionDialog,
-                icon: Icons.add,
-                roundedCorner: false,
-              ),
           ],
         ),
       ),

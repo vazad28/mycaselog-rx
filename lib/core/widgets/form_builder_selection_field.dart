@@ -7,18 +7,18 @@ class FormBuilderSelectionField extends FormBuilderField<List<String>> {
     super.key,
     required BuildContext rootContext,
     required String name,
-    required List<SelectionOption> options,
+    required List<String> options,
     String label = '',
     bool isMultiSelect = false,
-    List<String> initialValue = const [],
+    List<String>? value,
     String footerTitle = '',
     Widget? footerAction,
     FormFieldValidator<List<String>>? validator,
-    ValueChanged<List<String>?>? onChanged,
+    ValueChanged<List<String>>? onChanged,
     AutovalidateMode autovalidateMode = AutovalidateMode.disabled,
   }) : super(
           name: name,
-          initialValue: initialValue,
+          initialValue: value,
           validator: validator,
           autovalidateMode: autovalidateMode,
           builder: (FormFieldState<List<String>> field) {
@@ -29,7 +29,7 @@ class FormBuilderSelectionField extends FormBuilderField<List<String>> {
                   rootContext,
                   label: label,
                   options: options,
-                  selectedIds: field.value ?? [],
+                  value: field.value ?? [],
                   isMultiSelect: isMultiSelect,
                   footerTitle: footerTitle,
                   footerAction: footerAction,
@@ -40,7 +40,7 @@ class FormBuilderSelectionField extends FormBuilderField<List<String>> {
                 ),
                 if (field.hasError)
                   Padding(
-                    padding: const EdgeInsets.only(top: 8.0),
+                    padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       field.errorText ?? '',
                       style: TextStyle(

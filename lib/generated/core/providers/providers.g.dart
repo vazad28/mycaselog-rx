@@ -92,7 +92,7 @@ final realmDatabaseProvider = FutureProvider<RealmDatabase>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef RealmDatabaseRef = FutureProviderRef<RealmDatabase>;
-String _$dbHash() => r'95cc3e285b7a2f9cb6a7241c1ad5f9fd3ea9f135';
+String _$dbHash() => r'acb4b5d97806975cbceb42e634f4c11c3630b119';
 
 /// See also [db].
 @ProviderFor(db)

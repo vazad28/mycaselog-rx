@@ -10,11 +10,16 @@ class SettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final notifier = ref.watch(settingsNotifierProvider.notifier);
-
-    return Scaffold(
-      appBar: AppBar(title: const Text('Settings'), centerTitle: false),
-      body: const SettingsView(),
+    return CustomScrollView(
+      slivers: [
+        const SettingsAppBar(),
+        //const SettingsView(),
+        SliverToBoxAdapter(
+          child: SizedBox(
+            height: MediaQuery.of(context).padding.bottom,
+          ),
+        ),
+      ],
     );
   }
 }

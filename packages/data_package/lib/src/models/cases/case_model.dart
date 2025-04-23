@@ -93,9 +93,6 @@ class _CaseModel {
       patientModel: patientModel?.toUnmanaged(),
       timestamp: timestamp,
       fieldValuesJson: fieldValuesJson,
-      // fieldsData: fieldsData
-      //     .map((e) => TemplateFieldModelX.fromJson(e.toJson()))
-      //     .toList(),
       medias: medias.map((e) => MediaModelX.fromJson(e.toJson())).toList(),
       notes: notes.map((e) => TimelineNoteModelX.fromJson(e.toJson())).toList(),
     );

@@ -64,6 +64,8 @@ class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
         }
       }
 
+      print(model.toJson());
+
       Navigator.pop(context, model);
     }
   }
@@ -162,6 +164,7 @@ class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
                   DefaultValueField(
                     initialValue: f?.parsedDefaultValue?.toString(),
                     dataType: _dataType,
+                    inputType: _inputType,
                     options: _options,
                   ),
                   FormBuilderTextField(
@@ -171,23 +174,35 @@ class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
                       labelText: 'Suffix Label (e.g., ml)',
                     ),
                   ),
-                  FormBuilderDropdown<bool>(
-                    name: 'isRequired',
+                  FormBuilderSwitch(
+                    name: 'required',
+                    title: Text(
+                      'Is this a Required Field',
+                      style: context.textTheme.bodyLarge,
+                    ),
                     initialValue: f?.isRequired,
                     decoration: const InputDecoration(
                       labelText: 'Required Field',
+                      contentPadding: EdgeInsets.fromLTRB(16, 4, 16, 4),
                     ),
-                    items: const [
-                      DropdownMenuItem(
-                        value: true,
-                        child: Text('True'),
-                      ),
-                      DropdownMenuItem(
-                        value: false,
-                        child: Text('False'),
-                      ),
-                    ],
                   ),
+                  // FormBuilderDropdown<bool>(
+                  //   name: 'isRequired',
+                  //   initialValue: f?.isRequired,
+                  //   decoration: const InputDecoration(
+                  //     labelText: 'Required Field',
+                  //   ),
+                  //   items: const [
+                  //     DropdownMenuItem(
+                  //       value: true,
+                  //       child: Text('True'),
+                  //     ),
+                  //     DropdownMenuItem(
+                  //       value: false,
+                  //       child: Text('False'),
+                  //     ),
+                  //   ],
+                  // ),
                 ],
               ),
             ),
@@ -235,11 +250,13 @@ class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
 /// Default Value Field
 class DefaultValueField extends StatelessWidget {
   final String? initialValue;
+  final FieldInputType inputType;
   final FieldDataType dataType;
   final List<String> options;
 
   const DefaultValueField({
     super.key,
+    required this.inputType,
     required this.dataType,
     this.initialValue,
     this.options = const [],
@@ -247,14 +264,14 @@ class DefaultValueField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasOptions = options.isNotEmpty;
-
-    if (hasOptions &&
-        (dataType == FieldDataType.string || dataType == FieldDataType.list)) {
+    if (inputType == FieldInputType.radio ||
+        inputType == FieldInputType.select) {
       return FormBuilderDropdown<String>(
         name: 'default',
         initialValue: options.contains(initialValue) ? initialValue : null,
-        decoration: const InputDecoration(labelText: 'Default Value'),
+        decoration: const InputDecoration(
+          labelText: 'Default Value',
+        ),
         items: options.map((opt) {
           return DropdownMenuItem<String>(
             value: opt,

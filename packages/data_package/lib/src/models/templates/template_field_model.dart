@@ -4,41 +4,11 @@ import 'package:json_annotation/json_annotation.dart';
 import 'package:realm/realm.dart';
 import 'package:recase/recase.dart';
 
+import '../../domain/annotations.dart';
 import '../model_utils.dart';
 
 part 'template_field_model.g.dart';
 part 'template_field_model.realm.dart';
-
-enum FieldDataType {
-  string,
-  number,
-  boolean,
-  date,
-  list,
-}
-
-// enum FieldInputType {
-//   text,
-//   dropdown,
-//   radio,
-//   toggle,
-//   multiselect,
-//   modal,
-// }
-
-enum FieldInputType {
-  text('Single line Text'),
-  number('Numerical data'),
-  toggle('True or False'), // will use dropdown in UI
-  radio('Single Select'), // use modal custom widget
-  select('Multi select'); // use modal custom widget
-
-  const FieldInputType(this.description);
-  final String description;
-
-  // ignore: unnecessary_this
-  String get title => '$description (${this.name})';
-}
 
 @RealmModel()
 @JsonSerializable(explicitToJson: true)
@@ -52,7 +22,7 @@ class $TemplateFieldModel {
   // late String inputType; // "text", "dropdown", "radio", "switch", "multiselect"
   bool isRequired = false;
   List<String> options = []; // For dropdown, radio, multiselect
-  String? defaultValueJson; // Serialized value for default value
+  String? defaultValue; // Serialized value for default value
 
   @Ignored()
   String get slug {
@@ -105,7 +75,7 @@ class $TemplateFieldModel {
       fieldInputType: _fieldInputType,
       fieldDataType: _fieldDataType,
       options: options,
-      defaultValueJson: defaultValueJson,
+      defaultValue: defaultValue,
       suffixText: suffixText,
     );
   }
@@ -118,20 +88,21 @@ class $TemplateFieldModel {
 
   // Helper to parse the stored default value
   dynamic get parsedDefaultValue {
-    if (defaultValueJson == null) return null;
+    if (defaultValue == null) return null;
     try {
-      final value = jsonDecode(defaultValueJson!);
-      switch (fieldDataType.name) {
-        case 'number':
-          return value is num ? value : num.tryParse(value.toString());
-        case 'boolean':
-          return value == true || value == 'true';
-        case 'string':
+      final value = jsonDecode(defaultValue!);
+      switch (fieldDataType) {
+        case FieldDataType.string:
           return value.toString();
-        case 'list':
-          return value is List ? value : [value];
-        default:
-          return value;
+        case FieldDataType.number:
+          return value is num ? value : num.tryParse(value.toString());
+        case FieldDataType.boolean:
+          return value == true || value == 'true';
+        case FieldDataType.date:
+          value is String ? DateTime.tryParse(value) : value.toString();
+        case FieldDataType.list:
+          if (value is List<String>) return value;
+          return value.toString().split(',');
       }
     } catch (e) {
       return null;
@@ -140,7 +111,7 @@ class $TemplateFieldModel {
 
   // Helper to set default value
   void setDefaultValue(dynamic value) {
-    defaultValueJson = jsonEncode(value);
+    defaultValue = value.toString();
   }
 }
 
