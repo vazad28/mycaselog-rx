@@ -4,7 +4,7 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../settings.dart';
-import 'sections/general/general_section.dart';
+import 'sections/sections.dart';
 
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
@@ -14,17 +14,19 @@ class SettingsView extends ConsumerWidget {
     return SliverList(
         delegate: SliverChildListDelegate(
       [
-        VerticalSpacer.large,
-
         /// main setting - All theme and Templates setting
         SettingsTileHeader(title: S.of(context).general),
         const SettingsTileDivider(full: true),
         const GeneralSettingsSection(),
 
-        VerticalSpacer.large,
+        /// main setting - All theme and Templates setting
+        SettingsTileHeader(title: S.of(context).supportData),
         const SettingsTileDivider(full: true),
-        VerticalSpacer.large,
+        const SupportDataSettingsSection(),
 
+        VerticalSpacer.lg,
+        const SettingsTileDivider(full: true),
+        VerticalSpacer.lg,
         Center(
           child: OutlinedButton.icon(
             onPressed: () {},

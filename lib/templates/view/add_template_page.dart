@@ -1,15 +1,20 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
+import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_vars.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
 import '../../core/utils/functions.dart';
+import '../../core/widgets/form_builder_selection_field.dart';
 import '../../router/app_router.gr.dart';
+import '../../user_profile/user_profile.dart';
 import '../templates.dart';
 
 @RoutePage()
@@ -33,6 +38,31 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
     templateModel = (widget.existingTemplate != null)
         ? widget.existingTemplate!.toUnmanaged()
         : TemplateModelX.zero(userID: ref.read(authUserProvider).id);
+
+    final userModel = ref.read(userProfileNotifierProvider);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (userModel.speciality == null) _showSpecialitySelectionSheet();
+    });
+  }
+
+  Future<void> _showSpecialitySelectionSheet() async {
+    final result = await AppVars.rootContext
+        .showDraggableBottomActionSheet<SurgicalSpeciality>(
+      actions: SurgicalSpeciality.values.map((e) {
+        return BottomSheetTileModel<SurgicalSpeciality>(
+          title: e.name.titleCase,
+          value: e,
+        );
+      }).toList(),
+      title: '${S.of(context).selectAction} ${S.of(context).speciality}',
+    );
+
+    if (result == null) {
+      if (mounted) Navigator.of(context).pop(); // pop the calling page
+    } else {
+      // add speciality to use model
+      ref.read(userProfileNotifierProvider.notifier).updateSpeciality(result);
+    }
   }
 
   Future<void> _openFieldEditor([TemplateFieldModel? field]) async {
@@ -117,16 +147,22 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
             decoration: InputDecoration(labelText: S.of(context).description),
             initialValue: templateModel.desc,
           ),
-          FormBuilderTextField(
-            name: 'speciality',
-            decoration: InputDecoration(labelText: S.of(context).speciality),
-            initialValue: templateModel.speciality,
-          ),
-          FormBuilderTextField(
-            name: 'type',
-            decoration: InputDecoration(labelText: S.of(context).type),
-            initialValue: templateModel.type,
-          ),
+          // FormBuilderSelectionField(
+          //     name: 'speciality',
+          //     options: SurgicalSpeciality.values
+          //         .map((e) =>
+          //             RadioSelectOption(value: e, title: e.name.titleCase))
+          //         .toList())
+          // FormBuilderTextField(
+          //   name: 'speciality',
+          //   decoration: InputDecoration(labelText: S.of(context).speciality),
+          //   initialValue: templateModel.speciality,
+          // ),
+          // FormBuilderTextField(
+          //   name: 'type',
+          //   decoration: InputDecoration(labelText: S.of(context).type),
+          //   initialValue: templateModel.type,
+          // ),
         ].intersperseWidget(const SizedBox(height: 16)).toList(),
       ),
     );

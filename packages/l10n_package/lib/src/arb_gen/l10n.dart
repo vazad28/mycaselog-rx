@@ -219,6 +219,21 @@ class S {
   String get option {
     return Intl.message('Option', name: 'option', desc: '', args: []);
   }
+
+  /// `Support Data`
+  String get supportData {
+    return Intl.message(
+      'Support Data',
+      name: 'supportData',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Assistant`
+  String get assistant {
+    return Intl.message('Assistant', name: 'assistant', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

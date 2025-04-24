@@ -108,7 +108,7 @@ final dbProvider = Provider<Collections>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef DbRef = ProviderRef<Collections>;
-String _$appStartUpHash() => r'76514fb85d2be30b3dee127d83aab1e36132236e';
+String _$appStartUpHash() => r'2172483bf8cb3803005c42e9ac7da61720a7b22d';
 
 /// See also [appStartUp].
 @ProviderFor(appStartUp)
@@ -329,6 +329,25 @@ class _CurrentThemeProviderElement extends AutoDisposeProviderElement<ThemeData>
   BuildContext get context => (origin as CurrentThemeProvider).context;
 }
 
+String _$dialogServiceHash() => r'21511fc3836f57379a298b22021a124e6215cef2';
+
+/// Riverpod provider to use the dialog service
+///
+/// Copied from [dialogService].
+@ProviderFor(dialogService)
+final dialogServiceProvider = Provider<DialogService>.internal(
+  dialogService,
+  name: r'dialogServiceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$dialogServiceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef DialogServiceRef = ProviderRef<DialogService>;
 String _$authStateHash() => r'8b03ecdb72b3cf75c16e2209992cabf774e9093c';
 
 /// See also [AuthState].
@@ -377,7 +396,7 @@ final connectivityNotifierProvider = AutoDisposeAsyncNotifierProvider<
 
 typedef _$ConnectivityNotifier
     = AutoDisposeAsyncNotifier<InternetConnectionStatus>;
-String _$themeConfigHash() => r'5d1585b00a5462c95180cc9aef0a7ae707a60d87';
+String _$themeConfigHash() => r'c51ba577dd2436a4650c410f413b79bb4f28bf96';
 
 /// See also [ThemeConfig].
 @ProviderFor(ThemeConfig)

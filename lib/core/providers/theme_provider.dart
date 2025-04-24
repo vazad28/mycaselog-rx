@@ -8,10 +8,10 @@ class ThemeConfig extends _$ThemeConfig {
 
     final themeJson = sharedPrefs.getString('currentTheme');
 
-    // if (themeJson != null) {
-    //   final themeMap = jsonDecode(themeJson) as Map<String, dynamic>;
-    //   return AppThemeConfig.fromJson(themeMap);
-    // }
+    if (themeJson != null) {
+      final themeMap = jsonDecode(themeJson) as Map<String, dynamic>;
+      return AppThemeConfig.fromJson(themeMap);
+    }
 
     // Example usage configuration
     return AppThemeConfig(

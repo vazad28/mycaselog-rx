@@ -24,5 +24,7 @@
   "setting": "Setting",
   "general": "General",
   "no": "No",
-  "option": "Option"
+  "option": "Option",
+  "supportData": "Support Data",
+  "assistant": "Assistant"
 }

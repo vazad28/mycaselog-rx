@@ -6,12 +6,14 @@ class FabButton extends StatelessWidget {
     this.icon = Icons.add,
     this.roundedCorner = true,
     this.fillColor,
+    this.onColor,
     super.key,
   });
 
   final VoidCallback onPressed;
   final IconData icon;
   final Color? fillColor;
+  final Color? onColor;
   final bool roundedCorner;
 
   @override
@@ -29,7 +31,7 @@ class FabButton extends StatelessWidget {
             ),
       child: Icon(
         icon,
-        color: Theme.of(context).colorScheme.onPrimaryContainer,
+        color: onColor ?? Theme.of(context).colorScheme.onPrimaryContainer,
       ),
     );
   }

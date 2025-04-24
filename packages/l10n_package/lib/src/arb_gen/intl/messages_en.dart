@@ -25,6 +25,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addTemplate": MessageLookupByLibrary.simpleMessage("Add Template"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
+    "assistant": MessageLookupByLibrary.simpleMessage("Assistant"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
@@ -44,6 +45,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setting": MessageLookupByLibrary.simpleMessage("Setting"),
     "signOut": MessageLookupByLibrary.simpleMessage("Sign Out"),
     "speciality": MessageLookupByLibrary.simpleMessage("Speciality"),
+    "supportData": MessageLookupByLibrary.simpleMessage("Support Data"),
     "template": MessageLookupByLibrary.simpleMessage("Template"),
     "termsAndPrivacyPolicyLinkText": MessageLookupByLibrary.simpleMessage(
       "terms of Use and Privacy Policy",

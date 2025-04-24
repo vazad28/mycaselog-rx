@@ -7,13 +7,13 @@ import 'package:flutter/services.dart';
 import '../../widgets.dart';
 import 'alert_dialogs.dart';
 
-extension AsyncValueUI on BuildContext {
+extension AlertDialogsExtensionX on BuildContext {
   /// ////////////////////////////////////////////////////////////////////
   /// Basic dialogs
   /// ////////////////////////////////////////////////////////////////////
 
   /// Show snackbar extension
-  void showSnackBar(String message, [String? actionText]) {
+  void showSnackbar(String message, {String? actionText}) {
     final colorScheme = Theme.of(this).colorScheme;
     final snackBar = SnackBar(
       duration: Duration(seconds: actionText != null ? 300 : 4),

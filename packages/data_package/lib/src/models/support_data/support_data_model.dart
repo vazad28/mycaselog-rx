@@ -70,7 +70,6 @@ enum AssistantModelProps {
 }
 
 /// Assistants embedded in to support data
-
 @RealmModel()
 @JsonSerializable(explicitToJson: true)
 class _AssistantModel {

@@ -1,35 +1,8 @@
 import 'package:flutter/material.dart';
 
-class LoadingSliver extends StatelessWidget {
-  const LoadingSliver({
-    super.key,
-    this.text,
-    this.style,
-    this.showSpinner = false,
-    this.inverseColor = false,
-    this.child,
-  });
-
-  final Widget? child;
-  final bool showSpinner;
-  final bool inverseColor;
-  final TextStyle? style;
-  final String? text;
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverFillRemaining(
-      child: Loading(
-        text: text,
-        style: style,
-        showSpinner: showSpinner,
-        inverseColor: inverseColor,
-        child: child,
-      ),
-    );
-  }
-}
-
+/// ////////////////////////////////////////////////////////////////////
+/// A versatile loading display widget
+/// ////////////////////////////////////////////////////////////////////
 class Loading extends StatelessWidget {
   const Loading({
     super.key,
@@ -131,6 +104,70 @@ class Loading extends StatelessWidget {
         spacing: 16,
         runSpacing: 8,
         children: rowChildren,
+      ),
+    );
+  }
+}
+
+/// ////////////////////////////////////////////////////////////////////
+/// Sliver version of Loading widget
+/// ////////////////////////////////////////////////////////////////////
+class LoadingSliver extends StatelessWidget {
+  const LoadingSliver({
+    super.key,
+    this.text,
+    this.style,
+    this.showSpinner = false,
+    this.inverseColor = false,
+    this.child,
+  });
+
+  final Widget? child;
+  final bool showSpinner;
+  final bool inverseColor;
+  final TextStyle? style;
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverFillRemaining(
+      child: Loading(
+        text: text,
+        style: style,
+        showSpinner: showSpinner,
+        inverseColor: inverseColor,
+        child: child,
+      ),
+    );
+  }
+}
+
+/// ////////////////////////////////////////////////////////////////////
+/// Showing loading animation in bottom sheet
+/// ////////////////////////////////////////////////////////////////////
+class LoadingBottomSheet extends StatelessWidget {
+  const LoadingBottomSheet({super.key, this.text});
+
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {}, //prevents taps inside the sheet from popping it
+        onVerticalDragStart: (_) {}, //prevents dragging down from popping it
+        child: SafeArea(
+          child: Container(
+            height: kToolbarHeight,
+            alignment: Alignment.center,
+            child: Loading(
+              showSpinner: true,
+              text: text ?? 'please wait..',
+            ),
+          ),
+        ),
       ),
     );
   }

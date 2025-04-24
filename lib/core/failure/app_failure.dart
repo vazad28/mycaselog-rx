@@ -5,6 +5,7 @@ import 'dart:developer' as console;
 import 'package:auth_package/auth_package.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
+import 'package:ui_package/ui_package.dart';
 
 import '../app_vars.dart';
 
@@ -21,10 +22,9 @@ class AppFailure implements Exception {
   final String? code;
   final StackTrace? stackTrace;
 
-  void showFailureSnackBar({BuildContext? context}) {
-    ScaffoldMessenger.of(
-      context ?? AppVars.rootContext,
-    ).showSnackBar(SnackBar(content: Text(message)));
+  void showFailureSnackBar() {
+    ScaffoldMessenger.of(AppVars.rootContext)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void log() {
@@ -32,21 +32,8 @@ class AppFailure implements Exception {
     if (stackTrace != null) console.log(stackTrace.toString());
   }
 
-  void showFailureDialog({BuildContext? context}) {
-    showDialog<void>(
-      context: context ?? AppVars.rootContext,
-      builder:
-          (context) => AlertDialog(
-            title: Text('Error: $code'),
-            content: Text(message),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('OK'),
-              ),
-            ],
-          ),
-    );
+  void showFailureDialog() {
+    AppVars.rootContext.showInfoDialog(message, 'Error: $code');
   }
 
   @override

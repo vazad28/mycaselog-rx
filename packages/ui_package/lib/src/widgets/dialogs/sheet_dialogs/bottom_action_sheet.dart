@@ -1,111 +1,78 @@
 import 'package:flutter/material.dart';
 
-enum _SheetLayoutType { list, grid }
+import 'domain/sheet_model.dart';
 
-class SheetTileAction {
-  final String title;
-  final String? subtitle;
-  final IconData? icon;
-  final VoidCallback onTap;
-  final bool isActive;
-
-  SheetTileAction({
-    required this.title,
-    this.subtitle,
-    this.icon,
-    required this.onTap,
-    this.isActive = false,
-  });
-}
-
-class BottomTileActionSheet extends StatelessWidget {
+class BottomActionSheet<T> extends StatelessWidget {
   final String? title;
-  final List<SheetTileAction> actions;
-  final _SheetLayoutType _layout;
+  final String? subTitle;
+  final List<BottomSheetTileModel<T>> actions;
+  final SheetLayoutType layout;
+  final VoidCallback? onClose;
 
-  const BottomTileActionSheet._({
+  const BottomActionSheet({
     super.key,
     this.title,
+    this.subTitle,
     required this.actions,
-    required _SheetLayoutType layout,
-  }) : _layout = layout;
-
-  factory BottomTileActionSheet.list({
-    String? title,
-    required List<SheetTileAction> actions,
-    Key? key,
-  }) {
-    return BottomTileActionSheet._(
-      key: key,
-      title: title,
-      actions: actions,
-      layout: _SheetLayoutType.list,
-    );
-  }
-
-  factory BottomTileActionSheet.grid({
-    String? title,
-    required List<SheetTileAction> actions,
-    Key? key,
-  }) {
-    return BottomTileActionSheet._(
-      key: key,
-      title: title,
-      actions: actions,
-      layout: _SheetLayoutType.grid,
-    );
-  }
+    required this.layout,
+    this.onClose,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final Widget content = switch (_layout) {
-      _SheetLayoutType.list => _BottomListActionView(actions: actions),
-      _SheetLayoutType.grid => _BottomGridActionView(actions: actions),
+    final Widget content = switch (layout) {
+      SheetLayoutType.list => _BottomActionSheetListView(actions: actions),
+      SheetLayoutType.grid => _BottomActionSheetGridView(actions: actions),
     };
 
     return Padding(
-      padding: MediaQuery.of(context).viewInsets,
-      child: SafeArea(
-        child: Material(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    if (title != null)
-                      Expanded(
-                        child: Text(
-                          title!,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              if (title != null)
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start, // Align title and subtitle
+                    children: [
+                      Text(
+                        title!,
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      if (subTitle != null) // Add subtitle here
+                        Text(
+                          subTitle!,
                           style: Theme.of(context)
                               .textTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
+                              .bodySmall, // Use an appropriate style
                         ),
-                      ),
-                    IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 8),
-                content,
-              ],
-            ),
+              IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: onClose ?? () => Navigator.of(context).pop(),
+              ),
+            ],
           ),
-        ),
+          const SizedBox(height: 8),
+          content,
+        ],
       ),
     );
   }
 }
 
-class _BottomListActionView extends StatelessWidget {
-  final List<SheetTileAction> actions;
+class _BottomActionSheetListView extends StatelessWidget {
+  final List<BottomSheetTileModel> actions;
 
-  const _BottomListActionView({required this.actions});
+  const _BottomActionSheetListView({required this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +82,9 @@ class _BottomListActionView extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: actions.length,
-      separatorBuilder: (_, __) => const Divider(),
+      separatorBuilder: (_, __) => const Divider(
+        height: 1,
+      ),
       itemBuilder: (context, index) {
         final action = actions[index];
         return ListTile(
@@ -149,9 +118,7 @@ class _BottomListActionView extends StatelessWidget {
                 )
               : null,
           onTap: () async {
-            Navigator.of(context).pop();
-            await Future.delayed(const Duration(milliseconds: 200));
-            action.onTap();
+            Navigator.of(context).pop(action.value);
           },
         );
       },
@@ -159,10 +126,10 @@ class _BottomListActionView extends StatelessWidget {
   }
 }
 
-class _BottomGridActionView extends StatelessWidget {
-  final List<SheetTileAction> actions;
+class _BottomActionSheetGridView extends StatelessWidget {
+  final List<BottomSheetTileModel> actions;
 
-  const _BottomGridActionView({required this.actions});
+  const _BottomActionSheetGridView({required this.actions});
 
   @override
   Widget build(BuildContext context) {
@@ -183,9 +150,7 @@ class _BottomGridActionView extends StatelessWidget {
         final action = actions[index];
         return GestureDetector(
           onTap: () async {
-            Navigator.of(context).pop();
-            await Future.delayed(const Duration(milliseconds: 200));
-            action.onTap();
+            Navigator.of(context).pop(action.value);
           },
           child: Column(
             mainAxisSize: MainAxisSize.min,

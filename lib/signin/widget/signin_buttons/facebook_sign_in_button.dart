@@ -1,3 +1,4 @@
+import 'package:assets_package/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
@@ -17,13 +18,9 @@ class FacebookSignInButton extends ConsumerWidget {
         backgroundColor: Colors.blue,
         padding: const EdgeInsets.all(AppSpacing.lg),
       ),
-      onPressed:
-          () =>
-              signInStatus.isLoading
-                  ? null
-                  : ref
-                      .watch(signinNotifierProvider.notifier)
-                      .signinWithFacebook(),
+      onPressed: () => signInStatus.isLoading
+          ? null
+          : ref.watch(signinNotifierProvider.notifier).signinWithFacebook(),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

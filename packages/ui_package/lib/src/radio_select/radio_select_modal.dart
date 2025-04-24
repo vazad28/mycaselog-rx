@@ -1,0 +1,232 @@
+import 'package:flutter/material.dart';
+
+import '../widgets/widgets.dart';
+import 'radio_select_option.dart';
+
+class RadioSelectModal extends StatefulWidget {
+  final List<RadioSelectOption> options;
+  final List<RadioSelectOption> selected;
+  final bool isMultiSelect;
+  final String footerTitle;
+  final Widget? footerAction;
+  final bool allowAdd;
+
+  const RadioSelectModal(
+      {super.key,
+      required this.options,
+      required this.selected,
+      required this.isMultiSelect,
+      required this.footerTitle,
+      this.footerAction,
+      this.allowAdd = false});
+
+  @override
+  State<RadioSelectModal> createState() => RadioSelectModalState();
+}
+
+class RadioSelectModalState extends State<RadioSelectModal> {
+  late List<RadioSelectOption> _addedOptions;
+  late List<RadioSelectOption> _selectedOptions;
+  late List<RadioSelectOption> _allOptions;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _selectedOptions = [...widget.selected];
+
+    _addedOptions = widget.selected
+        .where((item) => !widget.options.contains(item))
+        .map((e) => e.copyWith(selected: true, editable: true))
+        .toList();
+
+    _updateAllOptions();
+  }
+
+  void _updateAllOptions() {
+    _allOptions = [...widget.options, ..._addedOptions];
+  }
+
+  void _onItemTapped(RadioSelectOption option) {
+    setState(() {
+      if (widget.isMultiSelect) {
+        if (_selectedOptions.contains(option)) {
+          _selectedOptions.remove(option);
+        } else {
+          _selectedOptions.add(option);
+        }
+      } else {
+        Navigator.of(context).pop(option);
+        return;
+      }
+      _updateAllOptions();
+    });
+  }
+
+  void _removeOption(RadioSelectOption option) {
+    setState(() {
+      _selectedOptions.remove(option);
+      _addedOptions.removeWhere((e) => e.value == option.value);
+      _updateAllOptions();
+    });
+  }
+
+  void _showAddOptionDialog() {
+    final controller = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Add New Option"),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(hintText: "Enter option name"),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              final text = controller.text.trim();
+              if (text.isEmpty || text.contains(',')) return;
+
+              final alreadyExists = _allOptions
+                  .any((e) => e.value.toLowerCase() == text.toLowerCase());
+
+              if (alreadyExists) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Option already exists')),
+                );
+                return;
+              }
+
+              setState(() {
+                final newOption = RadioSelectOption(
+                  value: text,
+                  title: text,
+                  selected: true,
+                  editable: true,
+                );
+                _addedOptions.add(newOption);
+                _selectedOptions.add(newOption);
+                _updateAllOptions();
+              });
+              Navigator.of(context).pop();
+            },
+            child: const Text("Add"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.of(context).size.height,
+            ),
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.xlg,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ..._allOptions.map((option) {
+                      final isSelected = _selectedOptions.contains(option);
+
+                      return ListTile(
+                        title: Text(option.title ?? option.value),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (option.editable)
+                              IconButton(
+                                icon: const Icon(Icons.close),
+                                onPressed: () => _removeOption(option),
+                              )
+                            else
+                              const SizedBox(width: 48), // placeholder
+                            widget.isMultiSelect
+                                ? Checkbox(
+                                    value: isSelected,
+                                    onChanged: (_) => _onItemTapped(option),
+                                  )
+                                : Radio<RadioSelectOption>(
+                                    value: option,
+                                    groupValue: _selectedOptions.isEmpty
+                                        ? null
+                                        : _selectedOptions.first,
+                                    onChanged: (_) => _onItemTapped(option),
+                                  ),
+                          ],
+                        ),
+                        onTap: () => _onItemTapped(option),
+                      );
+                    }),
+                    const SizedBox(height: AppSpacing.lg),
+                    if (widget.allowAdd)
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.add),
+                        label: const Text("Add Option"),
+                        onPressed: _showAddOptionDialog,
+                      ),
+                    const Divider(height: AppSpacing.xxlg),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        FabButton(
+                          icon: Icons.close,
+                          fillColor:
+                              Theme.of(context).colorScheme.surfaceContainer,
+                          onColor: Theme.of(context).colorScheme.onSurface,
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                        if (widget.isMultiSelect) ...[
+                          const SizedBox(width: AppSpacing.xlg),
+                          FabButton(
+                            icon: Icons.check,
+                            onPressed: () =>
+                                Navigator.of(context).pop(_selectedOptions),
+                          ),
+                        ]
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.xlg,
+          vertical: AppSpacing.xxxlg,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              widget.footerTitle,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                  ),
+            ),
+            if (widget.footerAction != null) widget.footerAction!,
+          ],
+        ),
+      ),
+    );
+  }
+}

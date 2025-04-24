@@ -57,7 +57,6 @@ class DynamicTemplateForm extends StatelessWidget {
 
       case FieldInputType.radio:
         return FormBuilderSelectionField(
-          rootContext: AppVars.rootContext,
           name: name,
           options: options,
           value: initial as List<String>,
@@ -65,7 +64,6 @@ class DynamicTemplateForm extends StatelessWidget {
 
       case FieldInputType.select:
         return FormBuilderSelectionField(
-          rootContext: AppVars.rootContext,
           name: name,
           options: options,
           value: initial as List<String>,

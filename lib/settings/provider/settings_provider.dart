@@ -2,6 +2,9 @@ import 'package:data_package/data_package.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:utils_package/utils_package.dart';
 
+import '../../core/failure/app_failure.dart';
+import '../../core/providers/providers.dart';
+
 part '../../generated/settings/provider/settings_provider.g.dart';
 
 /// ////////////////////////////////////////////////////////////////////
@@ -11,7 +14,56 @@ part '../../generated/settings/provider/settings_provider.g.dart';
 @riverpod
 class SettingsNotifier extends _$SettingsNotifier {
   @override
-  StateOf<SettingsModel> build() {
-    return const StateOf<SettingsModel>.init();
+  SettingsModel build() {
+    return SettingsModelX.zero(ref.read(authUserProvider).id);
+  }
+
+  Future<void> init() async {
+    final settings = ref
+        .watch(dbProvider)
+        .settingsCollection
+        .getSingle(ref.read(authUserProvider).id);
+    state = settings?.toUnmanaged() ??
+        SettingsModelX.zero(ref.read(authUserProvider).id);
+  }
+
+  /// Update settings
+  void _updateSettings(SettingsModel settingsModel) {
+    try {
+      ref
+          .watch(dbProvider)
+          .settingsCollection
+          .upsert(
+            () => settingsModel..timestamp = ModelUtils.getTimestamp,
+          )
+          .then((res) {
+        state = res.toUnmanaged();
+      });
+    } on Exception catch (e) {
+      e.showFailureSnackBar();
+    }
+  }
+
+  /// Update settings public method
+  void updateSettings(
+    SettingsModel Function(SettingsModel) updateCallback,
+  ) =>
+      _updateSettings(updateCallback(state));
+}
+
+/// Template count provider
+@riverpod
+class TemplatesCount extends _$TemplatesCount {
+  @override
+  int build() {
+    final sub = ref
+        .watch(dbProvider)
+        .templatesCollection
+        .getAll()
+        .changes
+        .listen((items) => state = items.results.length);
+
+    ref.onDispose(sub.cancel);
+    return 0;
   }
 }

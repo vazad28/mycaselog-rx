@@ -1,3 +1,4 @@
+import 'package:auth_package/auth_package.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:realm/realm.dart';
 
@@ -10,7 +11,7 @@ part 'user_model.realm.dart';
 @JsonSerializable(explicitToJson: true)
 class _UserModel {
   @PrimaryKey()
-  late String userID;
+  late String id;
   late String? email;
   late String? displayName;
   late String? photoUrl;
@@ -37,7 +38,7 @@ class _UserModel {
 
   UserModel toUnmanaged() {
     return UserModel(
-      userID,
+      id,
       email: email,
       displayName: displayName,
       photoUrl: photoUrl,
@@ -58,27 +59,13 @@ extension UserModelX on UserModel {
 
   Map<String, dynamic> toJson() => _$UserModelToJson(this);
 
-  // static UserModel zero({required String userID, required String email}) {
-  //   final timestamp = ModelUtils.getTimestamp;
-  //   return UserModel(userID,
-  //       email: email,
-  //       timestamp: timestamp,
-  //       creationTime: timestamp,
-  //       lastSignInTime: timestamp);
-  // }
-
-  static UserModel fromUser({
-    required String userID,
-    String? email,
-    String? displayName,
-    String? photoUrl,
-  }) {
+  static UserModel fromUser(AuthUser authUser) {
     final timestamp = ModelUtils.getTimestamp;
     return UserModel(
-      userID,
-      email: email,
-      displayName: displayName,
-      photoUrl: photoUrl,
+      authUser.id,
+      email: authUser.email,
+      displayName: authUser.name,
+      photoUrl: authUser.photo,
       timestamp: timestamp,
       creationTime: timestamp,
       lastSignInTime: timestamp,

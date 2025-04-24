@@ -1,0 +1,116 @@
+part of 'sections.dart';
+
+class GeneralSettingsSection extends ConsumerWidget {
+  const GeneralSettingsSection({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return const Column(
+      spacing: AppSpacing.md,
+      children: [
+        VerticalSpacer.sm,
+        _ThemeModeSettingTile(),
+        _CaseNavigateToTile(),
+        // SyncDataOnAppStartTile(),
+        // LocalAuthEnabledTile(),
+      ],
+    );
+  }
+}
+
+class _ThemeModeSettingTile extends ConsumerWidget {
+  const _ThemeModeSettingTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeConfigProvider).themeMode;
+
+    return SettingsTile(
+      title: 'Change theme'.hardcoded,
+      leading: const Icon(Icons.language),
+      trailing: DropdownButton<ThemeMode>(
+        value: themeMode,
+        underline: const SizedBox.shrink(),
+        onChanged: (value) {
+          if (value == null) return;
+          ref.watch(themeConfigProvider.notifier).setThemeMode(value);
+        },
+        items: [
+          DropdownMenuItem(
+            value: ThemeMode.system,
+            child: Text(ThemeMode.system.name.titleCase),
+          ),
+          DropdownMenuItem(
+            value: ThemeMode.light,
+            child: Text(ThemeMode.light.name.titleCase),
+          ),
+          DropdownMenuItem(
+            value: ThemeMode.dark,
+            child: Text(ThemeMode.dark.name.titleCase),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CaseNavigateToTile extends ConsumerWidget {
+  const _CaseNavigateToTile();
+
+  static List<RadioSelectOption> items = [
+    RadioSelectOption(
+      title: CaseDetailsTabsEnum.basic.name.titleCase,
+      subTitle: Text('Basic case data tab'.hardcoded),
+      value: CaseDetailsTabsEnum.basic.name,
+    ),
+    RadioSelectOption(
+      title: CaseDetailsTabsEnum.template.name.titleCase,
+      subTitle: Text('Template case data tab'.hardcoded),
+      value: CaseDetailsTabsEnum.template.name,
+    ),
+    RadioSelectOption(
+      title: CaseDetailsTabsEnum.timeline.name.titleCase,
+      subTitle: Text('Case timeline data tab'.hardcoded),
+      value: CaseDetailsTabsEnum.timeline.name,
+    ),
+    RadioSelectOption(
+      title: CaseDetailsTabsEnum.dynamic.name.titleCase,
+      subTitle: Text('Last case details tab used'.hardcoded),
+      value: CaseDetailsTabsEnum.dynamic.name,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final caseTileNavigate = ref.watch(
+      settingsNotifierProvider.select((value) => value.caseTileNavigate),
+    );
+
+    final caseTileNavigateTo = CaseDetailsTabsEnum.values[caseTileNavigate];
+
+    return SettingsTile(
+      leading: const Icon(Icons.menu_open_sharp),
+      title: 'on surgery case tap',
+      subTitle: caseTileNavigateTo.name.titleCase,
+      onTap: () {
+        AppVars.rootContext
+            .openRadioSelectModal(
+          items: items,
+          value: RadioSelectOption(value: caseTileNavigateTo.name),
+          title: 'On surgery case tap',
+        )
+            .then((result) {
+          if (result == null) return;
+          final newCaseTileNavigate =
+              items.indexWhere((i) => i.value == result);
+
+          ref.watch(settingsNotifierProvider.notifier).updateSettings(
+                (e) => e
+                  ..caseTileNavigate =
+                      newCaseTileNavigate == -1 ? 0 : newCaseTileNavigate,
+              );
+        });
+      },
+    );
+  }
+}

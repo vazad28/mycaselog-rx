@@ -92,8 +92,10 @@ class AppRouter extends RootStackRouter {
                 AutoRoute(path: 'templates', page: TemplatesRoute.page),
                 AutoRoute(path: 'add_template', page: AddTemplateRoute.page),
                 AutoRoute(
-                    path: 'add_template_field',
+                    path: 'add_template/add_template_field',
                     page: AddTemplateFieldRoute.page),
+                AutoRoute(
+                    path: 'assistants_list', page: AssistantsListRoute.page),
               ],
             ),
           ],

@@ -1,44 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ui_package/ui_package.dart';
 
-/// swrapper of list of settings tiles
-class SettingSectionWrapper extends StatelessWidget {
-  const SettingSectionWrapper({
-    required this.children,
-    super.key,
-    this.outlined = true,
-    this.title,
-  });
-
-  final List<Widget> children;
-  final bool outlined;
-  final String? title;
-
-  @override
-  Widget build(BuildContext context) {
-    final items = children.map((e) => e).toList(growable: true);
-
-    if (title != null) items.insert(0, SettingsTileHeader(title: title!));
-    if (outlined) items.add(const SizedBox(height: 8));
-
-    final Widget child = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: items,
-    );
-
-    if (outlined) {
-      return MaterialCard.outlined(
-        padding: EdgeInsets.zero,
-        margin: kTabLabelPadding,
-        child: child,
-      );
-    }
-
-    return child;
-  }
-}
-
 /// settings tile divider
 class SettingsTileHeader extends StatelessWidget {
   const SettingsTileHeader({required this.title, super.key});
@@ -49,6 +11,7 @@ class SettingsTileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: kMinInteractiveDimension,
+      margin: const EdgeInsets.only(top: AppSpacing.lg),
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: Align(
         alignment: Alignment.bottomLeft,

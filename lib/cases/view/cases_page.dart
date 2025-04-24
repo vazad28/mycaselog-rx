@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/app_vars.dart';
+import '../../core/widgets/form_builder_selection_field.dart';
 import '../cases.dart';
 
 @RoutePage()
@@ -25,7 +26,6 @@ class _CasesPageState extends ConsumerState<CasesPage> {
         appBar: AppBar(title: const Text('CasesScreen')),
         body: Center(
             child: SelectionField(
-          AppVars.rootContext,
           label: "Choose tags",
           footerTitle: 'Select',
           //footerAction: TextButton(onPressed: () {}, child: Text('Something')),
@@ -37,6 +37,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
           value: selectedTags,
           isMultiSelect: true,
           onChanged: (values) => setState(() => selectedTags = values),
+          context: AppVars.rootContext,
         )));
   }
 }

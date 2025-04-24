@@ -1,3 +1,4 @@
+import 'package:assets_package/assets.gen.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
@@ -19,32 +20,34 @@ class _OnboardingPageState extends State<OnboardingPage> {
   late final PageController pageController;
 
   ColorFilter get colorFilter => ColorFilter.mode(
-    Theme.of(context).colorScheme.secondary,
-    BlendMode.srcIn,
-  );
+        Theme.of(context).colorScheme.secondary,
+        BlendMode.srcIn,
+      );
 
   List<OnboardingContent> get onBoardingContent => [
-    OnboardingContent(
-      illustration: Assets.onboarding.surgeon.svg(colorFilter: colorFilter),
-      title: 'surgeons',
-      description: 'Keep a log of surgeries and much more',
-    ),
-    OnboardingContent(
-      illustration: Assets.onboarding.records.svg(colorFilter: colorFilter),
-      title: 'templated details',
-      description: 'Use templates to create surgery specific records',
-    ),
-    OnboardingContent(
-      illustration: Assets.onboarding.takePhotos.svg(colorFilter: colorFilter),
-      title: 'follow up',
-      description: 'Easily create follow up records with photos or notes',
-    ),
-    OnboardingContent(
-      illustration: Assets.onboarding.barChart.svg(colorFilter: colorFilter),
-      title: 'statistics',
-      description: 'View your surgery volume with charts',
-    ),
-  ];
+        OnboardingContent(
+          illustration: Assets.onboarding.surgeon.svg(colorFilter: colorFilter),
+          title: 'surgeons',
+          description: 'Keep a log of surgeries and much more',
+        ),
+        OnboardingContent(
+          illustration: Assets.onboarding.records.svg(colorFilter: colorFilter),
+          title: 'templated details',
+          description: 'Use templates to create surgery specific records',
+        ),
+        OnboardingContent(
+          illustration:
+              Assets.onboarding.takePhotos.svg(colorFilter: colorFilter),
+          title: 'follow up',
+          description: 'Easily create follow up records with photos or notes',
+        ),
+        OnboardingContent(
+          illustration:
+              Assets.onboarding.barChart.svg(colorFilter: colorFilter),
+          title: 'statistics',
+          description: 'View your surgery volume with charts',
+        ),
+      ];
 
   @override
   void initState() {

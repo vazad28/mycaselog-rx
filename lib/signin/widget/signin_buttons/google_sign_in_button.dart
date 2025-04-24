@@ -1,3 +1,4 @@
+import 'package:assets_package/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
@@ -14,13 +15,9 @@ class GoogleSignInButton extends ConsumerWidget {
 
     return FilledButton(
       key: const Key('loginForm_googleLogin_appButton'),
-      onPressed:
-          () =>
-              signInStatus.isLoading
-                  ? null
-                  : ref
-                      .watch(signinNotifierProvider.notifier)
-                      .signinWithGoogle(),
+      onPressed: () => signInStatus.isLoading
+          ? null
+          : ref.watch(signinNotifierProvider.notifier).signinWithGoogle(),
       style: FilledButton.styleFrom(
         backgroundColor: Colors.white,
         padding: const EdgeInsets.all(AppSpacing.lg),

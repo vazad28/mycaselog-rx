@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auth_package/auth_package.dart';
-import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:realm/realm.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,7 +68,7 @@ class RealmDatabase extends Disposable {
       ],
       path: realmPath,
       shouldDeleteIfMigrationNeeded: false, //kDebugMode,
-      schemaVersion: 2, // added NoteText property in version 2
+      schemaVersion: 3, // added NoteText property in version 2
       //migrationCallback: _migrationCallback,
     );
 
