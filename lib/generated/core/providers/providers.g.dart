@@ -124,6 +124,25 @@ final appStartUpProvider = AutoDisposeFutureProvider<void>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AppStartUpRef = AutoDisposeFutureProviderRef<void>;
+String _$dialogServiceHash() => r'21511fc3836f57379a298b22021a124e6215cef2';
+
+/// Riverpod provider to use the dialog service
+///
+/// Copied from [dialogService].
+@ProviderFor(dialogService)
+final dialogServiceProvider = Provider<DialogService>.internal(
+  dialogService,
+  name: r'dialogServiceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$dialogServiceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef DialogServiceRef = ProviderRef<DialogService>;
 String _$appDirPathHash() => r'14a17662bd0eaccbffc8ed81e35e1860b968cbeb';
 
 /// app dir path
@@ -329,25 +348,6 @@ class _CurrentThemeProviderElement extends AutoDisposeProviderElement<ThemeData>
   BuildContext get context => (origin as CurrentThemeProvider).context;
 }
 
-String _$dialogServiceHash() => r'21511fc3836f57379a298b22021a124e6215cef2';
-
-/// Riverpod provider to use the dialog service
-///
-/// Copied from [dialogService].
-@ProviderFor(dialogService)
-final dialogServiceProvider = Provider<DialogService>.internal(
-  dialogService,
-  name: r'dialogServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$dialogServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DialogServiceRef = ProviderRef<DialogService>;
 String _$authStateHash() => r'8b03ecdb72b3cf75c16e2209992cabf774e9093c';
 
 /// See also [AuthState].

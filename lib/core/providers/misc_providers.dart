@@ -46,3 +46,11 @@ class ConnectivityNotifier extends _$ConnectivityNotifier {
     return state.value == InternetConnectionStatus.connected;
   }
 }
+
+/// ////////////////////////////////////////////////////////////////////
+/// FORM SUBMIT GENERIC PROVIDER
+/// ////////////////////////////////////////////////////////////////////
+// @riverpod
+// Future<T> formSubmit<T>(Ref ref, Future<T> Function() futureFn) {
+//   return futureFn();
+// }

@@ -12,3 +12,4 @@ export '../media/fadein_image_placeholder.dart';
 export './app_spacers.dart';
 export './app_spacing.dart';
 export './form_submit_button_bar.dart';
+export './rounded_rect.dart';

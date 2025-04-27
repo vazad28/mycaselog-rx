@@ -5,7 +5,7 @@ import '../../../ui_package.dart';
 class MaterialCardTile extends StatelessWidget {
   final Widget? leading;
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final Widget? footer;
   final Widget? trailing;
   final VoidCallback? onTap;
@@ -19,7 +19,7 @@ class MaterialCardTile extends StatelessWidget {
     super.key,
     this.leading,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     this.footer,
     this.trailing,
     this.onTap,
@@ -49,17 +49,19 @@ class MaterialCardTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: theme.textTheme.titleLarge?.copyWith(
+                    style: theme.textTheme.titleMedium?.copyWith(
                       color: theme.colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurface.withAlpha(150),
-                    ),
-                  ),
+                  if (subtitle != null) ...[
+                    Text(
+                      subtitle!,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurface.withAlpha(150),
+                      ),
+                    )
+                  ],
                   if (footer != null) ...[
                     const SizedBox(height: 8),
                     footer!,

@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
 
-Future<bool> onPopInvokedWithResult(
+Future<bool> onUnsavedFormPagePop(
   BuildContext context,
-  GlobalKey<FormBuilderState> formKey,
 ) async {
-  final isDirty = formKey.currentState?.isDirty ?? false;
-  if (!isDirty) return true;
-
   final shouldLeave = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(

@@ -29,4 +29,19 @@ class TemplatesCollection extends BaseCollection<TemplateModel>
       pushToFirestore(model);
     });
   }
+
+  TemplateModel? getTemplateWithVersion(String? templateID, String? versionID) {
+    if (templateID == null || versionID == null) {
+      throw Exception('No template id or version id provided');
+    }
+
+    final templates = realm.query<TemplateModel>(
+      r'''
+        removed == 0 AND 
+        templateID == $0''',
+      ['${templateID}_v${versionID}'],
+    );
+
+    return templates.isEmpty ? null : templates.first;
+  }
 }

@@ -4,8 +4,10 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../ui_package.dart';
 import '../../widgets.dart';
 import 'alert_dialogs.dart';
+import 'dialogs/multi_input_dialog.dart';
 
 extension AlertDialogsExtensionX on BuildContext {
   /// ////////////////////////////////////////////////////////////////////
@@ -75,6 +77,8 @@ extension AlertDialogsExtensionX on BuildContext {
           dialogModel: DialogModel.info(
             Text(message, style: Theme.of(this).textTheme.bodyMedium),
             title,
+            defaultActionText,
+            cancelActionText,
           ),
         );
       },
@@ -84,11 +88,11 @@ extension AlertDialogsExtensionX on BuildContext {
   ///
   /// Unsaved form warning
   ///
-  Future<bool> unsavedFormWarning(String? title) {
+  Future<bool> unsavedChangedWarningDialog() {
     return showConfirmDialog(
-      'You have unsaved data.\n\nAre you sure you want to leave?',
-      title: title,
-      defaultActionText: 'Yes',
+      'You have unsaved changes. Do you want to discard them?'.hardcoded,
+      title: 'Unsaved Changes'.hardcoded,
+      defaultActionText: 'Discard'.hardcoded,
     ).then((res) {
       if (res) return true;
       return false;
@@ -97,6 +101,7 @@ extension AlertDialogsExtensionX on BuildContext {
 
   /// show input dialog
   Future<T?> showInputDialog<T>({
+    required String label,
     String? title,
     String? value,
     String? defaultActionText,
@@ -108,17 +113,54 @@ extension AlertDialogsExtensionX on BuildContext {
         context: this,
         builder: (_) {
           return InputDialogWidget(
+            title: title,
+            defaultActionText: defaultActionText,
+            cancelActionText: cancelActionText,
             dialogModel: InputDialogModel(
-              title: title,
+              label: label,
               value: value,
               multiline: multiline,
               inputFormatters: inputFormatters,
-              defaultActionText: defaultActionText,
-              cancelActionText: cancelActionText,
             ),
           );
         },
       );
+
+  /// show input dialog
+  Future<T?> showMultiInputDialog<T>({
+    required String title,
+    required List<InputDialogModel> dialogModels,
+    String? defaultActionText,
+    String? cancelActionText,
+    bool multiline = false,
+    List<TextInputFormatter>? inputFormatters,
+  }) =>
+      showDialog<T?>(
+        context: this,
+        builder: (_) {
+          return MultiInputDialog(
+            title: title,
+            defaultActionText: defaultActionText,
+            cancelActionText: cancelActionText,
+            dialogModels: dialogModels,
+          );
+        },
+      );
+
+  /// show input dialog
+  Future<T?> showMultiInputModal<T>({
+    required String title,
+    required List<InputDialogModel> dialogModels,
+    String? defaultActionText,
+    String? cancelActionText,
+  }) {
+    final page = MultiInputModal(
+        title: title,
+        dialogModels: dialogModels,
+        defaultActionText: defaultActionText,
+        cancelActionText: cancelActionText);
+    return openAnimationModal<T>(page);
+  }
 
   Future<T?> openOverlay<T>(Widget child) {
     return showGeneralDialog(
@@ -143,7 +185,7 @@ extension AlertDialogsExtensionX on BuildContext {
     );
   }
 
-  Future<T?> openModalScreen<T>(Widget child) {
+  Future<T?> openAnimationModal<T>(Widget child) {
     return Navigator.of(this).push(
       PageRouteBuilder(
         fullscreenDialog: true,

@@ -8,7 +8,7 @@ class RadioSelectOption {
     this.title,
     this.subTitle,
     this.trailing,
-    this.selected = false,
+    this.selectedOption = false,
     this.editable = false,
   });
 
@@ -16,7 +16,7 @@ class RadioSelectOption {
   final String? title;
   final Widget? subTitle;
   final Widget? trailing;
-  final bool selected;
+  final bool selectedOption;
   final bool editable;
 
   RadioSelectOption copyWith({
@@ -24,7 +24,7 @@ class RadioSelectOption {
     String? title,
     Widget? subTitle,
     Widget? trailing,
-    bool? selected,
+    bool? selectedOption,
     bool? editable,
   }) {
     return RadioSelectOption(
@@ -32,7 +32,7 @@ class RadioSelectOption {
       title: title ?? this.title,
       subTitle: subTitle ?? this.subTitle,
       trailing: trailing ?? this.trailing,
-      selected: selected ?? this.selected,
+      selectedOption: selectedOption ?? this.selectedOption,
       editable: editable ?? this.editable,
     );
   }

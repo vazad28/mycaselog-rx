@@ -24,6 +24,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addTemplate": MessageLookupByLibrary.simpleMessage("Add Template"),
+    "anesthesia": MessageLookupByLibrary.simpleMessage("Anesthesia"),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
     "assistant": MessageLookupByLibrary.simpleMessage("Assistant"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
@@ -32,12 +33,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Error loading data",
     ),
     "field": MessageLookupByLibrary.simpleMessage("Field"),
+    "genderList": MessageLookupByLibrary.simpleMessage("Male,Female,NA"),
     "general": MessageLookupByLibrary.simpleMessage("General"),
+    "left": MessageLookupByLibrary.simpleMessage("Left"),
+    "na": MessageLookupByLibrary.simpleMessage("NA"),
     "newText": MessageLookupByLibrary.simpleMessage("New"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
     "noData": MessageLookupByLibrary.simpleMessage("No Data"),
     "ok": MessageLookupByLibrary.simpleMessage("ok"),
     "option": MessageLookupByLibrary.simpleMessage("Option"),
+    "right": MessageLookupByLibrary.simpleMessage("Right"),
     "selectAction": MessageLookupByLibrary.simpleMessage("Select action"),
     "selectSignInOption": MessageLookupByLibrary.simpleMessage(
       "Please select sign in option to continue",
@@ -45,6 +50,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "setting": MessageLookupByLibrary.simpleMessage("Setting"),
     "signOut": MessageLookupByLibrary.simpleMessage("Sign Out"),
     "speciality": MessageLookupByLibrary.simpleMessage("Speciality"),
+    "submit": MessageLookupByLibrary.simpleMessage("submit"),
     "supportData": MessageLookupByLibrary.simpleMessage("Support Data"),
     "template": MessageLookupByLibrary.simpleMessage("Template"),
     "termsAndPrivacyPolicyLinkText": MessageLookupByLibrary.simpleMessage(

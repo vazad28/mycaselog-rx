@@ -42,13 +42,40 @@ class SupportDataNotifier extends _$SupportDataNotifier {
 
   void updateAssistant(AssistantModel assistant) {
     try {
-      print("do something here with assistant");
       ref.read(dbProvider).supportDataCollection.upsert(() {
-        state.assistants.crud(assistant,
-            getId: (e) => e.assistantID, action: CrudAction.upsert);
+        state.assistants.crud(
+          assistant,
+          getId: (e) => e.assistantID,
+          action: assistant.name?.isEmpty ?? true
+              ? CrudAction.delete
+              : CrudAction.upsert,
+        );
         return state;
       });
-      //_update(state..assistants = RealmList<AssistantModel>(assistants));
+    } on Exception catch (e) {
+      e.showFailureDialog();
+    }
+  }
+
+  void updateAnesthesiaBlock(String? oldValue, String? newValue) {
+    try {
+      ref.read(dbProvider).supportDataCollection.upsert(() {
+        state.anesthesiaBlocks
+            .crudSimple(oldValue: oldValue, newValue: newValue);
+        return state;
+      });
+    } on Exception catch (e) {
+      e.showFailureDialog();
+    }
+  }
+
+  void updateActiveFields(List<String> activeFields) {
+    try {
+      ref.read(dbProvider).supportDataCollection.upsert(() {
+        state.activeBasicFields.clear();
+        state.activeBasicFields.addAll(activeFields);
+        return state;
+      });
     } on Exception catch (e) {
       e.showFailureDialog();
     }

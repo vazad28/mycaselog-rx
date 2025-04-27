@@ -45,7 +45,7 @@ class _CaseModel {
   late int createdAt = 0;
   late String? anesthesia;
   late String? anesthesiaBlock;
-  late int asa = 2;
+  late String asa = '2';
   late List<String> assistant = [];
   @Indexed(RealmIndexType.fullText)
   late String? comments;
@@ -60,12 +60,12 @@ class _CaseModel {
   @Indexed(RealmIndexType.fullText)
   late String? surgery;
   late String? templateID;
+  late int? versionID;
   @Indexed()
   late int removed = 0;
   late int timestamp = 0;
   late _PatientModel? patientModel;
   late String? fieldValuesJson;
-  //late List<$TemplateFieldModel> fieldsData = [];
   @JsonKey(includeFromJson: false, includeToJson: false)
   late List<_MediaModel> medias = [];
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -89,6 +89,7 @@ class _CaseModel {
       side: side,
       surgery: surgery,
       templateID: templateID,
+      versionID: versionID,
       removed: removed,
       patientModel: patientModel?.toUnmanaged(),
       timestamp: timestamp,
@@ -182,7 +183,7 @@ class _PatientModel {
   @Indexed(RealmIndexType.fullText)
   late String? name;
   late String? yob;
-  late double? bmi = 0;
+  late double? bmi;
   late String? gender;
   late String? mrn;
   late String? phone;

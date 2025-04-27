@@ -1,12 +1,13 @@
 part of 'sections.dart';
 
+const int _settingsCountPadding = 6;
+
 class SupportDataSettingsSection extends ConsumerWidget {
   const SupportDataSettingsSection({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Column(
-      spacing: AppSpacing.md,
       children: [
         VerticalSpacer.sm,
         SettingsTile(
@@ -18,38 +19,79 @@ class SupportDataSettingsSection extends ConsumerWidget {
             const TemplatesRoute().push<void>(context);
           },
         ),
+        const Divider(indent: AppSpacing.xxxlg),
         SettingsTile(
           title: S.of(context).assistant.pluralize(),
           subTitle: 'List of my asssitant'.hardcoded,
           leading: const Icon(Icons.person),
+          trailing: const _AssistantsCount(),
           onTap: () {
-            const AssistantsListRoute().push<void>(context);
+            const AssistantsRoute().push<void>(context);
           },
         ),
-        // SettingsTile(
-        //   title: S.of(context).activeBasicDataFields.titleCase,
-        //   subTitle: S.of(context).activeBasicDataFieldsSubTitle,
-        //   leading: const Icon(Icons.local_activity_rounded),
-        //   onTap: () {
-        //     const ActivableFieldsRoute().push<void>(context);
-        //   },
-        // ),
+        const Divider(indent: AppSpacing.xxxlg),
+        SettingsTile(
+          title: S.of(context).anesthesia,
+          subTitle: 'Anesthesia blocks'.hardcoded,
+          leading: const Icon(Icons.vaccines_sharp),
+          trailing: const _AnesthesiaBlocksCount(),
+          onTap: () {
+            const AnesthesiaBlocksRoute().push<void>(context);
+          },
+        ),
+        const Divider(indent: AppSpacing.xxxlg),
+        SettingsTile(
+          title: 'Activable fields'.hardcoded,
+          subTitle: 'Activable fields sub title'.hardcoded,
+          leading: const Icon(Icons.forum_sharp),
+          onTap: () {
+            const ActivableFieldsRoute().push<void>(context);
+          },
+        ),
       ],
     );
   }
 }
 
 class _TemplatesCount extends ConsumerWidget {
-  const _TemplatesCount({this.padCount = 4});
-
-  final int padCount;
+  const _TemplatesCount();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final count = ref.watch(templatesCountProvider);
 
     return SettingsTrailing(
-      text: count.toString().padRight(padCount),
+      text: count.toString().padRight(_settingsCountPadding),
+      icon: const Icon(Icons.navigate_next),
+    );
+  }
+}
+
+class _AssistantsCount extends ConsumerWidget {
+  const _AssistantsCount();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref
+        .watch(supportDataNotifierProvider.select((e) => e.assistants.length));
+
+    return SettingsTrailing(
+      text: count.toString().padRight(_settingsCountPadding),
+      icon: const Icon(Icons.navigate_next),
+    );
+  }
+}
+
+class _AnesthesiaBlocksCount extends ConsumerWidget {
+  const _AnesthesiaBlocksCount();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(
+        supportDataNotifierProvider.select((e) => e.anesthesiaBlocks.length));
+
+    return SettingsTrailing(
+      text: count.toString().padRight(_settingsCountPadding),
       icon: const Icon(Icons.navigate_next),
     );
   }

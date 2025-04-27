@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:ui_package/ui_package.dart';
 
-import '../app_vars.dart';
+import '../widgets.dart';
 
 class FormBuilderSelectionField extends FormBuilderField<List<String>> {
   FormBuilderSelectionField({
+    required BuildContext context,
     required super.name,
     required List<String> options,
     super.key,
@@ -13,9 +13,9 @@ class FormBuilderSelectionField extends FormBuilderField<List<String>> {
     String label = '',
     bool isMultiSelect = false,
     List<String>? value,
-    String footerTitle = '',
-    Widget? footerAction,
-    ValueChanged<List<String>>? onChanged,
+    String title = '',
+    Widget? titleAction,
+    ValueChanged<List<String>?>? onChanged,
     AutovalidateMode super.autovalidateMode = AutovalidateMode.disabled,
   }) : super(
           initialValue: value,
@@ -24,13 +24,13 @@ class FormBuilderSelectionField extends FormBuilderField<List<String>> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SelectionField(
-                  context: AppVars.rootContext,
+                  context: context,
                   label: label,
                   options: options,
                   value: field.value,
                   isMultiSelect: isMultiSelect,
-                  footerTitle: footerTitle,
-                  footerAction: footerAction,
+                  title: title,
+                  titleAction: titleAction,
                   onChanged: (value) {
                     field.didChange(value);
                     if (onChanged != null) onChanged(value);
@@ -62,8 +62,8 @@ class SelectionField extends StatelessWidget {
     super.key,
     this.value,
     this.isMultiSelect = false,
-    this.footerTitle = '',
-    this.footerAction,
+    this.title = '',
+    this.titleAction,
   }) : _rootContext = context;
 
   final BuildContext context;
@@ -71,19 +71,46 @@ class SelectionField extends StatelessWidget {
   final List<String>? value;
   final List<String> options;
   final bool isMultiSelect;
-  final ValueChanged<List<String>> onChanged;
-  final String footerTitle;
-  final Widget? footerAction;
+  final ValueChanged<List<String>?> onChanged;
+  final String title;
+  final Widget? titleAction;
 
   final BuildContext _rootContext;
 
-  List<String> get selected =>
-      value?.map((e) => e.trim()).where((e) => e.isNotEmpty).toList() ?? [];
+  List<RadioSelectOption>? get selectedOptionsList => value
+      ?.map((e) => e.trim())
+      .where((e) => e.isNotEmpty)
+      .map((e) => RadioSelectOption(value: e))
+      .toList();
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () async {},
+      onTap: () {
+        if (isMultiSelect) {
+          _rootContext
+              .openMultiSelectModal(
+                options:
+                    options.map((e) => RadioSelectOption(value: e)).toList(),
+                value: selectedOptionsList,
+                title: title,
+                titleAction: titleAction,
+              )
+              .then((result) => onChanged(result));
+        } else {
+          _rootContext
+              .openRadioSelectModal(
+                options:
+                    options.map((e) => RadioSelectOption(value: e)).toList(),
+                value: (selectedOptionsList?.isNotEmpty ?? false)
+                    ? selectedOptionsList!.first
+                    : null,
+                title: title,
+                titleAction: titleAction,
+              )
+              .then((result) => onChanged(result == null ? null : [result]));
+        }
+      },
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,

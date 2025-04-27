@@ -10,7 +10,9 @@ part 'template_model.realm.dart';
 @JsonSerializable(explicitToJson: true)
 class _TemplateModel {
   @PrimaryKey()
-  late String id;
+  late String id; // UNIQUE: id = templateID + version
+  late String templateID; // logical shared ID across versions
+  late int versionID = 1;
   late String? userID;
   late String speciality = 'none';
   late String? title;
@@ -18,7 +20,6 @@ class _TemplateModel {
   late String? type = 'surgery';
   late List<$TemplateFieldModel> fields = [];
   late bool shared = false;
-  late int version = 1;
   late int? createdAt = 0;
   late int timestamp = 0;
   late int? removed = 0;
@@ -26,6 +27,7 @@ class _TemplateModel {
   TemplateModel toUnmanaged() {
     return TemplateModel(
       id,
+      templateID,
       userID: userID,
       speciality: speciality,
       title: title,
@@ -34,7 +36,7 @@ class _TemplateModel {
       fields:
           fields.map((e) => TemplateFieldModelX.fromJson(e.toJson())).toList(),
       shared: shared,
-      version: version,
+      versionID: versionID,
       createdAt: createdAt,
       timestamp: timestamp,
       removed: removed,
@@ -47,7 +49,10 @@ class _TemplateModel {
 extension TemplateModelX on TemplateModel {
   static TemplateModel zero({required String userID}) {
     final timestamp = ModelUtils.getTimestamp;
+    final templateID = ModelUtils.uniqueID;
+    const versionID = 1;
     final templateModel = TemplateModel(
+      '${templateID}_v$versionID',
       ModelUtils.uniqueID,
       userID: userID,
       createdAt: timestamp,

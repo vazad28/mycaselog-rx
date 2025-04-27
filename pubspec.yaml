@@ -42,13 +42,14 @@ dependencies:
   firebase_storage: ^12.4.5
   flutter_native_splash: ^2.4.6
   internet_connection_checker: ^3.0.1
-  flutter_form_builder: ^10.0.1
-  form_builder_validators: ^11.1.2
+  #flutter_form_builder: ^10.0.1
+  #form_builder_validators: ^11.1.2
   flutter_cache_manager: ^3.4.1
   recase: ^4.1.0
   json_annotation: ^4.9.0
   local_auth: ^2.3.0
   share_plus: ^11.0.0
+  reactive_forms: ^18.0.0
 
 dependency_overrides:
   source_gen: ^2.0.0

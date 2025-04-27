@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:realm/realm.dart';
+
 import '../../data_package.dart';
 
 part 'cases_collection.dart';

@@ -234,6 +234,41 @@ class S {
   String get assistant {
     return Intl.message('Assistant', name: 'assistant', desc: '', args: []);
   }
+
+  /// `Anesthesia`
+  String get anesthesia {
+    return Intl.message('Anesthesia', name: 'anesthesia', desc: '', args: []);
+  }
+
+  /// `Male,Female,NA`
+  String get genderList {
+    return Intl.message(
+      'Male,Female,NA',
+      name: 'genderList',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Left`
+  String get left {
+    return Intl.message('Left', name: 'left', desc: '', args: []);
+  }
+
+  /// `Right`
+  String get right {
+    return Intl.message('Right', name: 'right', desc: '', args: []);
+  }
+
+  /// `NA`
+  String get na {
+    return Intl.message('NA', name: 'na', desc: '', args: []);
+  }
+
+  /// `submit`
+  String get submit {
+    return Intl.message('submit', name: 'submit', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

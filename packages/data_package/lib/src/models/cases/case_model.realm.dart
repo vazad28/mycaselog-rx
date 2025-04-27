@@ -17,7 +17,7 @@ class CaseModel extends _CaseModel
     int createdAt = 0,
     String? anesthesia,
     String? anesthesiaBlock,
-    int asa = 2,
+    String asa = '2',
     Iterable<String> assistant = const [],
     String? comments,
     String? cpt,
@@ -28,6 +28,7 @@ class CaseModel extends _CaseModel
     String? side,
     String? surgery,
     String? templateID,
+    int? versionID,
     int removed = 0,
     int timestamp = 0,
     PatientModel? patientModel,
@@ -39,7 +40,7 @@ class CaseModel extends _CaseModel
       _defaultsSet = RealmObjectBase.setDefaults<CaseModel>({
         'surgeryDate': 0,
         'createdAt': 0,
-        'asa': 2,
+        'asa': '2',
         'ebl': 0,
         'removed': 0,
         'timestamp': 0,
@@ -62,6 +63,7 @@ class CaseModel extends _CaseModel
     RealmObjectBase.set(this, 'side', side);
     RealmObjectBase.set(this, 'surgery', surgery);
     RealmObjectBase.set(this, 'templateID', templateID);
+    RealmObjectBase.set(this, 'versionID', versionID);
     RealmObjectBase.set(this, 'removed', removed);
     RealmObjectBase.set(this, 'timestamp', timestamp);
     RealmObjectBase.set(this, 'patientModel', patientModel);
@@ -104,9 +106,9 @@ class CaseModel extends _CaseModel
       RealmObjectBase.set(this, 'anesthesiaBlock', value);
 
   @override
-  int get asa => RealmObjectBase.get<int>(this, 'asa') as int;
+  String get asa => RealmObjectBase.get<String>(this, 'asa') as String;
   @override
-  set asa(int value) => RealmObjectBase.set(this, 'asa', value);
+  set asa(String value) => RealmObjectBase.set(this, 'asa', value);
 
   @override
   RealmList<String> get assistant =>
@@ -165,6 +167,11 @@ class CaseModel extends _CaseModel
   @override
   set templateID(String? value) =>
       RealmObjectBase.set(this, 'templateID', value);
+
+  @override
+  int? get versionID => RealmObjectBase.get<int>(this, 'versionID') as int?;
+  @override
+  set versionID(int? value) => RealmObjectBase.set(this, 'versionID', value);
 
   @override
   int get removed => RealmObjectBase.get<int>(this, 'removed') as int;
@@ -234,6 +241,7 @@ class CaseModel extends _CaseModel
       'side': side.toEJson(),
       'surgery': surgery.toEJson(),
       'templateID': templateID.toEJson(),
+      'versionID': versionID.toEJson(),
       'removed': removed.toEJson(),
       'timestamp': timestamp.toEJson(),
       'patientModel': patientModel.toEJson(),
@@ -256,7 +264,7 @@ class CaseModel extends _CaseModel
           createdAt: fromEJson(ejson['createdAt'], defaultValue: 0),
           anesthesia: fromEJson(ejson['anesthesia']),
           anesthesiaBlock: fromEJson(ejson['anesthesiaBlock']),
-          asa: fromEJson(ejson['asa'], defaultValue: 2),
+          asa: fromEJson(ejson['asa'], defaultValue: '2'),
           assistant: fromEJson(ejson['assistant'], defaultValue: const []),
           comments: fromEJson(ejson['comments']),
           cpt: fromEJson(ejson['cpt']),
@@ -267,6 +275,7 @@ class CaseModel extends _CaseModel
           side: fromEJson(ejson['side']),
           surgery: fromEJson(ejson['surgery']),
           templateID: fromEJson(ejson['templateID']),
+          versionID: fromEJson(ejson['versionID']),
           removed: fromEJson(ejson['removed'], defaultValue: 0),
           timestamp: fromEJson(ejson['timestamp'], defaultValue: 0),
           patientModel: fromEJson(ejson['patientModel']),
@@ -288,7 +297,7 @@ class CaseModel extends _CaseModel
       SchemaProperty('anesthesia', RealmPropertyType.string, optional: true),
       SchemaProperty('anesthesiaBlock', RealmPropertyType.string,
           optional: true),
-      SchemaProperty('asa', RealmPropertyType.int),
+      SchemaProperty('asa', RealmPropertyType.string),
       SchemaProperty('assistant', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
       SchemaProperty('comments', RealmPropertyType.string,
@@ -304,6 +313,7 @@ class CaseModel extends _CaseModel
       SchemaProperty('surgery', RealmPropertyType.string,
           optional: true, indexType: RealmIndexType.fullText),
       SchemaProperty('templateID', RealmPropertyType.string, optional: true),
+      SchemaProperty('versionID', RealmPropertyType.int, optional: true),
       SchemaProperty('removed', RealmPropertyType.int,
           indexType: RealmIndexType.regular),
       SchemaProperty('timestamp', RealmPropertyType.int),
@@ -325,25 +335,18 @@ class CaseModel extends _CaseModel
 
 class PatientModel extends _PatientModel
     with RealmEntity, RealmObjectBase, RealmObject {
-  static var _defaultsSet = false;
-
   PatientModel(
     String? id, {
     String? crypt,
     String? initials,
     String? name,
     String? yob,
-    double? bmi = 0,
+    double? bmi,
     String? gender,
     String? mrn,
     String? phone,
     String? address,
   }) {
-    if (!_defaultsSet) {
-      _defaultsSet = RealmObjectBase.setDefaults<PatientModel>({
-        'bmi': 0,
-      });
-    }
     RealmObjectBase.set(this, 'id', id);
     RealmObjectBase.set(this, 'crypt', crypt);
     RealmObjectBase.set(this, 'initials', initials);
@@ -450,7 +453,7 @@ class PatientModel extends _PatientModel
           initials: fromEJson(ejson['initials']),
           name: fromEJson(ejson['name']),
           yob: fromEJson(ejson['yob']),
-          bmi: fromEJson(ejson['bmi'], defaultValue: 0),
+          bmi: fromEJson(ejson['bmi']),
           gender: fromEJson(ejson['gender']),
           mrn: fromEJson(ejson['mrn']),
           phone: fromEJson(ejson['phone']),

@@ -26,5 +26,11 @@
   "no": "No",
   "option": "Option",
   "supportData": "Support Data",
-  "assistant": "Assistant"
+  "assistant": "Assistant",
+  "anesthesia": "Anesthesia",
+  "genderList": "Male,Female,NA",
+  "left": "Left",
+  "right": "Right",
+  "na": "NA",
+  "submit": "submit"
 }

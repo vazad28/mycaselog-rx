@@ -21,7 +21,6 @@ class TemplateFieldModel extends $TemplateFieldModel
     Iterable<String> options = const [],
     String? defaultValue,
     String? fieldInputType,
-    String? fieldDataType,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<TemplateFieldModel>({
@@ -39,7 +38,6 @@ class TemplateFieldModel extends $TemplateFieldModel
         this, 'options', RealmList<String>(options));
     RealmObjectBase.set(this, 'defaultValue', defaultValue);
     RealmObjectBase.set(this, 'fieldType', fieldInputType);
-    RealmObjectBase.set(this, 'fieldDataType', fieldDataType);
   }
 
   TemplateFieldModel._();
@@ -100,13 +98,6 @@ class TemplateFieldModel extends $TemplateFieldModel
       RealmObjectBase.set(this, 'fieldType', value);
 
   @override
-  String? get _fieldDataType =>
-      RealmObjectBase.get<String>(this, 'fieldDataType') as String?;
-  @override
-  set _fieldDataType(String? value) =>
-      RealmObjectBase.set(this, 'fieldDataType', value);
-
-  @override
   Stream<RealmObjectChanges<TemplateFieldModel>> get changes =>
       RealmObjectBase.getChanges<TemplateFieldModel>(this);
 
@@ -130,7 +121,6 @@ class TemplateFieldModel extends $TemplateFieldModel
       'options': options.toEJson(),
       'defaultValue': defaultValue.toEJson(),
       'fieldType': _fieldInputType.toEJson(),
-      'fieldDataType': _fieldDataType.toEJson(),
     };
   }
 
@@ -151,7 +141,6 @@ class TemplateFieldModel extends $TemplateFieldModel
           options: fromEJson(ejson['options'], defaultValue: const []),
           defaultValue: fromEJson(ejson['defaultValue']),
           fieldInputType: fromEJson(ejson['fieldType']),
-          fieldDataType: fromEJson(ejson['fieldDataType']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -173,8 +162,6 @@ class TemplateFieldModel extends $TemplateFieldModel
       SchemaProperty('defaultValue', RealmPropertyType.string, optional: true),
       SchemaProperty('_fieldInputType', RealmPropertyType.string,
           mapTo: 'fieldType', optional: true),
-      SchemaProperty('_fieldDataType', RealmPropertyType.string,
-          mapTo: 'fieldDataType', optional: true),
     ]);
   }();
 

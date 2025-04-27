@@ -1,10 +1,12 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/app_vars.dart';
-import '../../core/widgets/form_builder_selection_field.dart';
+
+import '../../router/app_router.gr.dart';
 import '../cases.dart';
 
 @RoutePage()
@@ -16,28 +18,56 @@ class CasesPage extends ConsumerStatefulWidget {
 }
 
 class _CasesPageState extends ConsumerState<CasesPage> {
-  List<String> selectedTags = [];
+  late ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final notifier = ref.watch(casesNotifierProvider.notifier);
+    // final notifier = ref.watch(casesNotifierProvider.notifier);
 
     return Scaffold(
-        appBar: AppBar(title: const Text('CasesScreen')),
-        body: Center(
-            child: SelectionField(
-          label: "Choose tags",
-          footerTitle: 'Select',
-          //footerAction: TextButton(onPressed: () {}, child: Text('Something')),
-          options: [
-            'Option A',
-            'Option B',
-            'Option C',
-          ],
-          value: selectedTags,
-          isMultiSelect: true,
-          onChanged: (values) => setState(() => selectedTags = values),
-          context: AppVars.rootContext,
-        )));
+      appBar: AppBar(
+        title: const Text('Cases'),
+      ),
+      body: const Center(
+        child: Text('here'),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: ScrollReactiveFabButton(
+        _scrollController,
+        key: const Key('__add_template_fab_button_key__'),
+        title: 'Add Case',
+        onTap: () => context.router.push(AddCaseRoute()),
+      ),
+    );
+
+    // return Scaffold(
+    //     appBar: AppBar(title: const Text('CasesScreen')),
+    //     body: Center(
+    //         child: FormBuilderSelectionField(
+    //       context: AppVars.rootContext,
+    //       label: 'Choose tags',
+    //       title: 'Select',
+    //       options: const [
+    //         'Option A',
+    //         'Option B',
+    //         'Option C',
+    //       ],
+    //       value: selectedTags,
+    //       isMultiSelect: true,
+    //       onChanged: (values) => setState(() => selectedTags = values),
+    //       name: '',
+    //     )));
   }
 }

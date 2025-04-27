@@ -1,22 +1,22 @@
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 
-import '../../ui_package.dart';
+import '../../../ui_package.dart';
 
 /// Radio select dialog
 extension RadioSelectModals on BuildContext {
   Future<String?> openRadioSelectModal({
     RadioSelectOption? value,
-    required List<RadioSelectOption> items,
+    required List<RadioSelectOption> options,
     required String title,
-    Widget? action,
+    Widget? titleAction,
   }) async {
     final page = RadioSelectModal(
-      options: items,
-      selected: value == null ? <RadioSelectOption>[] : [value],
+      options: options,
+      selectedOption: value == null ? <RadioSelectOption>[] : [value],
       isMultiSelect: false,
       footerTitle: title,
-      footerAction: action,
+      footerAction: titleAction,
     );
 
     final result = await Navigator.of(this).push<RadioSelectOption>(
@@ -37,18 +37,18 @@ extension RadioSelectModals on BuildContext {
     return result?.value;
   }
 
-  Future<List<String>?> openMultiSelectDialog({
+  Future<List<String>?> openMultiSelectModal({
     List<RadioSelectOption>? value,
-    required List<RadioSelectOption> items,
+    required List<RadioSelectOption> options,
     required String title,
-    Widget? action,
+    Widget? titleAction,
   }) async {
     final page = RadioSelectModal(
-      options: items,
-      selected: value == null ? <RadioSelectOption>[] : value,
+      options: options,
+      selectedOption: value == null ? <RadioSelectOption>[] : value,
       isMultiSelect: true,
       footerTitle: title,
-      footerAction: action,
+      footerAction: titleAction,
     );
 
     final result = await Navigator.of(this).push<List<RadioSelectOption>>(

@@ -17,15 +17,15 @@ final showActiveTemplatesProvider =
 /// Templates Events
 enum TemplateEvent { deactivate, delete, reactivate, share, unShare }
 
-// final filteredTemplatesProvider =
-//     StreamProvider<Iterable<TemplateModel>>((ref) {
-//   final showActiveOnly = ref.watch(showActiveTemplatesProvider);
-//   return ref.watch(templatesNotifierProvider.notifier).stream.map((templates) {
-//     return showActiveOnly
-//         ? templates.where((e) => e.removed == 0)
-//         : templates.where((e) => e.removed == 1);
-//   });
-// });
+@riverpod
+class DefaultValueFieldType extends _$DefaultValueFieldType {
+  @override
+  FieldInputType build() {
+    return FieldInputType.text;
+  }
+
+  void updateFieldType(FieldInputType type) => state = type;
+}
 
 @riverpod
 class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {

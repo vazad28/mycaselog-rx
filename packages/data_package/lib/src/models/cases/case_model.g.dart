@@ -12,7 +12,7 @@ _CaseModel _$CaseModelFromJson(Map<String, dynamic> json) => _CaseModel()
   ..createdAt = json['createdAt'] as int
   ..anesthesia = json['anesthesia'] as String?
   ..anesthesiaBlock = json['anesthesiaBlock'] as String?
-  ..asa = json['asa'] as int
+  ..asa = json['asa'] as String
   ..assistant =
       (json['assistant'] as List<dynamic>).map((e) => e as String).toList()
   ..comments = json['comments'] as String?
@@ -24,6 +24,7 @@ _CaseModel _$CaseModelFromJson(Map<String, dynamic> json) => _CaseModel()
   ..side = json['side'] as String?
   ..surgery = json['surgery'] as String?
   ..templateID = json['templateID'] as String?
+  ..versionID = json['versionID'] as int?
   ..removed = json['removed'] as int
   ..timestamp = json['timestamp'] as int
   ..patientModel = json['patientModel'] == null
@@ -49,6 +50,7 @@ Map<String, dynamic> _$CaseModelToJson(_CaseModel instance) =>
       'side': instance.side,
       'surgery': instance.surgery,
       'templateID': instance.templateID,
+      'versionID': instance.versionID,
       'removed': instance.removed,
       'timestamp': instance.timestamp,
       'patientModel': instance.patientModel?.toJson(),

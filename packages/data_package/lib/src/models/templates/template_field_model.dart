@@ -18,8 +18,6 @@ class $TemplateFieldModel {
   String? description; // Optional help text
   String? suffixText; // Unit or label (e.g. "cm", "ml")
   late int idx = 0; // index of field in template to save fields by order
-  // late String dataType; // "string", "number", "boolean", "date", etc.
-  // late String inputType; // "text", "dropdown", "radio", "switch", "multiselect"
   bool isRequired = false;
   List<String> options = []; // For dropdown, radio, multiselect
   String? defaultValue; // Serialized value for default value
@@ -43,17 +41,17 @@ class $TemplateFieldModel {
   set fieldInputType(FieldInputType value) => _fieldInputType = value.name;
 
   /// FieldType
-  @MapTo('fieldDataType')
-  late String? _fieldDataType;
+  // @MapTo('fieldDataType')
+  // late String? _fieldDataType;
 
-  @Ignored()
-  FieldDataType get fieldDataType {
-    return FieldDataType.values
-        .byName(_fieldDataType ?? FieldDataType.string.name);
-  }
+  // @Ignored()
+  // FieldDataType get fieldDataType {
+  //   return FieldDataType.values
+  //       .byName(_fieldDataType ?? FieldDataType.string.name);
+  // }
 
-  @Ignored()
-  set fieldDataType(FieldDataType value) => _fieldDataType = value.name;
+  // @Ignored()
+  // set fieldDataType(FieldDataType value) => _fieldDataType = value.name;
 
   // @MapTo('defaultValueJson')
   // @DefaultValueConverter()
@@ -73,7 +71,7 @@ class $TemplateFieldModel {
       idx: idx,
       isRequired: isRequired,
       fieldInputType: _fieldInputType,
-      fieldDataType: _fieldDataType,
+      //fieldDataType: _fieldDataType,
       options: options,
       defaultValue: defaultValue,
       suffixText: suffixText,
@@ -91,18 +89,53 @@ class $TemplateFieldModel {
     if (defaultValue == null) return null;
     try {
       final value = jsonDecode(defaultValue!);
-      switch (fieldDataType) {
-        case FieldDataType.string:
+      switch (fieldInputType) {
+        case FieldInputType.text:
+        case FieldInputType.dropdown:
+        case FieldInputType.radio:
           return value.toString();
-        case FieldDataType.number:
+        case FieldInputType.number:
           return value is num ? value : num.tryParse(value.toString());
-        case FieldDataType.boolean:
+        case FieldInputType.toggle:
           return value == true || value == 'true';
-        case FieldDataType.date:
+        case FieldInputType.date:
           value is String ? DateTime.tryParse(value) : value.toString();
-        case FieldDataType.list:
+        case FieldInputType.select:
           if (value is List<String>) return value;
           return value.toString().split(',');
+      }
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Helper to encode a value into a storable defaultValue
+  static String? encodeDefaultValue(
+      dynamic value, FieldInputType fieldInputType) {
+    if (value == null) return null;
+    try {
+      switch (fieldInputType) {
+        case FieldInputType.text:
+        case FieldInputType.dropdown:
+        case FieldInputType.radio:
+          return jsonEncode(value.toString());
+        case FieldInputType.number:
+          return jsonEncode(num.tryParse(value.toString()) ?? 0);
+        case FieldInputType.toggle:
+          return jsonEncode(value == true);
+        case FieldInputType.date:
+          if (value is DateTime) {
+            return jsonEncode(value.toIso8601String());
+          }
+          return jsonEncode(value.toString());
+        case FieldInputType.select:
+          if (value is List<String>) {
+            return jsonEncode(value);
+          }
+          if (value is String) {
+            return jsonEncode(value.split(','));
+          }
+          return jsonEncode([]);
       }
     } catch (e) {
       return null;
@@ -127,20 +160,54 @@ extension TemplateFieldModelX on TemplateFieldModel {
     json['options'] ??= <String>[];
     return _$$TemplateFieldModelFromJson(json).toUnmanaged();
   }
-}
 
-class DefaultValueConverter implements JsonConverter<dynamic, String?> {
-  const DefaultValueConverter();
-
-  @override
-  dynamic fromJson(String? json) {
-    if (json == null) return null;
-    return jsonDecode(json);
-  }
-
-  @override
-  String? toJson(dynamic value) {
+  // Helper to encode a value into a storable defaultValue
+  static String? encodeDefaultValue(
+      dynamic value, FieldInputType? fieldInputType) {
     if (value == null) return null;
-    return jsonEncode(value);
+    if (fieldInputType == null) return jsonEncode(value.toString());
+    try {
+      switch (fieldInputType) {
+        case FieldInputType.text:
+        case FieldInputType.dropdown:
+        case FieldInputType.radio:
+          return jsonEncode(value.toString());
+        case FieldInputType.number:
+          return jsonEncode(num.tryParse(value.toString()) ?? 0);
+        case FieldInputType.toggle:
+          return jsonEncode(value == true);
+        case FieldInputType.date:
+          if (value is DateTime) {
+            return jsonEncode(value.toIso8601String());
+          }
+          return jsonEncode(value.toString());
+        case FieldInputType.select:
+          if (value is List<String>) {
+            return jsonEncode(value);
+          }
+          if (value is String) {
+            return jsonEncode(value.split(','));
+          }
+          return jsonEncode([]);
+      }
+    } catch (e) {
+      return null;
+    }
   }
 }
+
+// class DefaultValueConverter implements JsonConverter<dynamic, String?> {
+//   const DefaultValueConverter();
+
+//   @override
+//   dynamic fromJson(String? json) {
+//     if (json == null) return null;
+//     return jsonDecode(json);
+//   }
+
+//   @override
+//   String? toJson(dynamic value) {
+//     if (value == null) return null;
+//     return jsonEncode(value);
+//   }
+// }

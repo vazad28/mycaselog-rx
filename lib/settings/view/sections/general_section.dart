@@ -95,7 +95,7 @@ class _CaseNavigateToTile extends ConsumerWidget {
       onTap: () {
         AppVars.rootContext
             .openRadioSelectModal(
-          items: items,
+          options: items,
           value: RadioSelectOption(value: caseTileNavigateTo.name),
           title: 'On surgery case tap',
         )

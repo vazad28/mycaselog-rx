@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/widgets.dart';
-import 'radio_select_option.dart';
+import '../widgets.dart';
 
 class RadioSelectModal extends StatefulWidget {
   final List<RadioSelectOption> options;
-  final List<RadioSelectOption> selected;
+  final List<RadioSelectOption> selectedOption;
   final bool isMultiSelect;
   final String footerTitle;
   final Widget? footerAction;
@@ -14,7 +13,7 @@ class RadioSelectModal extends StatefulWidget {
   const RadioSelectModal(
       {super.key,
       required this.options,
-      required this.selected,
+      required this.selectedOption,
       required this.isMultiSelect,
       required this.footerTitle,
       this.footerAction,
@@ -26,18 +25,18 @@ class RadioSelectModal extends StatefulWidget {
 
 class RadioSelectModalState extends State<RadioSelectModal> {
   late List<RadioSelectOption> _addedOptions;
-  late List<RadioSelectOption> _selectedOptions;
+  late List<RadioSelectOption> _selectedOptionOptions;
   late List<RadioSelectOption> _allOptions;
 
   @override
   void initState() {
     super.initState();
 
-    _selectedOptions = [...widget.selected];
+    _selectedOptionOptions = [...widget.selectedOption];
 
-    _addedOptions = widget.selected
+    _addedOptions = widget.selectedOption
         .where((item) => !widget.options.contains(item))
-        .map((e) => e.copyWith(selected: true, editable: true))
+        .map((e) => e.copyWith(selectedOption: true, editable: true))
         .toList();
 
     _updateAllOptions();
@@ -50,10 +49,10 @@ class RadioSelectModalState extends State<RadioSelectModal> {
   void _onItemTapped(RadioSelectOption option) {
     setState(() {
       if (widget.isMultiSelect) {
-        if (_selectedOptions.contains(option)) {
-          _selectedOptions.remove(option);
+        if (_selectedOptionOptions.contains(option)) {
+          _selectedOptionOptions.remove(option);
         } else {
-          _selectedOptions.add(option);
+          _selectedOptionOptions.add(option);
         }
       } else {
         Navigator.of(context).pop(option);
@@ -65,7 +64,7 @@ class RadioSelectModalState extends State<RadioSelectModal> {
 
   void _removeOption(RadioSelectOption option) {
     setState(() {
-      _selectedOptions.remove(option);
+      _selectedOptionOptions.remove(option);
       _addedOptions.removeWhere((e) => e.value == option.value);
       _updateAllOptions();
     });
@@ -107,11 +106,11 @@ class RadioSelectModalState extends State<RadioSelectModal> {
                 final newOption = RadioSelectOption(
                   value: text,
                   title: text,
-                  selected: true,
+                  selectedOption: true,
                   editable: true,
                 );
                 _addedOptions.add(newOption);
-                _selectedOptions.add(newOption);
+                _selectedOptionOptions.add(newOption);
                 _updateAllOptions();
               });
               Navigator.of(context).pop();
@@ -142,7 +141,8 @@ class RadioSelectModalState extends State<RadioSelectModal> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     ..._allOptions.map((option) {
-                      final isSelected = _selectedOptions.contains(option);
+                      final isSelected =
+                          _selectedOptionOptions.contains(option);
 
                       return ListTile(
                         title: Text(option.title ?? option.value),
@@ -163,9 +163,9 @@ class RadioSelectModalState extends State<RadioSelectModal> {
                                   )
                                 : Radio<RadioSelectOption>(
                                     value: option,
-                                    groupValue: _selectedOptions.isEmpty
+                                    groupValue: _selectedOptionOptions.isEmpty
                                         ? null
-                                        : _selectedOptions.first,
+                                        : _selectedOptionOptions.first,
                                     onChanged: (_) => _onItemTapped(option),
                                   ),
                           ],
@@ -195,8 +195,8 @@ class RadioSelectModalState extends State<RadioSelectModal> {
                           const SizedBox(width: AppSpacing.xlg),
                           FabButton(
                             icon: Icons.check,
-                            onPressed: () =>
-                                Navigator.of(context).pop(_selectedOptions),
+                            onPressed: () => Navigator.of(context)
+                                .pop(_selectedOptionOptions),
                           ),
                         ]
                       ],

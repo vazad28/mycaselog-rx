@@ -1,72 +1,66 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/utils/functions.dart';
+import '../provider/templates_provider.dart';
 
 @RoutePage()
-class AddTemplateFieldPage extends StatefulWidget {
+class AddTemplateFieldPage extends ConsumerStatefulWidget {
   const AddTemplateFieldPage({super.key, this.field});
   final TemplateFieldModel? field;
 
   @override
-  State<AddTemplateFieldPage> createState() => _AddTemplateFieldPageState();
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _AddTemplateFieldPageState();
 }
 
-class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
+class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
   final _formKey = GlobalKey<FormBuilderState>();
   late List<String> _options;
-  late FieldInputType _inputType;
-  late FieldDataType _dataType;
+
+  final fieldTypesWithOptions = [
+    FieldInputType.dropdown,
+    FieldInputType.radio,
+    FieldInputType.select,
+  ];
 
   @override
   void initState() {
     super.initState();
-    final f = widget.field;
-    _dataType = f?.fieldDataType ?? FieldDataType.string;
-    _inputType = f?.fieldInputType ?? FieldInputType.text;
-    _options = List.from(f?.options ?? []);
+    _options = List.from(widget.field?.options ?? []);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (widget.field != null) {
+        ref
+            .watch(defaultValueFieldTypeProvider.notifier)
+            .updateFieldType(widget.field!.fieldInputType);
+      }
+    });
   }
 
-  bool get _needsOptions =>
-      _inputType == FieldInputType.toggle ||
-      _inputType == FieldInputType.radio ||
-      _inputType == FieldInputType.select;
+  bool get _needsOptions => fieldTypesWithOptions.contains(_inputType);
+
+  FieldInputType get _inputType => ref.read(defaultValueFieldTypeProvider);
 
   void _save() {
     if (_formKey.currentState?.saveAndValidate() ?? false) {
-      final value = _formKey.currentState!.value;
+      final value = Map<String, dynamic>.from(_formKey.currentState!.value);
 
-      final model = TemplateFieldModel(
-        widget.field?.fieldID ?? UniqueKey().toString(),
-        title: value['title'].toString().trim(),
-        fieldInputType: _inputType.name,
-        fieldDataType: _dataType.name,
-        isRequired: value['required'] as bool? ?? false,
-        suffixText: value['suffix']?.toString().trim(),
-        options: _needsOptions ? _options : [],
-      );
+      // 🛠 Prepare the data manually
+      // final inputType =
+      //     FieldInputType.values.byName(value['fieldInputType'].toString());
 
-      final defaultVal = value['default']?.toString().trim();
-      if (defaultVal?.isNotEmpty ?? false) {
-        switch (_dataType) {
-          case FieldDataType.number:
-            model.setDefaultValue(double.tryParse(defaultVal!));
-          case FieldDataType.boolean:
-            model.setDefaultValue(defaultVal!.toLowerCase() == 'true');
-          case FieldDataType.string:
-          case FieldDataType.date:
-          case FieldDataType.list:
-            model.setDefaultValue(defaultVal);
-        }
-      }
+      // value['defaultValue'] = TemplateFieldModelX.encodeDefaultValue(
+      //     _value, inputType); // Using _value
 
-      print(model.toJson());
+      // final model = TemplateFieldModelX.fromJson(value);
 
-      Navigator.pop(context, model);
+      //Navigator.pop(context, model);
     }
   }
 
@@ -119,60 +113,49 @@ class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
                     decoration: const InputDecoration(labelText: 'Field Title'),
                     validator: FormBuilderValidators.required(),
                   ),
+                  DropdownButtonFormField<FieldInputType>(
+                    value: _inputType,
+                    decoration: const InputDecoration(
+                      labelText: 'Input Type',
+                    ),
+                    items: FieldInputType.values
+                        .map(
+                          (e) => DropdownMenuItem(
+                            value: e,
+                            child: Text(e.name),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (val) {
+                      if (val != null) {
+                        ref
+                            .watch(defaultValueFieldTypeProvider.notifier)
+                            .updateFieldType(val);
+                      }
+                    },
+                  ),
                   Row(
                     children: [
                       Expanded(
-                        child: DropdownButtonFormField<FieldInputType>(
-                          value: _inputType,
-                          decoration: const InputDecoration(
-                            labelText: 'Input Type',
-                          ),
-                          items: FieldInputType.values
-                              .map(
-                                (e) => DropdownMenuItem(
-                                  value: e,
-                                  child: Text(e.name),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: (val) => setState(() {
-                            if (val != null) _inputType = val;
-                          }),
+                        flex: 3,
+                        child: DefaultValueField(
+                          options: _options,
+                          initialValue:
+                              widget.field?.defaultValue, // Pass _value as is
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
-                        child: DropdownButtonFormField<FieldDataType>(
-                          value: _dataType,
-                          decoration:
-                              const InputDecoration(labelText: 'Data Type'),
-                          items: FieldDataType.values
-                              .map(
-                                (e) => DropdownMenuItem(
-                                  value: e,
-                                  child: Text(e.name),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: (val) => setState(() {
-                            if (val != null) _dataType = val;
-                          }),
+                        flex: 1,
+                        child: FormBuilderTextField(
+                          name: 'suffix',
+                          initialValue: f?.suffixText,
+                          decoration: const InputDecoration(
+                            labelText: 'Suffix Label (e.g., ml)',
+                          ),
                         ),
                       ),
                     ],
-                  ),
-                  DefaultValueField(
-                    initialValue: f?.parsedDefaultValue?.toString(),
-                    dataType: _dataType,
-                    inputType: _inputType,
-                    options: _options,
-                  ),
-                  FormBuilderTextField(
-                    name: 'suffix',
-                    initialValue: f?.suffixText,
-                    decoration: const InputDecoration(
-                      labelText: 'Suffix Label (e.g., ml)',
-                    ),
                   ),
                   FormBuilderSwitch(
                     name: 'required',
@@ -186,23 +169,6 @@ class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
                       contentPadding: EdgeInsets.fromLTRB(16, 4, 16, 4),
                     ),
                   ),
-                  // FormBuilderDropdown<bool>(
-                  //   name: 'isRequired',
-                  //   initialValue: f?.isRequired,
-                  //   decoration: const InputDecoration(
-                  //     labelText: 'Required Field',
-                  //   ),
-                  //   items: const [
-                  //     DropdownMenuItem(
-                  //       value: true,
-                  //       child: Text('True'),
-                  //     ),
-                  //     DropdownMenuItem(
-                  //       value: false,
-                  //       child: Text('False'),
-                  //     ),
-                  //   ],
-                  // ),
                 ],
               ),
             ),
@@ -237,83 +203,65 @@ class _AddTemplateFieldPageState extends State<AddTemplateFieldPage> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
-        if (!didPop) {
-          final shouldPop = await onPopInvokedWithResult(context, _formKey);
-          if (shouldPop && context.mounted) Navigator.of(context).pop();
+        if (didPop) return;
+        final isDirty = _formKey.currentState?.isDirty ?? false;
+        if (!isDirty) {
+          if (context.mounted) Navigator.of(context).pop(result);
+          return;
         }
+        final shouldPop = await onUnsavedFormPagePop(context);
+        if (shouldPop && context.mounted) Navigator.of(context).pop(result);
       },
       child: scaffold,
     );
   }
 }
 
-/// Default Value Field
-class DefaultValueField extends StatelessWidget {
-  final String? initialValue;
-  final FieldInputType inputType;
-  final FieldDataType dataType;
-  final List<String> options;
-
+class DefaultValueField extends ConsumerWidget {
   const DefaultValueField({
+    required this.initialValue,
+    required this.options,
     super.key,
-    required this.inputType,
-    required this.dataType,
-    this.initialValue,
-    this.options = const [],
   });
 
+  final dynamic initialValue;
+  final List<String> options;
+
   @override
-  Widget build(BuildContext context) {
-    if (inputType == FieldInputType.radio ||
-        inputType == FieldInputType.select) {
-      return FormBuilderDropdown<String>(
-        name: 'default',
-        initialValue: options.contains(initialValue) ? initialValue : null,
-        decoration: const InputDecoration(
-          labelText: 'Default Value',
-        ),
-        items: options.map((opt) {
-          return DropdownMenuItem<String>(
-            value: opt,
-            child: Text(opt),
-          );
-        }).toList(),
-      );
-    }
+  Widget build(BuildContext context, WidgetRef ref) {
+    final inputType = ref.watch(defaultValueFieldTypeProvider);
 
-    switch (dataType) {
-      case FieldDataType.boolean:
-        return FormBuilderSwitch(
-          name: 'default',
-          initialValue: initialValue?.toLowerCase() == 'true',
-          title: const Text('Default Value'),
-          controlAffinity: ListTileControlAffinity.leading,
-        );
+    final field = TemplateFieldModel(
+      'default',
+      title: 'Default Value',
+      fieldInputType: inputType.name,
+      options: options,
+      defaultValue: initialValue?.toString(),
+    );
 
-      case FieldDataType.date:
-        return FormBuilderDateTimePicker(
-          name: 'default',
-          initialValue:
-              initialValue != null ? DateTime.tryParse(initialValue!) : null,
-          inputType: InputType.date,
-          decoration: const InputDecoration(labelText: 'Default Value'),
-        );
+    return DynamicTemplateFieldBuilder.buildField(
+      context,
+      field,
+      initialValue: initialValue,
+    );
+  }
 
-      case FieldDataType.number:
-        return FormBuilderTextField(
-          name: 'default',
-          initialValue: initialValue,
-          keyboardType: TextInputType.number,
-          decoration: const InputDecoration(labelText: 'Default Value'),
-        );
-
-      case FieldDataType.string:
-      case FieldDataType.list:
-        return FormBuilderTextField(
-          name: 'default',
-          initialValue: initialValue,
-          decoration: const InputDecoration(labelText: 'Default Value'),
-        );
+  // This function returns the appropriate default value based on the input type
+  dynamic _getDefaultValueForInputType(FieldInputType inputType) {
+    switch (inputType) {
+      case FieldInputType.toggle:
+        return false; // For toggle, we set the default to false (boolean)
+      case FieldInputType.date:
+        return DateTime.now(); // For date, we set the default to current date
+      case FieldInputType.number:
+        return 0; // For number, we set the default to 0
+      case FieldInputType.text:
+        return ''; // For text, we set the default to an empty string
+      case FieldInputType.radio:
+      case FieldInputType.dropdown:
+        return '';
+      case FieldInputType.select:
+        return <String>[]; // For select/radio, we can keep it as an empty string or set default to the first option
     }
   }
 }

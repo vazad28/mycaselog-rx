@@ -13,8 +13,14 @@ class InputDialogWidget extends StatefulWidget {
   const InputDialogWidget({
     required this.dialogModel,
     super.key,
+    this.title,
+    this.cancelActionText,
+    this.defaultActionText,
   });
 
+  final String? title;
+  final String? cancelActionText;
+  final String? defaultActionText;
   final InputDialogModel dialogModel;
 
   @override
@@ -84,18 +90,18 @@ class _InputDialogWidgetState extends State<InputDialogWidget> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog.adaptive(
-      title: dialogModel.title != null ? Text(dialogModel.title!) : null,
+      title: widget.title != null ? Text(widget.title!) : null,
       content: (kIsWeb || !Platform.isIOS) ? _materialInput : _cupertinoInput,
       actions: <Widget>[
         adaptiveAction(
           context: context,
           onPressed: () => Navigator.pop(context),
-          child: Text(dialogModel.cancelActionText ?? S.current.cancel),
+          child: Text(widget.cancelActionText ?? S.current.cancel),
         ),
         adaptiveAction(
           context: context,
           onPressed: () => Navigator.of(context).pop(_controller.text),
-          child: Text(dialogModel.defaultActionText ?? S.current.ok),
+          child: Text(widget.defaultActionText ?? S.current.ok),
         ),
       ],
     );

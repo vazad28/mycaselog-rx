@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
 
 import '../alert_dialogs.dart';
-import '../domain/dialog_model.dart';
 
 class ConfirmDialogWidget extends StatelessWidget {
   const ConfirmDialogWidget({required this.dialogModel, super.key});

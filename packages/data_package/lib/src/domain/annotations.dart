@@ -18,10 +18,12 @@ enum OrderByType {
   final String type;
 }
 
-enum FieldDataType { string, number, boolean, date, list }
+//enum FieldDataType { string, number, date }
 
 enum FieldInputType {
   text('Single line Text'),
+  number('Field for number'),
+  date('Field for date'),
   toggle('True or False'), // will use dropdown in UI
   dropdown('Quick single select'),
   radio('Single Select'), // use modal custom widget

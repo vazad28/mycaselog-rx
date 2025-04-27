@@ -12,7 +12,6 @@ import '../../core/app_vars.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
 import '../../core/utils/functions.dart';
-import '../../core/widgets/form_builder_selection_field.dart';
 import '../../router/app_router.gr.dart';
 import '../../user_profile/user_profile.dart';
 import '../templates.dart';
@@ -39,13 +38,16 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
         ? widget.existingTemplate!.toUnmanaged()
         : TemplateModelX.zero(userID: ref.read(authUserProvider).id);
 
-    final userModel = ref.read(userProfileNotifierProvider);
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (userModel.speciality == null) _showSpecialitySelectionSheet();
+      _showSpecialitySelectionSheet();
     });
   }
 
   Future<void> _showSpecialitySelectionSheet() async {
+    final userID = ref.read(authUserProvider).id;
+    final speciality =
+        ref.read(dbProvider).userCollection.getSingle(userID)?.speciality;
+    if (speciality != null) return;
     final result = await AppVars.rootContext
         .showDraggableBottomActionSheet<SurgicalSpeciality>(
       actions: SurgicalSpeciality.values.map((e) {
@@ -95,7 +97,9 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
       //if template version needs increase.
       if (widget.existingTemplate != null &&
           widget.existingTemplate != templateModel) {
-        templateModel.version += 1;
+        templateModel.versionID += 1;
+        templateModel.id =
+            '${templateModel.templateID}_v${templateModel.versionID}';
       }
       await ref
           .watch(templatesNotifierProvider.notifier)
@@ -205,10 +209,14 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
-        if (!didPop) {
-          final shouldPop = await onPopInvokedWithResult(context, _formKey);
-          if (shouldPop && context.mounted) Navigator.of(context).pop();
+        if (didPop) return;
+        final isDirty = _formKey.currentState?.isDirty ?? false;
+        if (!isDirty) {
+          if (context.mounted) Navigator.of(context).pop(result);
+          return;
         }
+        final shouldPop = await onUnsavedFormPagePop(context);
+        if (shouldPop && context.mounted) Navigator.of(context).pop(result);
       },
       child: scaffold,
     );

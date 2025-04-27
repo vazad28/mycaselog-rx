@@ -46,7 +46,10 @@ class AppTheme {
         canvasColor: colorScheme.surface,
       ).copyWith(
           dividerTheme: DividerThemeData(
-              color: colorScheme.onSurface.withAlpha(50), thickness: 0.5),
+            color: colorScheme.onSurface.withAlpha(50),
+            thickness: 0.5,
+            //space: 1.0,
+          ),
           snackBarTheme: SnackBarThemeData(
             elevation: 0,
             shape: const RoundedRectangleBorder(
