@@ -1,57 +1,56 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
 
 import '../widgets.dart';
 
-class FormBuilderSelectionField extends FormBuilderField<List<String>> {
-  FormBuilderSelectionField({
-    required BuildContext context,
-    required super.name,
-    required List<String> options,
-    super.key,
-    super.validator,
-    String label = '',
-    bool isMultiSelect = false,
-    List<String>? value,
-    String title = '',
-    Widget? titleAction,
-    ValueChanged<List<String>?>? onChanged,
-    AutovalidateMode super.autovalidateMode = AutovalidateMode.disabled,
-  }) : super(
-          initialValue: value,
-          builder: (FormFieldState<List<String>> field) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SelectionField(
-                  context: context,
-                  label: label,
-                  options: options,
-                  value: field.value,
-                  isMultiSelect: isMultiSelect,
-                  title: title,
-                  titleAction: titleAction,
-                  onChanged: (value) {
-                    field.didChange(value);
-                    if (onChanged != null) onChanged(value);
-                  },
-                ),
-                if (field.hasError)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      field.errorText ?? '',
-                      style: TextStyle(
-                        color: Theme.of(field.context).colorScheme.error,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-              ],
-            );
-          },
-        );
-}
+// class FormBuilderSelectionField extends FormBuilderField<List<String>> {
+//   FormBuilderSelectionField({
+//     required BuildContext context,
+//     required super.name,
+//     required List<String> options,
+//     super.key,
+//     super.validator,
+//     String label = '',
+//     bool isMultiSelect = false,
+//     List<String>? value,
+//     String title = '',
+//     Widget? titleAction,
+//     ValueChanged<List<String>?>? onChanged,
+//     AutovalidateMode super.autovalidateMode = AutovalidateMode.disabled,
+//   }) : super(
+//           initialValue: value,
+//           builder: (FormFieldState<List<String>> field) {
+//             return Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//                 SelectionField(
+//                   context: context,
+//                   label: label,
+//                   options: options,
+//                   value: field.value,
+//                   isMultiSelect: isMultiSelect,
+//                   title: title,
+//                   titleAction: titleAction,
+//                   onChanged: (value) {
+//                     field.didChange(value);
+//                     if (onChanged != null) onChanged(value);
+//                   },
+//                 ),
+//                 if (field.hasError)
+//                   Padding(
+//                     padding: const EdgeInsets.only(top: 8),
+//                     child: Text(
+//                       field.errorText ?? '',
+//                       style: TextStyle(
+//                         color: Theme.of(field.context).colorScheme.error,
+//                         fontSize: 12,
+//                       ),
+//                     ),
+//                   ),
+//               ],
+//             );
+//           },
+//         );
+// }
 
 class SelectionField extends StatelessWidget {
   const SelectionField({

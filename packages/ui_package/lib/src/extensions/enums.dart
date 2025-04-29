@@ -16,12 +16,3 @@ extension EnumIterableX<T extends Enum> on Iterable<T> {
     return null;
   }
 }
-
-extension EnumX<T extends Enum> on T {
-  InputDecoration inputDecoration({bool showSuffix = false}) {
-    return InputDecoration(
-        labelText: this.name.titleCase,
-        hintText: this.name.sentenceCase,
-        suffixIcon: showSuffix ? Icon(Icons.unfold_more) : null);
-  }
-}

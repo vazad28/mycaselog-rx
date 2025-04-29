@@ -169,13 +169,13 @@ class AddTemplateFieldRouteArgs {
 class AddTemplateRoute extends _i18.PageRouteInfo<AddTemplateRouteArgs> {
   AddTemplateRoute({
     _i19.Key? key,
-    _i20.TemplateModel? existingTemplate,
+    _i20.TemplateModel? templateModel,
     List<_i18.PageRouteInfo>? children,
   }) : super(
           AddTemplateRoute.name,
           args: AddTemplateRouteArgs(
             key: key,
-            existingTemplate: existingTemplate,
+            templateModel: templateModel,
           ),
           initialChildren: children,
         );
@@ -189,7 +189,7 @@ class AddTemplateRoute extends _i18.PageRouteInfo<AddTemplateRouteArgs> {
           orElse: () => const AddTemplateRouteArgs());
       return _i4.AddTemplatePage(
         key: args.key,
-        existingTemplate: args.existingTemplate,
+        templateModel: args.templateModel,
       );
     },
   );
@@ -198,16 +198,16 @@ class AddTemplateRoute extends _i18.PageRouteInfo<AddTemplateRouteArgs> {
 class AddTemplateRouteArgs {
   const AddTemplateRouteArgs({
     this.key,
-    this.existingTemplate,
+    this.templateModel,
   });
 
   final _i19.Key? key;
 
-  final _i20.TemplateModel? existingTemplate;
+  final _i20.TemplateModel? templateModel;
 
   @override
   String toString() {
-    return 'AddTemplateRouteArgs{key: $key, existingTemplate: $existingTemplate}';
+    return 'AddTemplateRouteArgs{key: $key, templateModel: $templateModel}';
   }
 }
 

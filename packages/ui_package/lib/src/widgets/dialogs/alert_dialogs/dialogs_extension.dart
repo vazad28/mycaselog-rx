@@ -88,7 +88,7 @@ extension AlertDialogsExtensionX on BuildContext {
   ///
   /// Unsaved form warning
   ///
-  Future<bool> unsavedChangedWarningDialog() {
+  Future<bool> showUnsavedChangesDialog() {
     return showConfirmDialog(
       'You have unsaved changes. Do you want to discard them?'.hardcoded,
       title: 'Unsaved Changes'.hardcoded,

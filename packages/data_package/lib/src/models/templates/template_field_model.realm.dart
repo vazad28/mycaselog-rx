@@ -20,7 +20,7 @@ class TemplateFieldModel extends $TemplateFieldModel
     bool isRequired = false,
     Iterable<String> options = const [],
     String? defaultValue,
-    String? fieldInputType,
+    String? fieldType,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<TemplateFieldModel>({
@@ -37,7 +37,7 @@ class TemplateFieldModel extends $TemplateFieldModel
     RealmObjectBase.set<RealmList<String>>(
         this, 'options', RealmList<String>(options));
     RealmObjectBase.set(this, 'defaultValue', defaultValue);
-    RealmObjectBase.set(this, 'fieldType', fieldInputType);
+    RealmObjectBase.set(this, 'fieldType', fieldType);
   }
 
   TemplateFieldModel._();
@@ -91,10 +91,10 @@ class TemplateFieldModel extends $TemplateFieldModel
       RealmObjectBase.set(this, 'defaultValue', value);
 
   @override
-  String? get _fieldInputType =>
+  String? get _fieldType =>
       RealmObjectBase.get<String>(this, 'fieldType') as String?;
   @override
-  set _fieldInputType(String? value) =>
+  set _fieldType(String? value) =>
       RealmObjectBase.set(this, 'fieldType', value);
 
   @override
@@ -120,7 +120,7 @@ class TemplateFieldModel extends $TemplateFieldModel
       'isRequired': isRequired.toEJson(),
       'options': options.toEJson(),
       'defaultValue': defaultValue.toEJson(),
-      'fieldType': _fieldInputType.toEJson(),
+      'fieldType': _fieldType.toEJson(),
     };
   }
 
@@ -140,7 +140,7 @@ class TemplateFieldModel extends $TemplateFieldModel
           isRequired: fromEJson(ejson['isRequired'], defaultValue: false),
           options: fromEJson(ejson['options'], defaultValue: const []),
           defaultValue: fromEJson(ejson['defaultValue']),
-          fieldInputType: fromEJson(ejson['fieldType']),
+          fieldType: fromEJson(ejson['fieldType']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -160,7 +160,7 @@ class TemplateFieldModel extends $TemplateFieldModel
       SchemaProperty('options', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),
       SchemaProperty('defaultValue', RealmPropertyType.string, optional: true),
-      SchemaProperty('_fieldInputType', RealmPropertyType.string,
+      SchemaProperty('_fieldType', RealmPropertyType.string,
           mapTo: 'fieldType', optional: true),
     ]);
   }();

@@ -13,7 +13,7 @@ extension WidgetExtensions on Widget {
       );
 
   Widget formFieldPadding() => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: this,
       );
 

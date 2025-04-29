@@ -43,7 +43,7 @@ class TemplateListTile extends ConsumerWidget {
       footer: footer,
       onTap: () {
         context.router.push(
-          AddTemplateRoute(existingTemplate: templateModel),
+          AddTemplateRoute(templateModel: templateModel),
         );
       },
       onLongPress: () {

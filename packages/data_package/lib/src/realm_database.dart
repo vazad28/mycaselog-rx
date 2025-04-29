@@ -68,7 +68,7 @@ class RealmDatabase extends Disposable {
       ],
       path: realmPath,
       shouldDeleteIfMigrationNeeded: false, //kDebugMode,
-      schemaVersion: 7, // added NoteText property in version 2
+      schemaVersion: 9, // added NoteText property in version 2
       //migrationCallback: _migrationCallback,
     );
 

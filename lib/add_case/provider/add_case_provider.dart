@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:ui_package/ui_package.dart';
@@ -94,9 +93,9 @@ List<BottomSheetTileModel<TemplateModel>> addCaseTemplatesList(
 class AddCaseNotifier extends _$AddCaseNotifier {
   late final CaseModel _caseModel;
 
-  final _basicFormKey = GlobalKey<FormBuilderState>();
-  final _templatedFormKey = GlobalKey<FormBuilderState>();
-  final _patientFormKey = GlobalKey<FormBuilderState>();
+  // final _basicFormKey = GlobalKey<FormBuilderState>();
+  // final _templatedFormKey = GlobalKey<FormBuilderState>();
+  // final _patientFormKey = GlobalKey<FormBuilderState>();
 
   @override
   StateOf<CaseModel> build() {
@@ -105,9 +104,9 @@ class AddCaseNotifier extends _$AddCaseNotifier {
   }
 
   CaseModel get caseModel => _caseModel;
-  GlobalKey<FormBuilderState> get basicFormKey => _basicFormKey;
-  GlobalKey<FormBuilderState> get templatedFormKey => _templatedFormKey;
-  GlobalKey<FormBuilderState> get patientFormKey => _patientFormKey;
+  // GlobalKey<FormBuilderState> get basicFormKey => _basicFormKey;
+  // GlobalKey<FormBuilderState> get templatedFormKey => _templatedFormKey;
+  // GlobalKey<FormBuilderState> get patientFormKey => _patientFormKey;
 
   Future<List<AutoCompleteItem>> autoCompleteData(
     String? query,
@@ -121,9 +120,9 @@ class AddCaseNotifier extends _$AddCaseNotifier {
   }
 
   void submit() {
-    final basicValues = basicFormKey.currentState?.value ?? {};
-    final patientValues = patientFormKey.currentState?.value ?? {};
-    final templatedValues = templatedFormKey.currentState?.value ?? {};
+    // final basicValues = basicFormKey.currentState?.value ?? {};
+    // final patientValues = patientFormKey.currentState?.value ?? {};
+    // final templatedValues = templatedFormKey.currentState?.value ?? {};
 
     // // TODO: Merge and Save the data properly
     // debugPrint('Basic Form Values: $basicValues');
@@ -131,18 +130,18 @@ class AddCaseNotifier extends _$AddCaseNotifier {
 
     /// update with basic data
     final caseModelJson = {
-      ...caseModel.toJson(),
-      ...patientValues,
-      ...basicValues,
+      // ...caseModel.toJson(),
+      // ...patientValues,
+      // ...basicValues,
     };
 
     final currentTemplate = ref.read(currentCaseTemplateProvider);
 
-    final createdModel = CaseModelX.fromJson(caseModelJson)
-      ..templateID = currentTemplate?.templateID
-      ..versionID = currentTemplate?.versionID
-      ..fieldValuesJson = jsonEncode(templatedValues);
+    //   final createdModel = CaseModelX.fromJson(caseModelJson)
+    //     ..templateID = currentTemplate?.templateID
+    //     ..versionID = currentTemplate?.versionID
+    //     ..fieldValuesJson = jsonEncode(templatedValues);
 
-    ref.read(dbProvider).casesCollection.add(createdModel);
+    //   ref.read(dbProvider).casesCollection.add(createdModel);
   }
 }

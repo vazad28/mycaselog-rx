@@ -1,11 +1,9 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/providers/providers.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../../router/app_router.gr.dart';
 import '../templates.dart';
@@ -58,29 +56,26 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
           },
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-        floatingActionButton: ScrollReactiveFabButton(
-          _scrollController,
-          key: const Key('__add_template_fab_button_key__'),
-          title: S.of(context).addTemplate,
-          onTap: () => context.router.push(AddTemplateRoute(
-                  existingTemplate: TemplateModelX.zero(
-                      userID: ref.read(authUserProvider).id))
-              // onTap: () => context.openModalBottomSheet<void>(
-              //   builder: (ctx) => TemplatesBottomSheetWidget(
-              //     addNewTemplate: () {
-              //       AddTemplateRoute(AddTemplateRoute.newItemParam)
-              //           .push<void>(context);
-              //     },
-              //     addSharedTemplate: () {
-              //       _showSpecialitySelectionSheet(context).then((speciality) {
-              //         if (speciality != null && context.mounted) {
-              //           SharedTemplatesRoute(speciality).push<void>(context);
-              //         }
-              //       });
-              //     },
-              //   ),
-              // ),
-              ),
-        ));
+        floatingActionButton: ScrollReactiveFabButton(_scrollController,
+            key: const Key('__add_template_fab_button_key__'),
+            title: S.of(context).addTemplate,
+            onTap: () => context.router.push(AddTemplateRoute())
+            // onTap: () => context.openModalBottomSheet<void>(
+            //   builder: (ctx) => TemplatesBottomSheetWidget(
+            //     addNewTemplate: () {
+            //       AddTemplateRoute(AddTemplateRoute.newItemParam)
+            //           .push<void>(context);
+            //     },
+            //     addSharedTemplate: () {
+            //       _showSpecialitySelectionSheet(context).then((speciality) {
+            //         if (speciality != null && context.mounted) {
+            //           SharedTemplatesRoute(speciality).push<void>(context);
+            //         }
+            //       });
+            //     },
+            //   ),
+            // ),
+
+            ));
   }
 }

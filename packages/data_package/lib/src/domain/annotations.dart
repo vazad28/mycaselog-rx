@@ -20,7 +20,7 @@ enum OrderByType {
 
 //enum FieldDataType { string, number, date }
 
-enum FieldInputType {
+enum FieldType {
   text('Single line Text'),
   number('Field for number'),
   date('Field for date'),
@@ -29,7 +29,7 @@ enum FieldInputType {
   radio('Single Select'), // use modal custom widget
   select('Multi select'); // use modal custom widget
 
-  const FieldInputType(this.description);
+  const FieldType(this.description);
   final String description;
 
   // ignore: unnecessary_this

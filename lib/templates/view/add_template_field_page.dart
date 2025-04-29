@@ -1,14 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
-import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:form_builder_validators/form_builder_validators.dart';
+import 'package:l10n_package/l10n_package.dart';
+import 'package:reactive_forms/reactive_forms.dart';
+import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/utils/functions.dart';
-import '../provider/templates_provider.dart';
+import '../../core/app_vars.dart';
+import '../../core/widgets/unsaved_form_pop_scope.dart';
+import '../widget/default_value_field.dart';
 
 @RoutePage()
 class AddTemplateFieldPage extends ConsumerStatefulWidget {
@@ -20,248 +21,234 @@ class AddTemplateFieldPage extends ConsumerStatefulWidget {
       _AddTemplateFieldPageState();
 }
 
-class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
-  final _formKey = GlobalKey<FormBuilderState>();
-  late List<String> _options;
+FormGroup _buildTemplateFieldForm(TemplateFieldModel f) {
+  return FormGroup({
+    TemplateFieldModelProps.title.name: FormControl<String>(
+      value: f.title,
+      validators: [Validators.required, Validators.minLength(3)],
+    ),
+    TemplateFieldModelProps.fieldType.name: FormControl<String>(
+      value: f.fieldType.name,
+      validators: [Validators.required],
+    ),
+    TemplateFieldModelProps.options.name: FormControl<List<String>>(
+      value: f.options,
+    ),
+    TemplateFieldModelProps.defaultValue.name: FormControl<String>(
+      value: f.defaultValue,
+    ),
+    TemplateFieldModelProps.suffixText.name: FormControl<String>(
+      value: f.suffixText,
+    ),
+    TemplateFieldModelProps.isRequired.name: FormControl<bool>(
+      value: f.isRequired,
+    ),
+  });
+}
 
-  final fieldTypesWithOptions = [
-    FieldInputType.dropdown,
-    FieldInputType.radio,
-    FieldInputType.select,
+class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
+  late FormGroup form;
+  late TemplateFieldModel f;
+  late bool _showOptions;
+
+  final fieldNeedOptions = [
+    FieldType.radio,
+    FieldType.dropdown,
+    FieldType.select,
   ];
 
   @override
   void initState() {
     super.initState();
-    _options = List.from(widget.field?.options ?? []);
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (widget.field != null) {
-        ref
-            .watch(defaultValueFieldTypeProvider.notifier)
-            .updateFieldType(widget.field!.fieldInputType);
-      }
-    });
+    f = widget.field?.toUnmanaged() ?? TemplateFieldModelX.zero();
+    _showOptions = fieldNeedOptions.contains(f.fieldType);
+    form = _buildTemplateFieldForm(f);
   }
 
-  bool get _needsOptions => fieldTypesWithOptions.contains(_inputType);
+  FormControl<List<String>> get _optionsControl =>
+      form.control(TemplateFieldModelProps.options.name)
+          as FormControl<List<String>>;
 
-  FieldInputType get _inputType => ref.read(defaultValueFieldTypeProvider);
+  FormControl<String> get _fieldTypeControl =>
+      form.control(TemplateFieldModelProps.fieldType.name)
+          as FormControl<String>;
 
-  void _save() {
-    if (_formKey.currentState?.saveAndValidate() ?? false) {
-      final value = Map<String, dynamic>.from(_formKey.currentState!.value);
+  void _saveTemplateField() {
+    if (!form.valid) return form.markAllAsTouched();
 
-      // 🛠 Prepare the data manually
-      // final inputType =
-      //     FieldInputType.values.byName(value['fieldInputType'].toString());
+    final json = {...f.toJson(), ...form.value};
 
-      // value['defaultValue'] = TemplateFieldModelX.encodeDefaultValue(
-      //     _value, inputType); // Using _value
-
-      // final model = TemplateFieldModelX.fromJson(value);
-
-      //Navigator.pop(context, model);
-    }
-  }
-
-  Future<void> _addOption() async {
-    final controller = TextEditingController();
-    final result = await showDialog<String>(
-      context: context,
-      builder: (BuildContext context) => AlertDialog(
-        title: const Text('Add Option'),
-        content: TextField(controller: controller, autofocus: true),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Add'),
-          ),
-        ],
-      ),
-    );
-    if (result != null && result.isNotEmpty) {
-      setState(() => _options.add(result));
-    }
+    if (mounted) Navigator.of(context).pop(TemplateFieldModelX.fromJson(json));
   }
 
   @override
   Widget build(BuildContext context) {
-    final f = widget.field;
-
     final scaffold = Scaffold(
       appBar: AppBar(
-        title: Text(f == null ? 'Add Field' : 'Edit Field'),
-        actions: [FormSaveButton(onPressed: _save)],
+        title: Text(widget.field == null ? 'Add Field' : 'Edit Field'),
+        actions: [
+          FormSaveButton(
+            onPressed: _saveTemplateField,
+          ),
+        ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: FormBuilder(
-              key: _formKey,
-              child: Column(
-                spacing: AppSpacing.lg,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  FormBuilderTextField(
-                    name: 'title',
-                    initialValue: f?.title,
-                    decoration: const InputDecoration(labelText: 'Field Title'),
-                    validator: FormBuilderValidators.required(),
-                  ),
-                  DropdownButtonFormField<FieldInputType>(
-                    value: _inputType,
-                    decoration: const InputDecoration(
-                      labelText: 'Input Type',
-                    ),
-                    items: FieldInputType.values
-                        .map(
-                          (e) => DropdownMenuItem(
-                            value: e,
-                            child: Text(e.name),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (val) {
-                      if (val != null) {
-                        ref
-                            .watch(defaultValueFieldTypeProvider.notifier)
-                            .updateFieldType(val);
-                      }
-                    },
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        flex: 3,
-                        child: DefaultValueField(
-                          options: _options,
-                          initialValue:
-                              widget.field?.defaultValue, // Pass _value as is
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        flex: 1,
-                        child: FormBuilderTextField(
-                          name: 'suffix',
-                          initialValue: f?.suffixText,
-                          decoration: const InputDecoration(
-                            labelText: 'Suffix Label (e.g., ml)',
-                          ),
-                        ),
+      body: ReactiveForm(
+        formGroup: form,
+        child: Column(
+          children: [
+            /// Title field
+            ReactiveTextField<String>(
+              formControlName: TemplateFieldModelProps.title.name,
+              decoration: TemplateFieldModelProps.title.inputDecoration(),
+            ).formFieldPadding(),
+
+            /// Field input type (Dropdown)
+            ReactiveDropdownField<String>(
+              formControlName: TemplateFieldModelProps.fieldType.name,
+              decoration: TemplateFieldModelProps.fieldType.inputDecoration(),
+              items: FieldType.values.map((type) {
+                return DropdownMenuItem<String>(
+                  value: type.name,
+                  child: Text(type.name.titleCase),
+                );
+              }).toList(),
+              onChanged: (control) => _onFieldTypeChange(control.value),
+            ).formFieldPadding(),
+
+            DefaultValueField(
+              optionsControl: _optionsControl,
+              fieldTypeControl: _fieldTypeControl,
+            ).formFieldPadding(),
+
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Flexible(
+                  child: ReactiveDropdownField<bool>(
+                    formControlName: TemplateFieldModelProps.isRequired.name,
+                    decoration:
+                        TemplateFieldModelProps.isRequired.inputDecoration(),
+                    items: const [
+                      DropdownMenuItem<bool>(value: true, child: Text('True')),
+                      DropdownMenuItem<bool>(
+                        value: false,
+                        child: Text('False'),
                       ),
                     ],
-                  ),
-                  FormBuilderSwitch(
-                    name: 'required',
-                    title: Text(
-                      'Is this a Required Field',
-                      style: context.textTheme.bodyLarge,
-                    ),
-                    initialValue: f?.isRequired,
-                    decoration: const InputDecoration(
-                      labelText: 'Required Field',
-                      contentPadding: EdgeInsets.fromLTRB(16, 4, 16, 4),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (_needsOptions) ...[
-            SectionHeaderBar(
-              title: 'Options'.hardcoded,
-              trailingWidgets: [
-                TextButton.icon(
-                  icon: const Icon(Icons.add),
-                  label: Text('Add Option'.hardcoded),
-                  onPressed: _addOption,
+                  ).paddingOnly(left: 16, top: 8, right: 8, bottom: 8),
+                ),
+                Flexible(
+                  child: ReactiveTextField<String>(
+                    formControlName: TemplateFieldModelProps.suffixText.name,
+                    decoration:
+                        TemplateFieldModelProps.suffixText.inputDecoration(),
+                  ).paddingOnly(left: 8, top: 8, right: 16, bottom: 8),
                 ),
               ],
             ),
-            ..._options.map(
-              (opt) => ListTile(
-                title: Text(opt),
-                trailing: IconButton(
-                  icon: const Icon(Icons.delete),
-                  onPressed: () {
-                    setState(() => _options.remove(opt));
-                  },
-                ),
+            if (_showOptions)
+              _TemplateFieldOptionSection(
+                optionsControl: _optionsControl,
+                onAddOption: _openOptionEditor,
+                onOptionTap: _openOptionEditor,
+                onRemoveOption: _onRemoveOption,
               ),
-            ),
           ],
-        ],
+        ),
       ),
     );
 
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) async {
-        if (didPop) return;
-        final isDirty = _formKey.currentState?.isDirty ?? false;
-        if (!isDirty) {
-          if (context.mounted) Navigator.of(context).pop(result);
-          return;
-        }
-        final shouldPop = await onUnsavedFormPagePop(context);
-        if (shouldPop && context.mounted) Navigator.of(context).pop(result);
-      },
+    return UnsavedFormPopScope(
+      form: form,
       child: scaffold,
     );
   }
-}
 
-class DefaultValueField extends ConsumerWidget {
-  const DefaultValueField({
-    required this.initialValue,
-    required this.options,
-    super.key,
-  });
-
-  final dynamic initialValue;
-  final List<String> options;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final inputType = ref.watch(defaultValueFieldTypeProvider);
-
-    final field = TemplateFieldModel(
-      'default',
-      title: 'Default Value',
-      fieldInputType: inputType.name,
-      options: options,
-      defaultValue: initialValue?.toString(),
-    );
-
-    return DynamicTemplateFieldBuilder.buildField(
-      context,
-      field,
-      initialValue: initialValue,
-    );
+  void _onFieldTypeChange(String? value) {
+    if (value == null) return;
+    final fieldType = FieldType.values.byName(value);
+    setState(() {
+      _showOptions = fieldNeedOptions.contains(fieldType);
+    });
   }
 
-  // This function returns the appropriate default value based on the input type
-  dynamic _getDefaultValueForInputType(FieldInputType inputType) {
-    switch (inputType) {
-      case FieldInputType.toggle:
-        return false; // For toggle, we set the default to false (boolean)
-      case FieldInputType.date:
-        return DateTime.now(); // For date, we set the default to current date
-      case FieldInputType.number:
-        return 0; // For number, we set the default to 0
-      case FieldInputType.text:
-        return ''; // For text, we set the default to an empty string
-      case FieldInputType.radio:
-      case FieldInputType.dropdown:
-        return '';
-      case FieldInputType.select:
-        return <String>[]; // For select/radio, we can keep it as an empty string or set default to the first option
+  Future<void> _openOptionEditor([String? option]) async {
+    final edited = await context.showInputDialog<String>(
+      label: 'Option',
+      title: 'Field Option',
+      value: option,
+    );
+
+    if (edited != null) {
+      setState(() {
+        if (option == null) {
+          _optionsControl.addSafe(edited);
+        } else {
+          _optionsControl.replaceSafe(option, edited);
+        }
+      });
     }
+  }
+
+  void _onRemoveOption(String option) {
+    setState(() => _optionsControl.removeSafe(option));
+  }
+}
+
+class _TemplateFieldOptionSection extends StatelessWidget {
+  const _TemplateFieldOptionSection({
+    required this.optionsControl,
+    required this.onAddOption,
+    required this.onRemoveOption,
+    required this.onOptionTap,
+  });
+
+  final FormControl<List<String>> optionsControl;
+  final VoidCallback onAddOption;
+  final void Function(String) onRemoveOption;
+  final void Function(String) onOptionTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final options = optionsControl.value ?? [];
+
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SectionHeaderBar(
+            title: S.of(context).option.pluralize(),
+            trailingWidgets: [
+              TextButton.icon(
+                icon: const Icon(Icons.add),
+                label: Text('${S.of(context).add} ${S.of(context).option}'),
+                onPressed: onAddOption,
+              ),
+            ],
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: ListView.builder(
+                itemBuilder: (_, index) {
+                  final e = options[index];
+                  return ListTile(
+                    title: Text(e),
+                    contentPadding: const EdgeInsets.only(left: 16),
+                    visualDensity: VisualDensity.compact,
+                    onTap: () => onOptionTap(e),
+                    trailing: IconButton(
+                      onPressed: () => onRemoveOption(e),
+                      icon: const Icon(Icons.clear),
+                    ),
+                  );
+                },
+                itemCount: options.length,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

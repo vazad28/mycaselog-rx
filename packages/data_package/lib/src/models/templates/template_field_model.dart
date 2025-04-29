@@ -29,39 +29,15 @@ class $TemplateFieldModel {
 
   /// FieldType
   @MapTo('fieldType')
-  late String? _fieldInputType;
+  late String? _fieldType;
 
   @Ignored()
-  FieldInputType get fieldInputType {
-    return FieldInputType.values
-        .byName(_fieldInputType ?? FieldInputType.text.name);
+  FieldType get fieldType {
+    return FieldType.values.byName(_fieldType ?? FieldType.text.name);
   }
 
   @Ignored()
-  set fieldInputType(FieldInputType value) => _fieldInputType = value.name;
-
-  /// FieldType
-  // @MapTo('fieldDataType')
-  // late String? _fieldDataType;
-
-  // @Ignored()
-  // FieldDataType get fieldDataType {
-  //   return FieldDataType.values
-  //       .byName(_fieldDataType ?? FieldDataType.string.name);
-  // }
-
-  // @Ignored()
-  // set fieldDataType(FieldDataType value) => _fieldDataType = value.name;
-
-  // @MapTo('defaultValueJson')
-  // @DefaultValueConverter()
-  // final String _defaultValueJson;
-
-  // @Ignored()
-  // FieldDataType get fieldDataType {
-  //   return FieldDataType.values
-  //       .byName(_fieldDataType ?? FieldDataType.string.name);
-  // }
+  set fieldType(FieldType value) => _fieldType = value.name;
 
   TemplateFieldModel toUnmanaged() {
     return TemplateFieldModel(
@@ -70,8 +46,7 @@ class $TemplateFieldModel {
       description: description,
       idx: idx,
       isRequired: isRequired,
-      fieldInputType: _fieldInputType,
-      //fieldDataType: _fieldDataType,
+      fieldType: _fieldType,
       options: options,
       defaultValue: defaultValue,
       suffixText: suffixText,
@@ -89,18 +64,18 @@ class $TemplateFieldModel {
     if (defaultValue == null) return null;
     try {
       final value = jsonDecode(defaultValue!);
-      switch (fieldInputType) {
-        case FieldInputType.text:
-        case FieldInputType.dropdown:
-        case FieldInputType.radio:
+      switch (fieldType) {
+        case FieldType.text:
+        case FieldType.dropdown:
+        case FieldType.radio:
           return value.toString();
-        case FieldInputType.number:
+        case FieldType.number:
           return value is num ? value : num.tryParse(value.toString());
-        case FieldInputType.toggle:
+        case FieldType.toggle:
           return value == true || value == 'true';
-        case FieldInputType.date:
+        case FieldType.date:
           value is String ? DateTime.tryParse(value) : value.toString();
-        case FieldInputType.select:
+        case FieldType.select:
           if (value is List<String>) return value;
           return value.toString().split(',');
       }
@@ -110,25 +85,24 @@ class $TemplateFieldModel {
   }
 
   // Helper to encode a value into a storable defaultValue
-  static String? encodeDefaultValue(
-      dynamic value, FieldInputType fieldInputType) {
+  static String? encodeDefaultValue(dynamic value, FieldType fieldType) {
     if (value == null) return null;
     try {
-      switch (fieldInputType) {
-        case FieldInputType.text:
-        case FieldInputType.dropdown:
-        case FieldInputType.radio:
+      switch (fieldType) {
+        case FieldType.text:
+        case FieldType.dropdown:
+        case FieldType.radio:
           return jsonEncode(value.toString());
-        case FieldInputType.number:
+        case FieldType.number:
           return jsonEncode(num.tryParse(value.toString()) ?? 0);
-        case FieldInputType.toggle:
+        case FieldType.toggle:
           return jsonEncode(value == true);
-        case FieldInputType.date:
+        case FieldType.date:
           if (value is DateTime) {
             return jsonEncode(value.toIso8601String());
           }
           return jsonEncode(value.toString());
-        case FieldInputType.select:
+        case FieldType.select:
           if (value is List<String>) {
             return jsonEncode(value);
           }
@@ -162,26 +136,25 @@ extension TemplateFieldModelX on TemplateFieldModel {
   }
 
   // Helper to encode a value into a storable defaultValue
-  static String? encodeDefaultValue(
-      dynamic value, FieldInputType? fieldInputType) {
+  static String? encodeDefaultValue(dynamic value, FieldType? fieldType) {
     if (value == null) return null;
-    if (fieldInputType == null) return jsonEncode(value.toString());
+    if (fieldType == null) return jsonEncode(value.toString());
     try {
-      switch (fieldInputType) {
-        case FieldInputType.text:
-        case FieldInputType.dropdown:
-        case FieldInputType.radio:
+      switch (fieldType) {
+        case FieldType.text:
+        case FieldType.dropdown:
+        case FieldType.radio:
           return jsonEncode(value.toString());
-        case FieldInputType.number:
+        case FieldType.number:
           return jsonEncode(num.tryParse(value.toString()) ?? 0);
-        case FieldInputType.toggle:
+        case FieldType.toggle:
           return jsonEncode(value == true);
-        case FieldInputType.date:
+        case FieldType.date:
           if (value is DateTime) {
             return jsonEncode(value.toIso8601String());
           }
           return jsonEncode(value.toString());
-        case FieldInputType.select:
+        case FieldType.select:
           if (value is List<String>) {
             return jsonEncode(value);
           }
@@ -196,18 +169,15 @@ extension TemplateFieldModelX on TemplateFieldModel {
   }
 }
 
-// class DefaultValueConverter implements JsonConverter<dynamic, String?> {
-//   const DefaultValueConverter();
-
-//   @override
-//   dynamic fromJson(String? json) {
-//     if (json == null) return null;
-//     return jsonDecode(json);
-//   }
-
-//   @override
-//   String? toJson(dynamic value) {
-//     if (value == null) return null;
-//     return jsonEncode(value);
-//   }
-// }
+enum TemplateFieldModelProps {
+  idx,
+  fieldID,
+  title,
+  slug,
+  fieldType,
+  isRequired,
+  options,
+  defaultValue,
+  value,
+  suffixText
+}

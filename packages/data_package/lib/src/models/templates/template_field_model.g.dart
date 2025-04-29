@@ -17,8 +17,7 @@ $TemplateFieldModel _$$TemplateFieldModelFromJson(Map<String, dynamic> json) =>
       ..options =
           (json['options'] as List<dynamic>).map((e) => e as String).toList()
       ..defaultValue = json['defaultValue'] as String?
-      ..fieldInputType =
-          $enumDecode(_$FieldInputTypeEnumMap, json['fieldInputType']);
+      ..fieldType = $enumDecode(_$FieldTypeEnumMap, json['fieldType']);
 
 Map<String, dynamic> _$$TemplateFieldModelToJson(
         $TemplateFieldModel instance) =>
@@ -31,15 +30,15 @@ Map<String, dynamic> _$$TemplateFieldModelToJson(
       'isRequired': instance.isRequired,
       'options': instance.options,
       'defaultValue': instance.defaultValue,
-      'fieldInputType': _$FieldInputTypeEnumMap[instance.fieldInputType]!,
+      'fieldType': _$FieldTypeEnumMap[instance.fieldType]!,
     };
 
-const _$FieldInputTypeEnumMap = {
-  FieldInputType.text: 'text',
-  FieldInputType.number: 'number',
-  FieldInputType.date: 'date',
-  FieldInputType.toggle: 'toggle',
-  FieldInputType.dropdown: 'dropdown',
-  FieldInputType.radio: 'radio',
-  FieldInputType.select: 'select',
+const _$FieldTypeEnumMap = {
+  FieldType.text: 'text',
+  FieldType.number: 'number',
+  FieldType.date: 'date',
+  FieldType.toggle: 'toggle',
+  FieldType.dropdown: 'dropdown',
+  FieldType.radio: 'radio',
+  FieldType.select: 'select',
 };

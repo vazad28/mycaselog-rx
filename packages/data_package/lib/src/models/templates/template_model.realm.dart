@@ -16,7 +16,7 @@ class TemplateModel extends _TemplateModel
     String templateID, {
     int versionID = 1,
     String? userID,
-    String speciality = 'none',
+    String? speciality,
     String? title,
     String? desc,
     String? type = 'surgery',
@@ -29,7 +29,6 @@ class TemplateModel extends _TemplateModel
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<TemplateModel>({
         'versionID': 1,
-        'speciality': 'none',
         'type': 'surgery',
         'shared': false,
         'createdAt': 0,
@@ -78,10 +77,10 @@ class TemplateModel extends _TemplateModel
   set userID(String? value) => RealmObjectBase.set(this, 'userID', value);
 
   @override
-  String get speciality =>
-      RealmObjectBase.get<String>(this, 'speciality') as String;
+  String? get speciality =>
+      RealmObjectBase.get<String>(this, 'speciality') as String?;
   @override
-  set speciality(String value) =>
+  set speciality(String? value) =>
       RealmObjectBase.set(this, 'speciality', value);
 
   @override
@@ -170,7 +169,7 @@ class TemplateModel extends _TemplateModel
           fromEJson(templateID),
           versionID: fromEJson(ejson['versionID'], defaultValue: 1),
           userID: fromEJson(ejson['userID']),
-          speciality: fromEJson(ejson['speciality'], defaultValue: 'none'),
+          speciality: fromEJson(ejson['speciality']),
           title: fromEJson(ejson['title']),
           desc: fromEJson(ejson['desc']),
           type: fromEJson(ejson['type'], defaultValue: 'surgery'),
@@ -193,7 +192,7 @@ class TemplateModel extends _TemplateModel
       SchemaProperty('templateID', RealmPropertyType.string),
       SchemaProperty('versionID', RealmPropertyType.int),
       SchemaProperty('userID', RealmPropertyType.string, optional: true),
-      SchemaProperty('speciality', RealmPropertyType.string),
+      SchemaProperty('speciality', RealmPropertyType.string, optional: true),
       SchemaProperty('title', RealmPropertyType.string, optional: true),
       SchemaProperty('desc', RealmPropertyType.string, optional: true),
       SchemaProperty('type', RealmPropertyType.string, optional: true),

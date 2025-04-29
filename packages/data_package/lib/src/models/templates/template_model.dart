@@ -6,6 +6,19 @@ import 'template_field_model.dart';
 part 'template_model.g.dart';
 part 'template_model.realm.dart';
 
+enum TemplateModelProps {
+  templateID,
+  title,
+  desc,
+  type,
+  speciality,
+  fields,
+  shared,
+  createdAt,
+  timestamp,
+  removed;
+}
+
 @RealmModel()
 @JsonSerializable(explicitToJson: true)
 class _TemplateModel {
@@ -14,7 +27,7 @@ class _TemplateModel {
   late String templateID; // logical shared ID across versions
   late int versionID = 1;
   late String? userID;
-  late String speciality = 'none';
+  late String? speciality;
   late String? title;
   late String? desc;
   late String? type = 'surgery';
@@ -47,7 +60,8 @@ class _TemplateModel {
 }
 
 extension TemplateModelX on TemplateModel {
-  static TemplateModel zero({required String userID}) {
+  static TemplateModel zero(
+      {required String userID, required String speciality}) {
     final timestamp = ModelUtils.getTimestamp;
     final templateID = ModelUtils.uniqueID;
     const versionID = 1;
@@ -55,6 +69,7 @@ extension TemplateModelX on TemplateModel {
       '${templateID}_v$versionID',
       ModelUtils.uniqueID,
       userID: userID,
+      speciality: speciality,
       createdAt: timestamp,
       timestamp: timestamp,
     );

@@ -73,7 +73,7 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
   }
 
   Future<bool?> _onWillPop() {
-    return context.unsavedChangedWarningDialog();
+    return context.showUnsavedChangesDialog();
   }
 
   void _saveChanges() {

@@ -1,6 +1,8 @@
 import 'package:data_package/data_package.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:utils_package/utils_package.dart';
 
 import '../../core/providers/providers.dart';
 import '../../core/utils/provider_mixin.dart';
@@ -8,24 +10,14 @@ import '../../core/utils/provider_mixin.dart';
 part '../../generated/templates/provider/templates_provider.g.dart';
 
 /// ////////////////////////////////////////////////////////////////////
-/// Main Provider
+/// Templates Provider
 /// ////////////////////////////////////////////////////////////////////
+/// Templates Events enum
+enum TemplateEvent { deactivate, delete, reactivate, share, unShare }
+
 /// Flag to show only active templates or all templates
 final showActiveTemplatesProvider =
     StateProvider.autoDispose<bool>((ref) => true);
-
-/// Templates Events
-enum TemplateEvent { deactivate, delete, reactivate, share, unShare }
-
-@riverpod
-class DefaultValueFieldType extends _$DefaultValueFieldType {
-  @override
-  FieldInputType build() {
-    return FieldInputType.text;
-  }
-
-  void updateFieldType(FieldInputType type) => state = type;
-}
 
 @riverpod
 class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
@@ -67,4 +59,60 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
       return templateModel..shared = !templateModel.shared;
     });
   }
+}
+
+/// ////////////////////////////////////////////////////////////////////
+/// Add Template
+/// ////////////////////////////////////////////////////////////////////
+@riverpod
+class AddTemplateSeeder extends _$AddTemplateSeeder {
+  @override
+  TemplateModel? build() => null;
+
+  /// called by view with passed param caseID to load case model
+  void seed(TemplateModel? templateModel, String speciality) {
+    final userID = ref.read(authUserProvider).id;
+
+    final model = templateModel ??
+        TemplateModelX.zero(userID: userID, speciality: speciality);
+
+    state = model;
+  }
+
+  void seedWithImportedTemplate(TemplateModel templateModel) {
+    state = templateModel;
+  }
+}
+
+@riverpod
+class AddTemplateNotifier extends _$AddTemplateNotifier {
+  late TemplateModel _templateModel;
+  late Map<String, dynamic> _originalModelJson;
+  late FormGroup _formGroup;
+
+  @override
+  StateOf<TemplateModel> build() {
+    final model = ref.watch(addTemplateSeederProvider);
+    if (model == null) return const StateOf<TemplateModel>.init();
+
+    _initialize(model);
+    return const StateOf<TemplateModel>.initialized();
+  }
+
+  FormGroup _createFormGroup(TemplateModel templateModel) {
+    return FormGroup({
+      TemplateModelProps.title.name:
+          FormControl<String>(value: templateModel.title),
+      TemplateModelProps.desc.name:
+          FormControl<String>(value: templateModel.desc),
+    });
+  }
+
+  void _initialize(TemplateModel model) {
+    _templateModel = model;
+    _originalModelJson = model.toJson();
+    _createFormGroup(model);
+  }
+
+  TemplateModel get templateModel => _templateModel;
 }

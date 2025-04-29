@@ -1,17 +1,11 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/providers/providers.dart';
-import '../../core/utils/functions.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../add_case.dart';
-import 'tabs/basic_data_tab_view.dart';
-import 'tabs/templated_data_tab_view.dart';
 
 @RoutePage()
 class AddCasePage extends ConsumerStatefulWidget {
@@ -71,45 +65,12 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
     return true;
   }
 
-  void _saveForms() {
-    final patientFormKey =
-        ref.watch(addCaseNotifierProvider.notifier).patientFormKey;
-    final basicFormKey =
-        ref.watch(addCaseNotifierProvider.notifier).basicFormKey;
-    final templatedFormKey =
-        ref.watch(addCaseNotifierProvider.notifier).templatedFormKey;
-
-    final patientValid =
-        patientFormKey.currentState?.saveAndValidate() ?? false;
-    final basicValid = basicFormKey.currentState?.saveAndValidate() ?? false;
-    final templatedValid =
-        templatedFormKey.currentState?.saveAndValidate() ?? false;
-
-    if (!basicValid || !patientValid) {
-      _tabController.animateTo(0);
-      return;
-    }
-
-    if (!templatedValid) {
-      _tabController.animateTo(1);
-      return;
-    }
-
-    ref.watch(addCaseNotifierProvider.notifier).submit();
-
-    setState(() {
-      _hasChanges = false;
-    });
-
-    Navigator.pop(context); // or show success
-  }
-
   @override
   Widget build(BuildContext context) {
     return PopScope(
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop || !_hasChanges) return;
-        final shouldPop = await onUnsavedFormPagePop(context);
+        final shouldPop = await context.showUnsavedChangesDialog();
         if (shouldPop && context.mounted) Navigator.of(context).pop(result);
       },
       child: Scaffold(
@@ -125,7 +86,7 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
               ],
             ),
           ),
-          actions: [FormSaveButton(onPressed: _saveForms)],
+          actions: [],
         ),
         body: SafeArea(
           top: false, //critical
@@ -135,13 +96,11 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
               controller: _tabController,
               children: const [
                 KeepAliveWrapper(
-                  key: Key('__basic_case_data_add_case_tab__'),
-                  child: BasicDataTabView(),
-                ),
+                    key: Key('__basic_case_data_add_case_tab__'),
+                    child: Placeholder()),
                 KeepAliveWrapper(
-                  key: Key('__template_case_data_add_case_tab__'),
-                  child: TemplateDataTabView(),
-                ),
+                    key: Key('__template_case_data_add_case_tab__'),
+                    child: Placeholder()),
               ],
             ),
           ),
