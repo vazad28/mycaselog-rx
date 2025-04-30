@@ -7,7 +7,7 @@ import 'package:ui_package/ui_package.dart';
 
 import '../../../core/app_vars.dart';
 
-class DefaultValueField extends ConsumerWidget {
+class DefaultValueField extends StatelessWidget {
   const DefaultValueField(
       {required this.optionsControl,
       required this.fieldTypeControl,
@@ -17,7 +17,7 @@ class DefaultValueField extends ConsumerWidget {
   final FormControl<String> fieldTypeControl;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     if (fieldTypeControl.value == null) {
       throw Exception('No field type for default value field');
     }
@@ -63,7 +63,7 @@ class _DefaultValueDropdownField extends StatelessWidget {
 
     return ReactiveDropdownField<String>(
       formControlName: TemplateFieldModelProps.defaultValue.name,
-      decoration: TemplateFieldModelProps.defaultValue.inputDecoration(),
+      decoration: TemplateFieldModelProps.defaultValue.inputDecor(context),
       items: items,
     );
   }
@@ -87,7 +87,7 @@ class _DefaultValueSimpleTextField extends StatelessWidget {
       formControlName: TemplateFieldModelProps.defaultValue.name,
       textInputAction: TextInputAction.next,
       keyboardType: keyboardType,
-      decoration: TemplateFieldModelProps.defaultValue.inputDecoration(),
+      decoration: TemplateFieldModelProps.defaultValue.inputDecor(context),
     );
   }
 }
@@ -99,7 +99,7 @@ class _DefaultValueBoolDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return ReactiveDropdownField<String>(
       formControlName: TemplateFieldModelProps.defaultValue.name,
-      decoration: TemplateFieldModelProps.defaultValue.inputDecoration(),
+      decoration: TemplateFieldModelProps.defaultValue.inputDecor(context),
       items: ['true', 'false']
           .map((e) => DropdownMenuItem<String>(
                 value: e,
@@ -128,7 +128,7 @@ class _DefaultValueRadioSelectField extends ConsumerWidget {
       formControlName: TemplateFieldModelProps.defaultValue.name,
       textInputAction: TextInputAction.next,
       decoration: TemplateFieldModelProps.defaultValue
-          .inputDecoration(showSuffix: true),
+          .inputDecor(context, showSuffix: true),
       readOnly: true,
       onTap: (formCtrl) => options.isEmpty
           ? null

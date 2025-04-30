@@ -1,8 +1,9 @@
 import 'dart:convert';
 
 import 'package:data_package/data_package.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:ui_package/ui_package.dart';
 import 'package:utils_package/utils_package.dart';
@@ -12,6 +13,7 @@ import '../../core/providers/providers.dart';
 import '../../support_data/provider/support_data_provider.dart';
 
 part '../../generated/add_case/provider/add_case_provider.g.dart';
+part './form_group_providers.dart';
 
 /// ////////////////////////////////////////////////////////////////////
 /// Main Provider
@@ -104,9 +106,9 @@ class AddCaseNotifier extends _$AddCaseNotifier {
   }
 
   CaseModel get caseModel => _caseModel;
-  // GlobalKey<FormBuilderState> get basicFormKey => _basicFormKey;
-  // GlobalKey<FormBuilderState> get templatedFormKey => _templatedFormKey;
-  // GlobalKey<FormBuilderState> get patientFormKey => _patientFormKey;
+
+  List<AssistantModel> get assistants =>
+      ref.watch(supportDataNotifierProvider.select((e) => e.assistants));
 
   Future<List<AutoCompleteItem>> autoCompleteData(
     String? query,

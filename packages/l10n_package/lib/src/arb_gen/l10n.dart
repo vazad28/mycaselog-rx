@@ -269,6 +269,36 @@ class S {
   String get submit {
     return Intl.message('submit', name: 'submit', desc: '', args: []);
   }
+
+  /// `Select`
+  String get select {
+    return Intl.message('Select', name: 'select', desc: '', args: []);
+  }
+
+  /// `general,spinal,regional,local,tiva,mac`
+  String get anesthesiaTypes {
+    return Intl.message(
+      'general,spinal,regional,local,tiva,mac',
+      name: 'anesthesiaTypes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `location`
+  String get location {
+    return Intl.message('location', name: 'location', desc: '', args: []);
+  }
+
+  /// `left,right,bilateral,NA`
+  String get surgerySideList {
+    return Intl.message(
+      'left,right,bilateral,NA',
+      name: 'surgerySideList',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

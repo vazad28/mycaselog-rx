@@ -1,0 +1,300 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:data_package/data_package.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:l10n_package/l10n_package.dart';
+import 'package:reactive_forms/reactive_forms.dart';
+import 'package:recase/recase.dart';
+import 'package:ui_package/ui_package.dart';
+
+import '../../../autocomplete/autocomplete.dart';
+import '../../../core/app_vars.dart';
+import '../../../router/app_router.gr.dart';
+import '../../add_case.dart';
+
+class BasicDataForm extends ConsumerWidget {
+  const BasicDataForm({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final activeFields = ref.watch(addCaseActiveFieldsProvider);
+    final form = ref.watch(basicDataFormGroupProvider);
+
+    return ReactiveForm(
+      formGroup: form,
+      child: Column(
+        spacing: AppSpacing.md,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Flexible(flex: 3, child: _SurgeryDateField()),
+              if (activeFields.contains(ActivableCaseField.asa)) ...[
+                const SizedBox(width: AppSpacing.md),
+                const Expanded(child: _AsaField()),
+              ],
+            ],
+          ),
+          const _DiagnosisSurgeryField(BasicDataModelProps.diagnosis),
+          const _DiagnosisSurgeryField(BasicDataModelProps.surgery),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (activeFields.contains(ActivableCaseField.side))
+                const Expanded(child: _SurgerySideField()),
+              if (activeFields.contains(ActivableCaseField.side) &&
+                  activeFields.contains(ActivableCaseField.ebl))
+                const SizedBox(width: AppSpacing.md),
+              if (activeFields.contains(ActivableCaseField.ebl))
+                const Expanded(child: _EblField()),
+            ],
+          ),
+          if (activeFields.contains(ActivableCaseField.location))
+            const _SurgeryLocationField(),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Expanded(child: _AnesthesiaField()),
+              if (activeFields
+                  .contains(ActivableCaseField.anesthesiaBlock)) ...[
+                const SizedBox(width: AppSpacing.md),
+                const Expanded(child: _AnesthesiaBlockField()),
+              ],
+            ],
+          ),
+          if (activeFields.contains(ActivableCaseField.assistants))
+            const _AssistantsField(),
+          const _CommentsField(),
+        ],
+      ),
+    );
+  }
+}
+
+/// ----- Surgery Date -----
+class _SurgeryDateField extends StatelessWidget {
+  const _SurgeryDateField();
+
+  @override
+  Widget build(BuildContext context) {
+    return ReactiveTimestampPicker(
+      formControlName: BasicDataModelProps.surgeryDate.name,
+      type: ReactiveTimestampPickerFieldType.dateTime,
+      dateFormat: DateFormat('MMM dd, yyyy'),
+      decoration: BasicDataModelProps.surgeryDate.inputDecor(context),
+    );
+  }
+}
+
+/// ---- Diagnosis and Surgery Field
+class _DiagnosisSurgeryField extends ConsumerWidget {
+  const _DiagnosisSurgeryField(this.field);
+
+  final BasicDataModelProps field;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ReactiveTextField<String>(
+      formControlName: field.name,
+      decoration: field.inputDecor(context, showSuffix: true),
+      readOnly: true,
+      onTap: (control) async {
+        final currValue = control.value;
+        final res = await AppVars.rootContext.openAnimationModal<String?>(
+          AutoCompletePage(
+            query: currValue,
+            searchCallback: (query) => ref
+                .read(addCaseNotifierProvider.notifier)
+                .autoCompleteData(query, field.name),
+          ),
+        );
+        control.value = res;
+      },
+    );
+  }
+}
+
+/// ----- ASA Field -----
+class _AsaField extends StatelessWidget {
+  const _AsaField();
+
+  @override
+  Widget build(BuildContext context) {
+    return ReactiveDropdownField<String>(
+      formControlName: BasicDataModelProps.asa.name,
+      decoration: BasicDataModelProps.asa.inputDecor(context),
+      items: ['1', '2', '3', '4']
+          .map(
+            (grade) => DropdownMenuItem(value: grade, child: Text(grade)),
+          )
+          .toList(),
+    );
+  }
+}
+
+/// ----- Location Field -----
+class _SurgeryLocationField extends ConsumerWidget with AddCaseMixin {
+  const _SurgeryLocationField();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = surgeryLocations(ref)
+        .map(
+          (e) => RadioSelectOption(
+            title: e.name?.titleCase ?? S.of(context).noData,
+            value: e.name ?? S.of(context).noData,
+          ),
+        )
+        .toList();
+
+    return ReactiveSingleSelectField(
+      formControlName: BasicDataModelProps.location.name,
+      decoration:
+          BasicDataModelProps.location.inputDecor(context, showSuffix: true),
+      items: items,
+      title: S.of(context).location.pluralize(),
+    );
+  }
+}
+
+/// ----- Surgery Side -----
+class _SurgerySideField extends StatelessWidget {
+  const _SurgerySideField();
+
+  @override
+  Widget build(BuildContext context) {
+    final name = BasicDataModelProps.side.name;
+    return ReactiveDropdownField<String>(
+      formControlName: name,
+      decoration: context.inputDecorOutline(labelText: name.titleCase),
+      items: S
+          .of(context)
+          .surgerySideList
+          .split(',')
+          .map(
+            (e) => DropdownMenuItem<String>(value: e, child: Text(e.titleCase)),
+          )
+          .toList(),
+    );
+  }
+}
+
+/// ----- Ebl Field -----
+class _EblField extends StatelessWidget {
+  const _EblField({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ReactiveTextField<int>(
+      formControlName: BasicDataModelProps.ebl.name,
+      keyboardType: TextInputType.number,
+      decoration: BasicDataModelProps.ebl.inputDecor(context),
+    );
+  }
+}
+
+/// ----- Anesthesia Field -----
+class _AnesthesiaField extends ConsumerWidget {
+  const _AnesthesiaField();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    /// all options for radio screen
+    final items = S
+        .of(context)
+        .anesthesiaTypes
+        .split(',')
+        .map((e) => RadioSelectOption(title: e.titleCase, value: e))
+        .toList();
+
+    return ReactiveSingleSelectField(
+      title: BasicDataModelProps.anesthesia.name,
+      formControlName: BasicDataModelProps.anesthesia.name,
+      decoration:
+          BasicDataModelProps.anesthesia.inputDecor(context, showSuffix: true),
+      items: items,
+    );
+  }
+}
+
+/// ----- Anesthesia Block Field -----
+class _AnesthesiaBlockField extends ConsumerWidget with AddCaseMixin {
+  const _AnesthesiaBlockField();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = anesthesiaBlocks(ref)
+        .map((e) => RadioSelectOption(title: e.titleCase, value: e))
+        .toList();
+
+    return ReactiveSingleSelectField(
+      title: BasicDataModelProps.anesthesiaBlock.name,
+      formControlName: BasicDataModelProps.anesthesiaBlock.name,
+      decoration: BasicDataModelProps.anesthesiaBlock
+          .inputDecor(context, showSuffix: true),
+      items: items,
+    );
+  }
+}
+
+/// ----- Assistants Field -----
+class _AssistantsField extends ConsumerWidget {
+  const _AssistantsField();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final name = BasicDataModelProps.assistant.name;
+
+    final assistants = ref.watch(addCaseNotifierProvider.notifier).assistants;
+
+    final items = assistants
+        .map((e) =>
+            RadioSelectOption(value: e.name?.titleCase ?? S.of(context).noData))
+        .toList();
+
+    return ReactiveMultiSelectField(
+      title: name,
+      formControlName: name,
+      titleAction: (assistants.isNotEmpty)
+          ? null
+          : IconButton(
+              icon: const Icon(Icons.add),
+              onPressed: () => context.router.push(const AssistantsRoute()),
+            ),
+      decoration:
+          BasicDataModelProps.assistant.inputDecor(context, showSuffix: true),
+      items: items,
+    );
+  }
+}
+
+/// ----- Comments Field -----
+class _CommentsField extends StatelessWidget {
+  const _CommentsField();
+
+  @override
+  Widget build(BuildContext context) {
+    return ReactiveTextField<String>(
+      formControlName: BasicDataModelProps.comments.name,
+      decoration:
+          BasicDataModelProps.comments.inputDecor(context, showSuffix: true),
+      readOnly: true,
+      maxLines: 4,
+      minLines: 1,
+      onTap: (control) {
+        context
+            .openAnimationModal<String?>(
+          CaseComments(comments: control.value),
+        )
+            .then((value) {
+          control
+            ..value = value
+            ..unfocus()
+            ..updateValueAndValidity()
+            ..markAsTouched();
+        });
+      },
+    );
+  }
+}

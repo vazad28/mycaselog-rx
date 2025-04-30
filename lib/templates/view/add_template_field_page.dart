@@ -99,13 +99,13 @@ class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
             /// Title field
             ReactiveTextField<String>(
               formControlName: TemplateFieldModelProps.title.name,
-              decoration: TemplateFieldModelProps.title.inputDecoration(),
+              decoration: TemplateFieldModelProps.title.inputDecor(context),
             ).formFieldPadding(),
 
             /// Field input type (Dropdown)
             ReactiveDropdownField<String>(
               formControlName: TemplateFieldModelProps.fieldType.name,
-              decoration: TemplateFieldModelProps.fieldType.inputDecoration(),
+              decoration: TemplateFieldModelProps.fieldType.inputDecor(context),
               items: FieldType.values.map((type) {
                 return DropdownMenuItem<String>(
                   value: type.name,
@@ -127,7 +127,7 @@ class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
                   child: ReactiveDropdownField<bool>(
                     formControlName: TemplateFieldModelProps.isRequired.name,
                     decoration:
-                        TemplateFieldModelProps.isRequired.inputDecoration(),
+                        TemplateFieldModelProps.isRequired.inputDecor(context),
                     items: const [
                       DropdownMenuItem<bool>(value: true, child: Text('True')),
                       DropdownMenuItem<bool>(
@@ -141,7 +141,7 @@ class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
                   child: ReactiveTextField<String>(
                     formControlName: TemplateFieldModelProps.suffixText.name,
                     decoration:
-                        TemplateFieldModelProps.suffixText.inputDecoration(),
+                        TemplateFieldModelProps.suffixText.inputDecor(context),
                   ).paddingOnly(left: 8, top: 8, right: 16, bottom: 8),
                 ),
               ],
@@ -159,7 +159,7 @@ class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
     );
 
     return UnsavedFormPopScope(
-      form: form,
+      forms: [form],
       child: scaffold,
     );
   }

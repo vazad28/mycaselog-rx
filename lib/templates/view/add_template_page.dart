@@ -140,7 +140,7 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
     );
 
     return UnsavedFormPopScope(
-      form: form,
+      forms: [form],
       child: scaffold,
     );
   }
@@ -190,12 +190,12 @@ class _TemplateFormFields extends StatelessWidget {
       children: [
         ReactiveTextField<String>(
           formControlName: TemplateModelProps.title.name,
-          decoration: TemplateModelProps.title.inputDecoration(),
+          decoration: TemplateModelProps.title.inputDecor(context),
           onTapOutside: (_) => primaryFocus?.unfocus(),
         ).formFieldPadding(),
         ReactiveTextField<String>(
           formControlName: TemplateModelProps.desc.name,
-          decoration: TemplateModelProps.desc.inputDecoration(),
+          decoration: TemplateModelProps.desc.inputDecor(context),
           onTapOutside: (_) => primaryFocus?.unfocus(),
         ).formFieldPadding(),
         const SizedBox(height: AppSpacing.sm)

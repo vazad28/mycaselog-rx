@@ -107,7 +107,7 @@ class _CaseModel {
         'surgery': surgery,
         'anesthesia': anesthesia,
         'anesthesiaBlock': anesthesiaBlock,
-        'asa grade': asa.toString(),
+        'asa grade': asa,
         'side': side,
         'ebl': ebl.toString(),
         'assistant': assistant.join(','),

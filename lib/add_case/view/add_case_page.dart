@@ -5,7 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/widgets/async_widgets.dart';
+import '../../core/widgets/unsaved_form_pop_scope.dart';
 import '../add_case.dart';
+import 'tabs/basic_data_tab_view.dart';
+import 'tabs/template_data_tab_view.dart';
 
 @RoutePage()
 class AddCasePage extends ConsumerStatefulWidget {
@@ -25,7 +28,6 @@ class AddCasePage extends ConsumerStatefulWidget {
 class _AddCasePageState extends ConsumerState<AddCasePage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  bool _hasChanges = false;
 
   @override
   void initState() {
@@ -42,38 +44,15 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
     });
   }
 
-  Future<bool> _onWillPop() async {
-    if (_hasChanges) {
-      final shouldLeave = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Discard Changes?'),
-          content: const Text(
-              'You have unsaved changes. Are you sure you want to leave?'),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel')),
-            TextButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Discard')),
-          ],
-        ),
-      );
-      return shouldLeave ?? false;
-    }
-    return true;
-  }
+  bool get isAnyFormDirty => [
+        ref.read(patientDataFormGroupProvider),
+        ref.read(basicDataFormGroupProvider),
+        ref.read(templatedDataFormGroupProvider),
+      ].any((form) => form.dirty);
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvokedWithResult: (didPop, result) async {
-        if (didPop || !_hasChanges) return;
-        final shouldPop = await context.showUnsavedChangesDialog();
-        if (shouldPop && context.mounted) Navigator.of(context).pop(result);
-      },
-      child: Scaffold(
+    final scaffold = Scaffold(
         appBar: AppBar(
           title: const Text('Add Case'),
           bottom: PreferredSize(
@@ -97,16 +76,39 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
               children: const [
                 KeepAliveWrapper(
                     key: Key('__basic_case_data_add_case_tab__'),
-                    child: Placeholder()),
+                    child: BasicDataTabView()),
                 KeepAliveWrapper(
                     key: Key('__template_case_data_add_case_tab__'),
-                    child: Placeholder()),
+                    child: TemplateDataTabView()),
               ],
             ),
           ),
-        ),
-      ),
-    );
+        ));
+
+    // return PopScope(
+    //   canPop: false,
+    //   onPopInvokedWithResult: (didPop, result) async {
+    //     if (didPop) return;
+
+    //     if (!isAnyFormDirty) {
+    //       if (context.mounted) Navigator.of(context).pop(result);
+    //       return;
+    //     }
+
+    //     final shouldPop = await context.showUnsavedChangesDialog();
+    //     if (shouldPop && context.mounted) Navigator.of(context).pop(result);
+    //   },
+    //   child: scaffold,
+    // );
+    return scaffold;
+
+    // return UnsavedFormPopScope(
+    //   forms: [
+    //     ref.read(patientDataFormGroupProvider),
+    //     ref.read(basicDataFormGroupProvider)
+    //   ],
+    //   child: scaffold,
+    // );
   }
 }
 

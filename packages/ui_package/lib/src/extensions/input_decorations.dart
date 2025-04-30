@@ -22,7 +22,7 @@ extension InputDecorationsExt on BuildContext {
         errorText: errorText,
         contentPadding: contentPadding,
         floatingLabelBehavior: labelBehavior,
-        suffixIconConstraints: const BoxConstraints.tightFor(width: 28),
+        suffixIconConstraints: const BoxConstraints.tightFor(width: 36),
       );
 
   InputDecoration inputDecorOutlineNoBorder({

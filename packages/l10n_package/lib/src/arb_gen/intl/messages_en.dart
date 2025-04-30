@@ -25,6 +25,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addTemplate": MessageLookupByLibrary.simpleMessage("Add Template"),
     "anesthesia": MessageLookupByLibrary.simpleMessage("Anesthesia"),
+    "anesthesiaTypes": MessageLookupByLibrary.simpleMessage(
+      "general,spinal,regional,local,tiva,mac",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
     "assistant": MessageLookupByLibrary.simpleMessage("Assistant"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
@@ -36,6 +39,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "genderList": MessageLookupByLibrary.simpleMessage("Male,Female,NA"),
     "general": MessageLookupByLibrary.simpleMessage("General"),
     "left": MessageLookupByLibrary.simpleMessage("Left"),
+    "location": MessageLookupByLibrary.simpleMessage("location"),
     "na": MessageLookupByLibrary.simpleMessage("NA"),
     "newText": MessageLookupByLibrary.simpleMessage("New"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
@@ -43,6 +47,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ok": MessageLookupByLibrary.simpleMessage("ok"),
     "option": MessageLookupByLibrary.simpleMessage("Option"),
     "right": MessageLookupByLibrary.simpleMessage("Right"),
+    "select": MessageLookupByLibrary.simpleMessage("Select"),
     "selectAction": MessageLookupByLibrary.simpleMessage("Select action"),
     "selectSignInOption": MessageLookupByLibrary.simpleMessage(
       "Please select sign in option to continue",
@@ -52,6 +57,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "speciality": MessageLookupByLibrary.simpleMessage("Speciality"),
     "submit": MessageLookupByLibrary.simpleMessage("submit"),
     "supportData": MessageLookupByLibrary.simpleMessage("Support Data"),
+    "surgerySideList": MessageLookupByLibrary.simpleMessage(
+      "left,right,bilateral,NA",
+    ),
     "template": MessageLookupByLibrary.simpleMessage("Template"),
     "termsAndPrivacyPolicyLinkText": MessageLookupByLibrary.simpleMessage(
       "terms of Use and Privacy Policy",

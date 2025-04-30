@@ -100,6 +100,11 @@ class AppTheme {
                   : null,
             ),
           ),
+          // dropdownMenuTheme: DropdownMenuThemeData(
+          //   inputDecorationTheme: InputDecorationTheme(
+          //     suffixIconConstraints: const BoxConstraints.tightFor(width: 36),
+          //   ),
+          // ),
           inputDecorationTheme: InputDecorationTheme(
             floatingLabelBehavior: FloatingLabelBehavior.always,
             contentPadding: const EdgeInsets.all(AppSpacing.lg),

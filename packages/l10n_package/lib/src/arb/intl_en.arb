@@ -32,5 +32,9 @@
   "left": "Left",
   "right": "Right",
   "na": "NA",
-  "submit": "submit"
+  "submit": "submit",
+  "select": "Select",
+  "anesthesiaTypes": "general,spinal,regional,local,tiva,mac",
+  "location": "location",
+  "surgerySideList": "left,right,bilateral,NA"
 }

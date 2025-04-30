@@ -188,7 +188,6 @@ extension AlertDialogsExtensionX on BuildContext {
   Future<T?> openAnimationModal<T>(Widget child) {
     return Navigator.of(this).push(
       PageRouteBuilder(
-        fullscreenDialog: true,
         pageBuilder: (_, animation, secondaryAnimation) => child,
         transitionsBuilder: (_, animation, secondaryAnimation, child) {
           return SharedAxisTransition(

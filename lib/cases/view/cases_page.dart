@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../add_case/view/add_case_page.dart';
 import '../../core/app_vars.dart';
 
 import '../../router/app_router.gr.dart';
@@ -48,7 +49,8 @@ class _CasesPageState extends ConsumerState<CasesPage> {
         _scrollController,
         key: const Key('__add_template_fab_button_key__'),
         title: 'Add Case',
-        onTap: () => context.router.push(AddCaseRoute()),
+        onTap: () =>
+            AppVars.rootContext.openAnimationModal<void>(const AddCasePage()),
       ),
     );
 
