@@ -19,24 +19,26 @@ class TemplateDataTabView extends StatelessWidget {
         const _SelectTemplateBar(),
         Divider(
           height: 0.5,
-          color: context.colorScheme.primaryContainer,
+          color: context.colorScheme.surfaceContainerHighest,
         ),
         VerticalSpacer.sm,
-        const TemplatedDataForm(),
+        const Expanded(
+          child: TemplatedDataForm(),
+        ),
       ],
     );
   }
 }
 
 class _SelectTemplateBar extends ConsumerWidget {
-  const _SelectTemplateBar({super.key});
+  const _SelectTemplateBar();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final templateModel = ref.watch(currentCaseTemplateProvider);
 
     final child = SectionHeaderBar(
-      title: 'Template',
+      title: S.of(context).template.titleCase,
       trailingWidgets: [
         if (templateModel?.title != null) Text(templateModel!.title!),
         const SizedBox(width: AppSpacing.md),
@@ -68,35 +70,3 @@ class _SelectTemplateBar extends ConsumerWidget {
     });
   }
 }
-
-// class SelectTemplateBar extends ConsumerWidget {
-//   const SelectTemplateBar({super.key});
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final currCaseTemplate = ref.watch(currentCaseTemplateProvider);
-
-//     final Widget child = InkWell(
-//         onTap: () {
-//           /// on Open select template
-//           AppVars.rootContext.showDraggableBottomActionSheet(actions: []);
-//           // openDraggableBottomSheet<TemplateModel?>(
-//           //   builder: (_) => SelectTemplateBottomSheet(currCaseTemplate),
-//           //   offset: 0.8,
-//           // );
-//         },
-//         child: SectionHeaderBar(
-//           title: S.of(context).template.titleCase,
-//           trailingWidgets: [
-//             Text(
-//               (currCaseTemplate?.title ?? S.of(context).select).sentenceCase,
-//               style: context.textTheme.titleMedium,
-//             ),
-//             const SizedBox(width: 8),
-//             const Icon(Icons.unfold_more),
-//           ],
-//         ));
-
-//     return child;
-//   }
-// }

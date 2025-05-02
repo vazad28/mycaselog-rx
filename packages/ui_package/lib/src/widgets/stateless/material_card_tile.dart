@@ -36,7 +36,7 @@ class MaterialCardTile extends StatelessWidget {
 
     final cardContent = Container(
       child: Padding(
-        padding: padding ?? const EdgeInsets.all(AppSpacing.sm),
+        padding: padding ?? const EdgeInsets.all(AppSpacing.md),
         child: Row(
           children: [
             if (leading != null) ...[
@@ -49,9 +49,8 @@ class MaterialCardTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.onSurface,
-                    ),
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
                   if (subtitle != null) ...[

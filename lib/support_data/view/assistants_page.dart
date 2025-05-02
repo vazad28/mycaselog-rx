@@ -26,48 +26,73 @@ class AssistantsPage extends ConsumerWidget {
           final assistant = assistants[index];
           return MaterialCardTile(
             title: assistant.name ?? 'No Name',
-            subtitle: assistant.phone,
-            onTap: () => _openAssistantEditor(ref, assistant),
+            subtitle: (assistant.phone?.isEmpty ?? true)
+                ? 'No Phone'
+                : assistant.phone,
+            onTap: () => ref
+                .watch(assistantEditorProvider)
+                .show(context, ref, assistant),
           );
         },
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: '__assistants_page_fab_button_key__',
         onPressed: () {
-          _openAssistantEditor(ref, AssistantModelX.zero());
+          ref.watch(assistantEditorProvider).show(context, ref, null);
         },
         child: const Icon(Icons.add),
       ),
     );
   }
+}
 
-  Future<void> _openAssistantEditor(
+/// Editor for surgery location
+class AssistantEditor {
+  const AssistantEditor();
+
+  Future<void> show(
+    BuildContext context,
     WidgetRef ref,
-    AssistantModel assistantModel,
+    AssistantModel? model, // Changed to AssistantModel
   ) async {
-    final res = await AppVars.rootContext
-        .showMultiInputModal<Map<String, String>>(
-            title: 'Add Assistants',
-            dialogModels: [
-          InputDialogModel(
-            label: AssistantModelProps.name.name,
-            value: assistantModel.name,
-          ),
-          InputDialogModel(
-            label: AssistantModelProps.phone.name,
-            value: assistantModel.phone,
-          ),
-          InputDialogModel(
-            label: AssistantModelProps.photoUrl.name,
-            value: assistantModel.photoUrl,
-          ),
-        ]);
+    final titleSuffix = model == null ? 'Add' : 'Edit';
+
+    final assistantModel =
+        model ?? AssistantModelX.zero(); // Changed to AssistantModelX.zero()
+
+    final res =
+        await AppVars.rootContext.showMultiInputModal<Map<String, dynamic>?>(
+      title: '$titleSuffix Assistant', // Changed title
+      dialogModels: [
+        InputDialogModel(
+          label:
+              AssistantModelProps.name.name, // Changed to AssistantModelProps
+          value: assistantModel.name,
+        ),
+        InputDialogModel(
+          label:
+              AssistantModelProps.phone.name, // Changed to AssistantModelProps
+          value: assistantModel.phone,
+        ),
+        InputDialogModel(
+          label: AssistantModelProps
+              .photoUrl.name, // Changed to AssistantModelProps
+          value: assistantModel.photoUrl,
+        ),
+      ],
+    );
 
     if (res == null) return;
-    ref.read(supportDataNotifierProvider.notifier).updateAssistant(
-          assistantModel
+
+    ref.watch(supportDataNotifierProvider.notifier).updateAssistant(
+          // Changed to updateAssistant
+          assistantModel!
             ..name = res[AssistantModelProps.name.name]
+                as String? // Changed to AssistantModelProps
             ..phone = res[AssistantModelProps.phone.name]
-            ..photoUrl = res[AssistantModelProps.photoUrl.name],
+                as String? // Changed to AssistantModelProps
+            ..photoUrl = res[AssistantModelProps.photoUrl.name]
+                as String?, // Changed to AssistantModelProps
         );
   }
 }

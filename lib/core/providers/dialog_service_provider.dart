@@ -138,23 +138,23 @@ class DialogService {
   }
 
   /// Local auth dialog
-  // Future<bool> localAuth() async {
-  //   try {
-  //     final localAuth = LocalAuthentication();
-  //     final isAuthenticated = await localAuth.authenticate(
-  //       localizedReason: S.current.biometricAuthMessage,
-  //       options: const AuthenticationOptions(
-  //         stickyAuth: true,
-  //       ),
-  //     );
-  //     if (isAuthenticated) return true;
-  //     return false;
-  //   } on PlatformException catch (e) {
-  //     await showInfoDialog(e.toString());
-  //     return false;
-  //   } catch (err) {
-  //     showSnackBar(err.toString());
-  //     return false;
-  //   }
-  // }
+  Future<bool> localAuth() async {
+    try {
+      final localAuth = LocalAuthentication();
+      final isAuthenticated = await localAuth.authenticate(
+        localizedReason: S.current.biometricAuthMessage,
+        options: const AuthenticationOptions(
+          stickyAuth: true,
+        ),
+      );
+      if (isAuthenticated) return true;
+      return false;
+    } on PlatformException catch (e) {
+      await showInfoDialog(e.toString());
+      return false;
+    } on Exception catch (err) {
+      showSnackBar(err.toString());
+      return false;
+    }
+  }
 }

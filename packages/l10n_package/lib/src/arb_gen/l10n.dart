@@ -299,6 +299,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Please authenticate for data access`
+  String get biometricAuthMessage {
+    return Intl.message(
+      'Please authenticate for data access',
+      name: 'biometricAuthMessage',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

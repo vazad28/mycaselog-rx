@@ -4,15 +4,13 @@ import 'package:ui_package/ui_package.dart';
 
 class UnsavedFormPopScope extends StatelessWidget {
   const UnsavedFormPopScope({
-    required this.forms,
+    required this.form,
     required this.child,
     super.key,
   });
 
-  final List<FormGroup> forms;
+  final FormGroup form;
   final Widget child;
-
-  bool get isAnyFormDirty => forms.any((form) => form.dirty);
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +19,7 @@ class UnsavedFormPopScope extends StatelessWidget {
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
 
-        if (!isAnyFormDirty) {
+        if (!form.dirty) {
           if (context.mounted) Navigator.of(context).pop(result);
           return;
         }

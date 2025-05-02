@@ -84,24 +84,6 @@ Map<String, dynamic> _$PatientModelToJson(_PatientModel instance) =>
       'address': instance.address,
     };
 
-DecryptedPatientModel _$DecryptedPatientModelFromJson(
-        Map<String, dynamic> json) =>
-    DecryptedPatientModel(
-      name: json['name'] as String?,
-      mrn: json['mrn'] as String?,
-      address: json['address'] as String?,
-      phone: json['phone'] as String?,
-    );
-
-Map<String, dynamic> _$DecryptedPatientModelToJson(
-        DecryptedPatientModel instance) =>
-    <String, dynamic>{
-      'address': instance.address,
-      'mrn': instance.mrn,
-      'name': instance.name,
-      'phone': instance.phone,
-    };
-
 _MediaModel _$MediaModelFromJson(Map<String, dynamic> json) => _MediaModel()
   ..id = json['id'] as String
   ..authorID = json['authorID'] as String

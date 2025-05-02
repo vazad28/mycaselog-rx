@@ -62,8 +62,6 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
         return null;
       }).whereType<MapEntry<ActivableFields, bool>>(),
     );
-
-    //_originalState = Map.from(_activeState);
   }
 
   void _markDirty() {
@@ -78,7 +76,6 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
 
   void _saveChanges() {
     try {
-      //_originalState = Map.from(_activeState);
       _isDirty = false;
 
       final activeFields = _activeState.entries

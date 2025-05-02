@@ -38,20 +38,13 @@ class _PatientDataForm extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final caseModel = ref.watch(addCaseSeederProvider).requireValue;
 
-    final crypt = caseModel.patientModel?.crypt;
-
     const child = PatientDataForm();
-
-    if (crypt != null) {
-      return child; // we are not reading the label if it is edit
-    }
 
     return Stack(
       alignment: Alignment.center,
       children: [
         child,
         FabButton(
-          roundedCorner: true,
           onPressed: () {
             final patientModel = caseModel.patientModel;
             if (patientModel == null) return;

@@ -5,9 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/app_vars.dart';
 import '../../router/app_router.gr.dart';
-import '../templates.dart';
 
 class TemplateListTile extends ConsumerWidget {
   const TemplateListTile({
@@ -21,14 +19,16 @@ class TemplateListTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final footer = Row(
       children: [
-        Icon(Icons.event, size: 14, color: Colors.grey.shade600),
+        Icon(Icons.event,
+            size: 14, color: context.colorScheme.surfaceContainerHighest),
         const SizedBox(width: 4),
         Text(
           'Created: ${templateModel.createdAt?.formatYMMMD()}',
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(width: 16),
-        Icon(Icons.update, size: 14, color: Colors.grey.shade600),
+        Icon(Icons.update,
+            size: 14, color: context.colorScheme.surfaceContainerHighest),
         const SizedBox(width: 4),
         Text(
           'Updated: ${templateModel.timestamp.formatYMMMD()}',
@@ -41,6 +41,7 @@ class TemplateListTile extends ConsumerWidget {
       title: templateModel.title ?? S.of(context).noData,
       subtitle: templateModel.desc ?? '',
       footer: footer,
+      //padding: EdgeInsets.symmetric(),
       onTap: () {
         context.router.push(
           AddTemplateRoute(templateModel: templateModel),
@@ -78,6 +79,9 @@ class TemplateListTile extends ConsumerWidget {
         // );
       },
     );
-    return MaterialCard.outlined(child: child);
+    return MaterialCard.outlined(
+      padding: EdgeInsets.zero,
+      child: child,
+    );
   }
 }

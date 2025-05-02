@@ -159,7 +159,7 @@ class _AddTemplateFieldPageState extends ConsumerState<AddTemplateFieldPage> {
     );
 
     return UnsavedFormPopScope(
-      forms: [form],
+      form: form,
       child: scaffold,
     );
   }

@@ -30,6 +30,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
     "assistant": MessageLookupByLibrary.simpleMessage("Assistant"),
+    "biometricAuthMessage": MessageLookupByLibrary.simpleMessage(
+      "Please authenticate for data access",
+    ),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as console;
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -55,6 +56,7 @@ Future<void> main() async {
       FlutterNativeSplash.remove();
     },
     (error, st) {
+      //console.log('Error', error: error);
       logger.e(error.toString());
     },
   );

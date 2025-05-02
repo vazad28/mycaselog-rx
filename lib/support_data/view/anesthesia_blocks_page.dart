@@ -28,41 +28,43 @@ class AnesthesiaBlocksPage extends ConsumerWidget {
           final block = anesthesiaBlocks[index];
           return MaterialCardTile(
             title: block,
-            onTap: () => _openBlockEditor(ref, block),
+            onTap: () => ref
+                .watch(anesthesiaBlockEditorProvider)
+                .show(context, ref, block),
           );
         },
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: '__anesthesia_blocks_page_fab_button_key__',
         onPressed: () {
-          _openBlockEditor(ref, null); // Assuming a zero constructor exists
+          ref.watch(anesthesiaBlockEditorProvider).show(context, ref, null);
         },
         child: const Icon(Icons.add),
       ),
     );
   }
+}
 
-  Future<void> _openBlockEditor(
+class AnesthesiaBlockEditor {
+  const AnesthesiaBlockEditor();
+
+  Future<void> show(
+    BuildContext context,
     WidgetRef ref,
     String? block,
   ) async {
-    final page = MultiInputDialog(
-      title: 'Add Anesthesia Block',
-      dialogModels: [
-        InputDialogModel(
-          label: 'Anesthesia Block', // Assuming such props exist
-          value: block,
-        ),
-      ],
-    );
-
+    final titlePrefix = block == null ? 'Add' : 'Edit';
     final res = await AppVars.rootContext.showInputDialog<String?>(
-      title: 'Add Anesthesia Block',
+      title: '$titlePrefix Anesthesia Block',
       value: block,
       label: 'Anesthesia Block',
     );
 
-    ref
-        .read(supportDataNotifierProvider.notifier)
-        .updateAnesthesiaBlock(block, res);
+    if (res == null) return;
+
+    ref.read(supportDataNotifierProvider.notifier).updateAnesthesiaBlock(
+          block,
+          res,
+        );
   }
 }

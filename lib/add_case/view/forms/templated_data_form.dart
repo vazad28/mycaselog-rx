@@ -19,14 +19,19 @@ class TemplatedDataForm extends ConsumerStatefulWidget {
 class _TemplatedDataFormState extends ConsumerState<TemplatedDataForm> {
   @override
   Widget build(BuildContext context) {
-    final form = ref.watch(templatedDataFormGroupProvider);
     final templateModel = ref.watch(currentCaseTemplateProvider);
+    final form = ref.watch(templatedDataFormGroupProvider);
 
-    if (templateModel == null) return Loading.textOnly(S.of(context).noData);
+    if (templateModel == null) {
+      return Center(
+        child: Text(S.of(context).noData),
+      );
+    }
 
     return ReactiveForm(
       formGroup: form,
       child: Column(
+        spacing: AppSpacing.md,
         children: [
           for (final field in templateModel.fields) ...[
             () {
@@ -69,7 +74,7 @@ class _TemplatedDataFormState extends ConsumerState<TemplatedDataForm> {
             }(),
           ],
         ],
-      ),
+      ).paddingAll(AppSpacing.md),
     );
   }
 }

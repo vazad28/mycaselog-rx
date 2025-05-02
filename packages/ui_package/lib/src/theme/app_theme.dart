@@ -64,7 +64,7 @@ class AppTheme {
               if (states.contains(WidgetState.selected)) {
                 return colorScheme.primary; // Selected color
               }
-              return colorScheme.surfaceContainer;
+              return colorScheme.surfaceContainerHigh;
             }),
             overlayColor:
                 WidgetStateProperty.all(Colors.transparent), // No ripple
@@ -79,7 +79,7 @@ class AppTheme {
               if (states.contains(WidgetState.selected)) {
                 return colorScheme.primary; // Customize selected color
               }
-              return colorScheme.surfaceContainer;
+              return colorScheme.surfaceContainerHigh;
             }),
             checkColor:
                 WidgetStateProperty.all(Colors.transparent), // Hides checkmark
@@ -100,11 +100,6 @@ class AppTheme {
                   : null,
             ),
           ),
-          // dropdownMenuTheme: DropdownMenuThemeData(
-          //   inputDecorationTheme: InputDecorationTheme(
-          //     suffixIconConstraints: const BoxConstraints.tightFor(width: 36),
-          //   ),
-          // ),
           inputDecorationTheme: InputDecorationTheme(
             floatingLabelBehavior: FloatingLabelBehavior.always,
             contentPadding: const EdgeInsets.all(AppSpacing.lg),

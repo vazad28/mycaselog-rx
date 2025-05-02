@@ -158,7 +158,7 @@ extension CaseModelX on CaseModel {
 /// ////////////////////////////////////////////////////////////////////
 /// basic case data fields emun
 enum PatientDataModelProps {
-  patientID,
+  id,
   crypt,
   initials,
   name,
@@ -225,50 +225,50 @@ extension PatientModelX on PatientModel {
 /// Decrypted patiet model
 /// ////////////////////////////////////////////////////////////////////
 /// for forms
-enum DecryptedPatientDataModelProps { address, mrn, name, phone }
+// enum DecryptedPatientDataModelProps { address, mrn, name, phone }
 
-@JsonSerializable(createToJson: true, explicitToJson: true)
-class DecryptedPatientModel {
-  // ignore: prefer_const_constructors_in_immutables
-  DecryptedPatientModel({
-    //required this.patientID,
-    this.name,
-    this.mrn,
-    this.address,
-    this.phone,
-  });
+// @JsonSerializable(createToJson: true, explicitToJson: true)
+// class DecryptedPatientModel {
+//   // ignore: prefer_const_constructors_in_immutables
+//   DecryptedPatientModel({
+//     //required this.patientID,
+//     this.name,
+//     this.mrn,
+//     this.address,
+//     this.phone,
+//   });
 
-  factory DecryptedPatientModel.zero() {
-    return DecryptedPatientModel();
-  }
+//   factory DecryptedPatientModel.zero() {
+//     return DecryptedPatientModel();
+//   }
 
-  factory DecryptedPatientModel.fromJson(Map<String, Object?> json) =>
-      _$DecryptedPatientModelFromJson(json);
+//   factory DecryptedPatientModel.fromJson(Map<String, Object?> json) =>
+//       _$DecryptedPatientModelFromJson(json);
 
-  //final String patientID;
-  final String? address;
-  final String? mrn;
-  final String? name;
-  final String? phone;
+//   //final String patientID;
+//   final String? address;
+//   final String? mrn;
+//   final String? name;
+//   final String? phone;
 
-  Map<String, dynamic> toJson() => _$DecryptedPatientModelToJson(this);
+//   Map<String, dynamic> toJson() => _$DecryptedPatientModelToJson(this);
 
-  DecryptedPatientModel copyWith({
-    //String? patientID,
-    String? address,
-    String? mrn,
-    String? name,
-    String? phone,
-  }) {
-    return DecryptedPatientModel(
-      //patientID: patientID ?? this.patientID,
-      address: address ?? this.address,
-      mrn: mrn ?? this.mrn,
-      name: name ?? this.name,
-      phone: phone ?? this.phone,
-    );
-  }
-}
+//   DecryptedPatientModel copyWith({
+//     //String? patientID,
+//     String? address,
+//     String? mrn,
+//     String? name,
+//     String? phone,
+//   }) {
+//     return DecryptedPatientModel(
+//       //patientID: patientID ?? this.patientID,
+//       address: address ?? this.address,
+//       mrn: mrn ?? this.mrn,
+//       name: name ?? this.name,
+//       phone: phone ?? this.phone,
+//     );
+//   }
+// }
 
 /// ////////////////////////////////////////////////////////////////////
 /// Media Model

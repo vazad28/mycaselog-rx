@@ -11,14 +11,16 @@ import 'package:ui_package/ui_package.dart';
 import '../../../autocomplete/autocomplete.dart';
 import '../../../core/app_vars.dart';
 import '../../../router/app_router.gr.dart';
+import '../../../support_data/support_data.dart';
+import '../../../support_data/view/surgery_locations_page.dart';
 import '../../add_case.dart';
 
-class BasicDataForm extends ConsumerWidget {
+class BasicDataForm extends ConsumerWidget with AddCaseMixin {
   const BasicDataForm({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final activeFields = ref.watch(addCaseActiveFieldsProvider);
+    final activeFields = watchActiveFieldsList(ref);
     final form = ref.watch(basicDataFormGroupProvider);
 
     return ReactiveForm(
@@ -71,6 +73,10 @@ class BasicDataForm extends ConsumerWidget {
     );
   }
 }
+
+/// ////////////////////////////////////////////////////////////////////
+/// FORM FIELDS
+/// ////////////////////////////////////////////////////////////////////
 
 /// ----- Surgery Date -----
 class _SurgeryDateField extends StatelessWidget {
@@ -154,6 +160,12 @@ class _SurgeryLocationField extends ConsumerWidget with AddCaseMixin {
           BasicDataModelProps.location.inputDecor(context, showSuffix: true),
       items: items,
       title: S.of(context).location.pluralize(),
+      titleAction: IconButton(
+        onPressed: () {
+          ref.watch(surgeryLocationEditorProvider).show(context, ref, null);
+        },
+        icon: const Icon(Icons.add),
+      ),
     );
   }
 }
@@ -234,21 +246,29 @@ class _AnesthesiaBlockField extends ConsumerWidget with AddCaseMixin {
       decoration: BasicDataModelProps.anesthesiaBlock
           .inputDecor(context, showSuffix: true),
       items: items,
+      titleAction: IconButton(
+        onPressed: () {
+          ref.watch(anesthesiaBlockEditorProvider).show(context, ref, null);
+        },
+        icon: const Icon(Icons.add),
+      ),
     );
   }
 }
 
 /// ----- Assistants Field -----
-class _AssistantsField extends ConsumerWidget {
+class _AssistantsField extends ConsumerWidget with AddCaseMixin {
   const _AssistantsField();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final name = BasicDataModelProps.assistant.name;
 
-    final assistants = ref.watch(addCaseNotifierProvider.notifier).assistants;
+    final assistantsList =
+        ref.watch(supportDataNotifierProvider.select((e) => e.assistants));
+    print(assistantsList);
 
-    final items = assistants
+    final items = assistantsList
         .map((e) =>
             RadioSelectOption(value: e.name?.titleCase ?? S.of(context).noData))
         .toList();
@@ -256,15 +276,15 @@ class _AssistantsField extends ConsumerWidget {
     return ReactiveMultiSelectField(
       title: name,
       formControlName: name,
-      titleAction: (assistants.isNotEmpty)
-          ? null
-          : IconButton(
-              icon: const Icon(Icons.add),
-              onPressed: () => context.router.push(const AssistantsRoute()),
-            ),
       decoration:
           BasicDataModelProps.assistant.inputDecor(context, showSuffix: true),
       items: items,
+      titleAction: IconButton(
+        onPressed: () {
+          ref.watch(assistantEditorProvider).show(context, ref, null);
+        },
+        icon: const Icon(Icons.add),
+      ),
     );
   }
 }

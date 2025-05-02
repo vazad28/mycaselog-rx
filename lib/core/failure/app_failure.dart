@@ -29,7 +29,7 @@ class AppFailure implements Exception {
 
   void log() {
     debugPrint('❌ [$code] $message');
-    if (stackTrace != null) console.log(stackTrace.toString());
+    if (stackTrace != null) debugPrint(stackTrace.toString());
   }
 
   void showFailureDialog() {

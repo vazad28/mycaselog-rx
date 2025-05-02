@@ -9,3 +9,45 @@ abstract class SharedPrefsKeys {
 SharedPreferences sharedPrefs(Ref ref) {
   throw UnimplementedError();
 }
+
+/// SharedPreferences provider
+@riverpod
+LocalStorage localStorage(Ref ref) {
+  final sharedPrefs = ref.watch(sharedPrefsProvider);
+  return LocalStorage(sharedPrefs: sharedPrefs);
+}
+
+abstract class StorageKeys {
+  static const lastSyncTime = '__last_sync_time__';
+  static const lastSyncTimePrefix = '__last_sync_time_prefix__';
+  static const lastFtsUpdateTime = '__last_fts_update_time__';
+  static const themeSettings = '__theme_settings__';
+  static const settings = '__app_settings__';
+  static const caseTileNavigate = '__case_tile_navigate__';
+  static const onboardedStatus = '__onboarded_tatus__';
+  static const dbUpgradeVersion = '__db_upgrade_version__';
+  static const caseListTileStyle = '__case_list_tile_style__';
+  static const noteListTileStyle = '__note_list_tile_style__';
+  static const mediaGridTileStyle = '__media_grid_tile_style__';
+  static const defaultSurgeryLocation = '__default_surgery_location__';
+  static const searchContentType = '__search_content_type__';
+  static const notesRecentSearches = '__notes_recent_searches__';
+  static const caseMediaRecentSearches = '__case_media_recent_searches__';
+}
+
+class LocalStorage {
+  LocalStorage({required this.sharedPrefs});
+
+  final SharedPreferences sharedPrefs;
+
+  List<String> getCaseMediaRecentSearches() {
+    return sharedPrefs.getStringList(StorageKeys.caseMediaRecentSearches) ?? [];
+  }
+
+  void setCaseMediaRecentSearches(List<String> caseMediaRecentSearches) {
+    sharedPrefs.setStringList(
+      StorageKeys.caseMediaRecentSearches,
+      caseMediaRecentSearches,
+    );
+  }
+}

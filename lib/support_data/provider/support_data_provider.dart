@@ -1,10 +1,12 @@
 import 'package:data_package/data_package.dart';
-import 'package:realm/realm.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:utils_package/utils_package.dart';
 
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
+import '../view/anesthesia_blocks_page.dart';
+import '../view/assistants_page.dart';
+import '../view/surgery_locations_page.dart';
 
 part '../../generated/support_data/provider/support_data_provider.g.dart';
 
@@ -57,6 +59,23 @@ class SupportDataNotifier extends _$SupportDataNotifier {
     }
   }
 
+  void updateSurgeryLocation(SurgeryLocationModel surgeryLocationModel) {
+    try {
+      ref.read(dbProvider).supportDataCollection.upsert(() {
+        state.surgeryLocations.crud(
+          surgeryLocationModel,
+          getId: (e) => e.locationID,
+          action: surgeryLocationModel.name?.isEmpty ?? true
+              ? CrudAction.delete
+              : CrudAction.upsert,
+        );
+        return state;
+      });
+    } on Exception catch (e) {
+      e.showFailureDialog();
+    }
+  }
+
   void updateAnesthesiaBlock(String? oldValue, String? newValue) {
     try {
       ref.read(dbProvider).supportDataCollection.upsert(() {
@@ -80,4 +99,19 @@ class SupportDataNotifier extends _$SupportDataNotifier {
       e.showFailureDialog();
     }
   }
+}
+
+@riverpod
+SurgeryLocationEditor surgeryLocationEditor(Ref ref) {
+  return const SurgeryLocationEditor();
+}
+
+@riverpod
+AssistantEditor assistantEditor(Ref ref) {
+  return const AssistantEditor();
+}
+
+@riverpod
+AnesthesiaBlockEditor anesthesiaBlockEditor(Ref ref) {
+  return const AnesthesiaBlockEditor();
 }

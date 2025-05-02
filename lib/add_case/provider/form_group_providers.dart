@@ -57,7 +57,9 @@ FormGroup templatedDataFormGroup(Ref ref) {
     final updatedPreserved = {...ref.read(templatedDataFormValuesProvider)}
       ..addAll(newValues as Map<String, dynamic>); // overwrite with new values
 
-    ref.read(templatedDataFormValuesProvider.notifier).update(updatedPreserved);
+    ref
+        .watch(templatedDataFormValuesProvider.notifier)
+        .update(updatedPreserved);
   });
 
   return form;
@@ -131,13 +133,12 @@ FormGroup patientDataFormGroup(Ref ref) {
   final patientModel = caseModel.patientModel ?? PatientModelX.zero();
 
   final controls = <String, AbstractControl<Object?>>{
-    PatientDataModelProps.patientID.name:
-        FormControl<String>(value: patientModel.id),
-    PatientDataModelProps.crypt.name:
-        FormControl<String>(value: patientModel.crypt),
+    PatientDataModelProps.id.name: FormControl<String>(value: patientModel.id),
     PatientDataModelProps.name.name: FormControl<String>(
       value: patientModel.name,
     ),
+    PatientDataModelProps.mrn.name:
+        FormControl<String>(value: patientModel.mrn),
     PatientDataModelProps.initials.name: FormControl<String>(
       value: patientModel.initials,
       validators: [Validators.required],

@@ -9,8 +9,10 @@ import 'package:ui_package/ui_package.dart';
 import 'package:utils_package/utils_package.dart';
 
 import '../../autocomplete/autocomplete.dart';
+import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
 import '../../support_data/provider/support_data_provider.dart';
+import 'add_case_mixin.dart';
 
 part '../../generated/add_case/provider/add_case_provider.g.dart';
 part './form_group_providers.dart';
@@ -95,10 +97,6 @@ List<BottomSheetTileModel<TemplateModel>> addCaseTemplatesList(
 class AddCaseNotifier extends _$AddCaseNotifier {
   late final CaseModel _caseModel;
 
-  // final _basicFormKey = GlobalKey<FormBuilderState>();
-  // final _templatedFormKey = GlobalKey<FormBuilderState>();
-  // final _patientFormKey = GlobalKey<FormBuilderState>();
-
   @override
   StateOf<CaseModel> build() {
     _caseModel = ref.watch(addCaseSeederProvider).requireValue;
@@ -106,9 +104,6 @@ class AddCaseNotifier extends _$AddCaseNotifier {
   }
 
   CaseModel get caseModel => _caseModel;
-
-  List<AssistantModel> get assistants =>
-      ref.watch(supportDataNotifierProvider.select((e) => e.assistants));
 
   Future<List<AutoCompleteItem>> autoCompleteData(
     String? query,
@@ -121,29 +116,35 @@ class AddCaseNotifier extends _$AddCaseNotifier {
         .then((data) => data.map(AutoCompleteItem.new).toList());
   }
 
-  void submit() {
-    // final basicValues = basicFormKey.currentState?.value ?? {};
-    // final patientValues = patientFormKey.currentState?.value ?? {};
-    // final templatedValues = templatedFormKey.currentState?.value ?? {};
+  Future<void> submit() {
+    try {
+      final basicFormValues = ref.read(basicDataFormGroupProvider).value;
+      final patientFormValues = ref.read(patientDataFormGroupProvider).value;
+      final templatedFormValues =
+          ref.read(templatedDataFormGroupProvider).value;
+      print('Form values read');
 
-    // // TODO: Merge and Save the data properly
-    // debugPrint('Basic Form Values: $basicValues');
-    // debugPrint('Templated Form Values: $templatedValues');
+      /// update with basic data
+      final caseModelJson = {..._caseModel.toJson(), ...basicFormValues};
+      print('caseModelJson generated');
 
-    /// update with basic data
-    final caseModelJson = {
-      // ...caseModel.toJson(),
-      // ...patientValues,
-      // ...basicValues,
-    };
+      final currTemplateModel = ref.read(currentCaseTemplateProvider);
+      print('currTemplateModel read');
 
-    final currentTemplate = ref.read(currentCaseTemplateProvider);
+      final createdModel = CaseModelX.fromJson(
+        {..._caseModel.patientModel!.toJson(), ...caseModelJson},
+      )
+        ..patientModel = PatientModelX.fromJson(patientFormValues)
+        ..versionID = currTemplateModel?.versionID
+        ..templateID = currTemplateModel?.templateID;
+      //..fieldValuesJson = jsonEncode(templatedFormValues);
 
-    //   final createdModel = CaseModelX.fromJson(caseModelJson)
-    //     ..templateID = currentTemplate?.templateID
-    //     ..versionID = currentTemplate?.versionID
-    //     ..fieldValuesJson = jsonEncode(templatedValues);
+      print('model for save created');
 
-    //   ref.read(dbProvider).casesCollection.add(createdModel);
+      return ref.watch(dbProvider).casesCollection.add(createdModel);
+    } on Exception catch (e) {
+      e.log();
+      rethrow;
+    }
   }
 }

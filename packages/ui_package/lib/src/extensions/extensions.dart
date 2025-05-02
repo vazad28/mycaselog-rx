@@ -8,3 +8,4 @@ export 'input_decorations.dart';
 export 'list_extensions.dart';
 export 'padding_extensions.dart';
 export 'stream_builder.dart';
+export 'name_initials.dart';

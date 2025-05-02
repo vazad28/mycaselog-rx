@@ -197,6 +197,24 @@ final sharedPrefsProvider = Provider<SharedPreferences>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef SharedPrefsRef = ProviderRef<SharedPreferences>;
+String _$localStorageHash() => r'514af7b866efff611845be306dc038d7d17d4e9c';
+
+/// SharedPreferences provider
+///
+/// Copied from [localStorage].
+@ProviderFor(localStorage)
+final localStorageProvider = AutoDisposeProvider<LocalStorage>.internal(
+  localStorage,
+  name: r'localStorageProvider',
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$localStorageHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef LocalStorageRef = AutoDisposeProviderRef<LocalStorage>;
 String _$currentThemeHash() => r'b4b9845f192febf9d1f57add5bf9e5d7cac45d29';
 
 /// Copied from Dart SDK

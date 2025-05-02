@@ -18,8 +18,6 @@ enum OrderByType {
   final String type;
 }
 
-//enum FieldDataType { string, number, date }
-
 enum FieldType {
   text('Single line Text'),
   number('Field for number'),

@@ -161,6 +161,8 @@ class ReactiveTimestampPicker extends ReactiveFormField<int, DateTime> {
                         errorText: field.errorText,
                         enabled: field.control.enabled,
                         suffix: RoundedRect(
+                          padding:
+                              EdgeInsets.symmetric(vertical: 2, horizontal: 16),
                           color: Theme.of(field.context)
                               .colorScheme
                               .surfaceContainer,

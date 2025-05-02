@@ -21,19 +21,6 @@ class AutoCompletePage extends ConsumerStatefulWidget {
 }
 
 class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
-  // Future<void> _searchDatabase(String query) async {
-  //   // simulate with fake search for now
-  //   final fakeData = ['Apple', 'Banana', 'Carrot', 'Dragonfruit', 'Elderberry'];
-  //   final matches = fakeData
-  //       .where((item) => item.toLowerCase().contains(query.toLowerCase()))
-  //       .map((e) => AutoCompleteItem(e))
-  //       .toList();
-
-  //   setState(() {
-  //     _results = matches;
-  //   });
-  // }
-
   late TextEditingController _searchController;
   List<AutoCompleteItem> _results = [];
 
@@ -87,6 +74,7 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
         title: TextField(
           controller: _searchController,
           autofocus: true,
+          autocorrect: false,
           decoration: InputDecoration(
             hintText: widget.hintText,
             border: InputBorder.none,
@@ -97,6 +85,7 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
                   )
                 : null,
           ),
+          onSubmitted: _onItemSelected,
         ),
       ),
       body: ListView.separated(

@@ -2,10 +2,11 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/failure/app_failure.dart';
 import '../../core/widgets/async_widgets.dart';
-import '../../core/widgets/unsaved_form_pop_scope.dart';
 import '../add_case.dart';
 import 'tabs/basic_data_tab_view.dart';
 import 'tabs/template_data_tab_view.dart';
@@ -26,8 +27,12 @@ class AddCasePage extends ConsumerStatefulWidget {
 }
 
 class _AddCasePageState extends ConsumerState<AddCasePage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AddCaseMixin {
   late TabController _tabController;
+
+  FormGroup get _patientDataForm => patientDataForm(ref);
+  FormGroup get _basicDataForm => basicDataForm(ref);
+  FormGroup get _templatedDataForm => templatedDataForm(ref);
 
   @override
   void initState() {
@@ -45,10 +50,28 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
   }
 
   bool get isAnyFormDirty => [
-        ref.read(patientDataFormGroupProvider),
-        ref.read(basicDataFormGroupProvider),
-        ref.read(templatedDataFormGroupProvider),
+        _patientDataForm,
+        _basicDataForm,
+        _templatedDataForm,
       ].any((form) => form.dirty);
+
+  /// Validate the form data
+  bool get _validateForms {
+    if (_patientDataForm.invalid || _basicDataForm.invalid) {
+      _patientDataForm.markAllAsTouched();
+      _basicDataForm.markAllAsTouched();
+      _tabController.animateTo(0);
+      return false;
+    }
+
+    if (_templatedDataForm.invalid) {
+      _templatedDataForm.markAllAsTouched();
+      _tabController.animateTo(1);
+      return false;
+    }
+
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +88,19 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
               ],
             ),
           ),
-          actions: [],
+          actions: [
+            FormSaveButton(
+              onPressed: () async {
+                if (!_validateForms) return;
+                try {
+                  await ref.watch(addCaseNotifierProvider.notifier).submit();
+                  if (context.mounted) context.pop();
+                } on Exception catch (e) {
+                  e.showFailureSnackBar();
+                }
+              },
+            )
+          ],
         ),
         body: SafeArea(
           top: false, //critical
@@ -85,30 +120,21 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
           ),
         ));
 
-    // return PopScope(
-    //   canPop: false,
-    //   onPopInvokedWithResult: (didPop, result) async {
-    //     if (didPop) return;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
 
-    //     if (!isAnyFormDirty) {
-    //       if (context.mounted) Navigator.of(context).pop(result);
-    //       return;
-    //     }
+        if (!isAnyFormDirty) {
+          if (context.mounted) Navigator.of(context).pop(result);
+          return;
+        }
 
-    //     final shouldPop = await context.showUnsavedChangesDialog();
-    //     if (shouldPop && context.mounted) Navigator.of(context).pop(result);
-    //   },
-    //   child: scaffold,
-    // );
-    return scaffold;
-
-    // return UnsavedFormPopScope(
-    //   forms: [
-    //     ref.read(patientDataFormGroupProvider),
-    //     ref.read(basicDataFormGroupProvider)
-    //   ],
-    //   child: scaffold,
-    // );
+        final shouldPop = await context.showUnsavedChangesDialog();
+        if (shouldPop && context.mounted) Navigator.of(context).pop(result);
+      },
+      child: scaffold,
+    );
   }
 }
 
