@@ -102,16 +102,16 @@ class AppRouter extends RootStackRouter {
                 AutoRoute(path: 'add_template', page: AddTemplateRoute.page),
                 AutoRoute(
                     path: 'add_template/add_template_field',
-                    page: AddTemplateFieldRoute.page),
+                    page: AddTemplateFieldRoute.page,),
                 AutoRoute(path: 'assistants', page: AssistantsRoute.page),
                 AutoRoute(
                     path: 'surgery_locations',
-                    page: SurgeryLocationsRoute.page),
+                    page: SurgeryLocationsRoute.page,),
                 AutoRoute(
                     path: 'anesthesia_blocks',
-                    page: AnesthesiaBlocksRoute.page),
+                    page: AnesthesiaBlocksRoute.page,),
                 AutoRoute(
-                    path: 'activable_fields', page: ActivableFieldsRoute.page),
+                    path: 'activable_fields', page: ActivableFieldsRoute.page,),
               ],
             ),
           ],

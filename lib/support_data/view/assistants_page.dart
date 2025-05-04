@@ -86,7 +86,7 @@ class AssistantEditor {
 
     ref.watch(supportDataNotifierProvider.notifier).updateAssistant(
           // Changed to updateAssistant
-          assistantModel!
+          assistantModel
             ..name = res[AssistantModelProps.name.name]
                 as String? // Changed to AssistantModelProps
             ..phone = res[AssistantModelProps.phone.name]

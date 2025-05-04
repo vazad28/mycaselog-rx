@@ -118,7 +118,7 @@ class _AddPatientModalController extends ConsumerState<AddPatientModal>
         child: ReactiveForm(
       formGroup: form,
       child: formWidget,
-    ));
+    ),);
 
     return UnsavedFormPopScope(
       form: form,

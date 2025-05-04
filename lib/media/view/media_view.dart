@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../media.dart';
 
 class MediaView extends ConsumerWidget {
-  const MediaView({Key? key}) : super(key: key);
+  const MediaView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

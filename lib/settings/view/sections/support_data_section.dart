@@ -58,11 +58,21 @@ class _TemplatesCount extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final count = ref.watch(templatesCountProvider);
+    final templatesAsync = ref.watch(templatesGroupedProvider());
 
-    return SettingsTrailing(
-      text: count.toString().padRight(_settingsCountPadding),
-      icon: const Icon(Icons.navigate_next),
+    return templatesAsync.when(
+      data: (data) => SettingsTrailing(
+        text: data.length.toString().padRight(_settingsCountPadding),
+        icon: const Icon(Icons.navigate_next),
+      ),
+      loading: () => const SettingsTrailing(
+        text: '...',
+        icon: Icon(Icons.navigate_next),
+      ),
+      error: (err, _) => const SettingsTrailing(
+        text: '0',
+        icon: Icon(Icons.error),
+      ),
     );
   }
 }
@@ -88,7 +98,8 @@ class _AnesthesiaBlocksCount extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final count = ref.watch(
-        supportDataNotifierProvider.select((e) => e.anesthesiaBlocks.length));
+      supportDataNotifierProvider.select((e) => e.anesthesiaBlocks.length),
+    );
 
     return SettingsTrailing(
       text: count.toString().padRight(_settingsCountPadding),

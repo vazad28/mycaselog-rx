@@ -2,9 +2,7 @@ part of '../tabs_shell_page.dart';
 
 class HamburgerTabScaffold extends StatelessWidget {
   const HamburgerTabScaffold({
-    super.key,
-    required this.tabsRouter,
-    required this.child,
+    required this.tabsRouter, required this.child, super.key,
   });
 
   final TabsRouter tabsRouter;

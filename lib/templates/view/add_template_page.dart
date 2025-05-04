@@ -108,6 +108,8 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
         .then((res) {
       if (mounted) Navigator.of(context).pop();
     });
+
+    print(newTemplateModel.toJson());
   }
 
   @override
@@ -140,7 +142,7 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
     );
 
     return UnsavedFormPopScope(
-      form: form,
+      form: initialized ? form : FormGroup({}),
       child: scaffold,
     );
   }
@@ -198,7 +200,7 @@ class _TemplateFormFields extends StatelessWidget {
           decoration: TemplateModelProps.desc.inputDecor(context),
           onTapOutside: (_) => primaryFocus?.unfocus(),
         ).formFieldPadding(),
-        const SizedBox(height: AppSpacing.sm)
+        const SizedBox(height: AppSpacing.sm),
       ],
     );
   }

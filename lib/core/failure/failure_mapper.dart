@@ -1,8 +1,8 @@
 part of 'app_failure.dart';
 
 extension ExceptionFailure on Exception {
-  void showFailureSnackBar({StackTrace? stackTrace}) {
-    return toAppFailure(stackTrace).showFailureSnackBar();
+  void showFailureSnackBar({StackTrace? stackTrace, String? message}) {
+    return toAppFailure(stackTrace).showFailureSnackBar(customMessage: message);
   }
 
   void log({StackTrace? stackTrace}) {

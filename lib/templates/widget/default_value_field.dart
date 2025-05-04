@@ -11,7 +11,7 @@ class DefaultValueField extends StatelessWidget {
   const DefaultValueField(
       {required this.optionsControl,
       required this.fieldTypeControl,
-      super.key});
+      super.key,});
 
   final FormControl<List<String>> optionsControl;
   final FormControl<String> fieldTypeControl;
@@ -50,7 +50,7 @@ class DefaultValueField extends StatelessWidget {
 }
 
 class _DefaultValueDropdownField extends StatelessWidget {
-  const _DefaultValueDropdownField({super.key, required this.optionsControl});
+  const _DefaultValueDropdownField({required this.optionsControl});
 
   final FormControl<List<String>> optionsControl;
 
@@ -104,7 +104,7 @@ class _DefaultValueBoolDropdown extends StatelessWidget {
           .map((e) => DropdownMenuItem<String>(
                 value: e,
                 child: Text(e.titleCase),
-              ))
+              ),)
           .toList(),
     );
   }
@@ -140,7 +140,7 @@ class _DefaultValueRadioSelectField extends ConsumerWidget {
                           ?.split(',')
                           .map((e) => RadioSelectOption(title: e, value: e))
                           .toList(),
-                      title: TemplateFieldModelProps.defaultValue.name)
+                      title: TemplateFieldModelProps.defaultValue.name,)
                   .then((newValue) {
                   if (newValue != null) {
                     formCtrl.value = newValue.join(',');
@@ -150,7 +150,7 @@ class _DefaultValueRadioSelectField extends ConsumerWidget {
                   .openRadioSelectModal(
                   value: formCtrl.value != null
                       ? RadioSelectOption(
-                          title: formCtrl.value, value: formCtrl.value!)
+                          title: formCtrl.value, value: formCtrl.value!,)
                       : null,
                   options: items,
                   title: TemplateFieldModelProps.defaultValue.name,

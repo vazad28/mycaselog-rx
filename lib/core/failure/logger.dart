@@ -36,6 +36,6 @@ class LoggerInitializer {
         level: Level.all,
       );
       return true;
-    }(), 'Logger setup completed.'); // Added message here
+    }(), 'Logger setup completed.',); // Added message here
   }
 }

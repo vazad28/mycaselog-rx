@@ -82,7 +82,7 @@ class SurgeryLocationEditor {
     if (res == null) return;
 
     ref.watch(supportDataNotifierProvider.notifier).updateSurgeryLocation(
-          surgeryLocationModel!
+          surgeryLocationModel
             ..name = res[SurgeryLocationProps.name.name] as String?
             ..address = res[SurgeryLocationProps.address.name] as String?
             ..phone = res[SurgeryLocationProps.phone.name] as String?,

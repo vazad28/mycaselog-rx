@@ -2,8 +2,6 @@ import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:realm/realm.dart';
 
-import '../search.dart';
-
 /// Using this like a class
 // ignore: non_constant_identifier_names
 Widget ResultsView<T>(RealmResults<T>? results) {
@@ -40,11 +38,12 @@ class CasesSearchResultTile extends StatelessWidget {
 }
 
 class MediaSearchResultTile extends StatelessWidget {
-  const MediaSearchResultTile(
-      {super.key,
-      required MediaModel mediaModel,
-      required RealmResults<MediaModel> results,
-      required int width});
+  const MediaSearchResultTile({
+    super.key,
+    required MediaModel mediaModel,
+    required RealmResults<MediaModel> results,
+    required int width,
+  });
 
   @override
   Widget build(BuildContext context) {

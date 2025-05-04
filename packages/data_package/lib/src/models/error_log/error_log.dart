@@ -1,5 +1,4 @@
 import 'package:realm/realm.dart';
-import 'package:ulid/ulid.dart';
 
 import '../model_utils.dart';
 

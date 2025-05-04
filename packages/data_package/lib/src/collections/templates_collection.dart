@@ -24,13 +24,14 @@ class TemplatesCollection extends BaseCollection<TemplateModel>
   @override
   Future<void> add(TemplateModel model) {
     return realm.writeAsync(() {
+      //return realm.deleteAll<TemplateModel>();
       model.timestamp = ModelUtils.getTimestamp;
       realm.add<TemplateModel>(model, update: true);
       pushToFirestore(model);
     });
   }
 
-  TemplateModel? getTemplateWithVersion(String? templateID, String? versionID) {
+  TemplateModel? getTemplateWithVersion(String? templateID, int? versionID) {
     if (templateID == null || versionID == null) {
       throw Exception('No template id or version id provided');
     }
@@ -38,8 +39,8 @@ class TemplatesCollection extends BaseCollection<TemplateModel>
     final templates = realm.query<TemplateModel>(
       r'''
         removed == 0 AND 
-        templateID == $0''',
-      ['${templateID}_v${versionID}'],
+        id == $0''',
+      ['${templateID}_v$versionID'],
     );
 
     return templates.isEmpty ? null : templates.first;

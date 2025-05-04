@@ -12,11 +12,13 @@ class SearchView<T> extends ConsumerStatefulWidget {
     required this.anchorStyle,
     required this.onSearch,
     this.hintText = 'search',
+    this.trailingWidget,
     super.key,
   });
 
   final SearchBarStyle anchorStyle;
   final RealmResults<T>? Function(String) onSearch;
+  final Widget? trailingWidget;
   final String? hintText;
 
   @override
@@ -64,20 +66,23 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
                 focusNode: controller.focusNode,
                 elevation: const WidgetStatePropertyAll(0),
                 padding: const WidgetStatePropertyAll(
-                    EdgeInsets.symmetric(horizontal: 16)),
+                  EdgeInsets.symmetric(horizontal: 16),
+                ),
                 onTap: searchController.openView,
                 leading: const Icon(Icons.search),
                 hintText: widget.hintText,
-                trailing: [
-                  // if (T == CaseModel)
-                  //   const CasesCountWidget()
-                  // else
-                  //   const MediaCountWidget(),
-                ],
-              )
+                trailing: [widget.trailingWidget ?? const SizedBox.shrink()]
+                //const [
+                // if (T == CaseModel)
+                //   const CasesCountWidget()
+                // else
+                //   const MediaCountWidget(),
+                //],
+                )
             : IconButton(
                 icon: const Icon(Icons.search),
-                onPressed: searchController.openView);
+                onPressed: searchController.openView,
+              );
       },
       viewOnSubmitted: (value) => controller.onSelect(value.trim()),
       viewBuilder: (children) => controller.buildView(children),

@@ -150,7 +150,9 @@ class _DynamicRadioSelectField extends StatelessWidget {
             options: items,
             value: formControl.value != null
                 ? RadioSelectOption(
-                    title: formControl.value!, value: formControl.value!)
+                    title: formControl.value,
+                    value: formControl.value!,
+                  )
                 : null,
           );
           if (selected != null) {
@@ -173,9 +175,15 @@ class _DynamicSwitchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ReactiveSwitchListTile(
-      formControl: formControl,
-      title: Text(templateFieldModel.title ?? 'title'),
+    return InputDecorator(
+      decoration: const InputDecoration(
+        contentPadding: EdgeInsets.fromLTRB(16, 0, 8, 0),
+      ),
+      child: ReactiveSwitchListTile(
+        formControl: formControl,
+        contentPadding: EdgeInsets.zero,
+        title: Text(templateFieldModel.title ?? 'Title'),
+      ),
     );
   }
 }

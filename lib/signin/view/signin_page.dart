@@ -21,7 +21,7 @@ class SigninPage extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SocialSignInTitle(text: S.of(context).welcomeToMycaselog),
+              _SocialSignInTitle(text: S.of(context).welcomeToMycaselog),
               Align(
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 8, top: 8),
@@ -86,8 +86,8 @@ class SignInButtons extends StatelessWidget {
   }
 }
 
-class SocialSignInTitle extends PlatformWidget {
-  const SocialSignInTitle({required this.text, super.key});
+class _SocialSignInTitle extends PlatformWidget {
+  const _SocialSignInTitle({required this.text});
   final String text;
 
   @override

@@ -27,6 +27,7 @@ abstract class StorageKeys {
   static const onboardedStatus = '__onboarded_tatus__';
   static const dbUpgradeVersion = '__db_upgrade_version__';
   static const caseListTileStyle = '__case_list_tile_style__';
+  static const caseListTileBorderStyle = '__case_list_tile_border_style__';
   static const noteListTileStyle = '__note_list_tile_style__';
   static const mediaGridTileStyle = '__media_grid_tile_style__';
   static const defaultSurgeryLocation = '__default_surgery_location__';
@@ -40,6 +41,18 @@ class LocalStorage {
 
   final SharedPreferences sharedPrefs;
 
+  /// Cases View tile style
+  int getCasesTileStyle() =>
+      sharedPrefs.getInt(StorageKeys.caseListTileStyle) ?? 0;
+  void setCasesTileStyle(int value) =>
+      sharedPrefs.setInt(StorageKeys.caseListTileStyle, value);
+
+  int getCasesTileBorderStyle() =>
+      sharedPrefs.getInt(StorageKeys.caseListTileBorderStyle) ?? 0;
+  void setCasesTileBorderStyle(int value) =>
+      sharedPrefs.setInt(StorageKeys.caseListTileBorderStyle, value);
+
+  /// case Media search
   List<String> getCaseMediaRecentSearches() {
     return sharedPrefs.getStringList(StorageKeys.caseMediaRecentSearches) ?? [];
   }

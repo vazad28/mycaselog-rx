@@ -14,10 +14,10 @@ class SettingsAppBar extends StatelessWidget {
       titleSpacing: 0,
       elevation: 0,
       pinned: true,
-      title: SizedBox(
+      title: const SizedBox(
         height: kMinInteractiveDimension,
         child: ListTile(
-          trailing: const UserAvatarMiniWidget(),
+          trailing: UserAvatarMiniWidget(),
           //onTap: () => const UserProfileRoute().push<void>(context),
         ),
       ),

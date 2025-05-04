@@ -19,21 +19,30 @@ class TemplateListTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final footer = Row(
       children: [
-        Icon(Icons.event,
-            size: 14, color: context.colorScheme.surfaceContainerHighest),
+        Icon(
+          Icons.event,
+          size: 14,
+          color: context.colorScheme.surfaceContainerHighest,
+        ),
         const SizedBox(width: 4),
         Text(
           'Created: ${templateModel.createdAt?.formatYMMMD()}',
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(width: 16),
-        Icon(Icons.update,
-            size: 14, color: context.colorScheme.surfaceContainerHighest),
+        Icon(
+          Icons.update,
+          size: 14,
+          color: context.colorScheme.surfaceContainerHighest,
+        ),
         const SizedBox(width: 4),
         Text(
           'Updated: ${templateModel.timestamp.formatYMMMD()}',
           style: Theme.of(context).textTheme.bodySmall,
         ),
+        const Spacer(),
+        Text('ver ${templateModel.versionID}',
+            style: context.textTheme.labelSmall)
       ],
     );
 

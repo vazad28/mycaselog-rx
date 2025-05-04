@@ -60,14 +60,16 @@ class _TemplateModel {
 }
 
 extension TemplateModelX on TemplateModel {
-  static TemplateModel zero(
-      {required String userID, required String speciality}) {
+  static TemplateModel zero({
+    required String userID,
+    required String speciality,
+  }) {
     final timestamp = ModelUtils.getTimestamp;
     final templateID = ModelUtils.uniqueID;
-    const versionID = 1;
+    const versionID = 0;
     final templateModel = TemplateModel(
       '${templateID}_v$versionID',
-      ModelUtils.uniqueID,
+      templateID,
       userID: userID,
       speciality: speciality,
       createdAt: timestamp,

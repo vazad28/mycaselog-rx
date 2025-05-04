@@ -1,7 +1,5 @@
 // lib/core/failure/app_failure.dart
 
-import 'dart:developer' as console;
-
 import 'package:auth_package/auth_package.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
@@ -22,9 +20,9 @@ class AppFailure implements Exception {
   final String? code;
   final StackTrace? stackTrace;
 
-  void showFailureSnackBar() {
+  void showFailureSnackBar({String? customMessage}) {
     ScaffoldMessenger.of(AppVars.rootContext)
-        .showSnackBar(SnackBar(content: Text(message)));
+        .showSnackBar(SnackBar(content: Text(customMessage ?? message)));
   }
 
   void log() {

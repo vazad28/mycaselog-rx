@@ -35,6 +35,6 @@ class SettingsView extends ConsumerWidget {
           ),
         ),
       ],
-    ));
+    ),);
   }
 }

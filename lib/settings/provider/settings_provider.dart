@@ -1,6 +1,5 @@
 import 'package:data_package/data_package.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:utils_package/utils_package.dart';
 
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
@@ -61,7 +60,12 @@ class TemplatesCount extends _$TemplatesCount {
         .templatesCollection
         .getAll()
         .changes
-        .listen((items) => state = items.results.length);
+        .listen((items) => state = items.results
+            .groupLatestBy(
+              (t) => t.templateID,
+              (t) => t.versionID,
+            )
+            .length);
 
     ref.onDispose(sub.cancel);
     return 0;

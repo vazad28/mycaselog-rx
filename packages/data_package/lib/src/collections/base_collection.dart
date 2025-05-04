@@ -3,7 +3,6 @@ import 'package:realm/realm.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data_package.dart';
-import '../realm_database.dart';
 
 abstract class BaseCollection<T extends RealmObject> {
   BaseCollection(RealmDatabase realmDatabase)

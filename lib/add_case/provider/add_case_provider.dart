@@ -11,8 +11,9 @@ import 'package:utils_package/utils_package.dart';
 import '../../autocomplete/autocomplete.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
+import '../../core/widgets/async_widgets.dart';
 import '../../support_data/provider/support_data_provider.dart';
-import 'add_case_mixin.dart';
+import '../../templates/provider/templates_provider.dart';
 
 part '../../generated/add_case/provider/add_case_provider.g.dart';
 part './form_group_providers.dart';
@@ -53,7 +54,7 @@ class CurrentCaseTemplate extends _$CurrentCaseTemplate {
     return ref
         .watch(dbProvider)
         .templatesCollection
-        .getSingle(caseModel.templateID!);
+        .getTemplateWithVersion(caseModel.templateID, caseModel.versionID);
   }
 
   void onTemplateChange(TemplateModel? templateModel) {
@@ -75,22 +76,6 @@ List<ActivableCaseField> addCaseActiveFields(Ref ref) {
           .toList();
     }),
   );
-}
-
-// Riverpod provider for the list of BottomSheetTileModel<TemplateModel>
-@riverpod
-List<BottomSheetTileModel<TemplateModel>> addCaseTemplatesList(
-    Ref ref, TemplateModel? templateModel) {
-  final results = ref.watch(dbProvider).templatesCollection.getAll();
-  return results
-      .map(
-        (e) => BottomSheetTileModel<TemplateModel>(
-            title: e.title ?? 'No title'.hardcoded,
-            subtitle: e.desc,
-            value: e,
-            isActive: templateModel?.templateID == e.templateID),
-      )
-      .toList();
 }
 
 @riverpod
@@ -131,13 +116,13 @@ class AddCaseNotifier extends _$AddCaseNotifier {
       final currTemplateModel = ref.read(currentCaseTemplateProvider);
       print('currTemplateModel read');
 
-      final createdModel = CaseModelX.fromJson(
-        {..._caseModel.patientModel!.toJson(), ...caseModelJson},
-      )
-        ..patientModel = PatientModelX.fromJson(patientFormValues)
+      final createdModel = CaseModelX.fromJson(caseModelJson)
+        ..patientModel = PatientModelX.fromJson(
+          {..._caseModel.patientModel!.toJson(), ...patientFormValues},
+        )
         ..versionID = currTemplateModel?.versionID
-        ..templateID = currTemplateModel?.templateID;
-      //..fieldValuesJson = jsonEncode(templatedFormValues);
+        ..templateID = currTemplateModel?.templateID
+        ..fieldValuesJson = jsonEncode(templatedFormValues);
 
       print('model for save created');
 

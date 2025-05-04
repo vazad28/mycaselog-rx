@@ -7,7 +7,6 @@ import 'package:reactive_forms/reactive_forms.dart';
 import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/app_vars.dart';
 import '../../core/widgets/unsaved_form_pop_scope.dart';
 import '../widget/default_value_field.dart';
 

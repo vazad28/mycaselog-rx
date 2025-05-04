@@ -72,3 +72,42 @@ extension TimestampFromStringExt on String {
     return dateTime.millisecondsSinceEpoch;
   }
 }
+
+/// Time ago extension
+extension TimeAgoExtension on int {
+  String timeAgo({int? fromTimestamp}) {
+    final now = fromTimestamp == null
+        ? DateTime.now()
+        : DateTime.fromMillisecondsSinceEpoch(fromTimestamp);
+    final dateTime = DateTime.fromMillisecondsSinceEpoch(this);
+
+    Duration diff = now.difference(dateTime);
+    if (diff.isNegative) diff = -diff;
+
+    int minutes = diff.inMinutes;
+    final years = minutes ~/ (60 * 24 * 365);
+    minutes %= 60 * 24 * 365;
+
+    final months = minutes ~/ (60 * 24 * 30);
+    minutes %= 60 * 24 * 30;
+
+    final weeks = minutes ~/ (60 * 24 * 7);
+    minutes %= 60 * 24 * 7;
+
+    final days = minutes ~/ (60 * 24);
+    minutes %= 60 * 24;
+
+    final hours = minutes ~/ 60;
+    minutes %= 60;
+
+    final parts = <String>[];
+    if (years > 0) parts.add('${years}y');
+    if (months > 0) parts.add('${months}m');
+    if (weeks > 0) parts.add('${weeks}w');
+    if (days > 0) parts.add('${days}d');
+    if (hours > 0) parts.add('${hours}h');
+    if (minutes > 0 && days == 0) parts.add('${minutes}min');
+
+    return parts.isEmpty ? '0min' : parts.join(' ');
+  }
+}

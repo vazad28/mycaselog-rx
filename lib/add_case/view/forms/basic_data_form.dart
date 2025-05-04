@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,9 +9,7 @@ import 'package:ui_package/ui_package.dart';
 
 import '../../../autocomplete/autocomplete.dart';
 import '../../../core/app_vars.dart';
-import '../../../router/app_router.gr.dart';
 import '../../../support_data/support_data.dart';
-import '../../../support_data/view/surgery_locations_page.dart';
 import '../../add_case.dart';
 
 class BasicDataForm extends ConsumerWidget with AddCaseMixin {
@@ -194,7 +191,7 @@ class _SurgerySideField extends StatelessWidget {
 
 /// ----- Ebl Field -----
 class _EblField extends StatelessWidget {
-  const _EblField({super.key});
+  const _EblField();
 
   @override
   Widget build(BuildContext context) {
@@ -266,11 +263,12 @@ class _AssistantsField extends ConsumerWidget with AddCaseMixin {
 
     final assistantsList =
         ref.watch(supportDataNotifierProvider.select((e) => e.assistants));
-    print(assistantsList);
 
     final items = assistantsList
-        .map((e) =>
-            RadioSelectOption(value: e.name?.titleCase ?? S.of(context).noData))
+        .map(
+          (e) => RadioSelectOption(
+              value: e.name?.titleCase ?? S.of(context).noData),
+        )
         .toList();
 
     return ReactiveMultiSelectField(

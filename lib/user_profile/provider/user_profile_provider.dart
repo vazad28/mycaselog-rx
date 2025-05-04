@@ -2,7 +2,6 @@ import 'package:data_package/data_package.dart';
 import 'package:realm/realm.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:ui_package/src/annotations/surgery_speciality.dart';
-import 'package:utils_package/utils_package.dart';
 
 import '../../core/providers/providers.dart';
 

@@ -20,25 +20,52 @@ final showActiveTemplatesProvider =
     StateProvider.autoDispose<bool>((ref) => true);
 
 @riverpod
+Stream<List<TemplateModel>> templatesGrouped(Ref ref,
+    {bool showActiveOnly = true}) {
+  final db = ref.watch(dbProvider);
+
+  return db.templatesCollection.getAll().changes.asyncMap((data) {
+    final filtered = showActiveOnly
+        ? data.results.where((e) => e.removed == 0)
+        : data.results.where((e) => e.removed == 1);
+
+    return filtered.groupLatestBy(
+      (t) => t.templateID,
+      (t) => t.versionID,
+    );
+  });
+}
+
+@riverpod
 class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
   @override
-  Stream<Iterable<TemplateModel>> build() {
+  AsyncValue<List<TemplateModel>> build() {
     final showActiveOnly = ref.watch(showActiveTemplatesProvider);
 
-    return ref
-        .watch(dbProvider)
-        .templatesCollection
-        .getAll()
-        .changes
-        .asyncMap((data) {
-      return showActiveOnly
-          ? data.results.where((e) => e.removed == 0)
-          : data.results.where((e) => e.removed == 1);
-    });
+    return ref.watch(templatesGroupedProvider(showActiveOnly: showActiveOnly));
+
+    // return ref
+    //     .watch(dbProvider)
+    //     .templatesCollection
+    //     .getAll()
+    //     .changes
+    //     .asyncMap((data) {
+    //   final filtered = showActiveOnly
+    //       ? data.results.where((e) => e.removed == 0)
+    //       : data.results.where((e) => e.removed == 1);
+
+    //   return filtered.groupLatestBy(
+    //     (t) => t.templateID,
+    //     (t) => t.versionID,
+    //   );
+    // });
   }
 
   ///  add template to the database
   Future<void> addTemplate(TemplateModel templateModel) {
+    templateModel.versionID++;
+    templateModel.id =
+        '${templateModel.templateID}_v${templateModel.versionID}';
     return guardedFuture(
       ref.read(dbProvider).templatesCollection.add(templateModel),
       onAppFailure: (e) {
@@ -47,8 +74,10 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
     );
   }
 
-  void changeTemplateStatus(
-      {required int status, required TemplateModel templateModel}) {
+  void changeTemplateStatus({
+    required int status,
+    required TemplateModel templateModel,
+  }) {
     ref.read(dbProvider).templatesCollection.upsert(() {
       return templateModel..removed = status;
     });

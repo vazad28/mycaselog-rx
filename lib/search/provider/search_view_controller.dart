@@ -106,6 +106,6 @@ class SearchViewController<T> {
             },
           ),
           onTap: () => onSelect(suggestion),
-        ));
+        ),);
   }
 }

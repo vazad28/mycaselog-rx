@@ -53,3 +53,27 @@ extension RealmListCrud<T extends Object> on RealmList<T> {
     }
   }
 }
+
+/// ////////////////////////////////////////////////////////////////////
+/// EXTENSION of getiing latest one of the template
+/// ////////////////////////////////////////////////////////////////////
+/// get latest grouped by one field and compared by another field
+/// This is used in the templates provider
+extension RealmResultsGroupLatest<T> on Iterable<T> {
+  List<T> groupLatestBy<K extends Comparable>(
+    K Function(T) groupBy,
+    Comparable Function(T) orderBy,
+  ) {
+    final latestMap = <K, T>{};
+
+    for (final item in this) {
+      final key = groupBy(item);
+      final existing = latestMap[key];
+      if (existing == null || orderBy(item).compareTo(orderBy(existing)) > 0) {
+        latestMap[key] = item;
+      }
+    }
+
+    return latestMap.values.toList();
+  }
+}

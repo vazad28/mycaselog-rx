@@ -7,3 +7,40 @@ extension ThemeContextX on BuildContext {
   ColorScheme get colorScheme => Theme.of(this).colorScheme;
   TextTheme get textTheme => Theme.of(this).textTheme;
 }
+
+extension TextThemeX on TextStyle? {
+  TextStyle? lighter(BuildContext context, [int alpha = 150]) {
+    return this?.copyWith(
+      color: Theme.of(context).colorScheme.onSurface.withAlpha(alpha),
+    );
+  }
+}
+
+extension ColorModifierX on Color {
+  /// darken a color
+  Color darker([double amount = .1]) {
+    assert(
+      amount >= 0 && amount <= 1,
+      'amount has to be more than 0 and less than 1',
+    );
+
+    final hsl = HSLColor.fromColor(this);
+    final hslDark = hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0));
+
+    return hslDark.toColor();
+  }
+
+  /// lighten a color
+  Color lighter([double amount = .1]) {
+    assert(
+      amount >= 0 && amount <= 1,
+      'amount has to be more than 0 and less than 1',
+    );
+
+    final hsl = HSLColor.fromColor(this);
+    final hslLight =
+        hsl.withLightness((hsl.lightness + amount).clamp(0.0, 1.0));
+
+    return hslLight.toColor();
+  }
+}

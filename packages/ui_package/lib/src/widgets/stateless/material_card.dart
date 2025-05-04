@@ -20,6 +20,7 @@ class MaterialCard extends StatelessWidget {
     this.backgroundColor,
     this.elevation = 0.0,
     this.onTap,
+    this.onDoubleTap,
     this.onLongPress,
     this.clipBehavior = Clip.antiAlias,
     this.padding = _kCardPadding,
@@ -42,6 +43,7 @@ class MaterialCard extends StatelessWidget {
     Color? backgroundColor,
     double elevation = 1.0,
     VoidCallback? onTap,
+    VoidCallback? onDoubleTap,
     VoidCallback? onLongPress,
     Clip clipBehavior = Clip.antiAlias,
     EdgeInsets padding = _kCardPadding,
@@ -57,6 +59,7 @@ class MaterialCard extends StatelessWidget {
         backgroundColor: backgroundColor,
         elevation: elevation,
         onTap: onTap,
+        onDoubleTap: onDoubleTap,
         onLongPress: onLongPress,
         clipBehavior: clipBehavior,
         padding: padding,
@@ -77,6 +80,7 @@ class MaterialCard extends StatelessWidget {
     Color? backgroundColor,
     double elevation = 0.0,
     VoidCallback? onTap,
+    VoidCallback? onDoubleTap,
     VoidCallback? onLongPress,
     Clip clipBehavior = Clip.antiAlias,
     EdgeInsets padding = _kCardPadding,
@@ -92,6 +96,7 @@ class MaterialCard extends StatelessWidget {
         backgroundColor: backgroundColor,
         elevation: elevation,
         onTap: onTap,
+        onDoubleTap: onDoubleTap,
         onLongPress: onLongPress,
         clipBehavior: clipBehavior,
         padding: padding,
@@ -114,6 +119,7 @@ class MaterialCard extends StatelessWidget {
     Color? backgroundColor,
     double elevation = 0.0,
     VoidCallback? onTap,
+    VoidCallback? onDoubleTap,
     VoidCallback? onLongPress,
     Clip clipBehavior = Clip.antiAlias,
     EdgeInsets padding = _kCardPadding,
@@ -129,6 +135,7 @@ class MaterialCard extends StatelessWidget {
         backgroundColor: backgroundColor,
         elevation: elevation,
         onTap: onTap,
+        onDoubleTap: onDoubleTap,
         onLongPress: onLongPress,
         clipBehavior: clipBehavior,
         padding: padding,
@@ -155,6 +162,9 @@ class MaterialCard extends StatelessWidget {
 
   /// Callback for tap events.
   final VoidCallback? onTap;
+
+  /// Callback for doible tap events.
+  final VoidCallback? onDoubleTap;
 
   /// Callback for long press events.
   final VoidCallback? onLongPress;
@@ -229,6 +239,7 @@ class MaterialCard extends StatelessWidget {
       child: onTap != null
           ? InkWell(
               onTap: onTap,
+              onDoubleTap: onDoubleTap,
               onLongPress: onLongPress,
               child: Padding(padding: padding, child: child),
             )

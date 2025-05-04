@@ -141,7 +141,7 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
           }),
           const SizedBox(height: 24),
           const Text('Non-Activable Fields',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
           const SizedBox(height: 8),
           ...NonActivableFields.values.map((field) {
             return InputDecorator(

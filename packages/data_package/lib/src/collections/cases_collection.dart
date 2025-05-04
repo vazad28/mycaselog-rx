@@ -63,4 +63,23 @@ class CasesCollection extends BaseCollection<CaseModel>
         ? realm.query<CaseModel>('$field CONTAINS ALL[*] LIMIT(50)')
         : realm.query<CaseModel>('$field CONTAINS[c] \$0', [query]);
   }
+
+  /// Searches for cases containing a specific search term in various fields.
+  ///
+  /// Takes the search term as a parameter.
+  /// Performs a case-insensitive text search on diagnosis, surgery, comments,
+  /// and PatientModel initials fields.
+  /// Sorts the results by timestamp in descending order.
+  /// Returns a RealmResults object containing the matching cases.
+  RealmResults<CaseModel> search(String searchTerm) {
+    return realm.query<CaseModel>(
+      r'''
+        diagnosis TEXT $0 OR 
+        surgery TEXT $0 OR 
+        comments TEXT $0 OR 
+        patientModel.initials TEXT $0 OR 
+        patientModel.name TEXT $0 AND removed == 0 SORT(timestamp DESC)''',
+      ['$searchTerm*'],
+    );
+  }
 }

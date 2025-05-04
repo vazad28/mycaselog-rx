@@ -59,7 +59,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
         floatingActionButton: ScrollReactiveFabButton(_scrollController,
             key: const Key('__add_template_fab_button_key__'),
             title: S.of(context).addTemplate,
-            onTap: () => context.router.push(AddTemplateRoute())
+            onTap: () => context.router.push(AddTemplateRoute()),
             // onTap: () => context.openModalBottomSheet<void>(
             //   builder: (ctx) => TemplatesBottomSheetWidget(
             //     addNewTemplate: () {
@@ -76,6 +76,6 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
             //   ),
             // ),
 
-            ));
+            ),);
   }
 }

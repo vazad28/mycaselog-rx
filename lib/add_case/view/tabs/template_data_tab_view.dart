@@ -6,6 +6,8 @@ import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../core/app_vars.dart';
+import '../../../core/widgets/async_widgets.dart';
+import '../../../templates/provider/templates_provider.dart';
 import '../../add_case.dart';
 import '../forms/templated_data_form.dart';
 
@@ -37,12 +39,14 @@ class _SelectTemplateBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final templateModel = ref.watch(currentCaseTemplateProvider);
 
+    print(templateModel?.templateID);
+
     final child = SectionHeaderBar(
       title: S.of(context).template.titleCase,
       trailingWidgets: [
         if (templateModel?.title != null) Text(templateModel!.title!),
         const SizedBox(width: AppSpacing.md),
-        const Icon(Icons.unfold_more)
+        const Icon(Icons.unfold_more),
       ],
     );
 
@@ -52,21 +56,44 @@ class _SelectTemplateBar extends ConsumerWidget {
     );
   }
 
-  void _openTemplateSelectionSheet(
+  Future<void> _openTemplateSelectionSheet(
     WidgetRef ref,
     BuildContext context,
     TemplateModel? templateModel,
-  ) {
-    final templates = ref.read(addCaseTemplatesListProvider(templateModel));
-    AppVars.rootContext
+  ) async {
+    final templatesAsync = ref.watch(templatesGroupedProvider());
+
+    final templates = templatesAsync.when(
+      data: (templates) => templates,
+      loading: () {
+        return <TemplateModel>[];
+      },
+      error: (err, stack) {
+        return <TemplateModel>[];
+      },
+    );
+
+    if (templates.isEmpty) return;
+
+    final actions = templates
+        .map(
+          (e) => BottomSheetTileModel<TemplateModel>(
+            title: e.title ?? 'No title'.hardcoded,
+            subtitle: e.desc,
+            value: e,
+            isActive: templateModel?.templateID == e.templateID,
+          ),
+        )
+        .toList();
+
+    final selectedTemplate = await AppVars.rootContext
         .showDraggableBottomActionSheet<TemplateModel?>(
       title: S.of(context).template.titleCase.pluralize(),
-      actions: templates,
-    )
-        .then((templateModel) {
-      ref
-          .watch(currentCaseTemplateProvider.notifier)
-          .onTemplateChange(templateModel);
-    });
+      actions: actions,
+    );
+
+    ref
+        .read(currentCaseTemplateProvider.notifier)
+        .onTemplateChange(selectedTemplate);
   }
 }

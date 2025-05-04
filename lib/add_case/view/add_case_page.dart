@@ -99,7 +99,7 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
                   e.showFailureSnackBar();
                 }
               },
-            )
+            ),
           ],
         ),
         body: SafeArea(
@@ -111,14 +111,14 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
               children: const [
                 KeepAliveWrapper(
                     key: Key('__basic_case_data_add_case_tab__'),
-                    child: BasicDataTabView()),
+                    child: BasicDataTabView(),),
                 KeepAliveWrapper(
                     key: Key('__template_case_data_add_case_tab__'),
-                    child: TemplateDataTabView()),
+                    child: TemplateDataTabView(),),
               ],
             ),
           ),
-        ));
+        ),);
 
     return PopScope(
       canPop: false,

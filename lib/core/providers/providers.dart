@@ -17,7 +17,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui_package/ui_package.dart';
-import 'package:utils_package/utils_package.dart';
 
 import '../../settings/settings.dart';
 import '../app_vars.dart';

@@ -20,6 +20,10 @@ class TemplateModelEquatable extends Equatable {
     this.removed = 0,
   });
 
+  factory TemplateModelEquatable.fromJson(Map<String, dynamic> json) {
+    return _$TemplateModelEquatableFromJson(json);
+  }
+
   final String id;
   final String speciality;
   final String userID;
@@ -32,10 +36,6 @@ class TemplateModelEquatable extends Equatable {
   final int createdAt;
   final int timestamp;
   final int removed;
-
-  factory TemplateModelEquatable.fromJson(Map<String, dynamic> json) {
-    return _$TemplateModelEquatableFromJson(json);
-  }
 
   /// usinf it for comparing if we need to update version value
   @override
