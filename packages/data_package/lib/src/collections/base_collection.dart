@@ -58,6 +58,11 @@ abstract class BaseCollection<T extends RealmObject> {
             .query<T>('TRUEPREDICATE SORT($orderByField ${orderByType.type})');
   }
 
+  // Retrieves all items from Realm, optionally sorted by a specific field
+  RealmResults<T> getAllNotRemoved() {
+    return realm.all<T>().query(r'removed == $0', [0]);
+  }
+
   // Returns the total count of items in Realm for this collection
   int count({int removed = 0}) =>
       realm.all<T>().query(r'removed == $0', [removed]).length;

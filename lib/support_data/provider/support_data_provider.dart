@@ -42,15 +42,13 @@ class SupportDataNotifier extends _$SupportDataNotifier {
     }
   }
 
-  void updateAssistant(AssistantModel assistant) {
+  void updateAssistant(AssistantModel assistant, {CrudAction? crudAction}) {
     try {
       ref.read(dbProvider).supportDataCollection.upsert(() {
         state.assistants.crud(
           assistant,
           getId: (e) => e.assistantID,
-          action: assistant.name?.isEmpty ?? true
-              ? CrudAction.delete
-              : CrudAction.upsert,
+          action: crudAction ?? CrudAction.upsert,
         );
         return state;
       });
@@ -59,15 +57,14 @@ class SupportDataNotifier extends _$SupportDataNotifier {
     }
   }
 
-  void updateSurgeryLocation(SurgeryLocationModel surgeryLocationModel) {
+  void updateSurgeryLocation(SurgeryLocationModel surgeryLocationModel,
+      {CrudAction? crudAction = CrudAction.upsert}) {
     try {
       ref.read(dbProvider).supportDataCollection.upsert(() {
         state.surgeryLocations.crud(
           surgeryLocationModel,
           getId: (e) => e.locationID,
-          action: surgeryLocationModel.name?.isEmpty ?? true
-              ? CrudAction.delete
-              : CrudAction.upsert,
+          action: crudAction ?? CrudAction.upsert,
         );
         return state;
       });
@@ -101,6 +98,9 @@ class SupportDataNotifier extends _$SupportDataNotifier {
   }
 }
 
+/// ////////////////////////////////////////////////////////////////////
+/// Support Data Editor Providers
+/// ////////////////////////////////////////////////////////////////////
 @riverpod
 SurgeryLocationEditor surgeryLocationEditor(Ref ref) {
   return const SurgeryLocationEditor();

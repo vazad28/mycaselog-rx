@@ -67,6 +67,10 @@ class AppRouter extends RootStackRouter {
                   path: 'case/:caseID/:tabIndex',
                   page: AddCaseRoute.page,
                 ),
+                AutoRoute(
+                  path: ':caseID/:tabIndex',
+                  page: CaseDetailsRoute.page,
+                ),
               ],
             ),
             AutoRoute(
@@ -101,17 +105,22 @@ class AppRouter extends RootStackRouter {
                 AutoRoute(path: 'templates', page: TemplatesRoute.page),
                 AutoRoute(path: 'add_template', page: AddTemplateRoute.page),
                 AutoRoute(
-                    path: 'add_template/add_template_field',
-                    page: AddTemplateFieldRoute.page,),
+                  path: 'add_template/add_template_field',
+                  page: AddTemplateFieldRoute.page,
+                ),
                 AutoRoute(path: 'assistants', page: AssistantsRoute.page),
                 AutoRoute(
-                    path: 'surgery_locations',
-                    page: SurgeryLocationsRoute.page,),
+                  path: 'surgery_locations',
+                  page: SurgeryLocationsRoute.page,
+                ),
                 AutoRoute(
-                    path: 'anesthesia_blocks',
-                    page: AnesthesiaBlocksRoute.page,),
+                  path: 'anesthesia_blocks',
+                  page: AnesthesiaBlocksRoute.page,
+                ),
                 AutoRoute(
-                    path: 'activable_fields', page: ActivableFieldsRoute.page,),
+                  path: 'activable_fields',
+                  page: ActivableFieldsRoute.page,
+                ),
               ],
             ),
           ],

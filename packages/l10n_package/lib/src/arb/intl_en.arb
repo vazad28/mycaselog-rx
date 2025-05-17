@@ -37,5 +37,6 @@
   "anesthesiaTypes": "general,spinal,regional,local,tiva,mac",
   "location": "location",
   "surgerySideList": "left,right,bilateral,NA",
-  "biometricAuthMessage": "Please authenticate for data access"
+  "biometricAuthMessage": "Please authenticate for data access",
+  "caseDetails": "Case Details"
 }

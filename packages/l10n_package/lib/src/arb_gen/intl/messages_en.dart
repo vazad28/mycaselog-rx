@@ -34,6 +34,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please authenticate for data access",
     ),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "caseDetails": MessageLookupByLibrary.simpleMessage("Case Details"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
       "Error loading data",

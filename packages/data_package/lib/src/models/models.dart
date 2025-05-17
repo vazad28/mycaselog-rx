@@ -14,5 +14,4 @@ export 'sync/sync_metadata_model.dart';
 export 'templates/template_field_model.dart';
 export 'templates/template_model.dart';
 export 'timeline_item/timeline_item_model.dart';
-export 'timeline_notes/timeline_note_model.dart';
 export 'user/user_model.dart';

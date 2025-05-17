@@ -11,9 +11,7 @@ import 'package:utils_package/utils_package.dart';
 import '../../autocomplete/autocomplete.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
-import '../../core/widgets/async_widgets.dart';
 import '../../support_data/provider/support_data_provider.dart';
-import '../../templates/provider/templates_provider.dart';
 
 part '../../generated/add_case/provider/add_case_provider.g.dart';
 part './form_group_providers.dart';
@@ -52,7 +50,7 @@ class CurrentCaseTemplate extends _$CurrentCaseTemplate {
     if (caseModel.templateID == null) return null;
 
     return ref
-        .watch(dbProvider)
+        .read(dbProvider)
         .templatesCollection
         .getTemplateWithVersion(caseModel.templateID, caseModel.versionID);
   }

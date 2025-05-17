@@ -76,49 +76,52 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
   @override
   Widget build(BuildContext context) {
     final scaffold = Scaffold(
-        appBar: AppBar(
-          title: const Text('Add Case'),
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(48),
-            child: TabBar(
-              controller: _tabController,
-              tabs: const [
-                Tab(text: 'Basic Data'),
-                Tab(text: 'Templated Data'),
-              ],
-            ),
+      appBar: AppBar(
+        title: const Text('Add Case'),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(48),
+          child: TabBar(
+            controller: _tabController,
+            tabs: const [
+              Tab(text: 'Basic Data'),
+              Tab(text: 'Templated Data'),
+            ],
           ),
-          actions: [
-            FormSaveButton(
-              onPressed: () async {
-                if (!_validateForms) return;
-                try {
-                  await ref.watch(addCaseNotifierProvider.notifier).submit();
-                  if (context.mounted) context.pop();
-                } on Exception catch (e) {
-                  e.showFailureSnackBar();
-                }
-              },
-            ),
-          ],
         ),
-        body: SafeArea(
-          top: false, //critical
-          child: AsyncValueWidget(
-            value: ref.watch(addCaseSeederProvider),
-            data: (_) => TabBarView(
-              controller: _tabController,
-              children: const [
-                KeepAliveWrapper(
-                    key: Key('__basic_case_data_add_case_tab__'),
-                    child: BasicDataTabView(),),
-                KeepAliveWrapper(
-                    key: Key('__template_case_data_add_case_tab__'),
-                    child: TemplateDataTabView(),),
-              ],
-            ),
+        actions: [
+          FormSaveButton(
+            onPressed: () async {
+              if (!_validateForms) return;
+              try {
+                await ref.watch(addCaseNotifierProvider.notifier).submit();
+                if (context.mounted) context.pop();
+              } on Exception catch (e) {
+                e.showFailureSnackBar();
+              }
+            },
           ),
-        ),);
+        ],
+      ),
+      body: SafeArea(
+        top: false, //critical
+        child: AsyncValueWidget(
+          value: ref.watch(addCaseSeederProvider),
+          data: (_) => TabBarView(
+            controller: _tabController,
+            children: const [
+              KeepAliveWrapper(
+                key: Key('__basic_case_data_add_case_tab__'),
+                child: BasicDataTabView(),
+              ),
+              KeepAliveWrapper(
+                key: Key('__template_case_data_add_case_tab__'),
+                child: TemplateDataTabView(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
 
     return PopScope(
       canPop: false,

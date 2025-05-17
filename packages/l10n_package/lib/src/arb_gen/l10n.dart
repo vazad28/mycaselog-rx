@@ -309,6 +309,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Case Details`
+  String get caseDetails {
+    return Intl.message(
+      'Case Details',
+      name: 'caseDetails',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

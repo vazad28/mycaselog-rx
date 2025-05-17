@@ -70,8 +70,7 @@ class CasesListItem extends StatelessWidget {
       openColor: context.colorScheme.surface,
       closedElevation: 0,
       openBuilder: (context, action) {
-        return const Placeholder();
-        //return CaseDetailsPage(caseID: caseModel.caseID);
+        return CaseDetailsPage(caseID: caseModel.id);
       },
       tappable: false,
       closedBuilder: (context, action) {

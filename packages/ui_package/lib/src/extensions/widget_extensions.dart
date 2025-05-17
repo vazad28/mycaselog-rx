@@ -57,3 +57,44 @@ extension TappableExtension on Widget {
     );
   }
 }
+
+extension DismissibleX on Widget {
+  Widget withDismissible(
+    BuildContext context, {
+    required Key key,
+    //required Future<bool?> Function()? confirmDismiss,
+    required void Function() onDismissed,
+    Color backgroundColor = Colors.red,
+    Icon backgroundIcon = const Icon(Icons.delete, color: Colors.white),
+  }) {
+    return Dismissible(
+      key: key,
+      direction: DismissDirection.endToStart,
+      background: Container(
+        color: backgroundColor,
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: backgroundIcon,
+      ),
+      confirmDismiss: (_) {
+        return showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text('Delete'),
+            content: Text('Are you sure you want to delete this item?'),
+            actions: [
+              TextButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: Text('Cancel')),
+              TextButton(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  child: Text('Delete')),
+            ],
+          ),
+        );
+      },
+      onDismissed: (_) => onDismissed(),
+      child: this,
+    );
+  }
+}

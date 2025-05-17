@@ -9,33 +9,34 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i19;
-import 'package:data_package/data_package.dart' as _i21;
-import 'package:flutter/material.dart' as _i20;
+import 'package:auto_route/auto_route.dart' as _i20;
+import 'package:data_package/data_package.dart' as _i22;
+import 'package:flutter/material.dart' as _i21;
 import 'package:mycaselog/add_case/view/add_case_page.dart' as _i2;
-import 'package:mycaselog/cases/view/cases_page.dart' as _i7;
-import 'package:mycaselog/media/view/media_page.dart' as _i8;
-import 'package:mycaselog/notes/view/notes_page.dart' as _i10;
-import 'package:mycaselog/onboarding/view/onboarding_page.dart' as _i11;
-import 'package:mycaselog/router/view/tabs_shell_page.dart' as _i17;
-import 'package:mycaselog/settings/view/settings_page.dart' as _i12;
-import 'package:mycaselog/signin/view/signin_page.dart' as _i13;
-import 'package:mycaselog/splash/not_found_page.dart' as _i9;
-import 'package:mycaselog/splash/splash_page.dart' as _i14;
-import 'package:mycaselog/stats/view/stats_page.dart' as _i15;
+import 'package:mycaselog/case_details/view/case_details_page.dart' as _i7;
+import 'package:mycaselog/cases/view/cases_page.dart' as _i8;
+import 'package:mycaselog/media/view/media_page.dart' as _i9;
+import 'package:mycaselog/notes/view/notes_page.dart' as _i11;
+import 'package:mycaselog/onboarding/view/onboarding_page.dart' as _i12;
+import 'package:mycaselog/router/view/tabs_shell_page.dart' as _i18;
+import 'package:mycaselog/settings/view/settings_page.dart' as _i13;
+import 'package:mycaselog/signin/view/signin_page.dart' as _i14;
+import 'package:mycaselog/splash/not_found_page.dart' as _i10;
+import 'package:mycaselog/splash/splash_page.dart' as _i15;
+import 'package:mycaselog/stats/view/stats_page.dart' as _i16;
 import 'package:mycaselog/support_data/view/activable_fields_page.dart' as _i1;
 import 'package:mycaselog/support_data/view/anesthesia_blocks_page.dart' as _i5;
 import 'package:mycaselog/support_data/view/assistants_page.dart' as _i6;
 import 'package:mycaselog/support_data/view/surgery_locations_page.dart'
-    as _i16;
+    as _i17;
 import 'package:mycaselog/templates/view/add_template_field_page.dart' as _i3;
 import 'package:mycaselog/templates/view/add_template_page.dart' as _i4;
-import 'package:mycaselog/templates/view/templates_page.dart' as _i18;
+import 'package:mycaselog/templates/view/templates_page.dart' as _i19;
 
 /// generated route for
 /// [_i1.ActivableFieldsPage]
-class ActivableFieldsRoute extends _i19.PageRouteInfo<void> {
-  const ActivableFieldsRoute({List<_i19.PageRouteInfo>? children})
+class ActivableFieldsRoute extends _i20.PageRouteInfo<void> {
+  const ActivableFieldsRoute({List<_i20.PageRouteInfo>? children})
       : super(
           ActivableFieldsRoute.name,
           initialChildren: children,
@@ -43,7 +44,7 @@ class ActivableFieldsRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'ActivableFieldsRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       return const _i1.ActivableFieldsPage();
@@ -53,12 +54,12 @@ class ActivableFieldsRoute extends _i19.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AddCasePage]
-class AddCaseRoute extends _i19.PageRouteInfo<AddCaseRouteArgs> {
+class AddCaseRoute extends _i20.PageRouteInfo<AddCaseRouteArgs> {
   AddCaseRoute({
     String caseID = 'new',
     int tabIndex = 0,
-    _i20.Key? key,
-    List<_i19.PageRouteInfo>? children,
+    _i21.Key? key,
+    List<_i20.PageRouteInfo>? children,
   }) : super(
           AddCaseRoute.name,
           args: AddCaseRouteArgs(
@@ -75,7 +76,7 @@ class AddCaseRoute extends _i19.PageRouteInfo<AddCaseRouteArgs> {
 
   static const String name = 'AddCaseRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -110,7 +111,7 @@ class AddCaseRouteArgs {
 
   final int tabIndex;
 
-  final _i20.Key? key;
+  final _i21.Key? key;
 
   @override
   String toString() {
@@ -121,11 +122,11 @@ class AddCaseRouteArgs {
 /// generated route for
 /// [_i3.AddTemplateFieldPage]
 class AddTemplateFieldRoute
-    extends _i19.PageRouteInfo<AddTemplateFieldRouteArgs> {
+    extends _i20.PageRouteInfo<AddTemplateFieldRouteArgs> {
   AddTemplateFieldRoute({
-    _i20.Key? key,
-    _i21.TemplateFieldModel? field,
-    List<_i19.PageRouteInfo>? children,
+    _i21.Key? key,
+    _i22.TemplateFieldModel? field,
+    List<_i20.PageRouteInfo>? children,
   }) : super(
           AddTemplateFieldRoute.name,
           args: AddTemplateFieldRouteArgs(
@@ -137,7 +138,7 @@ class AddTemplateFieldRoute
 
   static const String name = 'AddTemplateFieldRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AddTemplateFieldRouteArgs>(
@@ -156,9 +157,9 @@ class AddTemplateFieldRouteArgs {
     this.field,
   });
 
-  final _i20.Key? key;
+  final _i21.Key? key;
 
-  final _i21.TemplateFieldModel? field;
+  final _i22.TemplateFieldModel? field;
 
   @override
   String toString() {
@@ -168,11 +169,11 @@ class AddTemplateFieldRouteArgs {
 
 /// generated route for
 /// [_i4.AddTemplatePage]
-class AddTemplateRoute extends _i19.PageRouteInfo<AddTemplateRouteArgs> {
+class AddTemplateRoute extends _i20.PageRouteInfo<AddTemplateRouteArgs> {
   AddTemplateRoute({
-    _i20.Key? key,
-    _i21.TemplateModel? templateModel,
-    List<_i19.PageRouteInfo>? children,
+    _i21.Key? key,
+    _i22.TemplateModel? templateModel,
+    List<_i20.PageRouteInfo>? children,
   }) : super(
           AddTemplateRoute.name,
           args: AddTemplateRouteArgs(
@@ -184,7 +185,7 @@ class AddTemplateRoute extends _i19.PageRouteInfo<AddTemplateRouteArgs> {
 
   static const String name = 'AddTemplateRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AddTemplateRouteArgs>(
@@ -203,9 +204,9 @@ class AddTemplateRouteArgs {
     this.templateModel,
   });
 
-  final _i20.Key? key;
+  final _i21.Key? key;
 
-  final _i21.TemplateModel? templateModel;
+  final _i22.TemplateModel? templateModel;
 
   @override
   String toString() {
@@ -215,8 +216,8 @@ class AddTemplateRouteArgs {
 
 /// generated route for
 /// [_i5.AnesthesiaBlocksPage]
-class AnesthesiaBlocksRoute extends _i19.PageRouteInfo<void> {
-  const AnesthesiaBlocksRoute({List<_i19.PageRouteInfo>? children})
+class AnesthesiaBlocksRoute extends _i20.PageRouteInfo<void> {
+  const AnesthesiaBlocksRoute({List<_i20.PageRouteInfo>? children})
       : super(
           AnesthesiaBlocksRoute.name,
           initialChildren: children,
@@ -224,7 +225,7 @@ class AnesthesiaBlocksRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'AnesthesiaBlocksRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       return const _i5.AnesthesiaBlocksPage();
@@ -234,8 +235,8 @@ class AnesthesiaBlocksRoute extends _i19.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i6.AssistantsPage]
-class AssistantsRoute extends _i19.PageRouteInfo<void> {
-  const AssistantsRoute({List<_i19.PageRouteInfo>? children})
+class AssistantsRoute extends _i20.PageRouteInfo<void> {
+  const AssistantsRoute({List<_i20.PageRouteInfo>? children})
       : super(
           AssistantsRoute.name,
           initialChildren: children,
@@ -243,7 +244,7 @@ class AssistantsRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'AssistantsRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       return const _i6.AssistantsPage();
@@ -252,9 +253,73 @@ class AssistantsRoute extends _i19.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i7.CasesPage]
-class CasesRoute extends _i19.PageRouteInfo<void> {
-  const CasesRoute({List<_i19.PageRouteInfo>? children})
+/// [_i7.CaseDetailsPage]
+class CaseDetailsRoute extends _i20.PageRouteInfo<CaseDetailsRouteArgs> {
+  CaseDetailsRoute({
+    required String caseID,
+    int? activeTab = 0,
+    _i21.Key? key,
+    List<_i20.PageRouteInfo>? children,
+  }) : super(
+          CaseDetailsRoute.name,
+          args: CaseDetailsRouteArgs(
+            caseID: caseID,
+            activeTab: activeTab,
+            key: key,
+          ),
+          rawPathParams: {
+            'caseID': caseID,
+            'activeTab': activeTab,
+          },
+          initialChildren: children,
+        );
+
+  static const String name = 'CaseDetailsRoute';
+
+  static _i20.PageInfo page = _i20.PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<CaseDetailsRouteArgs>(
+          orElse: () => CaseDetailsRouteArgs(
+                caseID: pathParams.getString('caseID'),
+                activeTab: pathParams.optInt(
+                  'activeTab',
+                  0,
+                ),
+              ));
+      return _i7.CaseDetailsPage(
+        caseID: args.caseID,
+        activeTab: args.activeTab,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class CaseDetailsRouteArgs {
+  const CaseDetailsRouteArgs({
+    required this.caseID,
+    this.activeTab = 0,
+    this.key,
+  });
+
+  final String caseID;
+
+  final int? activeTab;
+
+  final _i21.Key? key;
+
+  @override
+  String toString() {
+    return 'CaseDetailsRouteArgs{caseID: $caseID, activeTab: $activeTab, key: $key}';
+  }
+}
+
+/// generated route for
+/// [_i8.CasesPage]
+class CasesRoute extends _i20.PageRouteInfo<void> {
+  const CasesRoute({List<_i20.PageRouteInfo>? children})
       : super(
           CasesRoute.name,
           initialChildren: children,
@@ -262,18 +327,18 @@ class CasesRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'CasesRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i7.CasesPage();
+      return const _i8.CasesPage();
     },
   );
 }
 
 /// generated route for
-/// [_i8.MediaPage]
-class MediaRoute extends _i19.PageRouteInfo<void> {
-  const MediaRoute({List<_i19.PageRouteInfo>? children})
+/// [_i9.MediaPage]
+class MediaRoute extends _i20.PageRouteInfo<void> {
+  const MediaRoute({List<_i20.PageRouteInfo>? children})
       : super(
           MediaRoute.name,
           initialChildren: children,
@@ -281,18 +346,18 @@ class MediaRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'MediaRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i8.MediaPage();
+      return const _i9.MediaPage();
     },
   );
 }
 
 /// generated route for
-/// [_i9.NotFoundPage]
-class NotFoundRoute extends _i19.PageRouteInfo<void> {
-  const NotFoundRoute({List<_i19.PageRouteInfo>? children})
+/// [_i10.NotFoundPage]
+class NotFoundRoute extends _i20.PageRouteInfo<void> {
+  const NotFoundRoute({List<_i20.PageRouteInfo>? children})
       : super(
           NotFoundRoute.name,
           initialChildren: children,
@@ -300,18 +365,18 @@ class NotFoundRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'NotFoundRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i9.NotFoundPage();
+      return const _i10.NotFoundPage();
     },
   );
 }
 
 /// generated route for
-/// [_i10.NotesPage]
-class NotesRoute extends _i19.PageRouteInfo<void> {
-  const NotesRoute({List<_i19.PageRouteInfo>? children})
+/// [_i11.NotesPage]
+class NotesRoute extends _i20.PageRouteInfo<void> {
+  const NotesRoute({List<_i20.PageRouteInfo>? children})
       : super(
           NotesRoute.name,
           initialChildren: children,
@@ -319,18 +384,18 @@ class NotesRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'NotesRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i10.NotesPage();
+      return const _i11.NotesPage();
     },
   );
 }
 
 /// generated route for
-/// [_i11.OnboardingPage]
-class OnboardingRoute extends _i19.PageRouteInfo<void> {
-  const OnboardingRoute({List<_i19.PageRouteInfo>? children})
+/// [_i12.OnboardingPage]
+class OnboardingRoute extends _i20.PageRouteInfo<void> {
+  const OnboardingRoute({List<_i20.PageRouteInfo>? children})
       : super(
           OnboardingRoute.name,
           initialChildren: children,
@@ -338,18 +403,18 @@ class OnboardingRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'OnboardingRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i11.OnboardingPage();
+      return const _i12.OnboardingPage();
     },
   );
 }
 
 /// generated route for
-/// [_i12.SettingsPage]
-class SettingsRoute extends _i19.PageRouteInfo<void> {
-  const SettingsRoute({List<_i19.PageRouteInfo>? children})
+/// [_i13.SettingsPage]
+class SettingsRoute extends _i20.PageRouteInfo<void> {
+  const SettingsRoute({List<_i20.PageRouteInfo>? children})
       : super(
           SettingsRoute.name,
           initialChildren: children,
@@ -357,18 +422,18 @@ class SettingsRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'SettingsRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i12.SettingsPage();
+      return const _i13.SettingsPage();
     },
   );
 }
 
 /// generated route for
-/// [_i13.SigninPage]
-class SigninRoute extends _i19.PageRouteInfo<void> {
-  const SigninRoute({List<_i19.PageRouteInfo>? children})
+/// [_i14.SigninPage]
+class SigninRoute extends _i20.PageRouteInfo<void> {
+  const SigninRoute({List<_i20.PageRouteInfo>? children})
       : super(
           SigninRoute.name,
           initialChildren: children,
@@ -376,21 +441,21 @@ class SigninRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'SigninRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i13.SigninPage();
+      return const _i14.SigninPage();
     },
   );
 }
 
 /// generated route for
-/// [_i14.SplashPage]
-class SplashRoute extends _i19.PageRouteInfo<SplashRouteArgs> {
+/// [_i15.SplashPage]
+class SplashRoute extends _i20.PageRouteInfo<SplashRouteArgs> {
   SplashRoute({
     String? message,
-    _i20.Key? key,
-    List<_i19.PageRouteInfo>? children,
+    _i21.Key? key,
+    List<_i20.PageRouteInfo>? children,
   }) : super(
           SplashRoute.name,
           args: SplashRouteArgs(
@@ -402,12 +467,12 @@ class SplashRoute extends _i19.PageRouteInfo<SplashRouteArgs> {
 
   static const String name = 'SplashRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
       final args =
           data.argsAs<SplashRouteArgs>(orElse: () => const SplashRouteArgs());
-      return _i14.SplashPage(
+      return _i15.SplashPage(
         message: args.message,
         key: args.key,
       );
@@ -423,7 +488,7 @@ class SplashRouteArgs {
 
   final String? message;
 
-  final _i20.Key? key;
+  final _i21.Key? key;
 
   @override
   String toString() {
@@ -432,9 +497,9 @@ class SplashRouteArgs {
 }
 
 /// generated route for
-/// [_i15.StatsPage]
-class StatsRoute extends _i19.PageRouteInfo<void> {
-  const StatsRoute({List<_i19.PageRouteInfo>? children})
+/// [_i16.StatsPage]
+class StatsRoute extends _i20.PageRouteInfo<void> {
+  const StatsRoute({List<_i20.PageRouteInfo>? children})
       : super(
           StatsRoute.name,
           initialChildren: children,
@@ -442,18 +507,18 @@ class StatsRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'StatsRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i15.StatsPage();
+      return const _i16.StatsPage();
     },
   );
 }
 
 /// generated route for
-/// [_i16.SurgeryLocationsPage]
-class SurgeryLocationsRoute extends _i19.PageRouteInfo<void> {
-  const SurgeryLocationsRoute({List<_i19.PageRouteInfo>? children})
+/// [_i17.SurgeryLocationsPage]
+class SurgeryLocationsRoute extends _i20.PageRouteInfo<void> {
+  const SurgeryLocationsRoute({List<_i20.PageRouteInfo>? children})
       : super(
           SurgeryLocationsRoute.name,
           initialChildren: children,
@@ -461,18 +526,18 @@ class SurgeryLocationsRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'SurgeryLocationsRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i16.SurgeryLocationsPage();
+      return const _i17.SurgeryLocationsPage();
     },
   );
 }
 
 /// generated route for
-/// [_i17.TabsShellRoute]
-class TabsShellRoute extends _i19.PageRouteInfo<void> {
-  const TabsShellRoute({List<_i19.PageRouteInfo>? children})
+/// [_i18.TabsShellRoute]
+class TabsShellRoute extends _i20.PageRouteInfo<void> {
+  const TabsShellRoute({List<_i20.PageRouteInfo>? children})
       : super(
           TabsShellRoute.name,
           initialChildren: children,
@@ -480,18 +545,18 @@ class TabsShellRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'TabsShellRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i17.TabsShellRoute();
+      return const _i18.TabsShellRoute();
     },
   );
 }
 
 /// generated route for
-/// [_i18.TemplatesPage]
-class TemplatesRoute extends _i19.PageRouteInfo<void> {
-  const TemplatesRoute({List<_i19.PageRouteInfo>? children})
+/// [_i19.TemplatesPage]
+class TemplatesRoute extends _i20.PageRouteInfo<void> {
+  const TemplatesRoute({List<_i20.PageRouteInfo>? children})
       : super(
           TemplatesRoute.name,
           initialChildren: children,
@@ -499,10 +564,10 @@ class TemplatesRoute extends _i19.PageRouteInfo<void> {
 
   static const String name = 'TemplatesRoute';
 
-  static _i19.PageInfo page = _i19.PageInfo(
+  static _i20.PageInfo page = _i20.PageInfo(
     name,
     builder: (data) {
-      return const _i18.TemplatesPage();
+      return const _i19.TemplatesPage();
     },
   );
 }

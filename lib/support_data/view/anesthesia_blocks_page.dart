@@ -12,26 +12,38 @@ class AnesthesiaBlocksPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final anesthesiaBlocks = ref.watch(
-      supportDataNotifierProvider.select(
-        (e) => e.anesthesiaBlocks,
-      ), // Adjust selector based on your provider
-    );
+    final anesthesiaBlocks = ref
+        .watch(
+          supportDataNotifierProvider.select(
+            (e) => e.anesthesiaBlocks,
+          ), // Adjust selector based on your provider
+        )
+        .toList()
+      ..sort();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Anesthesia Blocks')),
       body: ListView.separated(
-        padding: const EdgeInsetsGeometry.all(AppSpacing.md),
+        padding: const EdgeInsets.only(left: AppSpacing.sm),
         itemCount: anesthesiaBlocks.length,
-        separatorBuilder: (_, __) => const Divider(),
+        separatorBuilder: (_, __) =>
+            const Divider(height: 1, indent: AppSpacing.md),
         itemBuilder: (context, index) {
           final block = anesthesiaBlocks[index];
-          return MaterialCardTile(
-            title: block,
+          return ListTile(
+            dense: false,
+            title: Text(block),
             onTap: () => ref
                 .watch(anesthesiaBlockEditorProvider)
                 .show(context, ref, block),
-          );
+          ).withDismissible(context, key: ValueKey(block), onDismissed: () {
+            ref
+                .read(supportDataNotifierProvider.notifier)
+                .updateAnesthesiaBlock(
+                  block,
+                  null,
+                );
+          });
         },
       ),
       floatingActionButton: FloatingActionButton(

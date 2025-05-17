@@ -41,6 +41,11 @@ class LocalStorage {
 
   final SharedPreferences sharedPrefs;
 
+  int get caseTileNavigateTo =>
+      sharedPrefs.getInt(StorageKeys.caseTileNavigate) ?? 0;
+  set caseTileNavigateTo(int value) =>
+      sharedPrefs.setInt(StorageKeys.caseTileNavigate, value);
+
   /// Cases View tile style
   int getCasesTileStyle() =>
       sharedPrefs.getInt(StorageKeys.caseListTileStyle) ?? 0;

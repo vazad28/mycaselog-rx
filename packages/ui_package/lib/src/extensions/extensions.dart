@@ -9,4 +9,4 @@ export 'name_initials.dart';
 export 'padding_extensions.dart';
 export 'stream_builder.dart';
 export 'string_extensions.dart';
-export 'tappable.dart';
+export 'widget_extensions.dart';

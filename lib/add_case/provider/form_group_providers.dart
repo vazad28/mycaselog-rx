@@ -11,58 +11,69 @@ class TemplatedDataFormValues extends _$TemplatedDataFormValues {
   }
 
   void update(Map<String, dynamic> updatedPreserved) {
-    state = updatedPreserved;
-  }
-}
-
-AbstractControl<Object?> createControl(FieldType type, dynamic initialValue) {
-  switch (type) {
-    case FieldType.text:
-      return FormControl<String>(value: initialValue as String?);
-    case FieldType.number:
-      return FormControl<String>(value: initialValue?.toString());
-    case FieldType.date:
-      return FormControl<DateTime>(value: initialValue as DateTime?);
-    case FieldType.toggle:
-      return FormControl<bool>(value: initialValue as bool? ?? false);
-    case FieldType.radio:
-    case FieldType.select:
-    case FieldType.dropdown:
-      return FormControl<String>(value: initialValue as String?);
+    state = {...state, ...updatedPreserved};
   }
 }
 
 @riverpod
-FormGroup templatedDataFormGroup(Ref ref) {
-  final templateModel = ref.watch(currentCaseTemplateProvider);
-  final preservedValues = ref.watch(templatedDataFormValuesProvider);
+class TemplatedDataFormGroup extends _$TemplatedDataFormGroup {
+  @override
+  FormGroup build() {
+    // Listen for template changes
+    ref.listen<TemplateModel?>(currentCaseTemplateProvider, (prev, next) {
+      if (prev?.templateID != next?.templateID && next != null) {
+        // Save current values before changing state
+        ref
+            .read(templatedDataFormValuesProvider.notifier)
+            .update(state.rawValue);
 
-  final controls = <String, AbstractControl<Object?>>{};
+        // Now update form state
+        state = _buildForm(next);
+      }
+    });
 
-  if (templateModel == null) return FormGroup({});
+    final template = ref.read(currentCaseTemplateProvider);
 
-  for (final field in templateModel.fields) {
-    final slug = field.slug; // or name/id
-    final type = field.fieldType;
-
-    final previousValue = preservedValues[slug];
-    controls[slug] = createControl(type, previousValue);
+    return _buildForm(template);
   }
 
-  final form = FormGroup(controls);
+  FormGroup _buildForm(TemplateModel? template) {
+    if (template == null) return FormGroup({});
 
-  // Listen for changes and update preserved values
-  form.valueChanges.listen((newValues) {
-    if (newValues == null) return;
-    final updatedPreserved = {...ref.read(templatedDataFormValuesProvider)}
-      ..addAll(newValues as Map<String, dynamic>); // overwrite with new values
+    final preservedValues = ref.read(templatedDataFormValuesProvider);
 
-    ref
-        .watch(templatedDataFormValuesProvider.notifier)
-        .update(updatedPreserved);
-  });
+    final controls = <String, AbstractControl<Object?>>{};
+    for (final field in template.fields) {
+      final slug = field.slug;
+      final type = field.fieldType;
+      final initialValue = preservedValues[slug] ?? field.defaultValue;
+      controls[slug] = _createControl(type, initialValue);
+    }
 
-  return form;
+    return FormGroup(controls);
+  }
+
+  /// we are ding this here so the ui widget can use watch on notifer and avoid using
+  /// read on this provider to mark form dirty on form change
+  void markAsDirty() => state.markAsDirty();
+
+  // Helper function to create form controls based on field type
+  static AbstractControl<Object?> _createControl(
+    FieldType type,
+    Object? initialValue,
+  ) {
+    switch (type) {
+      case FieldType.text:
+      case FieldType.number:
+      case FieldType.date:
+      case FieldType.dropdown:
+      case FieldType.radio:
+      case FieldType.select:
+        return FormControl<String>(value: initialValue as String?);
+      case FieldType.toggle:
+        return FormControl<bool>(value: initialValue as bool?);
+    }
+  }
 }
 
 @riverpod
@@ -180,7 +191,7 @@ class BirthYearValidator extends Validator<String> {
 }
 
 // @riverpod
-// FormGroup templatedDataFormGroup (Ref ref) {
+// FormGroup templatedDataFormGroup(Ref ref) {
 //   final templateModel = ref.watch(currentCaseTemplateProvider);
 
 //   if (templateModel == null) {
@@ -188,17 +199,17 @@ class BirthYearValidator extends Validator<String> {
 //     return FormGroup({});
 //   }
 
-//   final formValues = ref.watch(formValuesProvider); // assume you store values here
+//   // final formValues =
+//   //     ref.read(templatedDataFormGroupProvider); // assume you store values here
 
 //   final controls = <String, AbstractControl<Object?>>{};
 
 //   for (final field in templateModel.fields) {
-//     final fieldName = field.name; // or id, whatever unique
-//     final fieldType = field.type; // your FieldType enum
-//     final initialValue = formValues[fieldName];
-
-//     controls[fieldName] = createControl(fieldType, initialValue);
+//     final type = field.fieldType;
+//     final slug = field.slug;
+//     final initialValue = field.defaultValue;
+//     controls[slug] = _createControl(type, initialValue);
 //   }
 
 //   return FormGroup(controls);
-// });
+// }

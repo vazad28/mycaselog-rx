@@ -19,8 +19,9 @@ class TemplatedDataForm extends ConsumerStatefulWidget {
 class _TemplatedDataFormState extends ConsumerState<TemplatedDataForm> {
   @override
   Widget build(BuildContext context) {
-    final templateModel = ref.watch(currentCaseTemplateProvider);
     final form = ref.watch(templatedDataFormGroupProvider);
+
+    final templateModel = ref.read(currentCaseTemplateProvider);
 
     if (templateModel == null) {
       return Center(
@@ -102,6 +103,10 @@ class _DynamicTextField extends StatelessWidget {
           ? TextInputType.number
           : TextInputType.text,
       decoration: InputDecoration(labelText: templateFieldModel.title),
+      // onChanged: (_) {
+      //   print(
+      //       'FormControl for ${templateFieldModel.slug}: ${formControl.dirty}');
+      // },
     );
   }
 }
@@ -176,13 +181,14 @@ class _DynamicSwitchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InputDecorator(
-      decoration: const InputDecoration(
-        contentPadding: EdgeInsets.fromLTRB(16, 0, 8, 0),
+      decoration: InputDecoration(
+        label: Text(templateFieldModel.title ?? ''),
+        contentPadding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
       ),
       child: ReactiveSwitchListTile(
         formControl: formControl,
         contentPadding: EdgeInsets.zero,
-        title: Text(templateFieldModel.title ?? 'Title'),
+        title: Text(templateFieldModel.title ?? ''),
       ),
     );
   }

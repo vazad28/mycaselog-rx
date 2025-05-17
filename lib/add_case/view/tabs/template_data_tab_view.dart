@@ -6,8 +6,7 @@ import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../core/app_vars.dart';
-import '../../../core/widgets/async_widgets.dart';
-import '../../../templates/provider/templates_provider.dart';
+import '../../../core/providers/providers.dart';
 import '../../add_case.dart';
 import '../forms/templated_data_form.dart';
 
@@ -32,14 +31,12 @@ class TemplateDataTabView extends StatelessWidget {
   }
 }
 
-class _SelectTemplateBar extends ConsumerWidget {
+class _SelectTemplateBar extends ConsumerWidget with AddCaseMixin {
   const _SelectTemplateBar();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final templateModel = ref.watch(currentCaseTemplateProvider);
-
-    print(templateModel?.templateID);
 
     final child = SectionHeaderBar(
       title: S.of(context).template.titleCase,
@@ -61,21 +58,17 @@ class _SelectTemplateBar extends ConsumerWidget {
     BuildContext context,
     TemplateModel? templateModel,
   ) async {
-    final templatesAsync = ref.watch(templatesGroupedProvider());
+    final templates =
+        ref.read(dbProvider).templatesCollection.getAllNotRemoved();
 
-    final templates = templatesAsync.when(
-      data: (templates) => templates,
-      loading: () {
-        return <TemplateModel>[];
-      },
-      error: (err, stack) {
-        return <TemplateModel>[];
-      },
+    final groupedTemplates = templates.groupLatestBy(
+      (t) => t.templateID,
+      (t) => t.versionID,
     );
 
-    if (templates.isEmpty) return;
+    if (groupedTemplates.isEmpty) return;
 
-    final actions = templates
+    final actions = groupedTemplates
         .map(
           (e) => BottomSheetTileModel<TemplateModel>(
             title: e.title ?? 'No title'.hardcoded,
@@ -92,8 +85,18 @@ class _SelectTemplateBar extends ConsumerWidget {
       actions: actions,
     );
 
+    if (selectedTemplate?.templateID == templateModel?.templateID) return;
+
     ref
-        .read(currentCaseTemplateProvider.notifier)
+        .watch(currentCaseTemplateProvider.notifier)
         .onTemplateChange(selectedTemplate);
+
+    /// *** IMPORTANT ***
+    /// we wait a little for the new template to cause a rebuild of the
+    /// templatedDataFormGroupProvider and then set the new formgoup state to dirty
+    /// for the dirty checker to work in addcasepage
+    await Future<void>.delayed(Durations.short1).then((_) {
+      ref.watch(templatedDataFormGroupProvider.notifier).markAsDirty();
+    });
   }
 }

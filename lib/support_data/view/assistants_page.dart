@@ -19,19 +19,28 @@ class AssistantsPage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Assistants')),
       body: ListView.separated(
-        padding: const EdgeInsetsGeometry.all(AppSpacing.md),
+        padding: const EdgeInsets.only(left: AppSpacing.sm),
         itemCount: assistants.length,
-        separatorBuilder: (_, __) => const Divider(),
+        separatorBuilder: (_, __) => const Divider(
+          indent: AppSpacing.md,
+          height: 1,
+        ),
         itemBuilder: (context, index) {
           final assistant = assistants[index];
-          return MaterialCardTile(
-            title: assistant.name ?? 'No Name',
-            subtitle: (assistant.phone?.isEmpty ?? true)
+          return ListTile(
+            title: Text(assistant.name ?? 'No Name'),
+            subtitle: Text((assistant.phone?.isEmpty ?? true)
                 ? 'No Phone'
-                : assistant.phone,
+                : assistant.phone!),
             onTap: () => ref
                 .watch(assistantEditorProvider)
                 .show(context, ref, assistant),
+          ).withDismissible(
+            context,
+            key: ValueKey(assistant.assistantID),
+            onDismissed: () => ref
+                .watch(supportDataNotifierProvider.notifier)
+                .updateAssistant(assistant, crudAction: CrudAction.delete),
           );
         },
       ),

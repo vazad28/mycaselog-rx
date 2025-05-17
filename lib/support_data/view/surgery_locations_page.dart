@@ -14,26 +14,30 @@ class SurgeryLocationsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locations = ref
-        .watch(supportDataNotifierProvider.select((e) => e.surgeryLocations));
-
-    //const locationEditor = SurgeryLocationEditor(); // Create an instance here
+        .watch(supportDataNotifierProvider.select((e) => e.surgeryLocations))
+        .toList()
+      ..sort();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Surgery Locations')),
       body: ListView.separated(
-        padding: const EdgeInsetsGeometry.all(AppSpacing.md),
+        padding: const EdgeInsets.only(left: AppSpacing.sm),
         itemCount: locations.length,
-        separatorBuilder: (_, __) => const Divider(),
+        separatorBuilder: (_, __) =>
+            const Divider(height: 1, indent: AppSpacing.md),
         itemBuilder: (context, index) {
           final location = locations[index];
-          return MaterialCardTile(
-            title: location.name ?? 'No Name',
-            subtitle:
-                location.address, // Display address or another relevant field
+          return ListTile(
+            title: Text(location.name ?? 'No Name'),
+            subtitle: Text(location.address ?? 'No address'),
             onTap: () => ref
                 .watch(surgeryLocationEditorProvider)
                 .show(context, ref, location),
-          );
+          ).withDismissible(context, key: ValueKey(location), onDismissed: () {
+            ref
+                .watch(supportDataNotifierProvider.notifier)
+                .updateSurgeryLocation(location, crudAction: CrudAction.delete);
+          });
         },
       ),
       floatingActionButton: FloatingActionButton(

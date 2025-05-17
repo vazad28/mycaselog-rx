@@ -110,6 +110,10 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
         padding: const EdgeInsets.all(16),
         itemExtent: AppSpacing.xxxlg,
         children: [
+          const Text(
+            'Activable Fields',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
           ...ActivableFields.values.map((field) {
             final isActive = _activeState[field] ?? false;
             return GestureDetector(
@@ -140,9 +144,10 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
             );
           }),
           const SizedBox(height: 24),
-          const Text('Non-Activable Fields',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
-          const SizedBox(height: 8),
+          const Text(
+            'Non-Activable Fields',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
           ...NonActivableFields.values.map((field) {
             return InputDecorator(
               decoration: InputDecoration(

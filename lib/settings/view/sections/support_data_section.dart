@@ -19,7 +19,7 @@ class SupportDataSettingsSection extends ConsumerWidget {
             const TemplatesRoute().push<void>(context);
           },
         ),
-        const Divider(indent: AppSpacing.xxxlg),
+        const Divider(indent: AppSpacing.xlg),
         SettingsTile(
           title: S.of(context).assistant.pluralize(),
           subTitle: 'List of my asssitant'.hardcoded,
@@ -29,7 +29,7 @@ class SupportDataSettingsSection extends ConsumerWidget {
             const AssistantsRoute().push<void>(context);
           },
         ),
-        const Divider(indent: AppSpacing.xxxlg),
+        const Divider(indent: AppSpacing.xlg),
         SettingsTile(
           title: S.of(context).anesthesia,
           subTitle: 'Anesthesia blocks'.hardcoded,
@@ -39,7 +39,17 @@ class SupportDataSettingsSection extends ConsumerWidget {
             const AnesthesiaBlocksRoute().push<void>(context);
           },
         ),
-        const Divider(indent: AppSpacing.xxxlg),
+        const Divider(indent: AppSpacing.xlg),
+        SettingsTile(
+          title: S.of(context).location.pluralize(),
+          subTitle: 'My surgery locations'.hardcoded,
+          leading: const Icon(Icons.my_location_sharp),
+          trailing: const _SurgeryLocationsCount(),
+          onTap: () {
+            const SurgeryLocationsRoute().push<void>(context);
+          },
+        ),
+        const Divider(indent: AppSpacing.xlg),
         SettingsTile(
           title: 'Activable fields'.hardcoded,
           subTitle: 'Activable fields sub title'.hardcoded,
@@ -99,6 +109,23 @@ class _AnesthesiaBlocksCount extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final count = ref.watch(
       supportDataNotifierProvider.select((e) => e.anesthesiaBlocks.length),
+    );
+
+    return SettingsTrailing(
+      text: count.toString().padRight(_settingsCountPadding),
+      icon: const Icon(Icons.navigate_next),
+    );
+  }
+}
+
+/// Surgery locations count
+class _SurgeryLocationsCount extends ConsumerWidget {
+  const _SurgeryLocationsCount();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final count = ref.watch(
+      supportDataNotifierProvider.select((e) => e.surgeryLocations.length),
     );
 
     return SettingsTrailing(

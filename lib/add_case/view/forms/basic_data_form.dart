@@ -8,11 +8,12 @@ import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../autocomplete/autocomplete.dart';
+import '../../../core/app_mixins.dart';
 import '../../../core/app_vars.dart';
 import '../../../support_data/support_data.dart';
 import '../../add_case.dart';
 
-class BasicDataForm extends ConsumerWidget with AddCaseMixin {
+class BasicDataForm extends ConsumerWidget with AppMixins {
   const BasicDataForm({super.key});
 
   @override
