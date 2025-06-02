@@ -1,2 +1,1 @@
-
-export './assets_package.dart';
+export './assets.gen.dart';

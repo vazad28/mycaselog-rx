@@ -10,7 +10,7 @@ _TemplateModel _$TemplateModelFromJson(Map<String, dynamic> json) =>
     _TemplateModel()
       ..id = json['id'] as String
       ..templateID = json['templateID'] as String
-      ..versionID = json['versionID'] as int
+      ..versionID = (json['versionID'] as num).toInt()
       ..userID = json['userID'] as String?
       ..speciality = json['speciality'] as String?
       ..title = json['title'] as String?
@@ -20,9 +20,9 @@ _TemplateModel _$TemplateModelFromJson(Map<String, dynamic> json) =>
           .map((e) => $TemplateFieldModel.fromJson(e as Map<String, dynamic>))
           .toList()
       ..shared = json['shared'] as bool
-      ..createdAt = json['createdAt'] as int?
-      ..timestamp = json['timestamp'] as int
-      ..removed = json['removed'] as int?;
+      ..createdAt = (json['createdAt'] as num?)?.toInt()
+      ..timestamp = (json['timestamp'] as num).toInt()
+      ..removed = (json['removed'] as num?)?.toInt();
 
 Map<String, dynamic> _$TemplateModelToJson(_TemplateModel instance) =>
     <String, dynamic>{

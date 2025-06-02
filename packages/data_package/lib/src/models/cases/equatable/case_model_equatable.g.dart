@@ -17,11 +17,11 @@ CaseModelEquatable _$CaseModelEquatableFromJson(Map<String, dynamic> json) =>
           ? null
           : PatientModelEquatable.fromJson(
               json['patientModel'] as Map<String, dynamic>),
-      surgeryDate: json['surgeryDate'] as int?,
-      createdAt: json['createdAt'] as int?,
+      surgeryDate: (json['surgeryDate'] as num?)?.toInt(),
+      createdAt: (json['createdAt'] as num?)?.toInt(),
       anesthesia: json['anesthesia'] as String?,
       anesthesiaBlock: json['anesthesiaBlock'] as String?,
-      asa: json['asa'] as int? ?? 2,
+      asa: (json['asa'] as num?)?.toInt() ?? 2,
       assistant: (json['assistant'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
@@ -29,14 +29,14 @@ CaseModelEquatable _$CaseModelEquatableFromJson(Map<String, dynamic> json) =>
       comments: json['comments'] as String?,
       cpt: json['cpt'] as String?,
       diagnosis: json['diagnosis'] as String?,
-      ebl: json['ebl'] as int? ?? 0,
+      ebl: (json['ebl'] as num?)?.toInt() ?? 0,
       icd: json['icd'] as String?,
       location: json['location'] as String?,
       side: json['side'] as String?,
       surgery: json['surgery'] as String?,
       templateID: json['templateID'] as String?,
-      removed: json['removed'] as int? ?? 0,
-      timestamp: json['timestamp'] as int? ?? 0,
+      removed: (json['removed'] as num?)?.toInt() ?? 0,
+      timestamp: (json['timestamp'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$CaseModelEquatableToJson(CaseModelEquatable instance) =>
@@ -68,7 +68,7 @@ TemplateFieldModelEquatable _$TemplateFieldModelEquatableFromJson(
     TemplateFieldModelEquatable(
       id: json['id'] as String,
       title: json['title'] as String?,
-      idx: json['idx'] as int,
+      idx: (json['idx'] as num).toInt(),
       isRequired: json['isRequired'] as bool,
       options:
           (json['options'] as List<dynamic>).map((e) => e as String).toList(),

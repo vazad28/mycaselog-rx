@@ -21,7 +21,7 @@ _SupportDataModel _$SupportDataModelFromJson(Map<String, dynamic> json) =>
       ..surgeryLocations = (json['surgeryLocations'] as List<dynamic>)
           .map((e) => _SurgeryLocationModel.fromJson(e as Map<String, dynamic>))
           .toList()
-      ..timestamp = json['timestamp'] as int;
+      ..timestamp = (json['timestamp'] as num).toInt();
 
 Map<String, dynamic> _$SupportDataModelToJson(_SupportDataModel instance) =>
     <String, dynamic>{

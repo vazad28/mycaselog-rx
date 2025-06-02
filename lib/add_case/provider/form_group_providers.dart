@@ -97,7 +97,7 @@ FormGroup basicDataFormGroup(Ref ref) {
       value: caseModel.anesthesia,
       validators: [Validators.required],
     ),
-    BasicDataModelProps.anesthesiaBlock.name: FormControl<String>(
+    BasicDataModelProps.anesthesiaBlock.name: FormControl<List<String>>(
       value: caseModel.anesthesiaBlock,
       validators: [],
     ),
@@ -139,33 +139,50 @@ FormGroup basicDataFormGroup(Ref ref) {
 }
 
 @riverpod
-FormGroup patientDataFormGroup(Ref ref) {
-  final caseModel = ref.watch(addCaseSeederProvider).requireValue;
-  final patientModel = caseModel.patientModel ?? PatientModelX.zero();
+class PatientDataFormGroup extends _$PatientDataFormGroup {
+  @override
+  FormGroup build() {
+    final caseModel = ref.watch(addCaseSeederProvider).requireValue;
 
-  final controls = <String, AbstractControl<Object?>>{
-    PatientDataModelProps.id.name: FormControl<String>(value: patientModel.id),
-    PatientDataModelProps.name.name: FormControl<String>(
-      value: patientModel.name,
-    ),
-    PatientDataModelProps.mrn.name:
-        FormControl<String>(value: patientModel.mrn),
-    PatientDataModelProps.initials.name: FormControl<String>(
-      value: patientModel.initials,
-      validators: [Validators.required],
-    ),
-    PatientDataModelProps.yob.name: FormControl<String>(
-      value: patientModel.yob,
-      validators: [Validators.required, const BirthYearValidator()],
-    ),
-    PatientDataModelProps.bmi.name:
-        FormControl<double>(value: patientModel.bmi),
-    PatientDataModelProps.gender.name: FormControl<String>(
-      value: patientModel.gender,
-      validators: [Validators.required],
-    ),
-  };
-  return FormGroup(controls);
+    return _createFormGroup(
+      caseModel.patientModel ?? PatientModelX.zero(),
+    );
+  }
+
+  /// update patient form group based on updated patient data from OCR
+  void updatePatientDataForm(PatientModel patientModel) {
+    state = _createFormGroup(patientModel);
+  }
+
+  FormGroup _createFormGroup(PatientModel patientModel) {
+    final caseModel = ref.watch(addCaseSeederProvider).requireValue;
+    final patientModel = caseModel.patientModel ?? PatientModelX.zero();
+
+    final controls = <String, AbstractControl<Object?>>{
+      PatientDataModelProps.id.name:
+          FormControl<String>(value: patientModel.id),
+      PatientDataModelProps.name.name: FormControl<String>(
+        value: patientModel.name,
+      ),
+      PatientDataModelProps.mrn.name:
+          FormControl<String>(value: patientModel.mrn),
+      PatientDataModelProps.initials.name: FormControl<String>(
+        value: patientModel.initials,
+        validators: [Validators.required],
+      ),
+      PatientDataModelProps.yob.name: FormControl<String>(
+        value: patientModel.yob,
+        validators: [Validators.required, const BirthYearValidator()],
+      ),
+      PatientDataModelProps.bmi.name:
+          FormControl<double>(value: patientModel.bmi),
+      PatientDataModelProps.gender.name: FormControl<String>(
+        value: patientModel.gender,
+        validators: [Validators.required],
+      ),
+    };
+    return FormGroup(controls);
+  }
 }
 
 /// Validator that validates the control's value must be `true`.

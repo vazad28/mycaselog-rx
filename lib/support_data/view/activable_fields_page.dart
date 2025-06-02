@@ -53,15 +53,18 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
     final activeFields = ref
         .read(supportDataNotifierProvider.select((e) => e.activeBasicFields));
 
-    _activeState = Map.fromEntries(
-      activeFields.map((field) {
-        final k = ActivableFields.values.byName(field);
-        if (k != null) {
-          return MapEntry(k, true);
-        }
-        return null;
-      }).whereType<MapEntry<ActivableFields, bool>>(),
-    );
+    _activeState = activeFields.isEmpty
+        ? Map.fromEntries(
+            ActivableFields.values.map((field) => MapEntry(field, true)))
+        : Map.fromEntries(
+            activeFields.map((field) {
+              final k = ActivableFields.values.byName(field);
+              if (k != null) {
+                return MapEntry(k, true);
+              }
+              return null;
+            }).whereType<MapEntry<ActivableFields, bool>>(),
+          );
   }
 
   void _markDirty() {

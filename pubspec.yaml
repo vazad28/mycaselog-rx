@@ -24,6 +24,8 @@ dependencies:
     path: packages/assets_package
   l10n_package:
     path: packages/l10n_package
+  ocr_package:
+    path: packages/ocr_package
   ui_package:
     path: packages/ui_package
   utils_package:
@@ -53,18 +55,18 @@ dependencies:
   collection: ^1.19.1
 
 dependency_overrides:
-  source_gen: ^2.0.0
-  freezed_annotation: ^2.2.0
-  dart_style: ^2.2.0
+  #source_gen: ^2.0.0
+  #freezed_annotation: ^2.2.0
+  #dart_style: ^2.2.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  very_good_analysis: ^7.0.0
+  very_good_analysis: ^8.0.0
   freezed: ^3.0.0
   build_runner: ^2.4.15
   riverpod_generator: ^2.6.3
-  analyzer: ^6.0.0
+  # analyzer: ^7.0.0
   json_serializable: ^6.7.1
   auto_route_generator: ^10.0.1
   flutter_launcher_icons: ^0.13.1
@@ -84,15 +86,15 @@ flutter_intl:
 flutter_native_splash:
   color: '#dddddd'
   color_dark: '#121212'
-  image: packages/ui_package/assets/logo/app_logo.png
+  image: packages/assets_package/assets/logo/app_logo.png
   android_12:
     icon_background_color: '#ffffff'
     icon_background_color_dark: '#121212'
-    image: packages/ui_package/assets/logo/app_logo.png
+    image: packages/assets_package/assets/logo/app_logo.png
   web: false
 
 flutter_launcher_icons:
   android: launcher_icon
-  image_path: packages/ui_package/assets/logo_master/app_logo_master.png
+  image_path: packages/assets_package/assets/logo_master/app_logo_master.png
   ios: true
   remove_alpha_ios: true

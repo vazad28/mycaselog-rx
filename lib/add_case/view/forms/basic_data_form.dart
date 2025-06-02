@@ -19,6 +19,7 @@ class BasicDataForm extends ConsumerWidget with AppMixins {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final activeFields = watchActiveFieldsList(ref);
+    //print(activeFields);
     final form = ref.watch(basicDataFormGroupProvider);
 
     return ReactiveForm(
@@ -26,16 +27,7 @@ class BasicDataForm extends ConsumerWidget with AppMixins {
       child: Column(
         spacing: AppSpacing.md,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Flexible(flex: 3, child: _SurgeryDateField()),
-              if (activeFields.contains(ActivableCaseField.asa)) ...[
-                const SizedBox(width: AppSpacing.md),
-                const Expanded(child: _AsaField()),
-              ],
-            ],
-          ),
+          const _SurgeryDateField(),
           const _DiagnosisSurgeryField(BasicDataModelProps.diagnosis),
           const _DiagnosisSurgeryField(BasicDataModelProps.surgery),
           Row(
@@ -55,14 +47,15 @@ class BasicDataForm extends ConsumerWidget with AppMixins {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: _AnesthesiaField()),
-              if (activeFields
-                  .contains(ActivableCaseField.anesthesiaBlock)) ...[
+              const Flexible(flex: 3, child: _AnesthesiaField()),
+              if (activeFields.contains(ActivableCaseField.asa)) ...[
                 const SizedBox(width: AppSpacing.md),
-                const Expanded(child: _AnesthesiaBlockField()),
+                const Expanded(child: _AsaField()),
               ],
             ],
           ),
+          if (activeFields.contains(ActivableCaseField.anesthesiaBlock))
+            const _AnesthesiaBlockField(),
           if (activeFields.contains(ActivableCaseField.assistants))
             const _AssistantsField(),
           const _CommentsField(),
@@ -127,7 +120,7 @@ class _AsaField extends StatelessWidget {
   Widget build(BuildContext context) {
     return ReactiveDropdownField<String>(
       formControlName: BasicDataModelProps.asa.name,
-      decoration: BasicDataModelProps.asa.inputDecor(context),
+      decoration: BasicDataModelProps.asa.inputDecorDropdown(context),
       items: ['1', '2', '3', '4']
           .map(
             (grade) => DropdownMenuItem(value: grade, child: Text(grade)),
@@ -238,7 +231,7 @@ class _AnesthesiaBlockField extends ConsumerWidget with AddCaseMixin {
         .map((e) => RadioSelectOption(title: e.titleCase, value: e))
         .toList();
 
-    return ReactiveSingleSelectField(
+    return ReactiveMultiSelectField(
       title: BasicDataModelProps.anesthesiaBlock.name,
       formControlName: BasicDataModelProps.anesthesiaBlock.name,
       decoration: BasicDataModelProps.anesthesiaBlock

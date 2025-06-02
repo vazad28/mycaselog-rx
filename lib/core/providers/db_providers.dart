@@ -5,7 +5,7 @@ Future<RealmDatabase> realmDatabase(Ref ref) async {
   final userFuture = ref.watch(authUserStreamProvider.future);
 
   final user = await userFuture;
-  if (user.isAnonymous) ref.invalidateSelf();
+  //if (user.isAnonymous) ref.invalidateSelf();
 
   final realmDb = await RealmDatabase.init(user);
   ref.onDispose(realmDb.dispose);

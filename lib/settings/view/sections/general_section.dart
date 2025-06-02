@@ -6,10 +6,10 @@ class GeneralSettingsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return const Column(
-      spacing: AppSpacing.md,
       children: [
         VerticalSpacer.sm,
         _ThemeModeSettingTile(),
+        Divider(indent: AppSpacing.xlg),
         _CaseNavigateToTile(),
         // SyncDataOnAppStartTile(),
         // LocalAuthEnabledTile(),
@@ -27,6 +27,7 @@ class _ThemeModeSettingTile extends ConsumerWidget {
 
     return SettingsTile(
       title: 'Change theme'.hardcoded,
+      subTitle: 'Choose app theme',
       leading: const Icon(Icons.language),
       trailing: DropdownButton<ThemeMode>(
         value: themeMode,
@@ -90,7 +91,7 @@ class _CaseNavigateToTile extends ConsumerWidget {
 
     return SettingsTile(
       leading: const Icon(Icons.menu_open_sharp),
-      title: 'on surgery case tap',
+      title: 'On surgery case tap',
       subTitle: caseTileNavigateTo.name.titleCase,
       onTap: () {
         AppVars.rootContext

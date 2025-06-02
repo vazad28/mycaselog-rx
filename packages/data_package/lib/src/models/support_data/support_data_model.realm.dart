@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'support_data_model.dart';
@@ -6,6 +7,7 @@ part of 'support_data_model.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class SupportDataModel extends _SupportDataModel
     with RealmEntity, RealmObjectBase, RealmObject {

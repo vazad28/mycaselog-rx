@@ -150,129 +150,126 @@ class _BasicCaseDataWidget extends ConsumerWidget with AppMixins {
   Widget build(BuildContext context, WidgetRef ref) {
     final activeFieldsList = watchActiveFieldsList(ref);
 
-    return Container(
-      //padding: const EdgeInsets.all(6),
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+    return Column(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Flexible(
+              flex: 2,
+              child: CaseDetailsField(
+                label: BasicDataModelProps.surgeryDate.name,
+                value: caseModel.surgeryDate.formatMDY(),
+                suffix: caseModel.surgeryDate.formatHM(),
+              ),
+            ),
+            if (activeFieldsList.contains(ActivableCaseField.asa))
               Flexible(
-                flex: 2,
                 child: CaseDetailsField(
-                  label: BasicDataModelProps.surgeryDate.name,
-                  value: caseModel.surgeryDate.formatMDY(),
-                  suffix: caseModel.surgeryDate.formatHM(),
+                  label: BasicDataModelProps.asa.name,
+                  value: caseModel.asa,
                 ),
               ),
-              if (activeFieldsList.contains(ActivableCaseField.asa))
-                Flexible(
-                  child: CaseDetailsField(
-                    label: BasicDataModelProps.asa.name,
-                    value: caseModel.asa,
-                  ),
-                ),
-            ],
-          ),
+          ],
+        ),
 
-          CaseDetailsField(
-            label: BasicDataModelProps.diagnosis.name,
-            value: caseModel.diagnosis,
-          ),
+        CaseDetailsField(
+          label: BasicDataModelProps.diagnosis.name,
+          value: caseModel.diagnosis,
+        ),
 
-          CaseDetailsField(
-            label: BasicDataModelProps.surgery.name,
-            value: caseModel.surgery,
-          ),
+        CaseDetailsField(
+          label: BasicDataModelProps.surgery.name,
+          value: caseModel.surgery,
+        ),
 
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (activeFieldsList.contains(ActivableCaseField.asa))
-                Expanded(
-                  child: CaseDetailsField(
-                    label: BasicDataModelProps.side.name,
-                    value: caseModel.side.toString().titleCase,
-                  ),
-                ),
-              if (activeFieldsList.contains(ActivableCaseField.bmi))
-                Expanded(
-                  child: CaseDetailsField(
-                    label: BasicDataModelProps.ebl.name,
-                    value: caseModel.ebl.toString(),
-                  ),
-                ),
-            ],
-          ),
-
-          if (activeFieldsList.contains(ActivableCaseField.location))
-            CaseDetailsField(
-              label: S.of(context).location,
-              value: caseModel.location,
-            ),
-
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (activeFieldsList.contains(ActivableCaseField.asa))
               Expanded(
                 child: CaseDetailsField(
-                  label: S.of(context).anesthesia,
-                  value: caseModel.anesthesia,
+                  label: BasicDataModelProps.side.name,
+                  value: caseModel.side.toString().titleCase,
                 ),
               ),
-              if (activeFieldsList
-                  .contains(ActivableCaseField.anesthesiaBlock)) ...[
-                Expanded(
-                  child: CaseDetailsField(
-                    label: BasicDataModelProps.anesthesiaBlock.name,
-                    value: caseModel.anesthesiaBlock ?? '-',
-                  ),
+            if (activeFieldsList.contains(ActivableCaseField.bmi))
+              Expanded(
+                child: CaseDetailsField(
+                  label: BasicDataModelProps.ebl.name,
+                  value: caseModel.ebl.toString(),
                 ),
-              ],
-            ],
-          ),
-          if (activeFieldsList.contains(ActivableCaseField.assistants)) ...[
-            CaseDetailsField(
-              label: BasicDataModelProps.assistant.name,
-              value: caseModel.assistant.join(','),
-            ),
+              ),
           ],
+        ),
 
+        if (activeFieldsList.contains(ActivableCaseField.location))
           CaseDetailsField(
-            label: BasicDataModelProps.comments.name,
-            value: caseModel.comments ?? '-',
+            label: S.of(context).location,
+            value: caseModel.location,
           ),
 
-          // /// PCP field
-          // if (activeFieldsList.contains(ActivableCaseField.pcp))
-          //   CaseDetailsField(
-          //     label: S.of(context).pcp,
-          //     value: caseModel.pcpModel?.name ?? '-',
-          //   ),
-
-          /// ICD-10 and CPT fields
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (activeFieldsList.contains(ActivableCaseField.icd))
-                Expanded(
-                  child: CaseDetailsField(
-                    label: BasicDataModelProps.icd.name,
-                    value: caseModel.icd ?? '-',
-                  ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: CaseDetailsField(
+                label: S.of(context).anesthesia,
+                value: caseModel.anesthesia,
+              ),
+            ),
+            if (activeFieldsList
+                .contains(ActivableCaseField.anesthesiaBlock)) ...[
+              Expanded(
+                child: CaseDetailsField(
+                  label: BasicDataModelProps.anesthesiaBlock.name,
+                  value: caseModel.anesthesiaBlock.join(','),
                 ),
-              if (activeFieldsList.contains(ActivableCaseField.cpt))
-                Expanded(
-                  child: CaseDetailsField(
-                    label: BasicDataModelProps.cpt.name,
-                    value: caseModel.cpt ?? '-',
-                  ),
-                ),
+              ),
             ],
+          ],
+        ),
+        if (activeFieldsList.contains(ActivableCaseField.assistants)) ...[
+          CaseDetailsField(
+            label: BasicDataModelProps.assistant.name,
+            value: caseModel.assistant.join(','),
           ),
-          const SizedBox(height: 16),
         ],
-      ),
+
+        CaseDetailsField(
+          label: BasicDataModelProps.comments.name,
+          value: caseModel.comments ?? '-',
+        ),
+
+        // /// PCP field
+        // if (activeFieldsList.contains(ActivableCaseField.pcp))
+        //   CaseDetailsField(
+        //     label: S.of(context).pcp,
+        //     value: caseModel.pcpModel?.name ?? '-',
+        //   ),
+
+        /// ICD-10 and CPT fields
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (activeFieldsList.contains(ActivableCaseField.icd))
+              Expanded(
+                child: CaseDetailsField(
+                  label: BasicDataModelProps.icd.name,
+                  value: caseModel.icd ?? '-',
+                ),
+              ),
+            if (activeFieldsList.contains(ActivableCaseField.cpt))
+              Expanded(
+                child: CaseDetailsField(
+                  label: BasicDataModelProps.cpt.name,
+                  value: caseModel.cpt ?? '-',
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+      ],
     );
     //});
   }

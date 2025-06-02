@@ -14,5 +14,5 @@ dependencies:
   freezed_annotation: ^3.0.0
 
 dev_dependencies:
-  very_good_analysis: ^7.0.0
+  very_good_analysis: ^8.0.0
   build_runner: ^2.4.15

@@ -7,14 +7,14 @@ mixin AppMixins {
   /// Active fields list to watch in multiple pages
   List<ActivableCaseField> watchActiveFieldsList(WidgetRef ref) {
     return ref.watch(
-      supportDataNotifierProvider.select(
-        (supportData) => supportData.activeBasicFields.isEmpty
+      supportDataNotifierProvider.select((supportData) {
+        return supportData.activeBasicFields.isEmpty
             ? ActivableCaseField.values
             : supportData.activeBasicFields
                 .map((name) => ActivableCaseField.values.byName(name))
                 .whereType<ActivableCaseField>()
-                .toList(),
-      ),
+                .toList();
+      }),
     );
   }
 }

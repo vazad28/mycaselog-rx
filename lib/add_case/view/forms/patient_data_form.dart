@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
+import 'package:ocr_package/ocr_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
@@ -22,9 +23,42 @@ class PatientDataForm extends ConsumerWidget with AppMixins {
 
     final form = ref.watch(patientDataFormGroupProvider);
 
+    final caseModel = ref.watch(addCaseSeederProvider).requireValue;
+
     final children = [
       /// Name initial field
-      Expanded(child: _PatientNameField(form: form)),
+      Expanded(
+          child: Stack(
+        alignment: Alignment.centerRight,
+        children: [
+          _PatientNameField(form: form),
+          RawMaterialButton(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            fillColor: Theme.of(context).colorScheme.primaryContainer,
+            elevation: 4,
+            constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+            shape: const CircleBorder(),
+            onPressed: () {
+              final patientModel = caseModel.patientModel;
+              if (patientModel == null) return;
+              context
+                  .openAnimationModal<PatientModel?>(
+                SahLabelOcr<PatientModel>(model: patientModel),
+              )
+                  .then((patientModel) {
+                if (patientModel == null) return;
+                ref
+                    .watch(patientDataFormGroupProvider.notifier)
+                    .updatePatientDataForm(patientModel);
+              });
+            },
+            child: Icon(
+              Icons.scanner,
+              color: Theme.of(context).colorScheme.onPrimaryContainer,
+            ),
+          ),
+        ],
+      )),
 
       /// Gender field if in acrive fields
       if (activeFieldsList.contains(ActivableCaseField.gender)) ...[
@@ -115,10 +149,34 @@ class _PatientNameField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ReactiveTextField<String>(
       formControlName: PatientDataModelProps.initials.name,
-      decoration: PatientDataModelProps.initials.inputDecor(
-        context,
-        showSuffix: true,
+      // decoration: PatientDataModelProps.initials.inputDecor(
+      //   context,
+      //   showSuffix: true,
+      // ),
+      decoration: context.inputDecorOutline(
+        labelText: PatientDataModelProps.initials.name.titleCase,
+        hintText: PatientDataModelProps.initials.name.sentenceCase,
+        //contentPadding: EdgeInsets.all(AppSpacing.lg),
       ),
+      // suffix: SizedBox(
+      //     width: 26,
+      //     height: 26,
+      //     child: GestureDetector(
+      //         onTap: () {
+      //           final caseModel =
+      //               ref.watch(addCaseSeederProvider).requireValue;
+      //           final patientModel = caseModel.patientModel;
+      //           if (patientModel == null) return;
+      //           // context
+      //           //     .openModalScreen<PatientModel?>(
+      //           //   SahLabelOcr<PatientModel>(model: patientModel),
+      //           // )
+      //           //     .then((patientModel) {
+      //           //   if (patientModel == null) return;
+      //           //   updatePatientDataForm(ref, patientModel);
+      //           // });
+      //         },
+      //         child: Icon(Icons.scanner, size: 24)))),
       readOnly: true,
       onTap: (control) async {
         try {
@@ -161,7 +219,7 @@ class _PatientGenderField extends StatelessWidget {
   Widget build(BuildContext context) {
     return ReactiveDropdownField<String>(
       formControlName: PatientDataModelProps.gender.name,
-      decoration: PatientDataModelProps.gender.inputDecor(context),
+      decoration: PatientDataModelProps.gender.inputDecorDropdown(context),
       items: S.current.genderList
           .split(',')
           .map((e) => DropdownMenuItem(value: e, child: Text(e)))

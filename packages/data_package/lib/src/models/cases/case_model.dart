@@ -44,7 +44,7 @@ class _CaseModel {
   late int surgeryDate = 0;
   late int createdAt = 0;
   late String? anesthesia;
-  late String? anesthesiaBlock;
+  late List<String> anesthesiaBlock = [];
   late String asa = '2';
   late List<String> assistant = [];
   @Indexed(RealmIndexType.fullText)
@@ -106,7 +106,7 @@ class _CaseModel {
         'diagnosis': diagnosis,
         'surgery': surgery,
         'anesthesia': anesthesia,
-        'anesthesiaBlock': anesthesiaBlock,
+        'anesthesiaBlock': anesthesiaBlock.join(','),
         'asa grade': asa,
         'side': side,
         'ebl': ebl.toString(),
@@ -132,6 +132,7 @@ class _CaseModel {
 extension CaseModelX on CaseModel {
   static CaseModel fromJson(Map<String, dynamic> json) {
     json['fieldsData'] ??= <dynamic>[];
+    json['assistant'] ??= <String>[];
     json['assistant'] ??= <String>[];
     return _$CaseModelFromJson(json).toUnmanaged();
   }

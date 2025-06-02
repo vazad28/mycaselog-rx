@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'error_log.dart';
@@ -6,6 +7,7 @@ part of 'error_log.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class ErrorLog extends _ErrorLog
     with RealmEntity, RealmObjectBase, RealmObject {

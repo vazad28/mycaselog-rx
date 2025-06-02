@@ -75,7 +75,7 @@ final authUserProvider = AutoDisposeProvider<AuthUser>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthUserRef = AutoDisposeProviderRef<AuthUser>;
-String _$realmDatabaseHash() => r'd7e932a88e04c2a4bedd0aaabc4692e6485ec605';
+String _$realmDatabaseHash() => r'987951923361388712e0be666ea98e90af6bc249';
 
 /// See also [realmDatabase].
 @ProviderFor(realmDatabase)

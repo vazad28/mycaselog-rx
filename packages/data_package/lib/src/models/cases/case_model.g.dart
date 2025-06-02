@@ -8,25 +8,27 @@ part of 'case_model.dart';
 
 _CaseModel _$CaseModelFromJson(Map<String, dynamic> json) => _CaseModel()
   ..id = json['id'] as String
-  ..surgeryDate = json['surgeryDate'] as int
-  ..createdAt = json['createdAt'] as int
+  ..surgeryDate = (json['surgeryDate'] as num).toInt()
+  ..createdAt = (json['createdAt'] as num).toInt()
   ..anesthesia = json['anesthesia'] as String?
-  ..anesthesiaBlock = json['anesthesiaBlock'] as String?
+  ..anesthesiaBlock = (json['anesthesiaBlock'] as List<dynamic>)
+      .map((e) => e as String)
+      .toList()
   ..asa = json['asa'] as String
   ..assistant =
       (json['assistant'] as List<dynamic>).map((e) => e as String).toList()
   ..comments = json['comments'] as String?
   ..cpt = json['cpt'] as String?
   ..diagnosis = json['diagnosis'] as String?
-  ..ebl = json['ebl'] as int
+  ..ebl = (json['ebl'] as num).toInt()
   ..icd = json['icd'] as String?
   ..location = json['location'] as String?
   ..side = json['side'] as String?
   ..surgery = json['surgery'] as String?
   ..templateID = json['templateID'] as String?
-  ..versionID = json['versionID'] as int?
-  ..removed = json['removed'] as int
-  ..timestamp = json['timestamp'] as int
+  ..versionID = (json['versionID'] as num?)?.toInt()
+  ..removed = (json['removed'] as num).toInt()
+  ..timestamp = (json['timestamp'] as num).toInt()
   ..patientModel = json['patientModel'] == null
       ? null
       : _PatientModel.fromJson(json['patientModel'] as Map<String, dynamic>)
@@ -95,9 +97,9 @@ _MediaModel _$MediaModelFromJson(Map<String, dynamic> json) => _MediaModel()
   ..thumbUri = json['thumbUri'] as String?
   ..status = $enumDecode(_$MediaStatusEnumMap, json['status'])
   ..comment = json['comment'] as String?
-  ..removed = json['removed'] as int
-  ..createdAt = json['createdAt'] as int
-  ..timestamp = json['timestamp'] as int;
+  ..removed = (json['removed'] as num).toInt()
+  ..createdAt = (json['createdAt'] as num).toInt()
+  ..timestamp = (json['timestamp'] as num).toInt();
 
 Map<String, dynamic> _$MediaModelToJson(_MediaModel instance) =>
     <String, dynamic>{
@@ -132,9 +134,9 @@ _TimelineNoteModel _$TimelineNoteModelFromJson(Map<String, dynamic> json) =>
       ..authorID = json['authorID'] as String
       ..caseID = json['caseID'] as String
       ..note = json['note'] as String?
-      ..createdAt = json['createdAt'] as int
-      ..timestamp = json['timestamp'] as int
-      ..removed = json['removed'] as int;
+      ..createdAt = (json['createdAt'] as num).toInt()
+      ..timestamp = (json['timestamp'] as num).toInt()
+      ..removed = (json['removed'] as num).toInt();
 
 Map<String, dynamic> _$TimelineNoteModelToJson(_TimelineNoteModel instance) =>
     <String, dynamic>{

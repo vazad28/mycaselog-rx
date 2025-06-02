@@ -77,24 +77,24 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
-    aboutIcon,
-    apple,
-    backIcon,
-    bestValue,
-    closeCircle,
-    closeCircleFilled,
-    emailOutline,
-    envelopeOpen,
-    facebook,
-    google,
-    logInIcon,
-    logOutIcon,
-    notificationsIcon,
-    profileIcon,
-    termsOfUseIcon,
-    twitter,
-    video,
-  ];
+        aboutIcon,
+        apple,
+        backIcon,
+        bestValue,
+        closeCircle,
+        closeCircleFilled,
+        emailOutline,
+        envelopeOpen,
+        facebook,
+        google,
+        logInIcon,
+        logOutIcon,
+        notificationsIcon,
+        profileIcon,
+        termsOfUseIcon,
+        twitter,
+        video,
+      ];
 }
 
 class $AssetsImagesGen {
@@ -130,14 +130,14 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<dynamic> get values => [
-    continueWithApple,
-    continueWithFacebook,
-    continueWithGoogle,
-    continueWithTwitter,
-    cupertinoActivityIndicator,
-    missingImage,
-    placeholderImageIcon,
-  ];
+        continueWithApple,
+        continueWithFacebook,
+        continueWithGoogle,
+        continueWithTwitter,
+        cupertinoActivityIndicator,
+        missingImage,
+        placeholderImageIcon,
+      ];
 }
 
 class $AssetsLogoGen {
@@ -176,18 +176,18 @@ class $AssetsOnboardingGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
-    barChart,
-    photos,
-    records,
-    surgeon,
-    takePhotos,
-  ];
+        barChart,
+        photos,
+        records,
+        surgeon,
+        takePhotos,
+      ];
 }
 
 class Assets {
   const Assets._();
 
-  static const String package = 'ui_package';
+  static const String package = 'assets_package';
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
@@ -200,7 +200,7 @@ class AssetGenImage {
 
   final String _assetName;
 
-  static const String package = 'ui_package';
+  static const String package = 'assets_package';
 
   final Size? size;
   final Set<String> flavors;
@@ -269,22 +269,22 @@ class AssetGenImage {
 
   String get path => _assetName;
 
-  String get keyName => 'packages/ui_package/$_assetName';
+  String get keyName => 'packages/assets_package/$_assetName';
 }
 
 class SvgGenImage {
   const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
-    : _isVecFormat = false;
+      : _isVecFormat = false;
 
   const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
-    : _isVecFormat = true;
+      : _isVecFormat = true;
 
   final String _assetName;
   final Size? size;
   final Set<String> flavors;
   final bool _isVecFormat;
 
-  static const String package = 'ui_package';
+  static const String package = 'assets_package';
 
   _svg.SvgPicture svg({
     Key? key,
@@ -334,8 +334,7 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      colorFilter:
-          colorFilter ??
+      colorFilter: colorFilter ??
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,
@@ -344,5 +343,5 @@ class SvgGenImage {
 
   String get path => _assetName;
 
-  String get keyName => 'packages/ui_package/$_assetName';
+  String get keyName => 'packages/assets_package/$_assetName';
 }

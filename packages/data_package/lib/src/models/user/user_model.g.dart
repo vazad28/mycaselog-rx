@@ -14,9 +14,9 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel()
   ..speciality = json['speciality'] as String?
   ..subSpeciality = json['subSpeciality'] as String?
   ..about = json['about'] as String?
-  ..creationTime = json['creationTime'] as int?
-  ..lastSignInTime = json['lastSignInTime'] as int?
-  ..timestamp = json['timestamp'] as int
+  ..creationTime = (json['creationTime'] as num?)?.toInt()
+  ..lastSignInTime = (json['lastSignInTime'] as num?)?.toInt()
+  ..timestamp = (json['timestamp'] as num).toInt()
   ..subscriptionPlan =
       $enumDecode(_$SubscriptionPlanEnumMap, json['subscriptionPlan']);
 

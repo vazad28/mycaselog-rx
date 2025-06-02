@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'case_model.dart';
@@ -6,6 +7,7 @@ part of 'case_model.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class CaseModel extends _CaseModel
     with RealmEntity, RealmObjectBase, RealmObject {
@@ -16,7 +18,7 @@ class CaseModel extends _CaseModel
     int surgeryDate = 0,
     int createdAt = 0,
     String? anesthesia,
-    String? anesthesiaBlock,
+    Iterable<String> anesthesiaBlock = const [],
     String asa = '2',
     Iterable<String> assistant = const [],
     String? comments,
@@ -50,7 +52,8 @@ class CaseModel extends _CaseModel
     RealmObjectBase.set(this, 'surgeryDate', surgeryDate);
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'anesthesia', anesthesia);
-    RealmObjectBase.set(this, 'anesthesiaBlock', anesthesiaBlock);
+    RealmObjectBase.set<RealmList<String>>(
+        this, 'anesthesiaBlock', RealmList<String>(anesthesiaBlock));
     RealmObjectBase.set(this, 'asa', asa);
     RealmObjectBase.set<RealmList<String>>(
         this, 'assistant', RealmList<String>(assistant));
@@ -99,11 +102,11 @@ class CaseModel extends _CaseModel
       RealmObjectBase.set(this, 'anesthesia', value);
 
   @override
-  String? get anesthesiaBlock =>
-      RealmObjectBase.get<String>(this, 'anesthesiaBlock') as String?;
+  RealmList<String> get anesthesiaBlock =>
+      RealmObjectBase.get<String>(this, 'anesthesiaBlock') as RealmList<String>;
   @override
-  set anesthesiaBlock(String? value) =>
-      RealmObjectBase.set(this, 'anesthesiaBlock', value);
+  set anesthesiaBlock(covariant RealmList<String> value) =>
+      throw RealmUnsupportedSetError();
 
   @override
   String get asa => RealmObjectBase.get<String>(this, 'asa') as String;
@@ -263,7 +266,8 @@ class CaseModel extends _CaseModel
           surgeryDate: fromEJson(ejson['surgeryDate'], defaultValue: 0),
           createdAt: fromEJson(ejson['createdAt'], defaultValue: 0),
           anesthesia: fromEJson(ejson['anesthesia']),
-          anesthesiaBlock: fromEJson(ejson['anesthesiaBlock']),
+          anesthesiaBlock:
+              fromEJson(ejson['anesthesiaBlock'], defaultValue: const []),
           asa: fromEJson(ejson['asa'], defaultValue: '2'),
           assistant: fromEJson(ejson['assistant'], defaultValue: const []),
           comments: fromEJson(ejson['comments']),
@@ -296,7 +300,7 @@ class CaseModel extends _CaseModel
       SchemaProperty('createdAt', RealmPropertyType.int),
       SchemaProperty('anesthesia', RealmPropertyType.string, optional: true),
       SchemaProperty('anesthesiaBlock', RealmPropertyType.string,
-          optional: true),
+          collectionType: RealmCollectionType.list),
       SchemaProperty('asa', RealmPropertyType.string),
       SchemaProperty('assistant', RealmPropertyType.string,
           collectionType: RealmCollectionType.list),

@@ -11,9 +11,9 @@ _NoteModel _$NoteModelFromJson(Map<String, dynamic> json) => _NoteModel()
   ..authorID = json['authorID'] as String?
   ..title = json['title'] as String?
   ..note = json['note'] as String?
-  ..removed = json['removed'] as int
-  ..createdAt = json['createdAt'] as int
-  ..timestamp = json['timestamp'] as int;
+  ..removed = (json['removed'] as num).toInt()
+  ..createdAt = (json['createdAt'] as num).toInt()
+  ..timestamp = (json['timestamp'] as num).toInt();
 
 Map<String, dynamic> _$NoteModelToJson(_NoteModel instance) =>
     <String, dynamic>{

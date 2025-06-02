@@ -21,10 +21,10 @@ TemplateModelEquatable _$TemplateModelEquatableFromJson(
               .toList() ??
           const [],
       shared: json['shared'] as bool? ?? false,
-      version: json['version'] as int? ?? 1,
-      createdAt: json['createdAt'] as int? ?? 0,
-      timestamp: json['timestamp'] as int? ?? 0,
-      removed: json['removed'] as int? ?? 0,
+      version: (json['version'] as num?)?.toInt() ?? 1,
+      createdAt: (json['createdAt'] as num?)?.toInt() ?? 0,
+      timestamp: (json['timestamp'] as num?)?.toInt() ?? 0,
+      removed: (json['removed'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$TemplateModelEquatableToJson(
@@ -49,7 +49,7 @@ TemplateFieldModelEquatable _$TemplateFieldModelEquatableFromJson(
     TemplateFieldModelEquatable(
       id: json['id'] as String,
       title: json['title'] as String?,
-      idx: json['idx'] as int,
+      idx: (json['idx'] as num).toInt(),
       isRequired: json['isRequired'] as bool,
       options:
           (json['options'] as List<dynamic>).map((e) => e as String).toList(),

@@ -113,7 +113,13 @@ class AppTheme {
                 color: colorScheme.onSurface.withAlpha(50),
               ),
             ),
-            hintStyle: TextStyle(color: colorScheme.onSurface.withAlpha(50)),
+            hintStyle: TextStyle(
+              color: colorScheme.onSurface.withAlpha(50),
+              overflow: TextOverflow.clip,
+            ),
+            // helperStyle: TextStyle(
+            //     color: colorScheme.onSurface.withAlpha(50),
+            //     overflow: TextOverflow.fade),
           ),
           dialogTheme: DialogThemeData(
             backgroundColor: Colors.white, // Or a similar light color

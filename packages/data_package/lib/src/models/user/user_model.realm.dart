@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'user_model.dart';
@@ -6,6 +7,7 @@ part of 'user_model.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class UserModel extends _UserModel
     with RealmEntity, RealmObjectBase, RealmObject {

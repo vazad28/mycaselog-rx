@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'template_model.dart';
@@ -6,6 +7,7 @@ part of 'template_model.dart';
 // RealmObjectGenerator
 // **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: type=lint
 class TemplateModel extends _TemplateModel
     with RealmEntity, RealmObjectBase, RealmObject {

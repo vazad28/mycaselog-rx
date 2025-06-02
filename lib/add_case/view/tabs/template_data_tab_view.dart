@@ -63,10 +63,12 @@ class _SelectTemplateBar extends ConsumerWidget with AddCaseMixin {
 
     final groupedTemplates = templates.groupLatestBy(
       (t) => t.templateID,
-      (t) => t.versionID,
+      (r) => r.versionID,
     );
 
-    if (groupedTemplates.isEmpty) return;
+    if (groupedTemplates.isEmpty) {
+      return context.showInfoDialog('No templates created');
+    }
 
     final actions = groupedTemplates
         .map(

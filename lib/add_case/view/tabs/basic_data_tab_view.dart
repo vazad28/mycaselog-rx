@@ -39,27 +39,28 @@ class _PatientDataForm extends ConsumerWidget {
     final caseModel = ref.watch(addCaseSeederProvider).requireValue;
 
     const child = PatientDataForm();
+    return child;
 
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        child,
-        FabButton(
-          onPressed: () {
-            final patientModel = caseModel.patientModel;
-            if (patientModel == null) return;
-            // context
-            //     .openModalScreen<PatientModel?>(
-            //   SahLabelOcr<PatientModel>(model: patientModel),
-            // )
-            //     .then((patientModel) {
-            //   if (patientModel == null) return;
-            //   updatePatientDataForm(ref, patientModel);
-            // });
-          },
-          icon: Icons.scanner,
-        ),
-      ],
-    );
+    // return Stack(
+    //   alignment: Alignment.center,
+    //   children: [
+    //     child,
+    //     FabButton(
+    //       onPressed: () {
+    //         final patientModel = caseModel.patientModel;
+    //         if (patientModel == null) return;
+    //         // context
+    //         //     .openModalScreen<PatientModel?>(
+    //         //   SahLabelOcr<PatientModel>(model: patientModel),
+    //         // )
+    //         //     .then((patientModel) {
+    //         //   if (patientModel == null) return;
+    //         //   updatePatientDataForm(ref, patientModel);
+    //         // });
+    //       },
+    //       icon: Icons.scanner,
+    //     ),
+    //   ],
+    // );
   }
 }

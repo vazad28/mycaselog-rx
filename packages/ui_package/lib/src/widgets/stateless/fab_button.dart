@@ -7,6 +7,7 @@ class FabButton extends StatelessWidget {
     this.roundedCorner = true,
     this.fillColor,
     this.onColor,
+    this.constraints,
     super.key,
   });
 
@@ -15,6 +16,7 @@ class FabButton extends StatelessWidget {
   final Color? fillColor;
   final Color? onColor;
   final bool roundedCorner;
+  final BoxConstraints? constraints;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,8 @@ class FabButton extends StatelessWidget {
       padding: const EdgeInsets.all(kFloatingActionButtonMargin),
       fillColor: fillColor ?? Theme.of(context).colorScheme.primaryContainer,
       elevation: 6,
-      constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+      constraints:
+          constraints ?? const BoxConstraints(minWidth: 36, minHeight: 36),
       shape: roundedCorner
           ? const CircleBorder()
           : RoundedRectangleBorder(
