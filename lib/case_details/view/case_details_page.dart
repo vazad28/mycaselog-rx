@@ -2,9 +2,13 @@ import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:l10n_package/l10n_package.dart';
+import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_vars.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/async_widgets.dart';
+import '../../router/app_router.gr.dart';
 import '../../settings/settings.dart';
 import '../case_details.dart';
 
@@ -25,7 +29,7 @@ class CaseDetailsPage extends ConsumerStatefulWidget {
 }
 
 class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, CaseDetailsMixin {
   /// Late insstance variales
   late int _activeTab;
   late TabController _tabController;
@@ -94,11 +98,34 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
     );
   }
 
-  Future<void> _openAddCase(int index) async {
-    // final currentCaseModel = watchCaseDetailsModel(ref).requireValue;
-    // return AddCaseRoute(caseID: currentCaseModel.caseID, tabIndex: index)
-    //     .push<String?>(context);
+  Future<String?> _openAddCase(int index) {
+    final currentCaseModel =
+        ref.watch(caseDetailsNotifierProvider).requireValue;
+    return AddCaseRoute(caseID: currentCaseModel.id, tabIndex: index)
+        .push<String?>(context);
   }
 
-  void _onCaseDetailsMoreMenuTap() {}
+  void _onCaseDetailsMoreMenuTap() {
+    context
+        .openActionsBottomSheet(caseDetailsActions.values.toList())
+        .then((selected) {
+      if (!mounted || selected == null) return null;
+
+      if (selected.action == CaseDetailsActionEnum.generateCasePdf && mounted) {
+        CasePdfRoute(caseID: widget.caseID).push<void>(AppVars.rootContext);
+      } else if (selected.action == CaseDetailsActionEnum.duplicateCase) {
+        final currentCaseModel = watchCaseDetailsModel(ref).requireValue;
+        duplicateCase(ref, currentCaseModel).then((newCaseID) {
+          if (mounted) context.replaceRoute(AddCaseRoute(caseID: newCaseID));
+        });
+        ref.watch(dialogServiceProvider).showSnackBar('Not yet implemented');
+      } else if (selected.action == CaseDetailsActionEnum.deleteCase) {
+        context.showConfirmDialog(S.of(context).areYouSure).then((res) {
+          if (!res) return;
+          final currentCaseModel = watchCaseDetailsModel(ref).requireValue;
+          deleteCase(ref, currentCaseModel);
+        });
+      }
+    });
+  }
 }

@@ -39,5 +39,7 @@
   "surgerySideList": "left,right,bilateral,NA",
   "biometricAuthMessage": "Please authenticate for data access",
   "caseDetails": "Case Details",
-  "sync": "sync"
+  "sync": "sync",
+  "areYouSure": "Are you sure?",
+  "comment": "comment"
 }

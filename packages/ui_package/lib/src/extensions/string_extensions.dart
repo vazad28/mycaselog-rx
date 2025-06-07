@@ -4,4 +4,10 @@ extension StringExtensionsX on String {
   String pluralize({String suffix = 's'}) {
     return '$this$suffix';
   }
+
+  String get camelToTitleCase {
+    final result = replaceAll(RegExp('(?<!^)(?=[A-Z])'), ' ');
+    final finalResult = result[0].toUpperCase() + result.substring(1);
+    return finalResult;
+  }
 }

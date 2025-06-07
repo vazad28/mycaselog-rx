@@ -323,6 +323,21 @@ class S {
   String get sync {
     return Intl.message('sync', name: 'sync', desc: '', args: []);
   }
+
+  /// `Are you sure?`
+  String get areYouSure {
+    return Intl.message(
+      'Are you sure?',
+      name: 'areYouSure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `comment`
+  String get comment {
+    return Intl.message('comment', name: 'comment', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

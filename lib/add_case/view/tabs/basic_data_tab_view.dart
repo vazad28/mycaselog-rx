@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../add_case.dart';
 import '../forms/basic_data_form.dart';
 import '../forms/patient_data_form.dart';
 
@@ -19,7 +17,7 @@ class BasicDataTabView extends StatelessWidget {
           label: 'Patient data',
           height: 36,
         ),
-        _PatientDataForm(),
+        PatientDataForm(),
         // <-- Basic case data frorm
         LabeledDivider(
           label: 'Basic case data',
@@ -28,39 +26,5 @@ class BasicDataTabView extends StatelessWidget {
         BasicDataForm(),
       ],
     );
-  }
-}
-
-class _PatientDataForm extends ConsumerWidget {
-  const _PatientDataForm();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final caseModel = ref.watch(addCaseSeederProvider).requireValue;
-
-    const child = PatientDataForm();
-    return child;
-
-    // return Stack(
-    //   alignment: Alignment.center,
-    //   children: [
-    //     child,
-    //     FabButton(
-    //       onPressed: () {
-    //         final patientModel = caseModel.patientModel;
-    //         if (patientModel == null) return;
-    //         // context
-    //         //     .openModalScreen<PatientModel?>(
-    //         //   SahLabelOcr<PatientModel>(model: patientModel),
-    //         // )
-    //         //     .then((patientModel) {
-    //         //   if (patientModel == null) return;
-    //         //   updatePatientDataForm(ref, patientModel);
-    //         // });
-    //       },
-    //       icon: Icons.scanner,
-    //     ),
-    //   ],
-    // );
   }
 }

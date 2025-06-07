@@ -4,21 +4,22 @@ import 'package:recase/recase.dart';
 import '../widgets.dart';
 
 class RadioSelectModal extends StatefulWidget {
+  const RadioSelectModal({
+    required this.options,
+    required this.selectedOption,
+    required this.isMultiSelect,
+    required this.footerTitle,
+    super.key,
+    this.footerAction,
+    this.allowAdd = false,
+  });
+
   final List<RadioSelectOption> options;
   final List<RadioSelectOption> selectedOption;
   final bool isMultiSelect;
   final String footerTitle;
   final Widget? footerAction;
   final bool allowAdd;
-
-  const RadioSelectModal(
-      {super.key,
-      required this.options,
-      required this.selectedOption,
-      required this.isMultiSelect,
-      required this.footerTitle,
-      this.footerAction,
-      this.allowAdd = false});
 
   @override
   State<RadioSelectModal> createState() => RadioSelectModalState();
@@ -74,19 +75,19 @@ class RadioSelectModalState extends State<RadioSelectModal> {
   void _showAddOptionDialog() {
     final controller = TextEditingController();
 
-    showDialog(
+    showDialog<String?>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Add New Option"),
+        title: const Text('Add New Option'),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(hintText: "Enter option name"),
+          decoration: const InputDecoration(hintText: 'Enter option name'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text("Cancel"),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () {
@@ -116,7 +117,7 @@ class RadioSelectModalState extends State<RadioSelectModal> {
               });
               Navigator.of(context).pop();
             },
-            child: const Text("Add"),
+            child: const Text('Add'),
           ),
         ],
       ),
@@ -157,18 +158,20 @@ class RadioSelectModalState extends State<RadioSelectModal> {
                               )
                             else
                               const SizedBox(width: 48), // placeholder
-                            widget.isMultiSelect
-                                ? Checkbox(
-                                    value: isSelected,
-                                    onChanged: (_) => _onItemTapped(option),
-                                  )
-                                : Radio<RadioSelectOption>(
-                                    value: option,
-                                    groupValue: _selectedOptionOptions.isEmpty
-                                        ? null
-                                        : _selectedOptionOptions.first,
-                                    onChanged: (_) => _onItemTapped(option),
-                                  ),
+                            // trailing
+                            if (widget.isMultiSelect)
+                              Checkbox(
+                                value: isSelected,
+                                onChanged: (_) => _onItemTapped(option),
+                              )
+                            else
+                              Radio<RadioSelectOption>(
+                                value: option,
+                                groupValue: _selectedOptionOptions.isEmpty
+                                    ? null
+                                    : _selectedOptionOptions.first,
+                                onChanged: (_) => _onItemTapped(option),
+                              ),
                           ],
                         ),
                         onTap: () => _onItemTapped(option),
@@ -178,7 +181,7 @@ class RadioSelectModalState extends State<RadioSelectModal> {
                     if (widget.allowAdd)
                       OutlinedButton.icon(
                         icon: const Icon(Icons.add),
-                        label: const Text("Add Option"),
+                        label: const Text('Add Option'),
                         onPressed: _showAddOptionDialog,
                       ),
                     const Divider(height: AppSpacing.xxlg),
@@ -199,7 +202,7 @@ class RadioSelectModalState extends State<RadioSelectModal> {
                             onPressed: () => Navigator.of(context)
                                 .pop(_selectedOptionOptions),
                           ),
-                        ]
+                        ],
                       ],
                     ),
                   ],

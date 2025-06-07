@@ -32,16 +32,6 @@ class SupportDataNotifier extends _$SupportDataNotifier {
     return SupportDataModelX.zero(ref.read(authUserProvider).id);
   }
 
-  Future<void> _update(SupportDataModel supportDataModel) async {
-    try {
-      await ref.watch(dbProvider).supportDataCollection.upsert(
-            () => supportDataModel..timestamp = ModelUtils.getTimestamp,
-          );
-    } on Exception catch (e) {
-      e.showFailureSnackBar();
-    }
-  }
-
   void updateAssistant(AssistantModel assistant, {CrudAction? crudAction}) {
     try {
       ref.read(dbProvider).supportDataCollection.upsert(() {
@@ -57,8 +47,10 @@ class SupportDataNotifier extends _$SupportDataNotifier {
     }
   }
 
-  void updateSurgeryLocation(SurgeryLocationModel surgeryLocationModel,
-      {CrudAction? crudAction = CrudAction.upsert,}) {
+  void updateSurgeryLocation(
+    SurgeryLocationModel surgeryLocationModel, {
+    CrudAction? crudAction = CrudAction.upsert,
+  }) {
     try {
       ref.read(dbProvider).supportDataCollection.upsert(() {
         state.surgeryLocations.crud(

@@ -80,15 +80,17 @@ extension DismissibleX on Widget {
         return showDialog(
           context: context,
           builder: (context) => AlertDialog(
-            title: Text('Delete'),
-            content: Text('Are you sure you want to delete this item?'),
+            title: const Text('Delete'),
+            content: const Text('Are you sure you want to delete this item?'),
             actions: [
               TextButton(
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: Text('Cancel')),
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('Cancel'),
+              ),
               TextButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: Text('Delete')),
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('Delete'),
+              ),
             ],
           ),
         );

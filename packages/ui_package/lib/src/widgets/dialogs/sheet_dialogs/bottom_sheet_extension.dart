@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../annotations/app_action.dart';
+import '../../../extensions/extensions.dart';
 import 'bottom_action_sheet.dart';
 import 'domain/sheet_model.dart';
 
@@ -37,6 +39,74 @@ extension BottomSheetExtensionX on BuildContext {
           },
         );
       },
+    );
+  }
+
+  /// show bottom sheet
+  Future<T?> openModalBottomSheet<T>({
+    required Widget Function(BuildContext) builder,
+    bool isDismissible = true,
+    bool isScrollcontrolled = false,
+    VoidCallback? onDone,
+  }) async {
+    final ctx = this;
+    final theme = Theme.of(ctx);
+    return showModalBottomSheet<T>(
+      isDismissible: isDismissible,
+      isScrollControlled: isScrollcontrolled,
+      context: ctx,
+      backgroundColor: theme.colorScheme.surface,
+      useRootNavigator: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(kRadialReactionRadius),
+          topRight: Radius.circular(kRadialReactionRadius),
+        ),
+      ),
+      builder: (ctx) {
+        return builder(ctx);
+      },
+    );
+  }
+
+  Future<AppAction?> openActionsBottomSheet(
+    Iterable<AppAction> actions, {
+    String? title,
+    bool showIndicator = false,
+  }) {
+    final ctx = this;
+
+    return showModalBottomSheet<AppAction?>(
+      context: ctx,
+      //backgroundColor: ctx.colorScheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(kRadialReactionRadius),
+          topRight: Radius.circular(kRadialReactionRadius),
+        ),
+      ),
+      useRootNavigator: true,
+      builder: (_) => SafeArea(
+        child: ListView.separated(
+          shrinkWrap: true,
+          padding: const EdgeInsets.only(top: 16),
+          itemCount: actions.length,
+          separatorBuilder: (context, index) => Divider(
+            height: 1,
+            indent: actions.first.leading == null ? 64 : 16,
+          ),
+          itemBuilder: (context, index) {
+            final action = actions.elementAt(index);
+            return ListTile(
+              leading: action.leading,
+              title: Text(action.title?.camelToTitleCase ?? 'No title'),
+              subtitle: action.subTitle != null ? Text(action.subTitle!) : null,
+              trailing: action.trailing,
+              onTap: () => Navigator.of(context).pop(action),
+            );
+          },
+        ),
+      ),
     );
   }
 }

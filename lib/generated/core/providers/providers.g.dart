@@ -215,7 +215,7 @@ final localStorageProvider = AutoDisposeProvider<LocalStorage>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef LocalStorageRef = AutoDisposeProviderRef<LocalStorage>;
-String _$currentThemeHash() => r'b4b9845f192febf9d1f57add5bf9e5d7cac45d29';
+String _$currentThemeHash() => r'187adac08c2e598525685246beeb5a80318d85a7';
 
 /// Copied from Dart SDK
 class _SystemHash {

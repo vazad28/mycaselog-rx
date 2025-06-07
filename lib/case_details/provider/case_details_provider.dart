@@ -1,10 +1,14 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../core/failure/app_failure.dart';
+import '../../core/failure/logger.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/case_details/provider/case_details_provider.g.dart';
+part './case_details_mixins.dart';
 
 /// ////////////////////////////////////////////////////////////////////
 /// Main Provider
@@ -33,25 +37,24 @@ class CaseDetailsNotifier extends _$CaseDetailsNotifier {
   }
 }
 
-// @riverpod
-// class CaseDetailsNotifier extends _$CaseDetailsNotifier {
-//   @override
-//   AsyncValue<CaseModel> build() {
-//     final caseID = ref.watch(caseDetailsSeederProvider);
+@riverpod
+AsyncValue<TemplateModel?> caseDetailsTemplateModel(
+  Ref ref,
+) {
+  final caseModelAsync = ref.watch(caseDetailsNotifierProvider);
 
-//     if (caseID == null) return const AsyncLoading();
+  final caseModel = caseModelAsync.value;
+  if (caseModel == null) return const AsyncLoading();
+  if (caseModel.templateID == null) return const AsyncValue.data(null);
 
-//     final sub = ref
-//         .watch(dbProvider)
-//         .casesCollection
-//         .getSingle(caseID)
-//         ?.changes
-//         .listen((data) {
-//       state = AsyncData(data.object);
-//     });
+  final templateModel = ref
+      .watch(dbProvider)
+      .templatesCollection
+      .getSingle(caseModel.templateID!);
 
-//     ref.onDispose(() => sub?.cancel());
+  if (templateModel == null) {
+    return AsyncError('Missing template for ID', StackTrace.current);
+  }
 
-//     return const AsyncLoading();
-//   }
-// }
+  return AsyncValue.data(templateModel);
+}

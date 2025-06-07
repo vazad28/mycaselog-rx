@@ -81,10 +81,10 @@ extension TimeAgoExtension on int {
         : DateTime.fromMillisecondsSinceEpoch(fromTimestamp);
     final dateTime = DateTime.fromMillisecondsSinceEpoch(this);
 
-    Duration diff = now.difference(dateTime);
+    var diff = now.difference(dateTime);
     if (diff.isNegative) diff = -diff;
 
-    int minutes = diff.inMinutes;
+    var minutes = diff.inMinutes;
     final years = minutes ~/ (60 * 24 * 365);
     minutes %= 60 * 24 * 365;
 

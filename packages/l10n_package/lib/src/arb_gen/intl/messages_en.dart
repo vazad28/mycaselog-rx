@@ -29,12 +29,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "general,spinal,regional,local,tiva,mac",
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("Mycaselog"),
+    "areYouSure": MessageLookupByLibrary.simpleMessage("Are you sure?"),
     "assistant": MessageLookupByLibrary.simpleMessage("Assistant"),
     "biometricAuthMessage": MessageLookupByLibrary.simpleMessage(
       "Please authenticate for data access",
     ),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "caseDetails": MessageLookupByLibrary.simpleMessage("Case Details"),
+    "comment": MessageLookupByLibrary.simpleMessage("comment"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
       "Error loading data",

@@ -268,9 +268,8 @@ class _BasicCaseDataWidget extends ConsumerWidget with AppMixins {
               ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.lg),
       ],
     );
-    //});
   }
 }

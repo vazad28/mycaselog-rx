@@ -44,6 +44,8 @@ dependencies:
   ocr_package:
     path: packages/ocr_package
   path_provider: ^2.1.5
+  pdf: ^3.11.3
+  printing: ^5.14.2
   reactive_forms: ^18.0.0
   realm: ^20.0.1
   recase: ^4.1.0
@@ -68,10 +70,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   freezed: ^3.0.0
-  # analyzer: ^7.0.0
   json_serializable: ^6.7.1
   riverpod_generator: ^2.6.3
-  very_good_analysis: ^8.0.0
+  very_good_analysis: ^9.0.0
 
 flutter:
   uses-material-design: true
