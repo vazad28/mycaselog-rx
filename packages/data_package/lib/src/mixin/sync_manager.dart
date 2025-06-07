@@ -20,7 +20,7 @@ mixin SyncManager<T extends RealmObject> on BaseCollection<T> {
   }
 
   /// Retrieves a model object from Firestore by its primary key.
-  Future<T?> getFromFirestore(String id) async {
+  Future<T?> pullFromFirestore(String id) async {
     try {
       final docSnapshot = await collectionRef.doc(id).get();
       if (docSnapshot.exists && docSnapshot.data() != null) {
@@ -53,9 +53,11 @@ mixin SyncManager<T extends RealmObject> on BaseCollection<T> {
   //   }
   // }
 
-  // Future<void> pullRemoteChanges() async {
-  //   final lastSyncedTimestamp =
-  //       await syncMetadataSource.getLastSyncedTimestamp();
+  // Future<void> pullRemoteChanges({required int timestamp}) async {
+  //   final query = collectionRef.where('timestamp', isGreaterThan: timestamp);
+
+  //   final snapshot = await query.get();
+
   //   final remoteItems =
   //       await firestoreCollection.downloadChangedSince(lastSyncedTimestamp);
   //   if (remoteItems.isNotEmpty) {

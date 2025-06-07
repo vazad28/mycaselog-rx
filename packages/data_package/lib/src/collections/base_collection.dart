@@ -1,10 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
 import 'package:realm/realm.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data_package.dart';
+import '../mixin/realm_backlink.dart';
 
-abstract class BaseCollection<T extends RealmObject> {
+abstract class BaseCollection<T extends RealmObject> with RealmBacklinkMixin {
   BaseCollection(RealmDatabase realmDatabase)
       : realm = realmDatabase.realm, // Realm instance
         userID = realmDatabase.user.id, // User ID for the current user
@@ -81,5 +83,62 @@ abstract class BaseCollection<T extends RealmObject> {
       addToFirestore(model);
       return model;
     });
+  }
+
+  /// ////////////////////////////////////////////////////////////////////
+  /// sync model based on timestamp
+  /// ////////////////////////////////////////////////////////////////////
+  Future<List<String>> syncByTimestamp({int? timestamp}) async {
+    debugPrint('timestamp syncByTimestamp = $timestamp');
+
+    final query = collectionRef.where(
+      'timestamp',
+      isGreaterThan: timestamp ?? getLastSyncTimestamp,
+    );
+
+    final snapshot = await query.get();
+    if (snapshot.size == 0) return <String>[];
+
+    final ids = <String>[];
+
+    // Use batch operations and async/await
+    await realm.writeAsync(() {
+      for (final e in snapshot.docs) {
+        final model = mapToModel(e.data());
+        ids.add(getPrimaryKey(model));
+        realm.add(model, update: true);
+      }
+
+      /// Update backlinks if type is one of the three models
+      if (T == MediaModel) {
+        refreshMediaBacklinks(realm, ids);
+      } else if (T == TimelineNoteModel) {
+        refreshTimelineNotesBacklinks(realm, ids);
+      } else if (T == CaseModel) {
+        refreshCasesBacklinks(realm, ids);
+      }
+    }).catchError((Object? err) {
+      debugPrint(err.toString());
+    }).whenComplete(() {
+      debugPrint(ids.length.toString());
+      // Future<void>.delayed(Durations.short1).then((_) {
+      //   _baseCollection.ignoreRealmChanges = false;
+      // });
+    });
+
+    return ids;
+  }
+
+  // Key used to store the last sync timestamp in SharedPreferences
+  final String _lastSyncTimestampKey = '${T}_lastSyncTimestampKey';
+
+  // Retrieves the last sync timestamp from SharedPreferences
+  int get getLastSyncTimestamp =>
+      sharedPrefs.getInt(_lastSyncTimestampKey) ?? 0;
+
+  // Sets the last sync timestamp in SharedPreferences
+  void setLastSyncTimestamp() {
+    debugPrint('Set lastSyncTimestamp'); // Log timestamp update
+    sharedPrefs.setInt(_lastSyncTimestampKey, ModelUtils.getTimestamp);
   }
 }

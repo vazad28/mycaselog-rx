@@ -12,29 +12,35 @@ class SettingsView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SliverList(
-        delegate: SliverChildListDelegate(
-      [
-        /// main setting - All theme and Templates setting
-        SettingsTileHeader(title: S.of(context).general),
-        const SettingsTileDivider(full: true),
-        const GeneralSettingsSection(),
+      delegate: SliverChildListDelegate(
+        [
+          /// main setting
+          SettingsTileHeader(title: S.of(context).general),
+          const SettingsTileDivider(full: true),
+          const GeneralSettingsSection(),
 
-        /// main setting - All theme and Templates setting
-        SettingsTileHeader(title: S.of(context).supportData),
-        const SettingsTileDivider(full: true),
-        const SupportDataSettingsSection(),
+          /// Support Data setting
+          SettingsTileHeader(title: S.of(context).supportData),
+          const SettingsTileDivider(full: true),
+          const SupportDataSettingsSection(),
 
-        VerticalSpacer.lg,
-        const SettingsTileDivider(full: true),
-        VerticalSpacer.lg,
-        Center(
-          child: OutlinedButton.icon(
-            onPressed: () {},
-            icon: const Icon(Icons.logout),
-            label: const Text('Logout'),
+          /// Sync Data setting
+          SettingsTileHeader(title: S.of(context).sync),
+          const SettingsTileDivider(full: true),
+          const SyncSettingsSection(),
+
+          VerticalSpacer.lg,
+          const SettingsTileDivider(full: true),
+          VerticalSpacer.lg,
+          Center(
+            child: OutlinedButton.icon(
+              onPressed: () {},
+              icon: const Icon(Icons.logout),
+              label: const Text('Logout'),
+            ),
           ),
-        ),
-      ],
-    ),);
+        ],
+      ),
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../router/app_router.gr.dart';
 import '../settings.dart';
 
 class SettingsAppBar extends StatelessWidget {
@@ -14,18 +15,18 @@ class SettingsAppBar extends StatelessWidget {
       titleSpacing: 0,
       elevation: 0,
       pinned: true,
-      title: const SizedBox(
+      title: SizedBox(
         height: kMinInteractiveDimension,
         child: ListTile(
-          trailing: UserAvatarMiniWidget(),
-          //onTap: () => const UserProfileRoute().push<void>(context),
+          trailing: const UserAvatarMiniWidget(),
+          onTap: () => const UserProfileRoute().push<void>(context),
         ),
       ),
       flexibleSpace: FlexibleSpaceBar(
         expandedTitleScale: 1.2,
         title: InkWell(
           onTap: () {
-            //const UserProfileRoute().push<void>(context);
+            const UserProfileRoute().push<void>(context);
           },
           child: Row(
             children: [

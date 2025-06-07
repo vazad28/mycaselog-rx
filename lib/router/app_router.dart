@@ -121,6 +121,8 @@ class AppRouter extends RootStackRouter {
                   path: 'activable_fields',
                   page: ActivableFieldsRoute.page,
                 ),
+                AutoRoute(path: 'sync', page: SyncRoute.page),
+                AutoRoute(path: 'user_profile', page: UserProfileRoute.page),
               ],
             ),
           ],

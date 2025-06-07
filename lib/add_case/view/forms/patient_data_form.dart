@@ -34,7 +34,6 @@ class PatientDataForm extends ConsumerWidget with AppMixins {
           _PatientNameField(form: form),
           RawMaterialButton(
             padding: const EdgeInsets.all(AppSpacing.md),
-            fillColor: Theme.of(context).colorScheme.primaryContainer,
             elevation: 4,
             constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
             shape: const CircleBorder(),
@@ -54,7 +53,7 @@ class PatientDataForm extends ConsumerWidget with AppMixins {
             },
             child: Icon(
               Icons.scanner,
-              color: Theme.of(context).colorScheme.onPrimaryContainer,
+              color: Theme.of(context).colorScheme.secondary,
             ),
           ),
         ],

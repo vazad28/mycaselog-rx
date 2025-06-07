@@ -64,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "surgerySideList": MessageLookupByLibrary.simpleMessage(
       "left,right,bilateral,NA",
     ),
+    "sync": MessageLookupByLibrary.simpleMessage("sync"),
     "template": MessageLookupByLibrary.simpleMessage("Template"),
     "termsAndPrivacyPolicyLinkText": MessageLookupByLibrary.simpleMessage(
       "terms of Use and Privacy Policy",

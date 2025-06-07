@@ -318,6 +318,11 @@ class S {
       args: [],
     );
   }
+
+  /// `sync`
+  String get sync {
+    return Intl.message('sync', name: 'sync', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

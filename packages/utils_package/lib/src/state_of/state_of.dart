@@ -43,3 +43,49 @@ sealed class StateOf<T> with _$StateOf<T> {
         _ => null,
       };
 }
+
+// THE EXTENSION YOU ASKED FOR!
+extension StateOfX<T> on StateOf<T> {
+  /// Provides a convenient way to handle all possible states with callbacks.
+  /// This is essentially a more functional way to express a switch.
+  R map<R>({
+    required R Function() init,
+    required R Function(T? data) initialized,
+    required R Function(String? message) loading,
+    required R Function(T data) success,
+    required R Function(Exception e) failure,
+    required R Function() cancelled,
+  }) {
+    return switch (this) {
+      _Init() => init(),
+      _Initialized(data: final data) => initialized(data),
+      _Loading(message: final message) => loading(message),
+      _Success(data: final data) => success(data),
+      _Failure(e: final error) => failure(error),
+      _Cancelled() => cancelled(),
+    };
+  }
+
+  /// A simplified mapping for when you only care about specific states
+  /// and want to provide default handling for the rest.
+  R maybeMap<R>({
+    R Function()? init,
+    R Function(T? data)? initialized,
+    R Function(String? message)? loading,
+    R Function(T data)? success,
+    R Function(Exception e)? failure,
+    R Function()? cancelled,
+    required R Function() orElse, // Mandatory for unhandled cases
+  }) {
+    return switch (this) {
+      _Init() when init != null => init(),
+      _Initialized(data: final data) when initialized != null =>
+        initialized(data),
+      _Loading(message: final message) when loading != null => loading(message),
+      _Success(data: final data) when success != null => success(data),
+      _Failure(e: final error) when failure != null => failure(error),
+      _Cancelled() when cancelled != null => cancelled(),
+      _ => orElse(),
+    };
+  }
+}

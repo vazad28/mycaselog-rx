@@ -25,7 +25,7 @@ class _TemplateModel {
   @PrimaryKey()
   late String id; // UNIQUE: id = templateID + version
   late String templateID; // logical shared ID across versions
-  late int versionID = 1;
+  late int versionID = 0;
   late String? userID;
   late String? speciality;
   late String? title;
