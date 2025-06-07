@@ -4,12 +4,6 @@ import 'package:flutter/material.dart';
 enum ThemeContrast { standard, medium, high }
 
 class AppThemeConfig {
-  final Color seedColor;
-  final Color secondaryColor;
-  final String fontName; // Stores Google Fonts font name (e.g., 'Roboto')
-  final ThemeContrast themeContrast;
-  final ThemeMode themeMode;
-
   AppThemeConfig({
     required this.seedColor,
     required this.secondaryColor,
@@ -17,6 +11,28 @@ class AppThemeConfig {
     this.themeContrast = ThemeContrast.standard,
     this.themeMode = ThemeMode.system,
   });
+
+  // Create AppThemeConfig from JSON
+  factory AppThemeConfig.fromJson(Map<String, dynamic> json) {
+    return AppThemeConfig(
+      seedColor: Color(json['seedColor'] as int),
+      secondaryColor: Color(json['secondaryColor'] as int),
+      fontName: json['fontName'] as String? ?? 'Roboto',
+      themeContrast: ThemeContrast.values.firstWhere(
+        (e) => e.toString() == json['themeContrast'],
+        orElse: () => ThemeContrast.standard,
+      ),
+      themeMode: ThemeMode.values.firstWhere(
+        (e) => e.toString() == json['themeMode'],
+        orElse: () => ThemeMode.system,
+      ),
+    );
+  }
+  final Color seedColor;
+  final Color secondaryColor;
+  final String fontName; // Stores Google Fonts font name (e.g., 'Roboto')
+  final ThemeContrast themeContrast;
+  final ThemeMode themeMode;
 
   // Create a copy of AppThemeConfig with updated properties
   AppThemeConfig copyWith({
@@ -44,22 +60,5 @@ class AppThemeConfig {
       'themeContrast': themeContrast.toString(),
       'themeMode': themeMode.toString(),
     };
-  }
-
-  // Create AppThemeConfig from JSON
-  factory AppThemeConfig.fromJson(Map<String, dynamic> json) {
-    return AppThemeConfig(
-      seedColor: Color(json['seedColor'] as int),
-      secondaryColor: Color(json['secondaryColor'] as int),
-      fontName: json['fontName'] as String? ?? 'Roboto',
-      themeContrast: ThemeContrast.values.firstWhere(
-        (e) => e.toString() == json['themeContrast'],
-        orElse: () => ThemeContrast.standard,
-      ),
-      themeMode: ThemeMode.values.firstWhere(
-        (e) => e.toString() == json['themeMode'],
-        orElse: () => ThemeMode.system,
-      ),
-    );
   }
 }

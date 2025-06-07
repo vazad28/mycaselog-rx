@@ -224,8 +224,12 @@ class CustomTransitionPage<T> extends Page<T> {
   /// primary animation runs from 0.0 to 1.0. When the Navigator pops the
   /// topmost route, e.g. because the use pressed the back button, the primary
   /// animation runs from 1.0 to 0.0.
-  final Widget Function(BuildContext context, Animation<double> animation,
-      Animation<double> secondaryAnimation, Widget child) transitionsBuilder;
+  final Widget Function(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) transitionsBuilder;
 
   @override
   Route<T> createRoute(BuildContext context) =>
@@ -305,9 +309,10 @@ class NoTransitionPage<T> extends CustomTransitionPage<T> {
         );
 
   static Widget _transitionsBuilder(
-          BuildContext context,
-          Animation<double> animation,
-          Animation<double> secondaryAnimation,
-          Widget child) =>
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) =>
       child;
 }

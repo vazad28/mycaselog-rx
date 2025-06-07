@@ -37,10 +37,11 @@ class ReactiveSingleSelectField extends ReactiveFormField<String, String> {
                         : RadioSelectOption(value: value, title: value);
 
                     final newValue = await field.context.openRadioSelectModal(
-                        options: items,
-                        title: title,
-                        value: selectedValue,
-                        titleAction: titleAction);
+                      options: items,
+                      title: title,
+                      value: selectedValue,
+                      titleAction: titleAction,
+                    );
 
                     if (newValue == null) return; //back button
 

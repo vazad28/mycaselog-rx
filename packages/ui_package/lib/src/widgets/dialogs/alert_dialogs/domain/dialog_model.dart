@@ -1,15 +1,11 @@
-import 'package:l10n_package/l10n_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:l10n_package/l10n_package.dart';
 
 enum DialogType { alert, snackbar, banner }
 
+@immutable
 class DialogModel {
-  final Widget content;
-  final String? title;
-  final String? cancelActionText;
-  final String? defaultActionText;
-
   const DialogModel({
     required this.content,
     this.title,
@@ -18,26 +14,36 @@ class DialogModel {
   });
 
   /// info dialog model
-  factory DialogModel.info(Widget content,
-          [String? title,
-          String? defaultActionText,
-          String? cancelActionText]) =>
+  factory DialogModel.info(
+    Widget content, [
+    String? title,
+    String? defaultActionText,
+    String? cancelActionText,
+  ]) =>
       DialogModel(
-          title: title,
-          content: content,
-          defaultActionText: defaultActionText ?? S.current.ok,
-          cancelActionText: cancelActionText ?? S.current.cancel);
+        title: title,
+        content: content,
+        defaultActionText: defaultActionText ?? S.current.ok,
+        cancelActionText: cancelActionText ?? S.current.cancel,
+      );
 
   /// confirm dialog model
-  factory DialogModel.confirm(Widget content,
-          [String? title,
-          String? defaultActionText,
-          String? cancelActionText]) =>
+  factory DialogModel.confirm(
+    Widget content, [
+    String? title,
+    String? defaultActionText,
+    String? cancelActionText,
+  ]) =>
       DialogModel(
-          title: title,
-          content: content,
-          defaultActionText: defaultActionText ?? S.current.ok,
-          cancelActionText: cancelActionText ?? S.current.cancel);
+        title: title,
+        content: content,
+        defaultActionText: defaultActionText ?? S.current.ok,
+        cancelActionText: cancelActionText ?? S.current.cancel,
+      );
+  final Widget content;
+  final String? title;
+  final String? cancelActionText;
+  final String? defaultActionText;
 
   @override
   bool operator ==(Object other) =>

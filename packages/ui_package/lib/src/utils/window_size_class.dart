@@ -28,7 +28,6 @@ enum WindowSizeClass {
   final double spacing;
   final double padding;
 
-  /// Below [minHeightCompact], [MyNavigationRail] is replaced by [CompactAppBar]
   static const double minHeightCompact = 504;
 }
 

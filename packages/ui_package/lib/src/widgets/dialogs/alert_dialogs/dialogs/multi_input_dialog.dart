@@ -6,13 +6,16 @@ import '../widgets/multi_input_fields.dart';
 
 class MultiInputDialog extends StatelessWidget {
   MultiInputDialog({
-    super.key,
     required this.dialogModels,
+    super.key,
     this.title,
     this.cancelActionText,
     this.defaultActionText,
     this.useRootNavigator = false,
-  }) : assert(dialogModels.length <= 3);
+  }) : assert(
+          dialogModels.length <= 3,
+          'More than 3 field break UI. use full screen',
+        );
 
   final List<InputDialogModel> dialogModels;
   final String? title;

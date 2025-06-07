@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 class SectionHeaderBar extends StatelessWidget {
   const SectionHeaderBar({
+    required this.title,
     super.key,
     this.leadingIcon,
-    required this.title,
     this.trailingWidgets = const [],
     this.backgroundColor,
   });

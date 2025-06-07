@@ -3,20 +3,19 @@ import 'package:flutter/material.dart';
 import 'domain/sheet_model.dart';
 
 class BottomActionSheet<T> extends StatelessWidget {
+  const BottomActionSheet({
+    required this.actions,
+    required this.layout,
+    super.key,
+    this.title,
+    this.subTitle,
+    this.onClose,
+  });
   final String? title;
   final String? subTitle;
   final List<BottomSheetTileModel<T>> actions;
   final SheetLayoutType layout;
   final VoidCallback? onClose;
-
-  const BottomActionSheet({
-    super.key,
-    this.title,
-    this.subTitle,
-    required this.actions,
-    required this.layout,
-    this.onClose,
-  });
 
   @override
   Widget build(BuildContext context) {
@@ -70,9 +69,8 @@ class BottomActionSheet<T> extends StatelessWidget {
 }
 
 class _BottomActionSheetListView extends StatelessWidget {
-  final List<BottomSheetTileModel> actions;
-
   const _BottomActionSheetListView({required this.actions});
+  final List<BottomSheetTileModel> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -127,9 +125,8 @@ class _BottomActionSheetListView extends StatelessWidget {
 }
 
 class _BottomActionSheetGridView extends StatelessWidget {
-  final List<BottomSheetTileModel> actions;
-
   const _BottomActionSheetGridView({required this.actions});
+  final List<BottomSheetTileModel> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +172,7 @@ class _BottomActionSheetGridView extends StatelessWidget {
                       action.isActive ? FontWeight.bold : FontWeight.normal,
                   color: action.isActive ? theme.colorScheme.primary : null,
                 ),
-              )
+              ),
             ],
           ),
         );

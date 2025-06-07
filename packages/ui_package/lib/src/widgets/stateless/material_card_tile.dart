@@ -3,6 +3,20 @@ import 'package:flutter/material.dart';
 import '../../../ui_package.dart';
 
 class MaterialCardTile extends StatelessWidget {
+  const MaterialCardTile({
+    required this.title,
+    super.key,
+    this.leading,
+    this.subtitle,
+    this.footer,
+    this.trailing,
+    this.onTap,
+    this.onLongPress,
+    this.padding,
+    // this.margin = const EdgeInsets.all(8),
+    this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+  });
+
   final Widget? leading;
   final String title;
   final String? subtitle;
@@ -15,65 +29,49 @@ class MaterialCardTile extends StatelessWidget {
   // final EdgeInsets margin;
   final BorderRadius borderRadius;
 
-  const MaterialCardTile({
-    super.key,
-    this.leading,
-    required this.title,
-    this.subtitle,
-    this.footer,
-    this.trailing,
-    this.onTap,
-    this.onLongPress,
-    this.padding,
-    // this.margin = const EdgeInsets.all(8),
-    this.borderRadius = const BorderRadius.all(Radius.circular(16)),
-  });
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     //final isDark = theme.brightness == Brightness.dark;
 
-    final cardContent = Container(
-      child: Padding(
-        padding: padding ?? const EdgeInsets.all(AppSpacing.md),
-        child: Row(
-          children: [
-            if (leading != null) ...[
-              leading!,
-              const SizedBox(width: 16),
-            ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  if (subtitle != null) ...[
-                    Text(
-                      subtitle!,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurface.withAlpha(150),
-                      ),
-                    )
-                  ],
-                  if (footer != null) ...[
-                    const SizedBox(height: 8),
-                    footer!,
-                  ],
-                ],
-              ),
-            ),
-            if (trailing != null) ...[
-              const SizedBox(width: 16),
-              trailing!,
-            ],
+    final cardContent = Padding(
+      padding: padding ?? const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        children: [
+          if (leading != null) ...[
+            leading!,
+            const SizedBox(width: 16),
           ],
-        ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                if (subtitle != null) ...[
+                  Text(
+                    subtitle!,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurface.withAlpha(150),
+                    ),
+                  ),
+                ],
+                if (footer != null) ...[
+                  const SizedBox(height: 8),
+                  footer!,
+                ],
+              ],
+            ),
+          ),
+          if (trailing != null) ...[
+            const SizedBox(width: 16),
+            trailing!,
+          ],
+        ],
       ),
     );
 

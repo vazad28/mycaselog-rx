@@ -6,18 +6,18 @@ import '../../widgets.dart';
 
 class ReactiveMultiSelectField
     extends ReactiveFormField<List<String>, List<String>> {
-  ReactiveMultiSelectField(
-      {required String title,
-      required InputDecoration decoration,
-      required List<RadioSelectOption> items,
-      super.key,
-      super.formControlName,
-      super.formControl,
-      super.validationMessages,
-      super.showErrors,
-      Widget? titleAction,
-      double disabledOpacity = 0.5})
-      : super(
+  ReactiveMultiSelectField({
+    required String title,
+    required InputDecoration decoration,
+    required List<RadioSelectOption> items,
+    super.key,
+    super.formControlName,
+    super.formControl,
+    super.validationMessages,
+    super.showErrors,
+    Widget? titleAction,
+    double disabledOpacity = 0.5,
+  }) : super(
           builder: (field) {
             final isEmptyValue = field.value?.isEmpty ?? true;
 

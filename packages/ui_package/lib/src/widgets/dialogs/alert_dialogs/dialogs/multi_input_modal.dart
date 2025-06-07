@@ -7,13 +7,13 @@ import '../widgets/multi_input_fields.dart';
 
 class MultiInputModal extends StatelessWidget {
   MultiInputModal({
-    super.key,
     required this.dialogModels,
+    super.key,
     this.title,
     this.cancelActionText,
     this.defaultActionText,
     this.useRootNavigator = false,
-  })  : assert(dialogModels.length <= 3),
+  })  : assert(dialogModels.length <= 3, 'More than 3 fields break UI'),
         isCupertino = !kIsWeb && Platform.isIOS;
 
   final List<InputDialogModel> dialogModels;

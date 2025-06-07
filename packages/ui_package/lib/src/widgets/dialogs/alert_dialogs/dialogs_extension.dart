@@ -152,10 +152,11 @@ extension AlertDialogsExtensionX on BuildContext {
     String? cancelActionText,
   }) {
     final page = MultiInputModal(
-        title: title,
-        dialogModels: dialogModels,
-        defaultActionText: defaultActionText,
-        cancelActionText: cancelActionText);
+      title: title,
+      dialogModels: dialogModels,
+      defaultActionText: defaultActionText,
+      cancelActionText: cancelActionText,
+    );
     return openAnimationModal<T>(page);
   }
 

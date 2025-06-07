@@ -6,9 +6,9 @@ import '../../../ui_package.dart';
 /// Radio select dialog
 extension RadioSelectModals on BuildContext {
   Future<String?> openRadioSelectModal({
-    RadioSelectOption? value,
     required List<RadioSelectOption> options,
     required String title,
+    RadioSelectOption? value,
     Widget? titleAction,
   }) async {
     final page = RadioSelectModal(
@@ -38,14 +38,14 @@ extension RadioSelectModals on BuildContext {
   }
 
   Future<List<String>?> openMultiSelectModal({
-    List<RadioSelectOption>? value,
     required List<RadioSelectOption> options,
     required String title,
+    List<RadioSelectOption>? value,
     Widget? titleAction,
   }) async {
     final page = RadioSelectModal(
       options: options,
-      selectedOption: value == null ? <RadioSelectOption>[] : value,
+      selectedOption: value ?? <RadioSelectOption>[],
       isMultiSelect: true,
       footerTitle: title,
       footerAction: titleAction,

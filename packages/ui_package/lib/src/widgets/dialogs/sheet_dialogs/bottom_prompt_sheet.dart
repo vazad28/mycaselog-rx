@@ -4,12 +4,12 @@ enum BottomPromptButtonType { filled, outlined, text }
 
 class BottomPromptSheet extends StatelessWidget {
   const BottomPromptSheet({
-    super.key,
-    this.icon,
     required this.title,
     required this.subtitle,
     required this.buttonText,
     required this.onPressed,
+    super.key,
+    this.icon,
     this.buttonType = BottomPromptButtonType.filled,
     this.showDismiss = false,
     this.onDismiss,
@@ -60,7 +60,7 @@ class BottomPromptSheet extends StatelessWidget {
             if (icon != null) ...[
               CircleAvatar(
                 radius: 32,
-                child: icon!,
+                child: icon,
               ),
               const SizedBox(height: 16),
             ],
@@ -105,9 +105,15 @@ class BottomPromptSheet extends StatelessWidget {
 
     return switch (buttonType) {
       BottomPromptButtonType.filled => FilledButton(
-          onPressed: onPressed, style: style, child: Text(buttonText)),
+          onPressed: onPressed,
+          style: style,
+          child: Text(buttonText),
+        ),
       BottomPromptButtonType.outlined => OutlinedButton(
-          onPressed: onPressed, style: style, child: Text(buttonText)),
+          onPressed: onPressed,
+          style: style,
+          child: Text(buttonText),
+        ),
       BottomPromptButtonType.text =>
         TextButton(onPressed: onPressed, style: style, child: Text(buttonText)),
     };

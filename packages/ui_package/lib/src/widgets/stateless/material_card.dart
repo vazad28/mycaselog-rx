@@ -8,11 +8,6 @@ enum BorderSides { all, bottom } // Extended if needed
 /// for a card with a full border, or [MaterialCard.bordered] for a card with
 /// a bottom border only.
 class MaterialCard extends StatelessWidget {
-  static const _kThinBorderWidth = 0.5;
-  static const _kCardRadius = 12.0;
-  static const _kCardPadding =
-      EdgeInsets.symmetric(vertical: 8, horizontal: 16);
-
   /// Creates a customizable card with the specified properties.
   const MaterialCard({
     required this.child,
@@ -55,7 +50,6 @@ class MaterialCard extends StatelessWidget {
   }) =>
       MaterialCard(
         key: key,
-        child: child,
         backgroundColor: backgroundColor,
         elevation: elevation,
         onTap: onTap,
@@ -68,9 +62,10 @@ class MaterialCard extends StatelessWidget {
         borderRadius: borderRadius,
         borderColor: borderColor,
         borderWidth: borderWidth,
-        materialType: MaterialType.card,
-        borderSides: BorderSides.all,
-        showOutline: false,
+        // materialType: MaterialType.card,
+        // borderSides: BorderSides.all,
+        // showOutline: false,
+        child: child,
       );
 
   /// Creates an outlined card with a full border.
@@ -92,7 +87,6 @@ class MaterialCard extends StatelessWidget {
   }) =>
       MaterialCard(
         key: key,
-        child: child,
         backgroundColor: backgroundColor,
         elevation: elevation,
         onTap: onTap,
@@ -108,8 +102,8 @@ class MaterialCard extends StatelessWidget {
         materialType: backgroundColor == null
             ? MaterialType.transparency
             : MaterialType.canvas,
-        borderSides: BorderSides.all,
         showOutline: true,
+        child: child,
       );
 
   /// Creates a bordered card with a bottom border only.
@@ -131,7 +125,6 @@ class MaterialCard extends StatelessWidget {
   }) =>
       MaterialCard(
         key: key,
-        child: child,
         backgroundColor: backgroundColor,
         elevation: elevation,
         onTap: onTap,
@@ -149,7 +142,12 @@ class MaterialCard extends StatelessWidget {
             : MaterialType.canvas,
         borderSides: BorderSides.bottom,
         showOutline: true,
+        child: child,
       );
+  static const _kThinBorderWidth = 0.5;
+  static const _kCardRadius = 12.0;
+  static const _kCardPadding =
+      EdgeInsets.symmetric(vertical: 8, horizontal: 16);
 
   /// The child widget displayed inside the card.
   final Widget child;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class FormSaveButton extends StatelessWidget {
-  const FormSaveButton({super.key, required this.onPressed, this.label});
+  const FormSaveButton({required this.onPressed, super.key, this.label});
 
   final VoidCallback onPressed;
   final String? label;

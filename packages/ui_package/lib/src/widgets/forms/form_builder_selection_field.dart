@@ -45,7 +45,7 @@ class SelectionField extends StatelessWidget {
                 title: title,
                 titleAction: titleAction,
               )
-              .then((result) => onChanged(result));
+              .then(onChanged);
         } else {
           _rootContext
               .openRadioSelectModal(

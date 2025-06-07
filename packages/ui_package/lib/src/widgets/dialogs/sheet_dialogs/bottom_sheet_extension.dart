@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'bottom_action_sheet.dart';
 import 'domain/sheet_model.dart';
 
-extension BottomSheetExtensionX<T> on BuildContext {
+extension BottomSheetExtensionX on BuildContext {
   Future<T?> showDraggableBottomActionSheet<T>({
     required List<BottomSheetTileModel<T>> actions,
     String? title,
@@ -18,7 +18,6 @@ extension BottomSheetExtensionX<T> on BuildContext {
         return DraggableScrollableSheet(
           expand: false,
           initialChildSize: 0.4,
-          minChildSize: 0.25,
           maxChildSize: 0.9,
           builder: (_, controller) {
             return Material(

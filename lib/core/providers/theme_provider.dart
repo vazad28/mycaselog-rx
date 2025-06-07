@@ -46,7 +46,7 @@ class ThemeConfig extends _$ThemeConfig {
 ThemeData currentTheme(Ref ref, BuildContext context) {
   final brightness = View.of(context).platformDispatcher.platformBrightness;
   final appThemeConfig = ref.watch(themeConfigProvider);
-  final theme = AppTheme(context, appThemeConfig);
+  final theme = AppTheme(appThemeConfig);
 
   final currentTheme = switch (appThemeConfig.themeMode) {
     ThemeMode.system => brightness == Brightness.light

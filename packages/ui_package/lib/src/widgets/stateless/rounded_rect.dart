@@ -17,7 +17,8 @@ class RoundedRect extends StatelessWidget {
   Widget build(BuildContext context) {
     if (radius == null) {
       return Container(
-        padding: padding ?? EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+        padding:
+            padding ?? const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
         decoration: ShapeDecoration(
           color: color ?? Colors.transparent,
           shape: const StadiumBorder(),
@@ -29,9 +30,11 @@ class RoundedRect extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius!),
       child: Container(
-          color: color ?? Colors.transparent,
-          padding: padding ?? EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-          child: child),
+        color: color ?? Colors.transparent,
+        padding:
+            padding ?? const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+        child: child,
+      ),
     );
   }
 }

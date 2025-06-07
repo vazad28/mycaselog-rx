@@ -158,19 +158,22 @@ class ReactiveTimestampPicker extends ReactiveFormField<int, DateTime> {
                   },
                   child: InputDecorator(
                     decoration: effectiveDecoration.copyWith(
-                        errorText: field.errorText,
-                        enabled: field.control.enabled,
-                        suffix: RoundedRect(
-                          padding:
-                              EdgeInsets.symmetric(vertical: 2, horizontal: 16),
-                          color: Theme.of(field.context)
-                              .colorScheme
-                              .surfaceContainer,
-                          child: Text(
-                            field.value == null ? '' : field.value!.formatHMJ(),
-                            style: Theme.of(field.context).textTheme.labelLarge,
-                          ),
-                        )),
+                      errorText: field.errorText,
+                      enabled: field.control.enabled,
+                      suffix: RoundedRect(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 2,
+                          horizontal: 16,
+                        ),
+                        color: Theme.of(field.context)
+                            .colorScheme
+                            .surfaceContainer,
+                        child: Text(
+                          field.value == null ? '' : field.value!.formatHMJ(),
+                          style: Theme.of(field.context).textTheme.labelLarge,
+                        ),
+                      ),
+                    ),
                     isFocused: field.control.hasFocus,
                     child: Text(
                       field.value == null
