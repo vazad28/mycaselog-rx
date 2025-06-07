@@ -28,12 +28,12 @@ class CaseDetailsView extends StatelessWidget {
         GestureDetector(
           onTap: () => onTap(1),
           child: const KeepAliveWrapper(
-              key: Key('__templateCaseDataTab__'), child: Placeholder()
+              key: Key('__templateCaseDataTab__'), child: Placeholder(),
               //CaseDetailsTemplatedTab(),
               ),
         ),
         const KeepAliveWrapper(
-            key: Key('__templateCaseDataTab__'), child: Placeholder()
+            key: Key('__templateCaseDataTab__'), child: Placeholder(),
             //CaseDetailsTimelineTab(),
             ),
       ],

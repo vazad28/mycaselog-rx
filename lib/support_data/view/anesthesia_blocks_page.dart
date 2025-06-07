@@ -43,7 +43,7 @@ class AnesthesiaBlocksPage extends ConsumerWidget {
                   block,
                   null,
                 );
-          });
+          },);
         },
       ),
       floatingActionButton: FloatingActionButton(

@@ -79,6 +79,7 @@ class SettingToggleTile extends StatelessWidget {
 
   final bool? dense;
   final Widget? leading;
+  // avoid redundancy
   // ignore: avoid_positional_boolean_parameters
   final void Function(bool) onToggle;
   final String? subTitle;

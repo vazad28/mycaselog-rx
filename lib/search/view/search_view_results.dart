@@ -29,7 +29,9 @@ List<Widget> buildResultTiles<T>(RealmResults<T> results) {
 }
 
 class CasesSearchResultTile extends StatelessWidget {
-  const CasesSearchResultTile({super.key, required CaseModel caseModel});
+  const CasesSearchResultTile({required this.caseModel, super.key});
+
+  final CaseModel caseModel;
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +41,15 @@ class CasesSearchResultTile extends StatelessWidget {
 
 class MediaSearchResultTile extends StatelessWidget {
   const MediaSearchResultTile({
+    required this.mediaModel,
+    required this.results,
+    required this.width,
     super.key,
-    required MediaModel mediaModel,
-    required RealmResults<MediaModel> results,
-    required int width,
   });
+
+  final MediaModel mediaModel;
+  final RealmResults<MediaModel> results;
+  final int width;
 
   @override
   Widget build(BuildContext context) {

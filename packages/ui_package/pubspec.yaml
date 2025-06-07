@@ -7,23 +7,24 @@ environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
-  flutter:
-    sdk: flutter
+  animations: ^2.0.11
   assets_package:
     path: ../assets_package
-  l10n_package:
-    path: ../l10n_package
   data_package:
     path: ../data_package
-  google_fonts: ^6.2.1
-  recase: ^4.1.0
+  flutter:
+    sdk: flutter
   flutter_colorpicker: ^1.0.3
-  animations: ^2.0.11
+  google_fonts: ^6.2.1
   intl: ^0.20.2
+  l10n_package:
+    path: ../l10n_package
   reactive_forms: ^18.0.0
+  recase: ^4.1.0
 
 dev_dependencies:
   build_runner: ^2.4.12
+  very_good_analysis: ^9.0.0
 
 flutter:
   uses-material-design: true

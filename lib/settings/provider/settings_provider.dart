@@ -65,7 +65,7 @@ class TemplatesCount extends _$TemplatesCount {
               (t) => t.templateID,
               (t) => t.versionID,
             )
-            .length);
+            .length,);
 
     ref.onDispose(sub.cancel);
     return 0;

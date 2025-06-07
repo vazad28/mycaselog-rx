@@ -57,7 +57,7 @@ class PatientDataForm extends ConsumerWidget with AppMixins {
             ),
           ),
         ],
-      )),
+      ),),
 
       /// Gender field if in acrive fields
       if (activeFieldsList.contains(ActivableCaseField.gender)) ...[

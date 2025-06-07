@@ -5,5 +5,5 @@ export './src/collections/base_collection.dart';
 export './src/domain/domain.dart';
 export './src/models/models.dart';
 export './src/realm_database.dart';
-export 'src/mixin/sync_manager.dart';
 export 'src/collections/collections.dart';
+export 'src/mixin/sync_manager.dart';

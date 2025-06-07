@@ -31,7 +31,6 @@ class CachedImage extends StatelessWidget {
       fit: fit,
       width: width,
       fadeInDuration: Durations.short1,
-      // ignore: avoid_redundant_argument_values
       fadeOutDuration: Durations.short1,
       image: MediaCacheManager(
         imageUrl ?? mediaModel.fileUri ?? '',

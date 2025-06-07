@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../case_timeline.dart';
 
 class CaseTimelinePage extends ConsumerWidget {
-  final String caseID;
 
   const CaseTimelinePage({required this.caseID, super.key});
+  final String caseID;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

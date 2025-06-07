@@ -69,13 +69,13 @@ extension StateOfX<T> on StateOf<T> {
   /// A simplified mapping for when you only care about specific states
   /// and want to provide default handling for the rest.
   R maybeMap<R>({
+    required R Function() orElse, // Mandatory for unhandled cases,
     R Function()? init,
     R Function(T? data)? initialized,
     R Function(String? message)? loading,
     R Function(T data)? success,
     R Function(Exception e)? failure,
     R Function()? cancelled,
-    required R Function() orElse, // Mandatory for unhandled cases
   }) {
     return switch (this) {
       _Init() when init != null => init(),

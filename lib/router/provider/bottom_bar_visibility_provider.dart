@@ -9,7 +9,7 @@ class BottomNavVisibility extends _$BottomNavVisibility {
   @override
   bool build() => true;
 
-  // ignore: avoid_positional_boolean_parameters
+  // update the state value
   bool update({required bool value}) => state = value;
 
   /// toggle the state of the visibility provider

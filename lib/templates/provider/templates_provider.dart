@@ -20,8 +20,10 @@ final showActiveTemplatesProvider =
     StateProvider.autoDispose<bool>((ref) => true);
 
 @riverpod
-Stream<List<TemplateModel>> templatesGrouped(Ref ref,
-    {bool showActiveOnly = true}) {
+Stream<List<TemplateModel>> templatesGrouped(
+  Ref ref, {
+  bool showActiveOnly = true,
+}) {
   final db = ref.watch(dbProvider);
 
   return db.templatesCollection.getAll().changes.asyncMap((data) {
@@ -116,8 +118,8 @@ class AddTemplateSeeder extends _$AddTemplateSeeder {
 @riverpod
 class AddTemplateNotifier extends _$AddTemplateNotifier {
   late TemplateModel _templateModel;
-  late Map<String, dynamic> _originalModelJson;
-  late FormGroup _formGroup;
+  //late Map<String, dynamic> _originalModelJson;
+  // late FormGroup _formGroup;
 
   @override
   StateOf<TemplateModel> build() {
@@ -139,7 +141,7 @@ class AddTemplateNotifier extends _$AddTemplateNotifier {
 
   void _initialize(TemplateModel model) {
     _templateModel = model;
-    _originalModelJson = model.toJson();
+    //_originalModelJson = model.toJson();
     _createFormGroup(model);
   }
 

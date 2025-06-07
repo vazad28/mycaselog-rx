@@ -13,15 +13,13 @@ class TextRecognizerView extends StatefulWidget {
 }
 
 class _TextRecognizerViewState extends State<TextRecognizerView> {
-  var _script = TextRecognitionScript.latin;
+  TextRecognitionScript _script = TextRecognitionScript.latin;
   var _textRecognizer = TextRecognizer();
   bool _canProcess = true;
   bool _isBusy = false;
   CustomPaint? _customPaint;
 
-  // ignore: use_late_for_private_fields_and_variables, unused_field
-  String? _text;
-  var _cameraLensDirection = CameraLensDirection.back;
+  CameraLensDirection _cameraLensDirection = CameraLensDirection.back;
 
   @override
   Future<void> dispose() async {
@@ -99,9 +97,7 @@ class _TextRecognizerViewState extends State<TextRecognizerView> {
     if (!_canProcess) return;
     if (_isBusy) return;
     _isBusy = true;
-    setState(() {
-      _text = '';
-    });
+    setState(() {});
     final recognizedText = await _textRecognizer.processImage(inputImage);
     if (inputImage.metadata?.size != null &&
         inputImage.metadata?.rotation != null) {
@@ -113,8 +109,7 @@ class _TextRecognizerViewState extends State<TextRecognizerView> {
       );
       _customPaint = CustomPaint(painter: painter);
     } else {
-      _text = 'Recognized text:\n\n${recognizedText.text}';
-      // TODO: set _customPaint to draw boundingRect on top of image
+      /// to do set _customPaint to draw boundingRect on top of image
       _customPaint = null;
     }
     _isBusy = false;

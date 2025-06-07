@@ -8,19 +8,19 @@ class TimelineItemModel {
     this.noteList = const [],
   });
 
-  final String dateKey; // e.g. "2025-05-06"
-  final int surgeryDate; // Epoch millis of surgery
-  final List<MediaModel> mediaList;
-  final List<TimelineNoteModel> noteList;
-
-  DateTime get date => DateTime.parse(dateKey);
-
   factory TimelineItemModel.zero() {
     return TimelineItemModel(
       dateKey: '',
       surgeryDate: 0,
     );
   }
+
+  final String dateKey; // e.g. "2025-05-06"
+  final int surgeryDate; // Epoch millis of surgery
+  final List<MediaModel> mediaList;
+  final List<TimelineNoteModel> noteList;
+
+  DateTime get date => DateTime.parse(dateKey);
 
   TimelineItemModel copyWith({
     String? dateKey,

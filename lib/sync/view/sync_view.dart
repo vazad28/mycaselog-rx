@@ -7,7 +7,6 @@ import 'package:ui_package/ui_package.dart';
 import 'package:utils_package/utils_package.dart';
 
 import '../../core/failure/app_failure.dart';
-import '../../core/failure/logger.dart';
 import '../sync.dart';
 
 final collectionsOrder = [
@@ -75,7 +74,7 @@ class SyncView extends ConsumerWidget {
               onPressed: () async {
                 if (!syncState.isLoading) {
                   final duration = await _onPressed(context, notifier);
-                  print(duration);
+                  debugPrint(duration?.toString());
 
                   if (duration == null && context.mounted) {
                     Navigator.pop(context);

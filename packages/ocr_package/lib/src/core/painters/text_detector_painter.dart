@@ -105,7 +105,6 @@ class TextRecognizerPainter extends CustomPainter {
                 case InputImageRotation.rotation180deg:
                   x = size.width - x;
                   y = size.height - y;
-                  break;
                 case InputImageRotation.rotation270deg:
                   x = translateX(
                     point.y.toDouble(),
@@ -122,9 +121,7 @@ class TextRecognizerPainter extends CustomPainter {
                         rotation,
                         cameraLensDirection,
                       );
-                  break;
               }
-              break;
             case CameraLensDirection.back:
               switch (rotation) {
                 case InputImageRotation.rotation0deg:
@@ -133,7 +130,6 @@ class TextRecognizerPainter extends CustomPainter {
                 case InputImageRotation.rotation180deg:
                   x = size.width - x;
                   y = size.height - y;
-                  break;
                 case InputImageRotation.rotation90deg:
                   x = size.width -
                       translateX(
@@ -150,9 +146,7 @@ class TextRecognizerPainter extends CustomPainter {
                     rotation,
                     cameraLensDirection,
                   );
-                  break;
               }
-              break;
             case CameraLensDirection.external:
               break;
           }

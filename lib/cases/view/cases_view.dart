@@ -84,7 +84,7 @@ class CasesListItem extends StatelessWidget {
           0 => child.tappable(
               context,
               padding: const EdgeInsets.only(
-                  left: AppSpacing.sm, right: AppSpacing.sm),
+                  left: AppSpacing.sm, right: AppSpacing.sm,),
               rounded: true,
               onTap: action,
               onDoubleTap: () => _onDoubleTap(context, caseModel),

@@ -261,7 +261,7 @@ class _AssistantsField extends ConsumerWidget with AddCaseMixin {
     final items = assistantsList
         .map(
           (e) => RadioSelectOption(
-              value: e.name?.titleCase ?? S.of(context).noData),
+              value: e.name?.titleCase ?? S.of(context).noData,),
         )
         .toList();
 

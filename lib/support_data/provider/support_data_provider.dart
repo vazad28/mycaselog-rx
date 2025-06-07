@@ -58,7 +58,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
   }
 
   void updateSurgeryLocation(SurgeryLocationModel surgeryLocationModel,
-      {CrudAction? crudAction = CrudAction.upsert}) {
+      {CrudAction? crudAction = CrudAction.upsert,}) {
     try {
       ref.read(dbProvider).supportDataCollection.upsert(() {
         state.surgeryLocations.crud(

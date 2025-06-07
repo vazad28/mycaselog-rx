@@ -15,7 +15,7 @@ class CaseTileAvatar extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.md, horizontal: AppSpacing.xs),
+          vertical: AppSpacing.md, horizontal: AppSpacing.xs,),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -64,7 +64,7 @@ class CaseTileAvatar extends StatelessWidget {
                       Theme.of(context).textTheme.bodySmall?.lighter(context),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                const MediaPreviewTile()
+                const MediaPreviewTile(),
               ],
             ),
           ),
@@ -87,7 +87,7 @@ class CaseTileFlat extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.md, horizontal: AppSpacing.sm),
+          vertical: AppSpacing.md, horizontal: AppSpacing.sm,),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -125,7 +125,7 @@ class CaseTileFlat extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           SurgeryTile(caseModel: caseModel),
           const SizedBox(height: AppSpacing.sm),
-          const MediaPreviewTile()
+          const MediaPreviewTile(),
         ],
       ),
     );
@@ -144,7 +144,7 @@ class CaseTileAvatarFlat extends StatelessWidget {
 
     return Container(
         padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.md, horizontal: AppSpacing.xs),
+            vertical: AppSpacing.md, horizontal: AppSpacing.xs,),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -202,10 +202,10 @@ class CaseTileAvatarFlat extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 SurgeryTile(caseModel: caseModel),
                 const SizedBox(height: AppSpacing.sm),
-                const MediaPreviewTile()
+                const MediaPreviewTile(),
               ],
-            )),
+            ),),
           ],
-        ));
+        ),);
   }
 }

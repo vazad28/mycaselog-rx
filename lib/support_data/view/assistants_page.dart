@@ -31,7 +31,7 @@ class AssistantsPage extends ConsumerWidget {
             title: Text(assistant.name ?? 'No Name'),
             subtitle: Text((assistant.phone?.isEmpty ?? true)
                 ? 'No Phone'
-                : assistant.phone!),
+                : assistant.phone!,),
             onTap: () => ref
                 .watch(assistantEditorProvider)
                 .show(context, ref, assistant),

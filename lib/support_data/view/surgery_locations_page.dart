@@ -37,7 +37,7 @@ class SurgeryLocationsPage extends ConsumerWidget {
             ref
                 .watch(supportDataNotifierProvider.notifier)
                 .updateSurgeryLocation(location, crudAction: CrudAction.delete);
-          });
+          },);
         },
       ),
       floatingActionButton: FloatingActionButton(

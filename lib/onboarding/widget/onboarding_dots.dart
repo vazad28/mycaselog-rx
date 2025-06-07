@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 class OnboardingAnimatedDot extends StatelessWidget {
   const OnboardingAnimatedDot({
-    required this.isActive, super.key,
+    required this.isActive,
+    super.key,
   });
 
   final bool isActive;
@@ -15,9 +16,8 @@ class OnboardingAnimatedDot extends StatelessWidget {
       height: 6,
       width: isActive ? 20 : 6,
       decoration: BoxDecoration(
-        color: isActive
-            ? colorScheme.primary
-            : colorScheme.onSurface.withOpacity(0.05),
+        color:
+            isActive ? colorScheme.primary : colorScheme.onSurface.withAlpha(5),
         borderRadius: const BorderRadius.all(Radius.circular(12)),
       ),
     );

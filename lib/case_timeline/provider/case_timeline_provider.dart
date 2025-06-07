@@ -1,9 +1,7 @@
 import 'package:data_package/data_package.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:ui_package/ui_package.dart';
-import 'package:utils_package/utils_package.dart';
 import 'package:rxdart/rxdart.dart';
+
 import '../../core/providers/providers.dart';
 
 part '../../generated/case_timeline/provider/case_timeline_provider.g.dart';

@@ -109,7 +109,7 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
       if (mounted) Navigator.of(context).pop();
     });
 
-    print(newTemplateModel.toJson());
+    debugPrint(newTemplateModel.toJson().toString());
   }
 
   @override

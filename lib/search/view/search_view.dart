@@ -71,7 +71,7 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
                 onTap: searchController.openView,
                 leading: const Icon(Icons.search),
                 hintText: widget.hintText,
-                trailing: [widget.trailingWidget ?? const SizedBox.shrink()]
+                trailing: [widget.trailingWidget ?? const SizedBox.shrink()],
                 //const [
                 // if (T == CaseModel)
                 //   const CasesCountWidget()

@@ -83,7 +83,7 @@ class SurgeryTile extends StatelessWidget {
 class MediaPreviewTile extends StatelessWidget {
   const MediaPreviewTile({super.key});
 
-  static const double tileHeight = 56.0;
+  static const double tileHeight = 56;
 
   @override
   Widget build(BuildContext context) {

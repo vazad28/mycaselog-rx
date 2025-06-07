@@ -42,7 +42,7 @@ class TemplateListTile extends ConsumerWidget {
         ),
         const Spacer(),
         Text('ver ${templateModel.versionID}',
-            style: context.textTheme.labelSmall)
+            style: context.textTheme.labelSmall,),
       ],
     );
 

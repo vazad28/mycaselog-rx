@@ -16,6 +16,6 @@ class SyncSettingsSection extends ConsumerWidget {
         },
       ),
       //const Divider(indent: AppSpacing.xlg),
-    ]);
+    ],);
   }
 }

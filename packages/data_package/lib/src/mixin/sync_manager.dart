@@ -76,9 +76,9 @@ mixin SyncManager<T extends RealmObject> on BaseCollection<T> {
   //   syncModel();
   // }
 
-  int _extractTimestamp(T model) {
-    if (model is CaseModel) return model.timestamp;
-    if (model is MediaModel) return model.timestamp;
-    throw Exception('No timestamp extractor defined for ${model.runtimeType}');
-  }
+  // int _extractTimestamp(T model) {
+  //   if (model is CaseModel) return model.timestamp;
+  //   if (model is MediaModel) return model.timestamp;
+  //   throw Exception('No timestamp extractor defined for ${model.runtimeType}');
+  // }
 }
