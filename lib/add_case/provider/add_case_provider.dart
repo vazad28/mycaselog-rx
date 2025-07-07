@@ -132,3 +132,7 @@ class AddCaseNotifier extends _$AddCaseNotifier {
     }
   }
 }
+
+
+/// provider for surgery locations 
+/// we need this separate here so we can update the view

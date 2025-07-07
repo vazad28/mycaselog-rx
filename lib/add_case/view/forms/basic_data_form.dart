@@ -10,6 +10,7 @@ import 'package:ui_package/ui_package.dart';
 import '../../../autocomplete/autocomplete.dart';
 import '../../../core/app_mixins.dart';
 import '../../../core/app_vars.dart';
+import '../../../core/failure/logger.dart';
 import '../../../support_data/support_data.dart';
 import '../../add_case.dart';
 
@@ -136,7 +137,11 @@ class _SurgeryLocationField extends ConsumerWidget with AddCaseMixin {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final items = surgeryLocations(ref)
+    final locations = ref
+        .watch(supportDataNotifierProvider.select((e) => e.surgeryLocations));
+    logger.i(locations);
+
+    final items = locations
         .map(
           (e) => RadioSelectOption(
             title: e.name?.titleCase ?? S.of(context).noData,
@@ -145,15 +150,24 @@ class _SurgeryLocationField extends ConsumerWidget with AddCaseMixin {
         )
         .toList();
 
+    // Create the key using location IDs
+    final key = ValueKey(
+      locations.map((e) => e.locationID).toList(),
+    ); // .toList() ensures a concrete list for ValueKey comparison
+
     return ReactiveSingleSelectField(
+      key: key,
       formControlName: BasicDataModelProps.location.name,
       decoration:
           BasicDataModelProps.location.inputDecor(context, showSuffix: true),
       items: items,
       title: S.of(context).location.pluralize(),
       titleAction: IconButton(
-        onPressed: () {
-          ref.watch(surgeryLocationEditorProvider).show(context, ref, null);
+        onPressed: () async {
+          final newLocation = await ref
+              .watch(surgeryLocationEditorProvider)
+              .show(context, ref, null);
+          if (newLocation != null && !locations.contains(newLocation)) {}
         },
         icon: const Icon(Icons.add),
       ),
@@ -261,7 +275,8 @@ class _AssistantsField extends ConsumerWidget with AddCaseMixin {
     final items = assistantsList
         .map(
           (e) => RadioSelectOption(
-              value: e.name?.titleCase ?? S.of(context).noData,),
+            value: e.name?.titleCase ?? S.of(context).noData,
+          ),
         )
         .toList();
 

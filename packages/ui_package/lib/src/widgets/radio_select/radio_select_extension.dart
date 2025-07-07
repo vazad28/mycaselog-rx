@@ -12,6 +12,7 @@ extension RadioSelectModals on BuildContext {
     Widget? titleAction,
   }) async {
     final page = RadioSelectModal(
+      key: ValueKey(options),
       options: options,
       selectedOption: value == null ? <RadioSelectOption>[] : [value],
       isMultiSelect: false,
@@ -44,6 +45,7 @@ extension RadioSelectModals on BuildContext {
     Widget? titleAction,
   }) async {
     final page = RadioSelectModal(
+      key: ValueKey(options),
       options: options,
       selectedOption: value ?? <RadioSelectOption>[],
       isMultiSelect: true,

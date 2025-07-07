@@ -33,11 +33,18 @@ class SurgeryLocationsPage extends ConsumerWidget {
             onTap: () => ref
                 .watch(surgeryLocationEditorProvider)
                 .show(context, ref, location),
-          ).withDismissible(context, key: ValueKey(location), onDismissed: () {
-            ref
-                .watch(supportDataNotifierProvider.notifier)
-                .updateSurgeryLocation(location, crudAction: CrudAction.delete);
-          },);
+          ).withDismissible(
+            context,
+            key: ValueKey(location),
+            onDismissed: () {
+              ref
+                  .watch(supportDataNotifierProvider.notifier)
+                  .updateSurgeryLocation(
+                    location,
+                    crudAction: CrudAction.delete,
+                  );
+            },
+          );
         },
       ),
       floatingActionButton: FloatingActionButton(
@@ -55,7 +62,7 @@ class SurgeryLocationsPage extends ConsumerWidget {
 class SurgeryLocationEditor {
   const SurgeryLocationEditor();
 
-  Future<void> show(
+  Future<SurgeryLocationModel?> show(
     BuildContext context,
     WidgetRef ref,
     SurgeryLocationModel? model,
@@ -83,13 +90,17 @@ class SurgeryLocationEditor {
       ],
     );
 
-    if (res == null) return;
+    if (res == null) return null;
 
-    ref.watch(supportDataNotifierProvider.notifier).updateSurgeryLocation(
-          surgeryLocationModel
-            ..name = res[SurgeryLocationProps.name.name] as String?
-            ..address = res[SurgeryLocationProps.address.name] as String?
-            ..phone = res[SurgeryLocationProps.phone.name] as String?,
-        );
+    surgeryLocationModel
+      ..name = res[SurgeryLocationProps.name.name] as String?
+      ..address = res[SurgeryLocationProps.address.name] as String?
+      ..phone = res[SurgeryLocationProps.phone.name] as String?;
+
+    /// update the surgerylocation in database
+    ref
+        .watch(supportDataNotifierProvider.notifier)
+        .updateSurgeryLocation(surgeryLocationModel);
+    return surgeryLocationModel;
   }
 }

@@ -128,106 +128,189 @@ class RadioSelectModalState extends State<RadioSelectModal> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: MediaQuery.of(context).size.height,
-            ),
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.lg,
-                  vertical: AppSpacing.xlg,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ..._allOptions.map((option) {
-                      final isSelected =
-                          _selectedOptionOptions.contains(option);
-
-                      return ListTile(
-                        title: Text(option.title ?? option.value),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (option.editable)
-                              IconButton(
-                                icon: const Icon(Icons.close),
-                                onPressed: () => _removeOption(option),
-                              )
-                            else
-                              const SizedBox(width: 48), // placeholder
-                            // trailing
-                            if (widget.isMultiSelect)
-                              Checkbox(
-                                value: isSelected,
-                                onChanged: (_) => _onItemTapped(option),
-                              )
-                            else
-                              Radio<RadioSelectOption>(
-                                value: option,
-                                groupValue: _selectedOptionOptions.isEmpty
-                                    ? null
-                                    : _selectedOptionOptions.first,
-                                onChanged: (_) => _onItemTapped(option),
-                              ),
-                          ],
-                        ),
-                        onTap: () => _onItemTapped(option),
-                      );
-                    }),
-                    const SizedBox(height: AppSpacing.lg),
-                    if (widget.allowAdd)
-                      OutlinedButton.icon(
-                        icon: const Icon(Icons.add),
-                        label: const Text('Add Option'),
-                        onPressed: _showAddOptionDialog,
+        child: Column(
+          children: [
+            // The scrollable section
+            Expanded(
+              // <-- This is the key!
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: LayoutBuilder(
+                  // <-- Use LayoutBuilder here
+                  builder: (BuildContext context, BoxConstraints constraints) {
+                    return ConstrainedBox(
+                      // <-- And ConstrainedBox
+                      constraints: BoxConstraints(
+                        minHeight: constraints
+                            .maxHeight, // Force content to be at least as tall as the viewport
                       ),
-                    const Divider(height: AppSpacing.xxlg),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        FabButton(
-                          icon: Icons.close,
-                          fillColor:
-                              Theme.of(context).colorScheme.surfaceContainer,
-                          onColor: Theme.of(context).colorScheme.onSurface,
-                          onPressed: () => Navigator.of(context).pop(),
-                        ),
-                        if (widget.isMultiSelect) ...[
-                          const SizedBox(width: AppSpacing.xlg),
-                          FabButton(
-                            icon: Icons.check,
-                            onPressed: () => Navigator.of(context)
-                                .pop(_selectedOptionOptions),
+                      child: Center(
+                        // <-- Center the content horizontally and vertically
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.lg,
+                            vertical: AppSpacing.xlg,
                           ),
-                        ],
-                      ],
-                    ),
-                  ],
+                          child: Column(
+                            // SingleChildScrollView takes only one child, so use Column for multiple items
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Text(
+                                'Scrollable Content Starts Here:',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              // Generate many text widgets to make it scrollable
+                              for (int i = 0; i < 5; i++)
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 4.0),
+                                  child: Text('Scrollable Item $i'),
+                                ),
+                              const SizedBox(height: 20),
+                              const Text(
+                                'End of scrollable content.',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
-          ),
+
+            // Another fixed height widget (e.g., a button)
+            Container(
+              padding: const EdgeInsets.all(16),
+              color: Colors.blueGrey[200],
+              child: ElevatedButton(
+                onPressed: () {},
+                child: const Text('Fixed Footer Button'),
+              ),
+            ),
+          ],
         ),
+
+        // child: SingleChildScrollView(
+        //   child: ConstrainedBox(
+        //     constraints: BoxConstraints(
+        //       minHeight: MediaQuery.of(context).size.height,
+        //     ),
+        //     child: Center(
+        //       child: Padding(
+        //         padding: const EdgeInsets.symmetric(
+        //           horizontal: AppSpacing.lg,
+        //           vertical: AppSpacing.xlg,
+        //         ),
+        //         child: Column(
+        //           mainAxisAlignment: MainAxisAlignment.center,
+        //           children: [
+        //             ..._allOptions.map((option) {
+        //               final isSelected =
+        //                   _selectedOptionOptions.contains(option);
+
+        //               return ListTile(
+        //                 title: Text(option.title ?? option.value),
+        //                 trailing: Row(
+        //                   mainAxisSize: MainAxisSize.min,
+        //                   children: [
+        //                     if (option.editable)
+        //                       IconButton(
+        //                         icon: const Icon(Icons.close),
+        //                         onPressed: () => _removeOption(option),
+        //                       )
+        //                     else
+        //                       const SizedBox(width: 48), // placeholder
+        //                     // trailing
+        //                     if (widget.isMultiSelect)
+        //                       Checkbox(
+        //                         value: isSelected,
+        //                         onChanged: (_) => _onItemTapped(option),
+        //                       )
+        //                     else
+        //                       Radio<RadioSelectOption>(
+        //                         value: option,
+        //                         groupValue: _selectedOptionOptions.isEmpty
+        //                             ? null
+        //                             : _selectedOptionOptions.first,
+        //                         onChanged: (_) => _onItemTapped(option),
+        //                       ),
+        //                   ],
+        //                 ),
+        //                 onTap: () => _onItemTapped(option),
+        //               );
+        //             }),
+        //             const SizedBox(height: AppSpacing.lg),
+        //             if (widget.allowAdd)
+        //               OutlinedButton.icon(
+        //                 icon: const Icon(Icons.add),
+        //                 label: const Text('Add Option'),
+        //                 onPressed: _showAddOptionDialog,
+        //               ),
+        //           ],
+        //         ),
+        //       ),
+        //     ),
+        //   ),
+        // ),
       ),
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.xlg,
-          vertical: AppSpacing.xxxlg,
+        padding: const EdgeInsets.only(
+          left: AppSpacing.xlg,
+          right: AppSpacing.xlg,
+          bottom: AppSpacing.xlg,
+          top: AppSpacing.sm,
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              widget.footerTitle.titleCase,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onPrimaryContainer,
-                  ),
+            const Divider(height: AppSpacing.sm),
+            VerticalSpacer.lg,
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.center,
+            //   children: [
+            //     FabButton(
+            //       icon: Icons.close,
+            //       fillColor: Theme.of(context).colorScheme.surfaceContainer,
+            //       onColor: Theme.of(context).colorScheme.onSurface,
+            //       onPressed: () => Navigator.of(context).pop(),
+            //     ),
+            //     if (widget.isMultiSelect) ...[
+            //       const SizedBox(width: AppSpacing.xlg),
+            //       FabButton(
+            //         icon: Icons.check,
+            //         onPressed: () =>
+            //             Navigator.of(context).pop(_selectedOptionOptions),
+            //       ),
+            //     ],
+            //   ],
+            // ),
+            // VerticalSpacer.lg,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  widget.footerTitle.titleCase,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                ),
+                if (widget.footerAction != null) widget.footerAction!,
+              ],
             ),
-            if (widget.footerAction != null) widget.footerAction!,
+            VerticalSpacer.lg,
           ],
         ),
       ),

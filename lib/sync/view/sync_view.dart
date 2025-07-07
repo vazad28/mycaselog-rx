@@ -74,15 +74,21 @@ class SyncView extends ConsumerWidget {
               onPressed: () async {
                 if (!syncState.isLoading) {
                   final duration = await _onPressed(context, notifier);
-                  debugPrint(duration?.toString());
 
                   if (duration == null && context.mounted) {
                     Navigator.pop(context);
                   }
 
-                  final syncTimestamp = DateTime.now().subtract(duration!);
-                  notifier.syncCollection(syncTimestamp.millisecondsSinceEpoch);
-                  // if (context.mounted) Navigator.pop(context);
+                  /// if we have selected all the duration is zero
+                  if (duration == Duration.zero) {
+                    return notifier.syncCollection();
+                  }
+
+                  notifier.syncCollection(
+                    timestamp: DateTime.now()
+                        .subtract(duration!)
+                        .millisecondsSinceEpoch,
+                  );
                 }
               },
               child: const Text('sync'),

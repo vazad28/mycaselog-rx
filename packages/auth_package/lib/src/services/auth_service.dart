@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -17,6 +19,83 @@ class AuthService {
       return firebaseUser == null ? AuthUser.anonymous : firebaseUser.toUser;
     });
   }
+
+  // String _errorMessageFromSignInException(GoogleSignInException e) {
+  //   // In practice, an application should likely have specific handling for most
+  //   // or all of the, but for simplicity this just handles cancel, and reports
+  //   // the rest as generic errors.
+  //   return switch (e.code) {
+  //     GoogleSignInExceptionCode.canceled => 'Sign in canceled',
+  //     _ => 'GoogleSignInException ${e.code}: ${e.description}',
+  //   };
+  // }
+
+  // Future<void> signInWithGoogle() async {
+  //   try {
+  //     final signIn = GoogleSignIn.instance;
+
+  //     await signIn.initialize();
+  //     print('sign in initialized');
+
+  //     signIn.authenticationEvents.listen((event) async {
+  //       print('GoogleSignIn event - $event');
+  //       final user = switch (event) {
+  //         GoogleSignInAuthenticationEventSignIn() => event.user,
+  //         GoogleSignInAuthenticationEventSignOut() => null,
+  //       };
+  //       print(user?.id);
+  //     }).onError((err) {
+  //       final errorMessage = err is GoogleSignInException
+  //           ? _errorMessageFromSignInException(err)
+  //           : 'Unknown error: $err';
+  //       print(errorMessage);
+  //     });
+
+  //     await signIn.attemptLightweightAuthentication(); // or signIn.signIn();
+  //   } catch (err) {
+  //     print(err);
+  //   }
+  // }
+
+  // Google Sign-In
+  // Future<void> signInWithGoogleFuture() async {
+  //   try {
+  //     final googleSignIn = GoogleSignIn.instance;
+
+  //     await googleSignIn.initialize();
+  //     print('GoogleSignIn initialized');
+  //     final googleSignInEvent = await googleSignIn.authenticationEvents.first;
+  //     // .listen(_handleAuthenticationEvent)
+  //     // .onError(_handleAuthenticationError);
+
+  //     final googleUser = // ...
+  //         // #enddocregion CheckAuthorization
+  //         switch (googleSignInEvent) {
+  //       GoogleSignInAuthenticationEventSignIn() => googleSignInEvent.user,
+  //       GoogleSignInAuthenticationEventSignOut() => null,
+  //     };
+  //     print('googleUser obtained from signinevents');
+
+  //     if (googleUser == null) {
+  //       throw SignInCancelled();
+  //     }
+
+  //     final googleAuth = googleUser.authentication;
+  //     final credential = firebase_auth.GoogleAuthProvider.credential(
+  //       // accessToken: googleAuth.accessToken,
+  //       idToken: googleAuth.idToken,
+  //     );
+  //     await _firebaseAuth.signInWithCredential(credential);
+  //   } on SignInCancelled {
+  //     rethrow;
+  //   } catch (error, stackTrace) {
+  //     print(error.toString());
+  //     Error.throwWithStackTrace(
+  //       SignInFailure(),
+  //       stackTrace,
+  //     );
+  //   }
+  // }
 
   // Google Sign-In
   Future<void> signInWithGoogle() async {

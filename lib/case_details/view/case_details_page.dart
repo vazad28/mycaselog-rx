@@ -109,17 +109,25 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
     context
         .openActionsBottomSheet(caseDetailsActions.values.toList())
         .then((selected) {
-      if (!mounted || selected == null) return null;
+      if (selected == null) return null;
 
-      if (selected.action == CaseDetailsActionEnum.generateCasePdf && mounted) {
-        CasePdfRoute(caseID: widget.caseID).push<void>(AppVars.rootContext);
+      /// View PDF page for the case
+      if (selected.action == CaseDetailsActionEnum.generateCasePdf &&
+          AppVars.rootContext.mounted) {
+        AppVars.rootContext
+            .pushRoute<void>(CasePdfRoute(caseID: widget.caseID));
+
+        /// Duplicate the case
       } else if (selected.action == CaseDetailsActionEnum.duplicateCase) {
         final currentCaseModel = watchCaseDetailsModel(ref).requireValue;
         duplicateCase(ref, currentCaseModel).then((newCaseID) {
           if (mounted) context.replaceRoute(AddCaseRoute(caseID: newCaseID));
         });
         ref.watch(dialogServiceProvider).showSnackBar('Not yet implemented');
-      } else if (selected.action == CaseDetailsActionEnum.deleteCase) {
+
+        /// Delete the case
+      } else if (selected.action == CaseDetailsActionEnum.deleteCase &&
+          mounted) {
         context.showConfirmDialog(S.of(context).areYouSure).then((res) {
           if (!res) return;
           final currentCaseModel = watchCaseDetailsModel(ref).requireValue;

@@ -76,11 +76,12 @@ class AuthState extends _$AuthState {
   }
 
   AuthStatus _getAuthState(AuthUser user) {
+    //print(user.id);
     return user.isAnonymous && !isUserOnBoarded
         ? AuthStatus.unboarded
         : user.isAnonymous || !user.isEmailVerified
-        ? AuthStatus.unauthenticated
-        : AuthStatus.authenticated;
+            ? AuthStatus.unauthenticated
+            : AuthStatus.authenticated;
   }
 }
 

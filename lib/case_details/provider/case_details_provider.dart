@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/failure/app_failure.dart';
-import '../../core/failure/logger.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/case_details/provider/case_details_provider.g.dart';

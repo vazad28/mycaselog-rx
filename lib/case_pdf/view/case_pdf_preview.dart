@@ -81,7 +81,7 @@ Future<Uint8List> makeCasePdf({
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Text('Patient Details', textScaleFactor: 1.5),
-              PdfLogo()
+              PdfLogo(),
             ],
           ),
         ),
@@ -113,7 +113,7 @@ Future<Uint8List> makeCasePdf({
               Expanded(
                 child: PaddedText(e.value?.toString().sentenceCase ?? ''),
                 flex: 2,
-              )
+              ),
             ],
           ),
         ),
@@ -139,7 +139,7 @@ Future<Uint8List> makeCasePdf({
               Expanded(
                 child: PaddedText(e.value.toString()),
                 flex: 2,
-              )
+              ),
             ],
           ),
         ),
@@ -202,10 +202,10 @@ Future<Uint8List> makeCasePdf({
                   padding: const EdgeInsets.all(4),
                   child: Text(note ?? ''),
                 ),
-              )
+              ),
             ],
           );
-        })
+        }),
       ],
     ),
   );

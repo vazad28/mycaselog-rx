@@ -33,7 +33,7 @@ class SyncNotifier extends _$SyncNotifier {
     return const StateOf<List<String>>.init();
   }
 
-  void syncCollection(int timestamp) {
+  void syncCollection({int? timestamp}) {
     final collectionsMap = ref.read(syncCollectionsMapProvider);
     final collection = collectionsMap[dbCollection];
 
