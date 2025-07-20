@@ -12,7 +12,7 @@ class SelectionField extends StatelessWidget {
     this.value,
     this.isMultiSelect = false,
     this.title = '',
-    this.titleAction,
+    this.footerTrailing,
   }) : _rootContext = context;
 
   final BuildContext context;
@@ -22,7 +22,7 @@ class SelectionField extends StatelessWidget {
   final bool isMultiSelect;
   final ValueChanged<List<String>?> onChanged;
   final String title;
-  final Widget? titleAction;
+  final Widget? footerTrailing;
 
   final BuildContext _rootContext;
 
@@ -43,7 +43,7 @@ class SelectionField extends StatelessWidget {
                     options.map((e) => RadioSelectOption(value: e)).toList(),
                 value: selectedOptionsList,
                 title: title,
-                titleAction: titleAction,
+                footerTrailing: footerTrailing,
               )
               .then(onChanged);
         } else {
@@ -55,7 +55,7 @@ class SelectionField extends StatelessWidget {
                     ? selectedOptionsList!.first
                     : null,
                 title: title,
-                titleAction: titleAction,
+                footerTrailing: footerTrailing,
               )
               .then((result) => onChanged(result == null ? null : [result]));
         }

@@ -62,7 +62,6 @@ extension DismissibleX on Widget {
   Widget withDismissible(
     BuildContext context, {
     required Key key,
-    //required Future<bool?> Function()? confirmDismiss,
     required void Function() onDismissed,
     Color backgroundColor = Colors.red,
     Icon backgroundIcon = const Icon(Icons.delete, color: Colors.white),

@@ -41,5 +41,6 @@
   "caseDetails": "Case Details",
   "sync": "sync",
   "areYouSure": "Are you sure?",
-  "comment": "comment"
+  "comment": "comment",
+  "anesthesiaBlocks": "Anesthesia Blocks"
 }

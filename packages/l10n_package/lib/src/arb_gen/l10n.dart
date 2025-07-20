@@ -338,6 +338,16 @@ class S {
   String get comment {
     return Intl.message('comment', name: 'comment', desc: '', args: []);
   }
+
+  /// `Anesthesia Blocks`
+  String get anesthesiaBlocks {
+    return Intl.message(
+      'Anesthesia Blocks',
+      name: 'anesthesiaBlocks',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -8,16 +8,17 @@ class FormSaveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const saveIcon = Icon(Icons.cloud_upload);
     if (label != null) {
       return TextButton.icon(
-        icon: const Icon(Icons.save_alt_outlined),
+        icon: saveIcon,
         label: Text(label!),
         onPressed: onPressed,
       );
     }
 
     return IconButton(
-      icon: const Icon(Icons.save_alt_outlined),
+      icon: saveIcon,
       onPressed: onPressed,
     );
   }

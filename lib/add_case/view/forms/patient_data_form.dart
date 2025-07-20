@@ -28,36 +28,38 @@ class PatientDataForm extends ConsumerWidget with AppMixins {
     final children = [
       /// Name initial field
       Expanded(
-          child: Stack(
-        alignment: Alignment.centerRight,
-        children: [
-          _PatientNameField(form: form),
-          RawMaterialButton(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            elevation: 4,
-            constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-            shape: const CircleBorder(),
-            onPressed: () {
-              final patientModel = caseModel.patientModel;
-              if (patientModel == null) return;
-              context
-                  .openAnimationModal<PatientModel?>(
-                SahLabelOcr<PatientModel>(model: patientModel),
-              )
-                  .then((patientModel) {
+        child: Stack(
+          alignment: Alignment.centerRight,
+          children: [
+            _PatientNameField(form: form),
+            RawMaterialButton(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              elevation: 4,
+              constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+              shape: const CircleBorder(),
+              onPressed: () {
+                final patientModel = caseModel.patientModel;
                 if (patientModel == null) return;
-                ref
-                    .watch(patientDataFormGroupProvider.notifier)
-                    .updatePatientDataForm(patientModel);
-              });
-            },
-            child: Icon(
-              Icons.scanner,
-              color: Theme.of(context).colorScheme.secondary,
+                context
+                    .openAnimationModal<PatientModel?>(
+                  SahLabelOcr<PatientModel>(model: patientModel),
+                )
+                    .then((patientModel) {
+                  if (patientModel == null) return;
+                  ref
+                      .watch(patientDataFormGroupProvider.notifier)
+                      .updatePatientDataForm(patientModel);
+                });
+              },
+              child: Icon(
+                Icons.scanner,
+                size: 28,
+                color: Theme.of(context).colorScheme.secondary,
+              ),
             ),
-          ),
-        ],
-      ),),
+          ],
+        ),
+      ),
 
       /// Gender field if in acrive fields
       if (activeFieldsList.contains(ActivableCaseField.gender)) ...[
@@ -148,34 +150,13 @@ class _PatientNameField extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ReactiveTextField<String>(
       formControlName: PatientDataModelProps.initials.name,
-      // decoration: PatientDataModelProps.initials.inputDecor(
-      //   context,
-      //   showSuffix: true,
-      // ),
       decoration: context.inputDecorOutline(
         labelText: PatientDataModelProps.initials.name.titleCase,
         hintText: PatientDataModelProps.initials.name.sentenceCase,
-        //contentPadding: EdgeInsets.all(AppSpacing.lg),
       ),
-      // suffix: SizedBox(
-      //     width: 26,
-      //     height: 26,
-      //     child: GestureDetector(
-      //         onTap: () {
-      //           final caseModel =
-      //               ref.watch(addCaseSeederProvider).requireValue;
-      //           final patientModel = caseModel.patientModel;
-      //           if (patientModel == null) return;
-      //           // context
-      //           //     .openModalScreen<PatientModel?>(
-      //           //   SahLabelOcr<PatientModel>(model: patientModel),
-      //           // )
-      //           //     .then((patientModel) {
-      //           //   if (patientModel == null) return;
-      //           //   updatePatientDataForm(ref, patientModel);
-      //           // });
-      //         },
-      //         child: Icon(Icons.scanner, size: 24)))),
+      inputFormatters: <TextInputFormatter>[
+        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z]')),
+      ],
       readOnly: true,
       onTap: (control) async {
         try {

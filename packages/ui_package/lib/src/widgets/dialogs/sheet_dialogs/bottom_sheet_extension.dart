@@ -10,7 +10,10 @@ extension BottomSheetExtensionX on BuildContext {
     required List<BottomSheetTileModel<T>> actions,
     String? title,
     String? subTitle,
+    Widget? trailingButton,
+    double? initialChildSize,
     SheetLayoutType layout = SheetLayoutType.list,
+    EdgeInsetsGeometry? contentPadding,
   }) {
     return showModalBottomSheet<T?>(
       context: this,
@@ -19,7 +22,7 @@ extension BottomSheetExtensionX on BuildContext {
       builder: (context) {
         return DraggableScrollableSheet(
           expand: false,
-          initialChildSize: 0.4,
+          initialChildSize: initialChildSize ?? 0.4,
           maxChildSize: 0.9,
           builder: (_, controller) {
             return Material(
@@ -32,7 +35,8 @@ extension BottomSheetExtensionX on BuildContext {
                   subTitle: subTitle,
                   actions: actions,
                   layout: layout,
-                  onClose: () => Navigator.of(context).pop(),
+                  trailingButton: trailingButton,
+                  contentPadding: contentPadding,
                 ),
               ),
             );
@@ -73,6 +77,7 @@ extension BottomSheetExtensionX on BuildContext {
     Iterable<AppAction> actions, {
     String? title,
     bool showIndicator = false,
+    EdgeInsetsGeometry? contentPadding,
   }) {
     final ctx = this;
 
@@ -98,6 +103,7 @@ extension BottomSheetExtensionX on BuildContext {
           itemBuilder: (context, index) {
             final action = actions.elementAt(index);
             return ListTile(
+              contentPadding: contentPadding,
               leading: action.leading,
               title: Text(action.title?.camelToTitleCase ?? 'No title'),
               subtitle: action.subTitle != null ? Text(action.subTitle!) : null,

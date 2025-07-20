@@ -72,7 +72,9 @@ class AppTheme {
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
         checkboxTheme: CheckboxThemeData(
-          shape: const RoundedRectangleBorder(),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(AppSpacing.xs)),
+          ),
           fillColor: WidgetStateProperty.resolveWith<Color>((states) {
             if (states.contains(WidgetState.selected)) {
               return colorScheme.primary; // Customize selected color
@@ -117,9 +119,6 @@ class AppTheme {
             color: colorScheme.onSurface.withAlpha(50),
             overflow: TextOverflow.clip,
           ),
-          // helperStyle: TextStyle(
-          //     color: colorScheme.onSurface.withAlpha(50),
-          //     overflow: TextOverflow.fade),
         ),
         dialogTheme: DialogThemeData(
           backgroundColor: Colors.white, // Or a similar light color

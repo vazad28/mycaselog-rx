@@ -15,7 +15,7 @@ class ReactiveMultiSelectField
     super.formControl,
     super.validationMessages,
     super.showErrors,
-    Widget? titleAction,
+    Widget? footerTrailing,
     double disabledOpacity = 0.5,
   }) : super(
           builder: (field) {
@@ -41,7 +41,7 @@ class ReactiveMultiSelectField
                     final newValue = await field.context.openMultiSelectModal(
                       options: items,
                       title: title,
-                      titleAction: titleAction,
+                      footerTrailing: footerTrailing,
                       value: selectedValues,
                     );
 

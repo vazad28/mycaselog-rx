@@ -9,19 +9,23 @@ class BottomActionSheet<T> extends StatelessWidget {
     super.key,
     this.title,
     this.subTitle,
-    this.onClose,
+    this.trailingButton,
+    this.contentPadding,
   });
   final String? title;
   final String? subTitle;
   final List<BottomSheetTileModel<T>> actions;
   final SheetLayoutType layout;
-  final VoidCallback? onClose;
+  final Widget? trailingButton;
+  final EdgeInsetsGeometry? contentPadding;
 
   @override
   Widget build(BuildContext context) {
     final Widget content = switch (layout) {
-      SheetLayoutType.list => _BottomActionSheetListView(actions: actions),
-      SheetLayoutType.grid => _BottomActionSheetGridView(actions: actions),
+      SheetLayoutType.list => _BottomActionSheetListView(
+          actions: actions, contentPadding: contentPadding),
+      SheetLayoutType.grid => _BottomActionSheetGridView(
+          actions: actions, contentPadding: contentPadding),
     };
 
     return Padding(
@@ -54,9 +58,10 @@ class BottomActionSheet<T> extends StatelessWidget {
                     ],
                   ),
                 ),
+              if (trailingButton != null) trailingButton!,
               IconButton(
                 icon: const Icon(Icons.close),
-                onPressed: onClose ?? () => Navigator.of(context).pop(),
+                onPressed: () => Navigator.of(context).pop(),
               ),
             ],
           ),
@@ -69,8 +74,10 @@ class BottomActionSheet<T> extends StatelessWidget {
 }
 
 class _BottomActionSheetListView extends StatelessWidget {
-  const _BottomActionSheetListView({required this.actions});
+  const _BottomActionSheetListView(
+      {required this.actions, this.contentPadding});
   final List<BottomSheetTileModel> actions;
+  final EdgeInsetsGeometry? contentPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +93,7 @@ class _BottomActionSheetListView extends StatelessWidget {
       itemBuilder: (context, index) {
         final action = actions[index];
         return ListTile(
+          contentPadding: contentPadding,
           title: Text(
             action.title,
             style: theme.textTheme.bodyLarge?.copyWith(
@@ -125,8 +133,10 @@ class _BottomActionSheetListView extends StatelessWidget {
 }
 
 class _BottomActionSheetGridView extends StatelessWidget {
-  const _BottomActionSheetGridView({required this.actions});
+  const _BottomActionSheetGridView(
+      {required this.actions, this.contentPadding});
   final List<BottomSheetTileModel> actions;
+  final EdgeInsetsGeometry? contentPadding;
 
   @override
   Widget build(BuildContext context) {

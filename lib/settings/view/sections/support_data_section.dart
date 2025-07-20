@@ -33,7 +33,7 @@ class SupportDataSettingsSection extends ConsumerWidget {
         SettingsTile(
           title: S.of(context).anesthesia,
           subTitle: 'Anesthesia blocks'.hardcoded,
-          leading: const Icon(Icons.vaccines_sharp),
+          leading: const Icon(Icons.nat_rounded),
           trailing: const _AnesthesiaBlocksCount(),
           onTap: () {
             const AnesthesiaBlocksRoute().push<void>(context);

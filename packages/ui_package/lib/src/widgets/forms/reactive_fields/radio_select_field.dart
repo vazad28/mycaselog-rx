@@ -10,7 +10,7 @@ class ReactiveSingleSelectField extends ReactiveFormField<String, String> {
     required String title,
     required InputDecoration decoration,
     required List<RadioSelectOption> items,
-    Widget? titleAction,
+    Widget? footerTrailing,
     super.key,
     super.formControlName,
     super.formControl,
@@ -40,7 +40,7 @@ class ReactiveSingleSelectField extends ReactiveFormField<String, String> {
                       options: items,
                       title: title,
                       value: selectedValue,
-                      titleAction: titleAction,
+                      footerTrailing: footerTrailing,
                     );
 
                     if (newValue == null) return; //back button

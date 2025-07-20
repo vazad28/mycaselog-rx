@@ -85,6 +85,9 @@ class _SelectTemplateBar extends ConsumerWidget with AddCaseMixin {
         .showDraggableBottomActionSheet<TemplateModel?>(
       title: S.of(context).template.titleCase.pluralize(),
       actions: actions,
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+      ),
     );
 
     if (selectedTemplate?.templateID == templateModel?.templateID) return;

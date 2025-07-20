@@ -29,9 +29,11 @@ class AssistantsPage extends ConsumerWidget {
           final assistant = assistants[index];
           return ListTile(
             title: Text(assistant.name ?? 'No Name'),
-            subtitle: Text((assistant.phone?.isEmpty ?? true)
-                ? 'No Phone'
-                : assistant.phone!,),
+            subtitle: Text(
+              (assistant.phone?.isEmpty ?? true)
+                  ? 'No Phone'
+                  : assistant.phone!,
+            ),
             onTap: () => ref
                 .watch(assistantEditorProvider)
                 .show(context, ref, assistant),
@@ -59,7 +61,7 @@ class AssistantsPage extends ConsumerWidget {
 class AssistantEditor {
   const AssistantEditor();
 
-  Future<void> show(
+  Future<AssistantModel?> show(
     BuildContext context,
     WidgetRef ref,
     AssistantModel? model, // Changed to AssistantModel
@@ -91,7 +93,7 @@ class AssistantEditor {
       ],
     );
 
-    if (res == null) return;
+    if (res == null) return null;
 
     ref.watch(supportDataNotifierProvider.notifier).updateAssistant(
           // Changed to updateAssistant
@@ -103,5 +105,7 @@ class AssistantEditor {
             ..photoUrl = res[AssistantModelProps.photoUrl.name]
                 as String?, // Changed to AssistantModelProps
         );
+
+    return assistantModel;
   }
 }

@@ -9,7 +9,7 @@ extension RadioSelectModals on BuildContext {
     required List<RadioSelectOption> options,
     required String title,
     RadioSelectOption? value,
-    Widget? titleAction,
+    Widget? footerTrailing,
   }) async {
     final page = RadioSelectModal(
       key: ValueKey(options),
@@ -17,7 +17,7 @@ extension RadioSelectModals on BuildContext {
       selectedOption: value == null ? <RadioSelectOption>[] : [value],
       isMultiSelect: false,
       footerTitle: title,
-      footerAction: titleAction,
+      footerTrailing: footerTrailing,
     );
 
     final result = await Navigator.of(this).push<RadioSelectOption>(
@@ -42,7 +42,7 @@ extension RadioSelectModals on BuildContext {
     required List<RadioSelectOption> options,
     required String title,
     List<RadioSelectOption>? value,
-    Widget? titleAction,
+    Widget? footerTrailing,
   }) async {
     final page = RadioSelectModal(
       key: ValueKey(options),
@@ -50,7 +50,7 @@ extension RadioSelectModals on BuildContext {
       selectedOption: value ?? <RadioSelectOption>[],
       isMultiSelect: true,
       footerTitle: title,
-      footerAction: titleAction,
+      footerTrailing: footerTrailing,
     );
 
     final result = await Navigator.of(this).push<List<RadioSelectOption>>(

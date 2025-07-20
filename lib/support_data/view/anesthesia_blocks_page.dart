@@ -36,14 +36,18 @@ class AnesthesiaBlocksPage extends ConsumerWidget {
             onTap: () => ref
                 .watch(anesthesiaBlockEditorProvider)
                 .show(context, ref, block),
-          ).withDismissible(context, key: ValueKey(block), onDismissed: () {
-            ref
-                .read(supportDataNotifierProvider.notifier)
-                .updateAnesthesiaBlock(
-                  block,
-                  null,
-                );
-          },);
+          ).withDismissible(
+            context,
+            key: ValueKey(block),
+            onDismissed: () {
+              ref
+                  .read(supportDataNotifierProvider.notifier)
+                  .updateAnesthesiaBlock(
+                    block,
+                    null,
+                  );
+            },
+          );
         },
       ),
       floatingActionButton: FloatingActionButton(
@@ -60,7 +64,7 @@ class AnesthesiaBlocksPage extends ConsumerWidget {
 class AnesthesiaBlockEditor {
   const AnesthesiaBlockEditor();
 
-  Future<void> show(
+  Future<String?> show(
     BuildContext context,
     WidgetRef ref,
     String? block,
@@ -72,11 +76,12 @@ class AnesthesiaBlockEditor {
       label: 'Anesthesia Block',
     );
 
-    if (res == null) return;
+    if (res == null) return null;
 
     ref.read(supportDataNotifierProvider.notifier).updateAnesthesiaBlock(
           block,
           res,
         );
+    return res;
   }
 }

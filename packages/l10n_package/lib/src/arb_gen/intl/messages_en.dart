@@ -25,6 +25,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addTemplate": MessageLookupByLibrary.simpleMessage("Add Template"),
     "anesthesia": MessageLookupByLibrary.simpleMessage("Anesthesia"),
+    "anesthesiaBlocks": MessageLookupByLibrary.simpleMessage(
+      "Anesthesia Blocks",
+    ),
     "anesthesiaTypes": MessageLookupByLibrary.simpleMessage(
       "general,spinal,regional,local,tiva,mac",
     ),

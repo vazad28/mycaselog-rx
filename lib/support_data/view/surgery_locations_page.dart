@@ -16,7 +16,11 @@ class SurgeryLocationsPage extends ConsumerWidget {
     final locations = ref
         .watch(supportDataNotifierProvider.select((e) => e.surgeryLocations))
         .toList()
-      ..sort();
+      ..sort((a, b) {
+        final aName = a.name ?? '';
+        final bName = b.name ?? '';
+        return aName.toLowerCase().compareTo(bName.toLowerCase());
+      });
 
     return Scaffold(
       appBar: AppBar(title: const Text('Surgery Locations')),

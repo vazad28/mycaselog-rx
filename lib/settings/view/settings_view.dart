@@ -30,15 +30,15 @@ class SettingsView extends ConsumerWidget {
           const SyncSettingsSection(),
 
           VerticalSpacer.lg,
-          const SettingsTileDivider(full: true),
-          VerticalSpacer.lg,
-          Center(
-            child: OutlinedButton.icon(
-              onPressed: () {},
-              icon: const Icon(Icons.logout),
-              label: const Text('Logout'),
-            ),
-          ),
+          // const SettingsTileDivider(full: true),
+          // VerticalSpacer.lg,
+          // Center(
+          //   child: OutlinedButton.icon(
+          //     onPressed: () {},
+          //     icon: const Icon(Icons.logout),
+          //     label: const Text('Logout'),
+          //   ),
+          // ),
         ],
       ),
     );
