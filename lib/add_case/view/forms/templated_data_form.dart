@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
+import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../core/app_vars.dart';
@@ -92,21 +93,55 @@ class _DynamicTextField extends StatelessWidget {
   });
 
   final TemplateFieldModel templateFieldModel;
-  final FormControl<String> formControl;
+  final FormControl formControl;
   final FieldType fieldType;
 
   @override
   Widget build(BuildContext context) {
+    final inputDecor = context.inputDecorOutline(
+      labelText: templateFieldModel.title?.titleCase,
+      hintText: templateFieldModel.title?.sentenceCase,
+    );
+
+    if (fieldType case FieldType.number) {
+      return _buildNumberField(inputDecor: inputDecor);
+    } else if (fieldType case FieldType.text) {
+      return _buildTextField(inputDecor: inputDecor);
+    } else if (fieldType case FieldType.date) {
+      return _buildDateField(inputDecor: inputDecor);
+    } else {
+      return _buildTextField(inputDecor: inputDecor);
+    }
+  }
+
+  Widget _buildNumberField({required InputDecoration inputDecor}) {
+    return ReactiveTextField<int>(
+      formControl: formControl as FormControl<int>?,
+      keyboardType: TextInputType.number,
+      decoration: inputDecor,
+    );
+  }
+
+  Widget _buildDateField({required InputDecoration inputDecor}) {
+    return ReactiveTextField<DateTime>(
+      formControl: formControl as FormControl<DateTime>?,
+      keyboardType: TextInputType.datetime,
+      decoration: inputDecor,
+      onTap: (control) async {
+        final selectedDate = await AppVars.rootContext.openDatePicker(
+          initialDate: control.value ?? DateTime.now(),
+        );
+
+        if (selectedDate != null) control.value = selectedDate;
+      },
+    );
+  }
+
+  Widget _buildTextField({required InputDecoration inputDecor}) {
     return ReactiveTextField<String>(
-      formControl: formControl,
-      keyboardType: fieldType == FieldType.number
-          ? TextInputType.number
-          : TextInputType.text,
-      decoration: InputDecoration(labelText: templateFieldModel.title),
-      // onChanged: (_) {
-      //   print(
-      //       'FormControl for ${templateFieldModel.slug}: ${formControl.dirty}');
-      // },
+      formControl: formControl as FormControl<String>,
+      keyboardType: TextInputType.text,
+      decoration: inputDecor,
     );
   }
 }
