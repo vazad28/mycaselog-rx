@@ -14,12 +14,9 @@ import 'package:ui_package/ui_package.dart';
 import '../../add_case/view/add_case_page.dart';
 import '../../case_details/case_details.dart';
 import '../../core/app_vars.dart';
-
 import '../../core/widgets/async_widgets.dart';
 import '../../router/app_router.gr.dart';
-import '../../search/search.dart';
 import '../cases.dart';
-import '../widget/cases_count_widget.dart';
 import '../widget/cases_search_bar.dart';
 
 part './cases_view.dart';
@@ -55,7 +52,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
       appBar: AppBar(
         elevation: 0,
         toolbarHeight: 0,
-        surfaceTintColor: context.colorScheme.surfaceTint,
+        surfaceTintColor: context.colorScheme.primary,
       ),
       body: CustomScrollView(
         controller: _scrollController,
@@ -81,20 +78,16 @@ class _CasesView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return AsyncValueSliverWidget<RealmResultsChanges<CaseModel>>(
+    return AsyncValueSliverWidget<RealmResults<CaseModel>>(
       key: key,
       value: ref.watch(casesNotifierProvider),
       data: (data) {
-        if (data.results.isEmpty) {
+        if (data.isEmpty) {
           return SliverFillRemaining(
-            child: Loading(
-              text: S.of(context).noData,
-            ),
+            child: Loading(text: S.of(context).noData),
           );
         }
-        return CasesView(
-          caseModels: data.results,
-        );
+        return CasesView(caseModels: data);
       },
     );
   }

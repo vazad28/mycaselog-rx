@@ -15,7 +15,7 @@ class CasesCountWidget extends ConsumerWidget {
       data: (data) => Padding(
         padding: const EdgeInsets.only(right: AppSpacing.sm),
         child: Text(
-          data.results.length.toString(),
+          data.length.toString(),
           style: Theme.of(context).textTheme.titleMedium,
         ),
       ),

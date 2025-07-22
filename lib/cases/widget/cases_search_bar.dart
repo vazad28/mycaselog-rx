@@ -92,8 +92,13 @@ class _CasesSearchBarState extends ConsumerState<CasesSearchBar> {
           Expanded(
             child: SearchView<CaseModel>(
               anchorStyle: SearchBarStyle.bar,
+              hintText: 'Search cases',
               onSearch: (searchTerm) {
-                return ref
+                if (searchTerm == null || searchTerm.isEmpty) {
+                  ref.watch(casesNotifierProvider.notifier).resetSearch();
+                  return;
+                }
+                ref
                     .watch(casesNotifierProvider.notifier)
                     .searchCases(searchTerm);
               },

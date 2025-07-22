@@ -10,7 +10,6 @@ import 'package:utils_package/utils_package.dart';
 
 import '../../autocomplete/autocomplete.dart';
 import '../../core/failure/app_failure.dart';
-import '../../core/failure/logger.dart';
 import '../../core/providers/providers.dart';
 import '../../support_data/provider/support_data_provider.dart';
 
@@ -106,14 +105,14 @@ class AddCaseNotifier extends _$AddCaseNotifier {
       final patientFormValues = ref.read(patientDataFormGroupProvider).value;
       final templatedFormValues =
           ref.read(templatedDataFormGroupProvider).value;
-      logger.i('Form values read');
+      //logger.i('Form values read');
 
       /// update with basic data
       final caseModelJson = {..._caseModel.toJson(), ...basicFormValues};
-      logger.i('caseModelJson generated');
+      //logger.i('caseModelJson generated');
 
       final currTemplateModel = ref.read(currentCaseTemplateProvider);
-      logger.i('currTemplateModel read');
+      //logger.i('currTemplateModel read');
 
       final createdModel = CaseModelX.fromJson(caseModelJson)
         ..patientModel = PatientModelX.fromJson(
@@ -123,7 +122,7 @@ class AddCaseNotifier extends _$AddCaseNotifier {
         ..templateID = currTemplateModel?.templateID
         ..fieldValuesJson = jsonEncode(templatedFormValues);
 
-      logger.i('model for save created');
+      //logger.i('model for save created');
 
       return ref.watch(dbProvider).casesCollection.add(createdModel);
     } on Exception catch (e) {
@@ -132,7 +131,3 @@ class AddCaseNotifier extends _$AddCaseNotifier {
     }
   }
 }
-
-
-/// provider for surgery locations 
-/// we need this separate here so we can update the view

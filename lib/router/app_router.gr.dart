@@ -254,7 +254,7 @@ class AssistantsRoute extends _i23.PageRouteInfo<void> {
 class CaseDetailsRoute extends _i23.PageRouteInfo<CaseDetailsRouteArgs> {
   CaseDetailsRoute({
     required String caseID,
-    int? activeTab = 0,
+    int? activeTab,
     _i24.Key? key,
     List<_i23.PageRouteInfo>? children,
   }) : super(
@@ -277,7 +277,7 @@ class CaseDetailsRoute extends _i23.PageRouteInfo<CaseDetailsRouteArgs> {
       final args = data.argsAs<CaseDetailsRouteArgs>(
         orElse: () => CaseDetailsRouteArgs(
           caseID: pathParams.getString('caseID'),
-          activeTab: pathParams.optInt('activeTab', 0),
+          activeTab: pathParams.optInt('activeTab'),
         ),
       );
       return _i7.CaseDetailsPage(
@@ -290,11 +290,7 @@ class CaseDetailsRoute extends _i23.PageRouteInfo<CaseDetailsRouteArgs> {
 }
 
 class CaseDetailsRouteArgs {
-  const CaseDetailsRouteArgs({
-    required this.caseID,
-    this.activeTab = 0,
-    this.key,
-  });
+  const CaseDetailsRouteArgs({required this.caseID, this.activeTab, this.key});
 
   final String caseID;
 

@@ -16,7 +16,7 @@ import '../case_details.dart';
 class CaseDetailsPage extends ConsumerStatefulWidget {
   const CaseDetailsPage({
     @PathParam('caseID') required this.caseID,
-    @PathParam('activeTab') this.activeTab = 0,
+    @PathParam('activeTab') this.activeTab,
     super.key,
   });
 
@@ -45,6 +45,7 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
     /// active tab based on router or settings
     _activeTab =
         widget.activeTab ?? ref.read(settingsNotifierProvider).caseTileNavigate;
+    print('Active tab: $_activeTab');
 
     if (_activeTab > 2) {
       _activeTab = ref.read(localStorageProvider).caseTileNavigateTo;

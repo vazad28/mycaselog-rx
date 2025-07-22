@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:realm/realm.dart';
 
 import '../search.dart';
 
@@ -17,7 +16,7 @@ class SearchView<T> extends ConsumerStatefulWidget {
   });
 
   final SearchBarStyle anchorStyle;
-  final RealmResults<T>? Function(String) onSearch;
+  final void Function(String?) onSearch;
   final Widget? trailingWidget;
   final String? hintText;
 
@@ -28,6 +27,9 @@ class SearchView<T> extends ConsumerStatefulWidget {
 class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
   late final SearchViewController<T> controller;
 
+  Widget? _leadingIconWidget;
+  bool _currSearchTextEmpty = true;
+
   @override
   void initState() {
     super.initState();
@@ -35,13 +37,19 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
       ref: ref,
       onSearch: widget.onSearch,
     );
+
+    controller.searchController.addListener(_serchTextListener);
+
+    // Initialize the controller and load search history after the first frame
     SchedulerBinding.instance
         .addPostFrameCallback((_) => controller.loadHistory());
   }
 
   @override
   void dispose() {
+    debugPrint('SearchView: Disposing controller and clearing search history');
     controller.dispose();
+    controller.searchController.removeListener(_serchTextListener);
     super.dispose();
   }
 
@@ -56,7 +64,7 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
         onPressed: () {
           Navigator.of(context).pop();
           controller.searchController.clear();
-          controller.focusNode.unfocus();
+          controller.focusNode.unfocus(); // call this after popping
         },
       ),
       builder: (context, searchController) {
@@ -69,24 +77,50 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
                   EdgeInsets.symmetric(horizontal: 16),
                 ),
                 onTap: searchController.openView,
-                leading: const Icon(Icons.search),
+                leading: _leadingIconWidget ?? _createLeadingIconWidget(),
                 hintText: widget.hintText,
                 trailing: [widget.trailingWidget ?? const SizedBox.shrink()],
-                //const [
-                // if (T == CaseModel)
-                //   const CasesCountWidget()
-                // else
-                //   const MediaCountWidget(),
-                //],
-                )
+              )
             : IconButton(
+                padding: EdgeInsets.zero,
                 icon: const Icon(Icons.search),
                 onPressed: searchController.openView,
               );
       },
-      viewOnSubmitted: (value) => controller.onSelect(value.trim()),
-      viewBuilder: (children) => controller.buildView(children),
+      viewOnSubmitted: (value) => controller.onSubmit(context, value.trim()),
       suggestionsBuilder: (context, _) => controller.buildSuggestions(context),
     );
+  }
+
+  Widget _createLeadingIconWidget() {
+    const iconSize = 24.0;
+
+    return SizedBox(
+      width: 24,
+      height: 48,
+      child: Center(
+        child: controller.searchController.text.isNotEmpty
+            ? GestureDetector(
+                onTap: () {
+                  controller.searchController.clear();
+                  controller.focusNode.unfocus();
+                  widget.onSearch.call(null);
+                },
+                child: const Icon(Icons.close, size: iconSize),
+              )
+            : const Icon(Icons.search, size: iconSize),
+      ),
+    );
+  }
+
+  void _serchTextListener() {
+    final newSearchTextEmpty = controller.searchController.text.isEmpty;
+
+    if (_currSearchTextEmpty != newSearchTextEmpty) {
+      setState(() {
+        _currSearchTextEmpty = newSearchTextEmpty;
+        _leadingIconWidget = _createLeadingIconWidget();
+      });
+    }
   }
 }

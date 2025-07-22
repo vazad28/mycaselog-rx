@@ -6,8 +6,6 @@ publish_to: none
 environment:
   sdk: '>=3.0.0-339.0.dev <4.0.0'
 
-dependency_overrides:
-  #source_gen : ^1.1.0
   
 dependencies:
   auth_package:

@@ -97,28 +97,75 @@ class AuthService {
   //   }
   // }
 
-  // Google Sign-In
+  // // Google Sign-In
+  // Future<void> signInWithGoogle() async {
+  //   try {
+  //     final googleSignIn = GoogleSignIn();
+  //     final googleUser = await googleSignIn.signIn();
+  //     if (googleUser == null) {
+  //       throw SignInCancelled();
+  //     }
+
+  //     final googleAuth = await googleUser.authentication;
+  //     final credential = firebase_auth.GoogleAuthProvider.credential(
+  //       accessToken: googleAuth.accessToken,
+  //       idToken: googleAuth.idToken,
+  //     );
+  //     await _firebaseAuth.signInWithCredential(credential);
+  //   } on SignInCancelled {
+  //     rethrow;
+  //   } catch (error, stackTrace) {
+  //     Error.throwWithStackTrace(
+  //       SignInFailure(),
+  //       stackTrace,
+  //     );
+  //   }
+  // }
+
   Future<void> signInWithGoogle() async {
+    final googleSignIn = GoogleSignIn.instance;
     try {
-      final googleSignIn = GoogleSignIn();
-      final googleUser = await googleSignIn.signIn();
-      if (googleUser == null) {
+      // MUST be triggered from a user interaction (e.g., button tap)
+      await googleSignIn.initialize();
+
+      // This replaces `signIn()` from older versions
+      await googleSignIn.authenticate();
+
+      // Wait for authentication result
+      final event = await googleSignIn.authenticationEvents.first;
+
+      final user = switch (event) {
+        GoogleSignInAuthenticationEventSignIn() => event.user,
+        GoogleSignInAuthenticationEventSignOut() => null,
+      };
+
+      // Check for existing authorization.
+      // #docregion CheckAuthorization
+      final authorization =
+          await user?.authorizationClient.authorizationForScopes(
+        const [
+          'https://www.googleapis.com/auth/userinfo.email',
+          'https://www.googleapis.com/auth/userinfo.profile',
+        ],
+      );
+      // #enddocregion CheckAuthorization
+      if (user == null) {
         throw SignInCancelled();
       }
 
-      final googleAuth = await googleUser.authentication;
+      if (authorization == null) {
+        throw SignInFailure('Authorization failed');
+      }
       final credential = firebase_auth.GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
+        //accessToken: user.authentication.,
+        idToken: user.authentication.idToken,
       );
+
       await _firebaseAuth.signInWithCredential(credential);
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
-      Error.throwWithStackTrace(
-        SignInFailure(),
-        stackTrace,
-      );
+      Error.throwWithStackTrace(SignInFailure(), stackTrace);
     }
   }
 
