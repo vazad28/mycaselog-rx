@@ -348,6 +348,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Unknown request`
+  String get unknownRequest {
+    return Intl.message(
+      'Unknown request',
+      name: 'unknownRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `surgery`
+  String get surgery {
+    return Intl.message('surgery', name: 'surgery', desc: '', args: []);
+  }
+
+  /// `media`
+  String get media {
+    return Intl.message('media', name: 'media', desc: '', args: []);
+  }
+
+  /// `Retry upload`
+  String get retryUpload {
+    return Intl.message(
+      'Retry upload',
+      name: 'retryUpload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove Upload`
+  String get removeUpload {
+    return Intl.message(
+      'Remove Upload',
+      name: 'removeUpload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please note that the content will be deleted for good.\nThis action can not be undone`
+  String get contentHardDeleteWarning {
+    return Intl.message(
+      'Please note that the content will be deleted for good.\\nThis action can not be undone',
+      name: 'contentHardDeleteWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mycaselog app media files`
+  String get mediaShareSubjectLine {
+    return Intl.message(
+      'Mycaselog app media files',
+      name: 'mediaShareSubjectLine',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

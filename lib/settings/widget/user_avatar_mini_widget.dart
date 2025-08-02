@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:media_manager/media_manager.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/failure/logger.dart';
 import '../../core/providers/providers.dart';
-import '../../media_manager/media_cache/media_cache_manager.dart';
 
 class UserAvatarMiniWidget extends ConsumerWidget {
   const UserAvatarMiniWidget({super.key});

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:media_manager/media_manager.dart';
 
-import '../../media_manager/media_cache/media_cache.dart';
 import '../user_profile.dart';
 
 class UserAvatarWidget extends ConsumerWidget with UserProfileMixin {

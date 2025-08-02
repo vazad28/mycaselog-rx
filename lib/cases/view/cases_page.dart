@@ -11,11 +11,9 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:realm/realm.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../add_case/view/add_case_page.dart';
 import '../../case_details/case_details.dart';
 import '../../core/app_vars.dart';
 import '../../core/widgets/async_widgets.dart';
-import '../../router/app_router.gr.dart';
 import '../cases.dart';
 import '../widget/cases_search_bar.dart';
 
@@ -49,6 +47,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
     return Scaffold(
       key: const Key('__cases_page_scaffold_key__'),
       backgroundColor: context.colorScheme.surface,
+      extendBody: true,
       appBar: AppBar(
         elevation: 0,
         toolbarHeight: 0,
@@ -66,8 +65,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
         _scrollController,
         key: const Key('__add_case_fab_button_key__'),
         title: 'Add Case',
-        onTap: () =>
-            AppVars.rootContext.openAnimationModal<void>(const AddCasePage()),
+        onTap: () => AppVars.rootContext.navigateToPath('/new/0/false'),
       ),
     );
   }

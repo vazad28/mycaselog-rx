@@ -40,6 +40,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "caseDetails": MessageLookupByLibrary.simpleMessage("Case Details"),
     "comment": MessageLookupByLibrary.simpleMessage("comment"),
+    "contentHardDeleteWarning": MessageLookupByLibrary.simpleMessage(
+      "Please note that the content will be deleted for good.\\nThis action can not be undone",
+    ),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
       "Error loading data",
@@ -49,12 +52,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "general": MessageLookupByLibrary.simpleMessage("General"),
     "left": MessageLookupByLibrary.simpleMessage("Left"),
     "location": MessageLookupByLibrary.simpleMessage("location"),
+    "media": MessageLookupByLibrary.simpleMessage("media"),
+    "mediaShareSubjectLine": MessageLookupByLibrary.simpleMessage(
+      "Mycaselog app media files",
+    ),
     "na": MessageLookupByLibrary.simpleMessage("NA"),
     "newText": MessageLookupByLibrary.simpleMessage("New"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
     "noData": MessageLookupByLibrary.simpleMessage("No Data"),
     "ok": MessageLookupByLibrary.simpleMessage("ok"),
     "option": MessageLookupByLibrary.simpleMessage("Option"),
+    "removeUpload": MessageLookupByLibrary.simpleMessage("Remove Upload"),
+    "retryUpload": MessageLookupByLibrary.simpleMessage("Retry upload"),
     "right": MessageLookupByLibrary.simpleMessage("Right"),
     "select": MessageLookupByLibrary.simpleMessage("Select"),
     "selectAction": MessageLookupByLibrary.simpleMessage("Select action"),
@@ -66,6 +75,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "speciality": MessageLookupByLibrary.simpleMessage("Speciality"),
     "submit": MessageLookupByLibrary.simpleMessage("submit"),
     "supportData": MessageLookupByLibrary.simpleMessage("Support Data"),
+    "surgery": MessageLookupByLibrary.simpleMessage("surgery"),
     "surgerySideList": MessageLookupByLibrary.simpleMessage(
       "left,right,bilateral,NA",
     ),
@@ -80,6 +90,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "theme": MessageLookupByLibrary.simpleMessage("Theme"),
     "title": MessageLookupByLibrary.simpleMessage("Title"),
     "type": MessageLookupByLibrary.simpleMessage("Type"),
+    "unknownRequest": MessageLookupByLibrary.simpleMessage("Unknown request"),
     "welcomeToMycaselog": MessageLookupByLibrary.simpleMessage(
       "Welcome to MyCaselog",
     ),

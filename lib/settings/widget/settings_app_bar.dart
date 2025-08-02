@@ -13,7 +13,7 @@ class SettingsAppBar extends StatelessWidget {
       toolbarHeight: kMinInteractiveDimension * 1.5,
       expandedHeight: kMinInteractiveDimension * 2.5,
       titleSpacing: 0,
-      elevation: 0,
+      elevation: 1,
       pinned: true,
       title: SizedBox(
         height: kMinInteractiveDimension,

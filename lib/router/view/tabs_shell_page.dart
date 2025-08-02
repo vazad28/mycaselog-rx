@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../helper/tabs_destinations.dart';
-import '../provider/bottom_bar_visibility_provider.dart';
+import 'app_bottom_nav_bar.dart';
 
 part 'scaffolds/bottom_tabs_scaffold.dart';
 part 'scaffolds/hamburger_tabs_scaffold.dart';

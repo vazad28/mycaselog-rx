@@ -46,6 +46,8 @@ class CasesNotifier extends _$CasesNotifier {
     // Start listening to live Realm results
     final results = _db.casesCollection.getAll(
       orderByField: BasicDataModelProps.surgeryDate.name,
+      orderByType: OrderByType.descending,
+      removed: 0,
     );
 
     // Keep initial data
@@ -86,36 +88,3 @@ class CasesNotifier extends _$CasesNotifier {
     return ref.watch(dbProvider).casesCollection.search(searchTerm);
   }
 }
-
-// @riverpod
-// class CasesNotifier extends _$CasesNotifier {
-//   @override
-//   Stream<RealmResultsChanges<CaseModel>> build() {
-//     /// Listen for settings provider to start or stop firebse sync
-//     // ref.listen(firestoreLiveSyncProvider, (previous, next) {
-//     //   logger.fine('settingsNotifierProvider listening for sync');
-//     // });
-
-//     return ref
-//         .watch(dbProvider)
-//         .casesCollection
-//         .getAll(orderByField: BasicDataModelProps.surgeryDate.name)
-//         .changes;
-//   }
-
-//   /// Full text search cases
-//   RealmResults<CaseModel> searchCases(String searchTerm) {
-//     return ref.watch(dbProvider).casesCollection.search(searchTerm);
-//   }
-
-//   Future<void> pullToRefresh() {
-//     return Future.sync(() => {});
-//     //try {
-//     //return Future<void>.delayed(const Duration(milliseconds: 1600)).then((_) {
-//     //return ref.watch(dbProvider).casesCollection.refreshBacklinks();
-//     //});
-//     //} on Exception catch (e) {
-//     //e.showFailureSnackBar();
-//     //}
-//   }
-// }

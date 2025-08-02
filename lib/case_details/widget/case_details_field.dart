@@ -21,21 +21,9 @@ class CaseDetailsField extends StatelessWidget {
       decoration: context.inputDecorOutline(
         labelText: label,
         suffix: Text(suffix ?? ''),
+        hintText: (value?.isEmpty ?? true) ? 'no data' : null,
       ),
       child: Text(value ?? '', style: Theme.of(context).textTheme.titleMedium),
     ).paddingAll(6);
-    //return child.paddingAll(6);
-    // final child = InputDecorator(
-    //   decoration: InputDecoration(
-    //     isDense: true,
-    //     floatingLabelBehavior: FloatingLabelBehavior.always,
-    //     labelText: label?.titleCase,
-    //     enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-    //     hintText: 'enter..',
-    //     suffixText: suffix,
-    //   ),
-    //   child: Text(value ?? '', style: Theme.of(context).textTheme.titleMedium),
-    // );
-    // return child.paddingAll(6);
   }
 }

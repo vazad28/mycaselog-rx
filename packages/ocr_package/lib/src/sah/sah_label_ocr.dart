@@ -156,7 +156,7 @@ class _SahLabelOcrState<T> extends State<SahLabelOcr>
       debugPrint(recognizedText.text);
 
       _createReturnModel(recognizedText);
-    } on Exception catch (e) {
+    } on Exception catch (e, st) {
       debugPrint(e.toString().toUpperCase());
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

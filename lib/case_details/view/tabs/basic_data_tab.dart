@@ -1,13 +1,4 @@
-import 'package:data_package/data_package.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:l10n_package/l10n_package.dart';
-import 'package:recase/recase.dart';
-import 'package:ui_package/ui_package.dart';
-
-import '../../../core/app_mixins.dart';
-import '../../case_details.dart';
-import '../../widget/case_details_field.dart';
+part of '../case_details_view.dart';
 
 class CaseDetailsBasicDataTab extends ConsumerWidget {
   const CaseDetailsBasicDataTab({super.key});
@@ -40,14 +31,14 @@ class CaseDetailsBasicDataTab extends ConsumerWidget {
                     ),
                     _PatientDetailsWidget(
                       caseModel: caseModel,
-                    ),
+                    ).paddingAll(AppSpacing.xs),
                     const LabeledDivider(
                       label: 'Basic case data',
                       height: 36,
                     ),
                     _BasicCaseDataWidget(
                       caseModel: caseModel,
-                    ),
+                    ).paddingAll(AppSpacing.xs),
                   ]),
                 ),
               ],
@@ -106,35 +97,32 @@ class _PatientDetailsWidget extends ConsumerWidget with AppMixins {
       ],
     ];
 
-    final Widget child = Container(
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth > 500 || children.length < 4) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: children,
-            );
-          } else {
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [children[0], children[1]],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [children[2], children[3]],
-                ),
-              ],
-            );
-          }
-        },
-      ),
+    final child = LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth > 500 || children.length < 4) {
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: children,
+          );
+        } else {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [children[0], children[1]],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [children[2], children[3]],
+              ),
+            ],
+          );
+        }
+      },
     );
 
     return child;

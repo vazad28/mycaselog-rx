@@ -1,7 +1,6 @@
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
-import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 /// ////////////////////////////////////////////////////////////////////
@@ -80,33 +79,33 @@ class SurgeryTile extends StatelessWidget {
 /// ////////////////////////////////////////////////////////////////////
 /// Media Preview tile
 /// ////////////////////////////////////////////////////////////////////
-class MediaPreviewTile extends StatelessWidget {
-  const MediaPreviewTile({super.key});
+// class MediaPreviewTile extends StatelessWidget {
+//   const MediaPreviewTile({super.key});
 
-  static const double tileHeight = 56;
+//   static const double tileHeight = 56;
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: tileHeight,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          spacing: AppSpacing.sm,
-          children: [
-            _buildPlaceholder(width: 56),
-            _buildPlaceholder(width: 32),
-          ],
-        ),
-      ),
-    );
-  }
+//   @override
+//   Widget build(BuildContext context) {
+//     return SizedBox(
+//       height: tileHeight,
+//       child: SingleChildScrollView(
+//         scrollDirection: Axis.horizontal,
+//         child: Row(
+//           spacing: AppSpacing.sm,
+//           children: [
+//             _buildPlaceholder(width: 56),
+//             _buildPlaceholder(width: 32),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
 
-  /// TODO: Replace with actual media preview widgets
-  Widget _buildPlaceholder({required double width}) {
-    return Placeholder(
-      fallbackHeight: tileHeight,
-      fallbackWidth: width,
-    );
-  }
-}
+//   /// TODO: Replace with actual media preview widgets
+//   Widget _buildPlaceholder({required double width}) {
+//     return Placeholder(
+//       fallbackHeight: tileHeight,
+//       fallbackWidth: width,
+//     );
+//   }
+// }

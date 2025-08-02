@@ -2,7 +2,6 @@ import 'package:collection/collection.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 import 'package:utils_package/utils_package.dart';
 
@@ -67,7 +66,7 @@ class SyncView extends ConsumerWidget {
             ),
             loading: (_) => const CircularProgressIndicator.adaptive(),
             failure: (e) {
-              e.log();
+              e.toAppFailure().log();
               return const Text('Error');
             },
             orElse: () => TextButton(

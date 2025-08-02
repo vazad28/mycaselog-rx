@@ -49,11 +49,16 @@ class AppRouter extends RootStackRouter {
           guards: [authGuard],
           page: NotFoundRoute.page,
         ),
-        // AutoRoute(
-        //   path: '/case/:caseID/:tabIndex',
-        //   guards: [authGuard], // Optional guard
-        //   page: AddCaseRoute.page,
-        // ),
+        AutoRoute(
+          path: '/case_pdf',
+          guards: [authGuard],
+          page: CasePdfRoute.page,
+        ),
+        AutoRoute(
+          path: '/:caseID/:tabIndex/:duplicate',
+          guards: [authGuard],
+          page: AddCaseRoute.page,
+        ),
         AutoRoute(
           page: TabsShellRoute.page,
           guards: [homeGuard],
@@ -63,10 +68,6 @@ class AppRouter extends RootStackRouter {
               page: casesTab.page,
               children: [
                 AutoRoute(path: '', page: CasesRoute.page),
-                AutoRoute(
-                  path: 'case/:caseID/:tabIndex',
-                  page: AddCaseRoute.page,
-                ),
                 AutoRoute(
                   path: ':caseID/:tabIndex',
                   page: CaseDetailsRoute.page,

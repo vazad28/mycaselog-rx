@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/widgets/unsaved_form_pop_scope.dart';
@@ -115,10 +114,11 @@ class _AddPatientModalController extends ConsumerState<AddPatientModal>
     );
 
     final body = ConstrainedCenteredWidget(
-        child: ReactiveForm(
-      formGroup: form,
-      child: formWidget,
-    ),);
+      child: ReactiveForm(
+        formGroup: form,
+        child: formWidget,
+      ),
+    );
 
     return UnsavedFormPopScope(
       form: form,

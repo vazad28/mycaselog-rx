@@ -42,5 +42,12 @@
   "sync": "sync",
   "areYouSure": "Are you sure?",
   "comment": "comment",
-  "anesthesiaBlocks": "Anesthesia Blocks"
+  "anesthesiaBlocks": "Anesthesia Blocks",
+  "unknownRequest": "Unknown request",
+  "surgery": "surgery",
+  "media": "media",
+  "retryUpload": "Retry upload",
+  "removeUpload": "Remove Upload",
+  "contentHardDeleteWarning": "Please note that the content will be deleted for good.\\nThis action can not be undone",
+  "mediaShareSubjectLine": "Mycaselog app media files"
 }

@@ -38,6 +38,7 @@ class _CasePdfPageState extends ConsumerState<CasePdfPage> with AppMixins {
 
     return Scaffold(
       appBar: AppBar(
+        //backgroundColor: context.colorScheme.primaryContainer,
         title: const Text('Pdf Document'),
         actions: [
           IconButton(
@@ -95,9 +96,11 @@ class _CasePdfPageState extends ConsumerState<CasePdfPage> with AppMixins {
       if (shareResult.status == ShareResultStatus.success) {
         dialogService.showSnackBar('success');
       }
-    } on Exception catch (err) {
-      err.log();
-      dialogService.showSnackBar('Error in sharing case pdf file');
+    } on Exception catch (e) {
+      e.toAppFailure().log();
+      e.toAppFailure().showSnackBar(
+            customMessage: 'Error in sharing case pdf file',
+          );
     }
   }
 }

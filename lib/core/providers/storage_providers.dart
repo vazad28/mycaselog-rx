@@ -41,9 +41,9 @@ class LocalStorage {
 
   final SharedPreferences sharedPrefs;
 
-  int get caseTileNavigateTo =>
+  int getCaseTileNavigateTo() =>
       sharedPrefs.getInt(StorageKeys.caseTileNavigate) ?? 0;
-  set caseTileNavigateTo(int value) =>
+  void setCaseTileNavigateTo(int value) =>
       sharedPrefs.setInt(StorageKeys.caseTileNavigate, value);
 
   /// Cases View tile style
@@ -56,6 +56,18 @@ class LocalStorage {
       sharedPrefs.getInt(StorageKeys.caseListTileBorderStyle) ?? 0;
   void setCasesTileBorderStyle(int value) =>
       sharedPrefs.setInt(StorageKeys.caseListTileBorderStyle, value);
+
+  /// Media Tile style int 0 for list, 1 for grid
+  int getMediaGridTileStyle() =>
+      sharedPrefs.getInt(StorageKeys.mediaGridTileStyle) ?? 0;
+  void setMediaGridTileStyle(int value) =>
+      sharedPrefs.setInt(StorageKeys.mediaGridTileStyle, value);
+
+  /// Notes title style int 0 for list, 1 for grid
+  int noteListTileStyle() =>
+      sharedPrefs.getInt(StorageKeys.noteListTileStyle) ?? 0;
+  void setNoteListTileStyle(int value) =>
+      sharedPrefs.setInt(StorageKeys.noteListTileStyle, value);
 
   /// case Media search
   List<String> getCaseMediaRecentSearches() {

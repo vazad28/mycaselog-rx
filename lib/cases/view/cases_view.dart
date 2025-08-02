@@ -59,7 +59,8 @@ class CasesListItem extends StatelessWidget {
     BuildContext context,
     CaseModel caseModel,
   ) {
-    return AddCaseRoute(caseID: caseModel.id).push<void>(context);
+    AppVars.rootContext.navigateToPath('/${caseModel.id}/null/false');
+    //AppVars.rootContext.pushRoute<void>(AddCaseRoute(caseID: caseModel.id));
   }
 
   @override
@@ -84,7 +85,9 @@ class CasesListItem extends StatelessWidget {
           0 => child.tappable(
               context,
               padding: const EdgeInsets.only(
-                  left: AppSpacing.sm, right: AppSpacing.sm,),
+                left: AppSpacing.sm,
+                right: AppSpacing.sm,
+              ),
               rounded: true,
               onTap: action,
               onDoubleTap: () => _onDoubleTap(context, caseModel),

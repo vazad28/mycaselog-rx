@@ -52,7 +52,7 @@ class MediaCacheManager extends ImageProvider<MediaCacheManager> {
     try {
       final file = await mngr.getSingleFile(url, headers: headers);
       return _loadAsyncFromFile(key, file, decode);
-    } on Exception catch (err) {
+    } catch (err) {
       final localFile = File(url);
       if (localFile.existsSync()) {
         return _loadAsyncFromFile(key, localFile, decode);
@@ -70,6 +70,7 @@ class MediaCacheManager extends ImageProvider<MediaCacheManager> {
   }
 
   @override
+  // ignore: avoid_equals_and_hash_code_on_mutable_classes
   bool operator ==(Object other) {
     if (other.runtimeType != runtimeType) return false;
     final res = other is MediaCacheManager && other.url == url;

@@ -29,4 +29,8 @@ class SupportDataCollection extends BaseCollection<SupportDataModel>
       pushToFirestore(model);
     });
   }
+
+  RealmResults<SupportDataModel> getSupportData() {
+    return realm.all<SupportDataModel>();
+  }
 }

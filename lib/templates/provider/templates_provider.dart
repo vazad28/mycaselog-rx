@@ -70,8 +70,8 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
         '${templateModel.templateID}_v${templateModel.versionID}';
     return guardedFuture(
       ref.read(dbProvider).templatesCollection.add(templateModel),
-      onAppFailure: (e) {
-        e.showFailureDialog();
+      onAppFailure: (f) {
+        f.showDialog();
       },
     );
   }

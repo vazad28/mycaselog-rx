@@ -4,13 +4,13 @@ import 'dart:io';
 
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
+import 'package:media_manager/media_manager.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../case_timeline/case_timeline.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
-import '../../media_manager/media_cache/media_cache.dart';
 
 part '../../generated/case_pdf/provider/case_pdf_provider.g.dart';
 
@@ -176,8 +176,8 @@ class CasePdfNotifier extends _$CasePdfNotifier {
       );
 
       state = AsyncData(casePdfModel);
-    } on Exception catch (err) {
-      err.log();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).log();
       rethrow;
     }
   }

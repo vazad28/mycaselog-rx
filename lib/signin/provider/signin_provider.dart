@@ -22,7 +22,7 @@ class SigninNotifier extends _$SigninNotifier {
       await ref.watch(authServiceProvider).signInWithGoogle();
     } on AuthFailure catch (e, st) {
       state = StateOf<SignIn>.failure(e);
-      e.showFailureSnackBar(stackTrace: st);
+      e.toAppFailure(stackTrace: st).showSnackBar();
     }
   }
 

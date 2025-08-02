@@ -1,6 +1,6 @@
 part of '../tabs_shell_page.dart';
 
-class BottomTabScaffold extends ConsumerWidget {
+class BottomTabScaffold extends StatelessWidget {
   const BottomTabScaffold({
     required this.tabsRouter,
     required this.child,
@@ -11,18 +11,16 @@ class BottomTabScaffold extends ConsumerWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final isBottomNavVisible = ref.watch(bottomNavVisibilityProvider);
+  Widget build(BuildContext context) {
+    final bottomNavbar = NavigationBar(
+      selectedIndex: tabsRouter.activeIndex,
+      onDestinationSelected: tabsRouter.setActiveIndex,
+      destinations: tabDestinations,
+    );
 
     return Scaffold(
       body: SafeArea(child: child),
-      bottomNavigationBar: isBottomNavVisible
-          ? NavigationBar(
-              selectedIndex: tabsRouter.activeIndex,
-              onDestinationSelected: tabsRouter.setActiveIndex,
-              destinations: tabDestinations,
-            )
-          : null,
+      bottomNavigationBar: AppBottomNavBar(bottomNavbar),
     );
   }
 }

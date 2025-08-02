@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
-import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 class CaseDetailsAppBar extends StatelessWidget implements PreferredSizeWidget {

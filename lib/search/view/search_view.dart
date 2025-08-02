@@ -38,18 +38,17 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
       onSearch: widget.onSearch,
     );
 
-    controller.searchController.addListener(_serchTextListener);
-
     // Initialize the controller and load search history after the first frame
-    SchedulerBinding.instance
-        .addPostFrameCallback((_) => controller.loadHistory());
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      controller.loadHistory();
+    });
   }
 
   @override
   void dispose() {
     debugPrint('SearchView: Disposing controller and clearing search history');
     controller.dispose();
-    controller.searchController.removeListener(_serchTextListener);
+    controller.searchController.removeListener(_searchTextListener);
     super.dispose();
   }
 
@@ -67,6 +66,8 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
           controller.focusNode.unfocus(); // call this after popping
         },
       ),
+      // viewOnOpen: () => ref.watch(bottomNavVisibilityProvider.notifier).hide(),
+      // viewOnClose: () => ref.watch(bottomNavVisibilityProvider.notifier).show(),
       builder: (context, searchController) {
         return widget.anchorStyle == SearchBarStyle.bar
             ? SearchBar(
@@ -113,7 +114,7 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
     );
   }
 
-  void _serchTextListener() {
+  void _searchTextListener() {
     final newSearchTextEmpty = controller.searchController.text.isEmpty;
 
     if (_currSearchTextEmpty != newSearchTextEmpty) {

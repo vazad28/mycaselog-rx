@@ -53,16 +53,14 @@ abstract class BaseCollection<T extends RealmObject> with RealmBacklinkMixin {
   RealmResults<T> getAll({
     String? orderByField,
     OrderByType orderByType = OrderByType.descending,
+    int removed = 0,
   }) {
     return orderByField == null
-        ? realm.all<T>()
-        : realm
-            .query<T>('TRUEPREDICATE SORT($orderByField ${orderByType.type})');
-  }
-
-  // Retrieves all items from Realm, optionally sorted by a specific field
-  RealmResults<T> getAllNotRemoved() {
-    return realm.all<T>().query(r'removed == $0', [0]);
+        ? realm.all<T>().query(r'removed == $0', [removed])
+        : realm.all<T>().query(
+            'removed == \$0 AND TRUEPREDICATE SORT($orderByField ${orderByType.type})',
+            [removed],
+          );
   }
 
   // Returns the total count of items in Realm for this collection

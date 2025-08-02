@@ -366,7 +366,27 @@ class _CurrentThemeProviderElement extends AutoDisposeProviderElement<ThemeData>
   BuildContext get context => (origin as CurrentThemeProvider).context;
 }
 
-String _$authStateHash() => r'8b03ecdb72b3cf75c16e2209992cabf774e9093c';
+String _$imageUploadServiceHash() =>
+    r'b90e0e27a293abbb65ee2daee83d24382d91b328';
+
+/// Riverpod provider to use the dialog service
+///
+/// Copied from [imageUploadService].
+@ProviderFor(imageUploadService)
+final imageUploadServiceProvider = Provider<ImageUploadService>.internal(
+  imageUploadService,
+  name: r'imageUploadServiceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$imageUploadServiceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef ImageUploadServiceRef = ProviderRef<ImageUploadService>;
+String _$authStateHash() => r'd7dc690a1f908b6400f5ab962b3b2203d35e1bc7';
 
 /// See also [AuthState].
 @ProviderFor(AuthState)

@@ -14,4 +14,10 @@ class BottomNavVisibility extends _$BottomNavVisibility {
 
   /// toggle the state of the visibility provider
   void toggle() => state = !state;
+
+  /// toggle the state of the visibility provider
+  void hide() => state = false;
+
+  /// show the state of the visibility provider
+  void show() => state = true;
 }

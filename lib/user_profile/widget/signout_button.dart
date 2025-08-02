@@ -50,11 +50,11 @@ class _SignOutButtonState extends ConsumerState<SignOutButton> {
         ref.watch(signOutButtonNotifierProvider.notifier).update(value: false);
         //ref.watch(authStateProvider.notifier).onLogoutRequested();
       });
-    } on Exception catch (e) {
+    } on Exception catch (e, st) {
       if (mounted) {
         ref.watch(signOutButtonNotifierProvider.notifier).update(value: false);
       }
-      e.showFailureSnackBar();
+      e.toAppFailure(stackTrace: st).showSnackBar();
     }
   }
 }

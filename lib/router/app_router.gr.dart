@@ -58,12 +58,22 @@ class AddCaseRoute extends _i23.PageRouteInfo<AddCaseRouteArgs> {
   AddCaseRoute({
     String caseID = 'new',
     int tabIndex = 0,
+    bool toDuplicate = false,
     _i24.Key? key,
     List<_i23.PageRouteInfo>? children,
   }) : super(
           AddCaseRoute.name,
-          args: AddCaseRouteArgs(caseID: caseID, tabIndex: tabIndex, key: key),
-          rawPathParams: {'caseID': caseID, 'tabIndex': tabIndex},
+          args: AddCaseRouteArgs(
+            caseID: caseID,
+            tabIndex: tabIndex,
+            toDuplicate: toDuplicate,
+            key: key,
+          ),
+          rawPathParams: {
+            'caseID': caseID,
+            'tabIndex': tabIndex,
+            'toDuplicate': toDuplicate,
+          },
           initialChildren: children,
         );
 
@@ -77,11 +87,13 @@ class AddCaseRoute extends _i23.PageRouteInfo<AddCaseRouteArgs> {
         orElse: () => AddCaseRouteArgs(
           caseID: pathParams.getString('caseID', 'new'),
           tabIndex: pathParams.getInt('tabIndex', 0),
+          toDuplicate: pathParams.getBool('toDuplicate', false),
         ),
       );
       return _i2.AddCasePage(
         caseID: args.caseID,
         tabIndex: args.tabIndex,
+        toDuplicate: args.toDuplicate,
         key: args.key,
       );
     },
@@ -89,17 +101,24 @@ class AddCaseRoute extends _i23.PageRouteInfo<AddCaseRouteArgs> {
 }
 
 class AddCaseRouteArgs {
-  const AddCaseRouteArgs({this.caseID = 'new', this.tabIndex = 0, this.key});
+  const AddCaseRouteArgs({
+    this.caseID = 'new',
+    this.tabIndex = 0,
+    this.toDuplicate = false,
+    this.key,
+  });
 
   final String caseID;
 
   final int tabIndex;
 
+  final bool toDuplicate;
+
   final _i24.Key? key;
 
   @override
   String toString() {
-    return 'AddCaseRouteArgs{caseID: $caseID, tabIndex: $tabIndex, key: $key}';
+    return 'AddCaseRouteArgs{caseID: $caseID, tabIndex: $tabIndex, toDuplicate: $toDuplicate, key: $key}';
   }
 
   @override
@@ -108,11 +127,13 @@ class AddCaseRouteArgs {
     if (other is! AddCaseRouteArgs) return false;
     return caseID == other.caseID &&
         tabIndex == other.tabIndex &&
+        toDuplicate == other.toDuplicate &&
         key == other.key;
   }
 
   @override
-  int get hashCode => caseID.hashCode ^ tabIndex.hashCode ^ key.hashCode;
+  int get hashCode =>
+      caseID.hashCode ^ tabIndex.hashCode ^ toDuplicate.hashCode ^ key.hashCode;
 }
 
 /// generated route for

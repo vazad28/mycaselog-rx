@@ -21,13 +21,13 @@ class SupportDataNotifier extends _$SupportDataNotifier {
     final sub = ref
         .watch(dbProvider)
         .supportDataCollection
-        .getAll()
-        .changes
+        .getSingle(ref.read(authUserProvider).id)
+        ?.changes
         .listen((data) {
-      if (data.results.isNotEmpty) state = data.results.last.toUnmanaged();
+      state = data.object.toUnmanaged();
     });
 
-    ref.onDispose(sub.cancel);
+    ref.onDispose(() => sub?.cancel());
 
     return SupportDataModelX.zero(ref.read(authUserProvider).id);
   }
@@ -42,8 +42,8 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         );
         return state;
       });
-    } on Exception catch (e) {
-      e.showFailureDialog();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).showDialog();
     }
   }
 
@@ -60,8 +60,8 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         );
         return state;
       });
-    } on Exception catch (e) {
-      e.showFailureDialog();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).showDialog();
     }
   }
 
@@ -72,8 +72,8 @@ class SupportDataNotifier extends _$SupportDataNotifier {
             .crudSimple(oldValue: oldValue, newValue: newValue);
         return state;
       });
-    } on Exception catch (e) {
-      e.showFailureDialog();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).showDialog();
     }
   }
 
@@ -84,8 +84,8 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         state.activeBasicFields.addAll(activeFields);
         return state;
       });
-    } on Exception catch (e) {
-      e.showFailureDialog();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).showDialog();
     }
   }
 }

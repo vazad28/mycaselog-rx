@@ -1,7 +1,18 @@
+import 'dart:convert';
+
+import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
-import 'tabs/basic_data_tab.dart';
+import '../../core/app_mixins.dart';
+import '../../core/widgets/async_widgets.dart';
+import '../provider/case_details_provider.dart';
+import '../widget/case_details_field.dart';
+
+part 'tabs/basic_data_tab.dart';
+part 'tabs/templated_data_tab.dart';
 
 class CaseDetailsView extends StatelessWidget {
   const CaseDetailsView({
@@ -28,14 +39,14 @@ class CaseDetailsView extends StatelessWidget {
         GestureDetector(
           onTap: () => onTap(1),
           child: const KeepAliveWrapper(
-              key: Key('__templateCaseDataTab__'), child: Placeholder(),
-              //CaseDetailsTemplatedTab(),
-              ),
+            key: Key('__templateCaseDataTab__'),
+            child: CaseDetailsTemplatedDataTab(),
+          ),
         ),
         const KeepAliveWrapper(
-            key: Key('__templateCaseDataTab__'), child: Placeholder(),
-            //CaseDetailsTimelineTab(),
-            ),
+          key: Key('__templateCaseDataTab__'), child: Placeholder(),
+          //CaseDetailsTimelineTab(),
+        ),
       ],
     );
   }

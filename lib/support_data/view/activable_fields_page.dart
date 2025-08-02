@@ -55,7 +55,8 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
 
     _activeState = activeFields.isEmpty
         ? Map.fromEntries(
-            ActivableFields.values.map((field) => MapEntry(field, true)),)
+            ActivableFields.values.map((field) => MapEntry(field, true)),
+          )
         : Map.fromEntries(
             activeFields.map((field) {
               final k = ActivableFields.values.byName(field);
@@ -95,8 +96,8 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
       );
 
       Navigator.of(context).pop();
-    } on Exception catch (e) {
-      e.showFailureDialog();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).showDialog();
     }
   }
 

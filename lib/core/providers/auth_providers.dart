@@ -67,7 +67,7 @@ class AuthState extends _$AuthState {
     try {
       await _authService.signOut();
     } on AuthFailure catch (e, st) {
-      e.log(stackTrace: st);
+      e.toAppFailure(stackTrace: st).log();
     }
   }
 

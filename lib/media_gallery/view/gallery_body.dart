@@ -1,0 +1,168 @@
+part of 'media_gallery_page.dart';
+
+const _defaultBackgroundColor = Colors.black;
+const _defaultCloseButtonColor = Colors.white;
+const _defaultCloseButtonTooltip = 'Close';
+
+/// An internal widget that is used to hold a state to activate/deactivate the ability to
+/// swipe-to-dismiss. This needs to be tied to the zoom scale of the current image, since
+/// the user needs to be able to pan around on a zoomed-in image without triggering the
+/// swipe-to-dismiss gesture.
+class MediaGalleryBody extends StatefulWidget {
+  const MediaGalleryBody(
+    this.imageProvider, {
+    this.backgroundColor = _defaultBackgroundColor,
+    this.closeButtonTooltip = _defaultCloseButtonTooltip,
+    this.closeButtonColor = _defaultCloseButtonColor,
+    super.key,
+    this.immersive = true,
+    this.onPageChanged,
+    this.onViewerDismissed,
+    this.useSafeArea = false,
+    this.swipeDismissible = false,
+    this.doubleTapZoomable = false,
+  });
+
+  final EasyImageProvider imageProvider;
+  final bool immersive;
+  final void Function(int)? onPageChanged;
+  final void Function(int)? onViewerDismissed;
+  final bool useSafeArea;
+  final bool swipeDismissible;
+  final bool doubleTapZoomable;
+  final Color backgroundColor;
+  final String closeButtonTooltip;
+  final Color closeButtonColor;
+
+  @override
+  State<MediaGalleryBody> createState() => _MediaGalleryBodyState();
+}
+
+class _MediaGalleryBodyState extends State<MediaGalleryBody> {
+  /// This is used to either activate or deactivate the ability to swipe-to-dismissed, based on
+  /// whether the current image is zoomed in (scale > 0) or not.
+  DismissDirection _dismissDirection = DismissDirection.down;
+  void Function()? _internalPageChangeListener;
+  late final PageController _pageController;
+
+  /// This is needed because of https://github.com/thesmythgroup/easy_image_viewer/issues/27
+  /// When no global key was used, the state was re-created on the initial zoom, which
+  /// caused the new state to have _pagingEnabled set to true, which in turn broke
+  /// paning on the zoomed-in image.
+  final _popScopeKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController =
+        PageController(initialPage: widget.imageProvider.initialIndex);
+    if (widget.onPageChanged != null) {
+      _internalPageChangeListener = () {
+        widget.onPageChanged!(_pageController.page?.round() ?? 0);
+      };
+      _pageController.addListener(_internalPageChangeListener!);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_internalPageChangeListener != null) {
+      _pageController.removeListener(_internalPageChangeListener!);
+    }
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // ignore: deprecated_member_use
+    final popScopeAwareDialog = WillPopScope(
+      onWillPop: () async {
+        _handleDismissal();
+        return true;
+      },
+      key: _popScopeKey,
+
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
+        children: <Widget>[
+          EasyImageViewPager(
+            easyImageProvider: widget.imageProvider,
+            pageController: _pageController,
+            doubleTapZoomable: widget.doubleTapZoomable,
+            onScaleChanged: (scale) {
+              setState(() {
+                _dismissDirection = scale <= 1.0
+                    ? DismissDirection.down
+                    : DismissDirection.none;
+              });
+            },
+          ),
+        ],
+      ),
+      //),
+    );
+
+    if (widget.swipeDismissible) {
+      return Dismissible(
+        direction: _dismissDirection,
+        resizeDuration: null,
+        confirmDismiss: (dir) async {
+          return true;
+        },
+        onDismissed: (_) {
+          Navigator.of(context).pop();
+
+          _handleDismissal();
+        },
+        key: const Key('__dismissible_media_gallery_body__'),
+        child: popScopeAwareDialog,
+      );
+    } else {
+      return popScopeAwareDialog;
+    }
+  }
+
+  // Internal function to be called whenever the dialog
+  // is dismissed, whether through the Android back button,
+  // through the "x" close button, or through swipe-to-dismiss.
+  void _handleDismissal() {
+    if (widget.onViewerDismissed != null) {
+      widget.onViewerDismissed?.call(_pageController.page?.round() ?? 0);
+    }
+
+    if (widget.immersive) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    }
+    if (_internalPageChangeListener != null) {
+      _pageController.removeListener(_internalPageChangeListener!);
+    }
+  }
+}
+
+class MediaModelImageProvider extends EasyImageProvider {
+  MediaModelImageProvider({
+    required this.mediaModels,
+    this.initialIndex = 0,
+  });
+
+  final List<MediaModel> mediaModels;
+  @override
+  final int initialIndex;
+
+  @override
+  ImageProvider<Object> imageBuilder(BuildContext context, int index) {
+    final mediaModel = mediaModels[index];
+    final fileUri =
+        mediaModel.thumbUri ?? mediaModel.mediumUri ?? mediaModel.fileUri ?? '';
+
+    return MediaCacheManager(
+      fileUri,
+      errorListener: (_) => Assets.images.missingImage,
+    );
+  }
+
+  @override
+  int get imageCount => mediaModels.length;
+}

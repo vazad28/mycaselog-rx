@@ -38,8 +38,8 @@ class SettingsNotifier extends _$SettingsNotifier {
           .then((res) {
         state = res.toUnmanaged();
       });
-    } on Exception catch (e) {
-      e.showFailureSnackBar();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).showSnackBar();
     }
   }
 
@@ -55,17 +55,15 @@ class SettingsNotifier extends _$SettingsNotifier {
 class TemplatesCount extends _$TemplatesCount {
   @override
   int build() {
-    final sub = ref
-        .watch(dbProvider)
-        .templatesCollection
-        .getAll()
-        .changes
-        .listen((items) => state = items.results
-            .groupLatestBy(
-              (t) => t.templateID,
-              (t) => t.versionID,
-            )
-            .length,);
+    final sub =
+        ref.watch(dbProvider).templatesCollection.getAll().changes.listen(
+              (items) => state = items.results
+                  .groupLatestBy(
+                    (t) => t.templateID,
+                    (t) => t.versionID,
+                  )
+                  .length,
+            );
 
     ref.onDispose(sub.cancel);
     return 0;

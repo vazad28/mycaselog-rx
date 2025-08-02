@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:recase/recase.dart';
+
+import 'extensions.dart';
 
 extension InputDecorationsExt on BuildContext {
   InputDecoration inputDecorOutline({

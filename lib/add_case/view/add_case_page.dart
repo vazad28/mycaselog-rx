@@ -16,11 +16,13 @@ class AddCasePage extends ConsumerStatefulWidget {
   const AddCasePage({
     @PathParam('caseID') this.caseID = 'new',
     @PathParam('tabIndex') this.tabIndex = 0,
+    @PathParam('toDuplicate') this.toDuplicate = false,
     super.key,
   });
 
   final String caseID;
   final int tabIndex;
+  final bool toDuplicate;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _AddCasePageState();
@@ -45,7 +47,9 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
         if (widget.tabIndex > 0) _tabController.animateTo(widget.tabIndex);
       });
 
-      ref.watch(addCaseSeederProvider.notifier).seed(widget.caseID);
+      ref
+          .watch(addCaseSeederProvider.notifier)
+          .seed(widget.caseID, toDuplicate: widget.toDuplicate);
     });
   }
 
@@ -77,7 +81,9 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
   Widget build(BuildContext context) {
     final scaffold = Scaffold(
       appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
         title: const Text('Add Case'),
+        leading: const BackButton(),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: TabBar(
@@ -94,9 +100,9 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
               if (!_validateForms) return;
               try {
                 await ref.watch(addCaseNotifierProvider.notifier).submit();
-                if (context.mounted) context.pop();
-              } on Exception catch (e) {
-                e.showFailureSnackBar();
+                if (context.mounted) context.pop(true);
+              } on Exception catch (e, st) {
+                e.toAppFailure(stackTrace: st).showSnackBar();
               }
             },
           ),

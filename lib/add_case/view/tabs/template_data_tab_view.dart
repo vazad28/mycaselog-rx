@@ -2,7 +2,6 @@ import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
-import 'package:recase/recase.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../core/app_vars.dart';
@@ -59,7 +58,7 @@ class _SelectTemplateBar extends ConsumerWidget with AddCaseMixin {
     TemplateModel? templateModel,
   ) async {
     final templates =
-        ref.read(dbProvider).templatesCollection.getAllNotRemoved();
+        ref.read(dbProvider).templatesCollection.getAll(removed: 1);
 
     final groupedTemplates = templates.groupLatestBy(
       (t) => t.templateID,

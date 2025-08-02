@@ -7,7 +7,7 @@ import 'package:ui_package/ui_package.dart';
 
 import '../app_vars.dart';
 
-part './failure_mapper.dart';
+part './app_failure_mapper.dart';
 
 class AppFailure implements Exception {
   const AppFailure({
@@ -20,7 +20,7 @@ class AppFailure implements Exception {
   final String? code;
   final StackTrace? stackTrace;
 
-  void showFailureSnackBar({String? customMessage}) {
+  void showSnackBar({String? customMessage}) {
     ScaffoldMessenger.of(AppVars.rootContext)
         .showSnackBar(SnackBar(content: Text(customMessage ?? message)));
   }
@@ -30,7 +30,7 @@ class AppFailure implements Exception {
     if (stackTrace != null) debugPrint(stackTrace.toString());
   }
 
-  void showFailureDialog() {
+  void showDialog() {
     AppVars.rootContext.showInfoDialog(message, 'Error: $code');
   }
 

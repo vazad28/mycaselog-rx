@@ -26,7 +26,7 @@ class AddCaseSeeder extends _$AddCaseSeeder {
     return const AsyncValue.loading();
   }
 
-  void seed(String caseID) {
+  void seed(String caseID, {required bool toDuplicate}) {
     if (caseID == 'new') {
       state = AsyncValue.data(CaseModelX.zero());
       return;
@@ -35,8 +35,27 @@ class AddCaseSeeder extends _$AddCaseSeeder {
 
     if (caseModel == null) {
       state = AsyncValue.error('No case', StackTrace.current);
-    } else {
+      return;
+    }
+
+    if (!toDuplicate) {
       state = AsyncValue.data(caseModel);
+    } else {
+      /// If to duplicate, we create a new CaseModel with the same data
+      final newCaseID = ModelUtils.uniqueID;
+      final newTimestamp = ModelUtils.getTimestamp;
+
+      final oldCaseJson = caseModel.toJson();
+      oldCaseJson['id'] = newCaseID;
+      oldCaseJson['createdAt'] = newTimestamp;
+      oldCaseJson['timestamp'] = newTimestamp;
+      oldCaseJson
+        ..remove('medias') // remove medias to avoid copying them
+        ..remove('notes') // remove medias to avoid copying them
+        ..remove('linkedCaseModel'); // remove backlinks to avoid copying them
+
+      final newCaseModel = CaseModelX.fromJson(oldCaseJson);
+      state = AsyncValue.data(newCaseModel);
     }
   }
 }
@@ -105,7 +124,6 @@ class AddCaseNotifier extends _$AddCaseNotifier {
       final patientFormValues = ref.read(patientDataFormGroupProvider).value;
       final templatedFormValues =
           ref.read(templatedDataFormGroupProvider).value;
-      //logger.i('Form values read');
 
       /// update with basic data
       final caseModelJson = {..._caseModel.toJson(), ...basicFormValues};
@@ -120,13 +138,14 @@ class AddCaseNotifier extends _$AddCaseNotifier {
         )
         ..versionID = currTemplateModel?.versionID
         ..templateID = currTemplateModel?.templateID
+        ..timestamp = ModelUtils.getTimestamp
         ..fieldValuesJson = jsonEncode(templatedFormValues);
 
       //logger.i('model for save created');
 
       return ref.watch(dbProvider).casesCollection.add(createdModel);
-    } on Exception catch (e) {
-      e.log();
+    } on Exception catch (e, st) {
+      e.toAppFailure(stackTrace: st).log();
       rethrow;
     }
   }

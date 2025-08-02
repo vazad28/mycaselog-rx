@@ -38,4 +38,22 @@ class MediaCollection extends BaseCollection<MediaModel>
     return realm
         .query<MediaModel>(r'caseID == $0 AND removed == $1', [caseID, 0]);
   }
+
+  /// Searches for media items based on a list of IDs in Realm.
+  RealmResults<MediaModel> search(Iterable<String> ids) {
+    return realm.query<MediaModel>(r'caseID IN $0 AND removed == $1', [ids, 0]);
+  }
+
+  /// Updates the timestamp for a list of media items in Realm and Firestore.
+  Future<void> changeTimelineMediaTimestamp(
+    List<MediaModel> mediaList,
+    int timestamp,
+  ) {
+    return realm.writeAsync(() {
+      final updatedMediaList = mediaList
+        ..map((e) => e.timestamp = timestamp).toList();
+
+      realm.addAll<MediaModel>(updatedMediaList, update: true);
+    });
+  }
 }

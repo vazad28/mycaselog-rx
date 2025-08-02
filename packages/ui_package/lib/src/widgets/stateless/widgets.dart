@@ -1,4 +1,3 @@
-export '../media/fadein_image_placeholder.dart';
 export './app_logo.dart';
 export './app_spacers.dart';
 export './app_spacing.dart';
