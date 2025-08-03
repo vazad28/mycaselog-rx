@@ -145,7 +145,7 @@ class AddCaseNotifier extends _$AddCaseNotifier {
 
       return ref.watch(dbProvider).casesCollection.add(createdModel);
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).log();
+      e.toAppFailure(st).log();
       rethrow;
     }
   }

@@ -1,36 +1,7 @@
 part of 'app_failure.dart';
 
-// extension ExceptionFailure on Exception {
-//   void showFailureSnackBar({StackTrace? stackTrace, String? message}) {
-//     return toAppFailure(stackTrace).showFailureSnackBar(customMessage: message);
-//   }
-
-//   void log({StackTrace? stackTrace}) {
-//     return toAppFailure(stackTrace).log();
-//   }
-
-//   void showFailureDialog({StackTrace? stackTrace}) {
-//     return toAppFailure(stackTrace).showFailureDialog();
-//   }
-
-//   AppFailure toAppFailure({StackTrace?  stackTrace}) {
-//     if (this is AppFailure) return this as AppFailure;
-
-//     return switch (this) {
-//       final AuthFailure authFailure => authFailure.toAppFailure(stackTrace),
-//       final FirestoreFailure firestoreFailure =>
-//         firestoreFailure.toAppFailure(stackTrace),
-//       _ => AppFailure(
-//           message: toString(),
-//           stackTrace:
-//               stackTrace ?? (this is Error ? (this as Error).stackTrace : null),
-//         ),
-//     };
-//   }
-// }
-
 extension ExceptionFailure on Exception {
-  AppFailure toAppFailure({StackTrace? stackTrace}) {
+  AppFailure toAppFailure([StackTrace? stackTrace]) {
     if (this is AppFailure) return this as AppFailure; // Don't wrap again
     return AppFailure(
       message: toString(),

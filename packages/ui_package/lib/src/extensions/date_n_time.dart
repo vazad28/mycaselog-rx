@@ -75,7 +75,7 @@ extension TimestampFromStringExt on String {
 
 /// Time ago extension
 extension TimeAgoExtension on int {
-  String timeAgo({int? fromTimestamp}) {
+  String timeAgo({int? fromTimestamp, bool extended = false, String? suffix}) {
     final now = fromTimestamp == null
         ? DateTime.now()
         : DateTime.fromMillisecondsSinceEpoch(fromTimestamp);
@@ -108,6 +108,6 @@ extension TimeAgoExtension on int {
     if (hours > 0) parts.add('${hours}h');
     if (minutes > 0 && days == 0) parts.add('${minutes}min');
 
-    return parts.isEmpty ? '0min' : parts.join(' ');
+    return parts.isEmpty ? '0 min' : parts.join(' ');
   }
 }

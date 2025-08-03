@@ -66,8 +66,8 @@ class AuthState extends _$AuthState {
   Future<void> onLogoutRequested() async {
     try {
       await _authService.signOut();
-    } on AuthFailure catch (e, st) {
-      e.toAppFailure(stackTrace: st).log();
+    } on Exception catch (e, st) {
+      e.toAppFailure(st).log();
     }
   }
 

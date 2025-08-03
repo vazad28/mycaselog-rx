@@ -7,6 +7,7 @@ import 'package:media_manager/media_manager.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../router/router.dart';
 import '../support_data/support_data.dart';
 import 'providers/providers.dart';
 
@@ -28,6 +29,19 @@ mixin AppMixins {
 
   SupportDataCollection supportDataCollection(WidgetRef ref) =>
       ref.watch(dbProvider).supportDataCollection;
+
+  LocalStorage localStore(WidgetRef ref) => ref.read(localStorageProvider);
+
+  /// ////////////////////////////////////////////////////////////////////
+  /// Show hide bottom nav bar Mixins
+  /// ////////////////////////////////////////////////////////////////////
+  void showBottomNavbar(WidgetRef ref) => updateBottomNavbar(ref, show: true);
+
+  void hideBottomNavbar(WidgetRef ref) => updateBottomNavbar(ref, show: false);
+
+  void updateBottomNavbar(WidgetRef ref, {required bool show}) {
+    ref.watch(bottomNavVisibilityProvider.notifier).update(value: show);
+  }
 
   /// ////////////////////////////////////////////////////////////////////
   /// Media Mixins

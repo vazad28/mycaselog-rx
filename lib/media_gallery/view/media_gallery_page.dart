@@ -108,7 +108,7 @@ class _MediaGalleryPageController extends ConsumerState<MediaGalleryPage>
         setState(() {});
       }
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).log();
+      e.toAppFailure(st).log();
       ref.watch(dialogServiceProvider).showSnackBar('failed to delete media');
     }
   }
@@ -141,7 +141,7 @@ class _MediaGalleryPageController extends ConsumerState<MediaGalleryPage>
         ..insert(index, mediaModel);
     } on Exception catch (e, st) {
       if (mounted) {
-        e.toAppFailure(stackTrace: st)
+        e.toAppFailure(st)
           ..showSnackBar()
           ..log();
       }

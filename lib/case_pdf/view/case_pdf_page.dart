@@ -95,10 +95,11 @@ class _CasePdfPageState extends ConsumerState<CasePdfPage> with AppMixins {
         dialogService.showSnackBar('success');
       }
     } on Exception catch (e) {
-      e.toAppFailure().log();
-      e.toAppFailure().showSnackBar(
-            customMessage: 'Error in sharing case pdf file',
-          );
+      e.toAppFailure()
+        ..log()
+        ..showSnackBar(
+          'Error in sharing case pdf file',
+        );
     }
   }
 }

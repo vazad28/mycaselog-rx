@@ -188,7 +188,7 @@ Future<Uint8List> makeCasePdf({
                         child: Image(memoryImage, fit: BoxFit.cover),
                       );
                     } on Exception catch (e, st) {
-                      e.toAppFailure(stackTrace: st).log();
+                      e.toAppFailure(st).log();
                       return SizedBox.square(
                         dimension: 90,
                         child: Center(child: Text('Missing')),

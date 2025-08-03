@@ -47,3 +47,26 @@ class AsyncStateFailure<T> extends AsyncState<T> {
 class AsyncStateCancelled<T> extends AsyncState<T> {
   const AsyncStateCancelled();
 }
+
+extension AsyncStateMaybeX<T> on AsyncState<T> {
+  R maybeMap<R>({
+    required R Function() orElse,
+    R Function()? init,
+    R Function(T? data)? initialized,
+    R Function(String? message)? loading,
+    R Function(T data)? success,
+    R Function(Exception e)? failure,
+    R Function()? cancelled,
+  }) {
+    return switch (this) {
+      AsyncStateInit<T>() when init != null => init(),
+      AsyncStateInitialized<T>(data: final d) when initialized != null =>
+        initialized(d),
+      AsyncStateLoading<T>(message: final m) when loading != null => loading(m),
+      AsyncStateSuccess<T>(data: final d) when success != null => success(d),
+      AsyncStateFailure<T>(error: final e) when failure != null => failure(e),
+      AsyncStateCancelled<T>() when cancelled != null => cancelled(),
+      _ => orElse(),
+    };
+  }
+}

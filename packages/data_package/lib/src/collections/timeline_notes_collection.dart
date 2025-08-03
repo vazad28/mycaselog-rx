@@ -40,4 +40,18 @@ class TimelineNotesCollection extends BaseCollection<TimelineNoteModel>
         .all<TimelineNoteModel>()
         .query(r'caseID == $0 AND removed == $1', [caseID, 0]);
   }
+
+  /// Change the timestamp of a list of notes
+  /// This is useful when the user changes the date of a case
+  Future<void> changeTimelineNotesTimestamp(
+    List<TimelineNoteModel> noteList,
+    int timestamp,
+  ) {
+    return realm.writeAsync(() {
+      final updatedList = noteList
+        ..map((e) => e.timestamp = timestamp).toList();
+
+      realm.addAll<TimelineNoteModel>(updatedList, update: true);
+    });
+  }
 }

@@ -10,7 +10,7 @@ mixin ProviderMixin {
     } on AppFailure catch (e) {
       onAppFailure?.call(e);
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).log();
+      e.toAppFailure(st).log();
     }
   }
 }

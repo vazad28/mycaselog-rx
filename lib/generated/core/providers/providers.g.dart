@@ -386,7 +386,7 @@ final imageUploadServiceProvider = Provider<ImageUploadService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef ImageUploadServiceRef = ProviderRef<ImageUploadService>;
-String _$authStateHash() => r'd7dc690a1f908b6400f5ab962b3b2203d35e1bc7';
+String _$authStateHash() => r'54ef7d54b8eeb9fd322150535c8f1a3665665533';
 
 /// See also [AuthState].
 @ProviderFor(AuthState)
@@ -434,7 +434,7 @@ final connectivityNotifierProvider = AutoDisposeAsyncNotifierProvider<
 
 typedef _$ConnectivityNotifier
     = AutoDisposeAsyncNotifier<InternetConnectionStatus>;
-String _$themeConfigHash() => r'c51ba577dd2436a4650c410f413b79bb4f28bf96';
+String _$themeConfigHash() => r'7c8b580b0fe337df3e3a5d85fb7141e00b474465';
 
 /// See also [ThemeConfig].
 @ProviderFor(ThemeConfig)

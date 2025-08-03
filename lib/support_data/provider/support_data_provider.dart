@@ -43,7 +43,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).showDialog();
+      e.toAppFailure(st).showDialog();
     }
   }
 
@@ -61,7 +61,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).showDialog();
+      e.toAppFailure(st).showDialog();
     }
   }
 
@@ -73,7 +73,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).showDialog();
+      e.toAppFailure(st).showDialog();
     }
   }
 
@@ -85,7 +85,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).showDialog();
+      e.toAppFailure(st).showDialog();
     }
   }
 }

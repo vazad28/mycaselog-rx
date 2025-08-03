@@ -39,7 +39,7 @@ class SettingsNotifier extends _$SettingsNotifier {
         state = res.toUnmanaged();
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).showSnackBar();
+      e.toAppFailure(st).showSnackBar();
     }
   }
 

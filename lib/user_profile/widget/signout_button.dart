@@ -54,7 +54,7 @@ class _SignOutButtonState extends ConsumerState<SignOutButton> {
       if (mounted) {
         ref.watch(signOutButtonNotifierProvider.notifier).update(value: false);
       }
-      e.toAppFailure(stackTrace: st).showSnackBar();
+      e.toAppFailure(st).showSnackBar();
     }
   }
 }

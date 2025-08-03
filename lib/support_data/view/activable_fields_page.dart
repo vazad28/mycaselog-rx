@@ -95,7 +95,7 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
 
       Navigator.of(context).pop();
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).showDialog();
+      e.toAppFailure(st).showDialog();
     }
   }
 

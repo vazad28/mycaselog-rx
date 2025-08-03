@@ -10,6 +10,6 @@ Future<Result<T>> tryResult<T>(
     final result = await op();
     return Success(result);
   } on Exception catch (e, st) {
-    return FailureResult(e.toAppFailure(stackTrace: st));
+    return FailureResult(e.toAppFailure(st));
   }
 }

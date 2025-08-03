@@ -20,9 +20,9 @@ class SigninNotifier extends _$SigninNotifier {
     state = const AsyncStateLoading<SignIn>();
     try {
       await ref.watch(authServiceProvider).signInWithGoogle();
-    } on AuthFailure catch (e, st) {
+    } on AuthFailure catch (e) {
       state = AsyncStateFailure<SignIn>(e);
-      e.toAppFailure(stackTrace: st).showSnackBar();
+      e.toAppFailure().showSnackBar();
     }
   }
 

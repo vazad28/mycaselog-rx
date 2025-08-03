@@ -6,6 +6,7 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../add_case/view/add_case_page.dart';
+import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/async_widgets.dart';
@@ -29,7 +30,7 @@ class CaseDetailsPage extends ConsumerStatefulWidget {
 }
 
 class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, AppMixins {
   /// Late insstance variales
   late int _activeTab;
   late TabController _tabController;
@@ -53,12 +54,27 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
 
     /// set active tab
     _tabController =
-        TabController(vsync: this, length: 3, initialIndex: _activeTab);
+        TabController(vsync: this, length: 3, initialIndex: _activeTab)
+
+          /// set listener for the tab change to update the bottom nav bar
+          ..addListener(() {
+            ref
+                .watch(bottomNavVisibilityProvider.notifier)
+                .update(value: _tabController.index != 2);
+            _activeTab = _tabController.index;
+          });
+    ;
 
     /// Seed the provider
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.watch(caseIdProvider.notifier).update((_) => widget.caseID);
     });
+
+    if (_activeTab == 2) {
+      Future<void>.delayed(Duration.zero).then((value) {
+        hideBottomNavbar(ref);
+      });
+    }
 
     super.initState();
   }
@@ -94,9 +110,9 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
     return PopScope(
       child: scaffold,
       onPopInvokedWithResult: (didPop, _) {
-        ref
-            .read(localStorageProvider)
-            .setCaseTileNavigateTo(_tabController.index);
+        if (!ref.read(bottomNavVisibilityProvider)) showBottomNavbar(ref);
+
+        localStore(ref).setCaseTileNavigateTo(_tabController.index);
       },
     );
   }

@@ -45,7 +45,7 @@ class CaseDetailsNotifier extends _$CaseDetailsNotifier {
         await ref.watch(dbProvider).storageCollection.deleteMedia(mediaModel);
       }
     } on FirebaseException catch (e, st) {
-      e.toAppFailure(stackTrace: st).log();
+      e.toAppFailure(st).log();
       throw AppFailure(
         message: 'Failed to delete media files',
         stackTrace: StackTrace.current,

@@ -20,9 +20,9 @@ class AppFailure implements Exception {
   final String? code;
   final StackTrace? stackTrace;
 
-  void showSnackBar({String? customMessage}) {
+  void showSnackBar([String? message]) {
     ScaffoldMessenger.of(AppVars.rootContext)
-        .showSnackBar(SnackBar(content: Text(customMessage ?? message)));
+        .showSnackBar(SnackBar(content: Text(message ?? this.message)));
   }
 
   void log() {

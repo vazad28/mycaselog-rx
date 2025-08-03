@@ -8,7 +8,7 @@ class MaterialTheme {
   static ColorScheme lightScheme() {
     return ColorScheme.fromSeed(
       seedColor: const Color(0xFF034383),
-      contrastLevel: -0.8,
+      contrastLevel: -0.9,
     );
   }
 
@@ -30,7 +30,7 @@ class MaterialTheme {
     return ColorScheme.fromSeed(
       brightness: Brightness.dark,
       seedColor: const Color(0xFFB9880E),
-      contrastLevel: -0.8,
+      contrastLevel: -0.9,
     );
   }
 

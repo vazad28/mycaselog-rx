@@ -177,7 +177,7 @@ class CasePdfNotifier extends _$CasePdfNotifier {
 
       state = AsyncData(casePdfModel);
     } on Exception catch (e, st) {
-      e.toAppFailure(stackTrace: st).log();
+      e.toAppFailure(st).log();
       rethrow;
     }
   }

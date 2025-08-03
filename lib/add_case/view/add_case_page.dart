@@ -101,7 +101,7 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
                 await ref.watch(addCaseNotifierProvider.notifier).submit();
                 if (context.mounted) context.pop(true);
               } on Exception catch (e, st) {
-                e.toAppFailure(stackTrace: st).showSnackBar();
+                e.toAppFailure(st).showSnackBar();
               }
             },
           ),
