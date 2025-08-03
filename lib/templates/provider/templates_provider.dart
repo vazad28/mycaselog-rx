@@ -45,22 +45,6 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
     final showActiveOnly = ref.watch(showActiveTemplatesProvider);
 
     return ref.watch(templatesGroupedProvider(showActiveOnly: showActiveOnly));
-
-    // return ref
-    //     .watch(dbProvider)
-    //     .templatesCollection
-    //     .getAll()
-    //     .changes
-    //     .asyncMap((data) {
-    //   final filtered = showActiveOnly
-    //       ? data.results.where((e) => e.removed == 0)
-    //       : data.results.where((e) => e.removed == 1);
-
-    //   return filtered.groupLatestBy(
-    //     (t) => t.templateID,
-    //     (t) => t.versionID,
-    //   );
-    // });
   }
 
   ///  add template to the database
@@ -101,33 +85,38 @@ class AddTemplateSeeder extends _$AddTemplateSeeder {
   TemplateModel? build() => null;
 
   /// called by view with passed param caseID to load case model
-  void seed(TemplateModel? templateModel, String speciality) {
-    final userID = ref.read(authUserProvider).id;
+  void seed(String templateID, String userSpeciality) {
+    final userID = ref.watch(authUserProvider).id;
+    final templateModel =
+        ref.watch(dbProvider).templatesCollection.getSingle(templateID);
 
     final model = templateModel ??
-        TemplateModelX.zero(userID: userID, speciality: speciality);
+        TemplateModelX.zero(userID: userID, speciality: userSpeciality)
+      ..speciality = userSpeciality;
 
     state = model;
+    originalModelJson = model.toJson();
   }
 
   void seedWithImportedTemplate(TemplateModel templateModel) {
     state = templateModel;
+    originalModelJson = templateModel.toJson();
   }
+
+  Map<String, dynamic> originalModelJson = {};
 }
 
 @riverpod
 class AddTemplateNotifier extends _$AddTemplateNotifier {
   late TemplateModel _templateModel;
-  //late Map<String, dynamic> _originalModelJson;
-  // late FormGroup _formGroup;
 
   @override
-  StateOf<TemplateModel> build() {
+  AsyncState<TemplateModel> build() {
     final model = ref.watch(addTemplateSeederProvider);
-    if (model == null) return const StateOf<TemplateModel>.init();
+    if (model == null) return const AsyncStateInit<TemplateModel>();
 
     _initialize(model);
-    return const StateOf<TemplateModel>.initialized();
+    return const AsyncStateInit<TemplateModel>();
   }
 
   FormGroup _createFormGroup(TemplateModel templateModel) {

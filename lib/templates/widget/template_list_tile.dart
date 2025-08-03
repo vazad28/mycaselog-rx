@@ -1,11 +1,10 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../router/app_router.gr.dart';
+import '../../router/router.dart';
 
 class TemplateListTile extends ConsumerWidget {
   const TemplateListTile({
@@ -41,8 +40,10 @@ class TemplateListTile extends ConsumerWidget {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const Spacer(),
-        Text('ver ${templateModel.versionID}',
-            style: context.textTheme.labelSmall,),
+        Text(
+          'ver ${templateModel.versionID}',
+          style: context.textTheme.labelSmall,
+        ),
       ],
     );
 
@@ -52,9 +53,7 @@ class TemplateListTile extends ConsumerWidget {
       footer: footer,
       //padding: EdgeInsets.symmetric(),
       onTap: () {
-        context.router.push(
-          AddTemplateRoute(templateModel: templateModel),
-        );
+        AddTemplateRoute(templateModel.id).push<void>(context);
       },
       onLongPress: () {
         // showModalBottomSheet<void>(

@@ -22,6 +22,7 @@ class CaseDetailsField extends StatelessWidget {
         labelText: label,
         suffix: Text(suffix ?? ''),
         hintText: (value?.isEmpty ?? true) ? 'no data' : null,
+        enabled: false,
       ),
       child: Text(value ?? '', style: Theme.of(context).textTheme.titleMedium),
     ).paddingAll(6);

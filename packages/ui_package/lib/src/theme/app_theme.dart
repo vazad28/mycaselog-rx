@@ -7,30 +7,24 @@ class AppTheme {
     //BuildContext context,
     AppThemeConfig appThemeConfig,
   )   : themeContrast = appThemeConfig.themeContrast,
-        textTheme = GoogleFonts.getTextTheme(appThemeConfig.fontName),
-        _materialTheme = MaterialTheme(
-          textTheme: GoogleFonts.getTextTheme(appThemeConfig.fontName),
-          primaryColor: appThemeConfig.seedColor,
-          secondaryColor: appThemeConfig.secondaryColor,
-        );
+        textTheme = GoogleFonts.getTextTheme(appThemeConfig.fontName);
 
   final TextTheme textTheme;
   final ThemeContrast themeContrast;
-  final MaterialTheme _materialTheme; // Instance of MaterialTheme
 
   ThemeData lightTheme() {
     return switch (themeContrast) {
-      ThemeContrast.standard => theme(_materialTheme.lightScheme()),
-      ThemeContrast.medium => theme(_materialTheme.lightMediumContrastScheme()),
-      ThemeContrast.high => theme(_materialTheme.lightHighContrastScheme()),
+      ThemeContrast.standard => theme(MaterialTheme.lightScheme()),
+      ThemeContrast.medium => theme(MaterialTheme.lightMediumContrastScheme()),
+      ThemeContrast.high => theme(MaterialTheme.lightHighContrastScheme()),
     };
   }
 
   ThemeData darkTheme() {
     return switch (themeContrast) {
-      ThemeContrast.standard => theme(_materialTheme.darkScheme()),
-      ThemeContrast.medium => theme(_materialTheme.darkMediumContrastScheme()),
-      ThemeContrast.high => theme(_materialTheme.darkHighContrastScheme()),
+      ThemeContrast.standard => theme(MaterialTheme.darkScheme()),
+      ThemeContrast.medium => theme(MaterialTheme.darkMediumContrastScheme()),
+      ThemeContrast.high => theme(MaterialTheme.darkHighContrastScheme()),
     };
   }
 

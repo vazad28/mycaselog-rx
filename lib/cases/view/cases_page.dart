@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:animations/animations.dart';
-import 'package:auto_route/auto_route.dart';
+
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -14,12 +14,12 @@ import 'package:ui_package/ui_package.dart';
 import '../../case_details/case_details.dart';
 import '../../core/app_vars.dart';
 import '../../core/widgets/async_widgets.dart';
+import '../../router/router.dart';
 import '../cases.dart';
 import '../widget/cases_search_bar.dart';
 
 part './cases_view.dart';
 
-@RoutePage()
 class CasesPage extends ConsumerStatefulWidget {
   const CasesPage({super.key});
 
@@ -47,11 +47,10 @@ class _CasesPageState extends ConsumerState<CasesPage> {
     return Scaffold(
       key: const Key('__cases_page_scaffold_key__'),
       backgroundColor: context.colorScheme.surface,
-      extendBody: true,
       appBar: AppBar(
         elevation: 0,
         toolbarHeight: 0,
-        surfaceTintColor: context.colorScheme.primary,
+        //surfaceTintColor: context.colorScheme.surfaceTint,
       ),
       body: CustomScrollView(
         controller: _scrollController,
@@ -65,7 +64,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
         _scrollController,
         key: const Key('__add_case_fab_button_key__'),
         title: 'Add Case',
-        onTap: () => AppVars.rootContext.navigateToPath('/new/0/false'),
+        onTap: () => AddCaseRoute().push<void>(context),
       ),
     );
   }

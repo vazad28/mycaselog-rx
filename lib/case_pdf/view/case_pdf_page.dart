@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:printing/printing.dart';
@@ -13,7 +12,6 @@ import '../../core/widgets/async_widgets.dart';
 import '../provider/case_pdf_provider.dart';
 import 'case_pdf_preview.dart';
 
-@RoutePage()
 class CasePdfPage extends ConsumerStatefulWidget {
   const CasePdfPage({required this.caseID, super.key});
 

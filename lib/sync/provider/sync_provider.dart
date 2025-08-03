@@ -29,8 +29,8 @@ class SyncCollectionsMap extends _$SyncCollectionsMap {
 @Riverpod(keepAlive: true)
 class SyncNotifier extends _$SyncNotifier {
   @override
-  StateOf<List<String>> build(DbCollection dbCollection) {
-    return const StateOf<List<String>>.init();
+  AsyncState<List<String>> build(DbCollection dbCollection) {
+    return const AsyncStateInit<List<String>>();
   }
 
   void syncCollection({int? timestamp}) {
@@ -38,18 +38,18 @@ class SyncNotifier extends _$SyncNotifier {
     final collection = collectionsMap[dbCollection];
 
     if (collection == null) {
-      state = StateOf<List<String>>.failure(
+      state = AsyncStateFailure<List<String>>(
         Exception('No such collection'),
       );
       return;
     }
 
-    state = const StateOf<List<String>>.loading();
+    state = const AsyncStateLoading<List<String>>();
 
     collection.syncByTimestamp(timestamp: timestamp).then((ids) async {
-      state = StateOf<List<String>>.success(ids);
+      state = AsyncStateSuccess<List<String>>(ids);
     }).catchError((Object? err) {
-      state = StateOf<List<String>>.failure(Exception(err));
+      state = AsyncStateFailure<List<String>>(Exception(err));
     });
   }
 }

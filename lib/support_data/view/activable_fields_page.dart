@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
@@ -33,7 +32,6 @@ enum NonActivableFields {
   comments,
 }
 
-@RoutePage()
 class ActivableFieldsPage extends ConsumerStatefulWidget {
   const ActivableFieldsPage({super.key});
 

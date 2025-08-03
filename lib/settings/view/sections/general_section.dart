@@ -9,7 +9,9 @@ class GeneralSettingsSection extends ConsumerWidget {
       children: [
         VerticalSpacer.sm,
         _ThemeModeSettingTile(),
-        Divider(indent: AppSpacing.xlg),
+        Divider(indent: AppSpacing.lg),
+        _ThemeContrastTile(),
+        Divider(indent: AppSpacing.lg),
         _CaseNavigateToTile(),
         // SyncDataOnAppStartTile(),
         // LocalAuthEnabledTile(),
@@ -48,6 +50,43 @@ class _ThemeModeSettingTile extends ConsumerWidget {
           DropdownMenuItem(
             value: ThemeMode.dark,
             child: Text(ThemeMode.dark.name.titleCase),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ThemeContrastTile extends ConsumerWidget {
+  const _ThemeContrastTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeContrast = ref.watch(themeConfigProvider).themeContrast;
+
+    return SettingsTile(
+      title: 'Theme contrast'.hardcoded,
+      subTitle: 'Choose app theme contrast',
+      leading: const Icon(Icons.contrast),
+      trailing: DropdownButton<ThemeContrast>(
+        value: themeContrast,
+        underline: const SizedBox.shrink(),
+        onChanged: (value) {
+          if (value == null) return;
+          ref.watch(themeConfigProvider.notifier).setThemeContrast(value);
+        },
+        items: [
+          DropdownMenuItem(
+            value: ThemeContrast.standard,
+            child: Text(ThemeContrast.standard.name.titleCase),
+          ),
+          DropdownMenuItem(
+            value: ThemeContrast.medium,
+            child: Text(ThemeContrast.medium.name.titleCase),
+          ),
+          DropdownMenuItem(
+            value: ThemeContrast.high,
+            child: Text(ThemeContrast.high.name.titleCase),
           ),
         ],
       ),

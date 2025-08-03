@@ -12,8 +12,7 @@ import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
 import '../../core/failure/app_failure.dart';
 import '../../core/providers/providers.dart';
-import '../../core/widgets/route_aware_wrapper.dart';
-import '../../router/app_router.gr.dart';
+
 import '../../router/router.dart';
 import '../media_gallery.dart';
 
@@ -79,9 +78,8 @@ class _MediaGalleryPageController extends ConsumerState<MediaGalleryPage>
               .watch(bottomNavVisibilityProvider.notifier)
               .update(value: visibility);
         },
-        // routeObserver: widget.mediaGalleryModel.routeObserver ??
-        //     ref.read(shellRoutesObserversProvider).mediaRouteObserver,
-        // ignore: deprecated_member_use
+        routeObserver: widget.mediaGalleryModel.routeObserver ??
+            ref.read(shellRoutesObserversProvider).mediaRouteObserver,
         child: _MediaGalleryPageView(this),
       );
 
@@ -171,8 +169,7 @@ class _MediaGalleryPageView
     final appBar = MediaGalleryHeader(
       navigateOnTap: state.navigateOnTap,
       onPush: (caseModel) {
-        CaseDetailsRoute(caseID: caseModel.id, activeTab: 2)
-            .push<void>(context);
+        CaseDetailsRoute(caseModel.id, activeTab: 2).push<void>(context);
       },
     );
 

@@ -49,5 +49,9 @@
   "retryUpload": "Retry upload",
   "removeUpload": "Remove Upload",
   "contentHardDeleteWarning": "Please note that the content will be deleted for good.\\nThis action can not be undone",
-  "mediaShareSubjectLine": "Mycaselog app media files"
+  "mediaShareSubjectLine": "Mycaselog app media files",
+  "create": "Create",
+  "import": "Import",
+  "createNew": "Create New",
+  "userMustHaveASpeciality": "User must have a speciality"
 }

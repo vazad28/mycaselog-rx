@@ -1,5 +1,5 @@
 import 'package:animations/animations.dart';
-import 'package:auto_route/auto_route.dart';
+
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -15,7 +15,6 @@ import '../widget/media_search_bar.dart';
 
 part 'media_view.dart';
 
-@RoutePage()
 class MediaPage extends ConsumerStatefulWidget {
   const MediaPage({super.key});
 
@@ -23,9 +22,8 @@ class MediaPage extends ConsumerStatefulWidget {
   ConsumerState<ConsumerStatefulWidget> createState() => _MediaPageState();
 }
 
-class _MediaPageState extends ConsumerState<MediaPage> with AutoRouteAware {
+class _MediaPageState extends ConsumerState<MediaPage> {
   late ScrollController _scrollController;
-  late AutoRouteObserver _routeObserver;
 
   @override
   void initState() {
@@ -36,19 +34,7 @@ class _MediaPageState extends ConsumerState<MediaPage> with AutoRouteAware {
   @override
   void dispose() {
     _scrollController.dispose();
-    _routeObserver.unsubscribe(this);
     super.dispose();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Get the observer from the nearest RouterScope
-    _routeObserver =
-        RouterScope.of(context).firstObserverOfType<AutoRouteObserver>() ??
-            AutoRouteObserver();
-    // Subscribe to the observer for the current route
-    _routeObserver.subscribe(this, AutoRouter.of(context).routeData);
   }
 
   @override

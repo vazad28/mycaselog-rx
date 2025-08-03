@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ui_package/ui_package.dart';
 
 import '../search.dart';
 
@@ -59,6 +60,8 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
       textInputAction: TextInputAction.search,
       keyboardType: TextInputType.visiblePassword,
       viewHintText: widget.hintText,
+      // viewBackgroundColor: context.colorScheme.surfaceTint,
+      // viewSurfaceTintColor: context.colorScheme.surfaceTint,
       viewLeading: BackButton(
         onPressed: () {
           Navigator.of(context).pop();

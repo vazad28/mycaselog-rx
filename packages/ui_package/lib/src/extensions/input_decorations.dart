@@ -11,6 +11,7 @@ extension InputDecorationsExt on BuildContext {
     EdgeInsets? contentPadding,
     String? hintText,
     String? errorText,
+    bool? enabled,
     FloatingLabelBehavior? labelBehavior = FloatingLabelBehavior.always,
   }) =>
       InputDecoration(
@@ -21,6 +22,7 @@ extension InputDecorationsExt on BuildContext {
         suffixText: suffixText,
         suffix: suffix,
         errorText: errorText,
+        enabled: enabled ?? true,
         contentPadding: contentPadding,
         floatingLabelBehavior: labelBehavior,
         suffixIconConstraints: const BoxConstraints.tightFor(width: 36),

@@ -11,7 +11,7 @@ part '../../generated/notes/provider/notes_provider.g.dart';
 @riverpod
 class NotesNotifier extends _$NotesNotifier {
   @override
-  StateOf<NoteModel> build() {
-    return const StateOf<NoteModel>.init();
+  AsyncState<NoteModel> build() {
+    return const AsyncStateInit<NoteModel>();
   }
 }

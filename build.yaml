@@ -1,46 +1,42 @@
-global_options:
-  json_serializable:
-    options:
-      explicit_to_json: true
-
+# global_options:
 targets:
-  $default:  # Main app target
-    sources:
-      - lib/**
+  $default:
     builders:
-      auto_route_generator:auto_route_generator:
-        generate_for:
-          - lib/**_page.dart
-      #     - lib/router/**_router.dart
-      # auto_route_generator:auto_router_generator: # this for @AutoRouterConfig
-      #   generate_for:
-      #     - lib/router/**.dart
-      #     - lib/mobile/**.dart
-
-      realm:realm_generator:
-        enabled: false
-
+      json_serializable:
+        options:
+          explicit_to_json: true
       source_gen|combining_builder:
-        enabled: true
         options:
           build_extensions:
             '^lib/{{}}.dart': 'lib/generated/{{}}.g.dart'
-
-      freezed|freezed:
+      realm:realm_generator:
         enabled: true
-        generate_for:
+        generate_for: 
+          exclude:
+            - lib/**.dart
           include:
-            - lib/**_mixin.dart
-            - lib/**_provider.dart
-            - lib/**_event.dart
-            - lib/**_state.dart
-        options:
-          build_extensions:
-            '^lib/{{}}.dart': 'lib/generated/{{}}.freezed.dart'
-
+            - packages/data_package/**.dart
+      # freezed|freezed:
+      #   enabled: true
+      #   generate_for:
+      #     include:
+      #       - lib/**_mixin.dart
+      #       - lib/**_provider.dart
+      #       - lib/**_event.dart
+      #       - lib/**_state.dart
+      #       - lib/**_failures.dart
+      #     exclude:
+      #       - packages/**.dart
+      #   options:
+      #     build_extensions:
+      #       '^lib/{{}}.dart': 'lib/generated/{{}}.freezed.dart'
       riverpod:
-        enabled: true
         generate_for:
           include:
-            - lib/**/provider/*.dart
-            - lib/**/providers/*.dart
+            - lib/**_provider.dart
+          exclude:
+            - lib/**_routes.dart
+            - packages/**.dart
+      go_router_builder:
+        generate_for:
+          - lib/**_routes.dart

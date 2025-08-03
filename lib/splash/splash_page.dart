@@ -1,9 +1,7 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 
-@RoutePage()
 class SplashPage extends ConsumerWidget {
   const SplashPage({this.message, super.key});
 

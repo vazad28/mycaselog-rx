@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../router/app_router.gr.dart';
+import '../../router/router.dart';
 import '../settings.dart';
 
 class SettingsAppBar extends StatelessWidget {

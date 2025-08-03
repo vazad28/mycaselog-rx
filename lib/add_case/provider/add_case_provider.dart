@@ -100,9 +100,9 @@ class AddCaseNotifier extends _$AddCaseNotifier {
   late final CaseModel _caseModel;
 
   @override
-  StateOf<CaseModel> build() {
+  AsyncState<CaseModel> build() {
     _caseModel = ref.watch(addCaseSeederProvider).requireValue;
-    return const StateOf<CaseModel>.init();
+    return const AsyncStateInit<CaseModel>();
   }
 
   CaseModel get caseModel => _caseModel;

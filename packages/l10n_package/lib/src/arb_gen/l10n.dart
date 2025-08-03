@@ -408,6 +408,31 @@ class S {
       args: [],
     );
   }
+
+  /// `Create`
+  String get create {
+    return Intl.message('Create', name: 'create', desc: '', args: []);
+  }
+
+  /// `Import`
+  String get import {
+    return Intl.message('Import', name: 'import', desc: '', args: []);
+  }
+
+  /// `Create New`
+  String get createNew {
+    return Intl.message('Create New', name: 'createNew', desc: '', args: []);
+  }
+
+  /// `User must have a speciality`
+  String get userMustHaveASpeciality {
+    return Intl.message(
+      'User must have a speciality',
+      name: 'userMustHaveASpeciality',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

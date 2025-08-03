@@ -11,7 +11,7 @@ part '../../generated/stats/provider/stats_provider.g.dart';
 @riverpod
 class StatsNotifier extends _$StatsNotifier {
   @override
-  StateOf<CaseModel> build() {
-    return const StateOf<CaseModel>.init();
+  AsyncState<CaseModel> build() {
+    return const AsyncStateInit<CaseModel>();
   }
 }

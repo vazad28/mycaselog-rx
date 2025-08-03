@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +8,6 @@ import 'package:ui_package/ui_package.dart';
 import '../../core/widgets/unsaved_form_pop_scope.dart';
 import '../widget/default_value_field.dart';
 
-@RoutePage()
 class AddTemplateFieldPage extends ConsumerStatefulWidget {
   const AddTemplateFieldPage({super.key, this.field});
   final TemplateFieldModel? field;

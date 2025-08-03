@@ -1,7 +1,7 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
@@ -11,12 +11,11 @@ import '../add_case.dart';
 import 'tabs/basic_data_tab_view.dart';
 import 'tabs/template_data_tab_view.dart';
 
-@RoutePage()
 class AddCasePage extends ConsumerStatefulWidget {
   const AddCasePage({
-    @PathParam('caseID') this.caseID = 'new',
-    @PathParam('tabIndex') this.tabIndex = 0,
-    @PathParam('toDuplicate') this.toDuplicate = false,
+    this.caseID = 'new',
+    this.tabIndex = 0,
+    this.toDuplicate = false,
     super.key,
   });
 

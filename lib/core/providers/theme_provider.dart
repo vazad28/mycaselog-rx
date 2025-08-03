@@ -13,7 +13,6 @@ class ThemeConfig extends _$ThemeConfig {
       return AppThemeConfig.fromJson(themeMap);
     }
 
-    // Example usage configuration
     return AppThemeConfig(
       seedColor: const Color(0xFF607D8B),
       secondaryColor: const Color(0xFFCC7A29),
@@ -30,7 +29,7 @@ class ThemeConfig extends _$ThemeConfig {
     _saveThemeToSharedPreferences();
   }
 
-  void setThemeContrastModel(ThemeContrast contrast) {
+  void setThemeContrast(ThemeContrast contrast) {
     state = state.copyWith(themeContrast: contrast);
     _saveThemeToSharedPreferences();
   }

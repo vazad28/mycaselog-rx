@@ -23,18 +23,3 @@ class FailureResult<T> extends Result<T> {
   const FailureResult(this.e);
   final Exception e;
 }
-
-// Future<Result<T>> tryResult<T>(
-//   Future<T> Function() op, {
-//   String? fallbackMessage,
-// }) async {
-//   try {
-//     final result = await op();
-//     return Success(result);
-//   } catch (e, st) {
-//     return FailureResult(e is Exception ? e : Exception(
-//       'An error occurred: ${e.toString()}',
-//       stackTrace: st,
-//     ));
-//   }
-// }

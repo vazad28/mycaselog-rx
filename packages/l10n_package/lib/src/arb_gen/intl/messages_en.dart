@@ -43,6 +43,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "contentHardDeleteWarning": MessageLookupByLibrary.simpleMessage(
       "Please note that the content will be deleted for good.\\nThis action can not be undone",
     ),
+    "create": MessageLookupByLibrary.simpleMessage("Create"),
+    "createNew": MessageLookupByLibrary.simpleMessage("Create New"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "errorLoadingData": MessageLookupByLibrary.simpleMessage(
       "Error loading data",
@@ -50,6 +52,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "field": MessageLookupByLibrary.simpleMessage("Field"),
     "genderList": MessageLookupByLibrary.simpleMessage("Male,Female,NA"),
     "general": MessageLookupByLibrary.simpleMessage("General"),
+    "import": MessageLookupByLibrary.simpleMessage("Import"),
     "left": MessageLookupByLibrary.simpleMessage("Left"),
     "location": MessageLookupByLibrary.simpleMessage("location"),
     "media": MessageLookupByLibrary.simpleMessage("media"),
@@ -91,6 +94,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "title": MessageLookupByLibrary.simpleMessage("Title"),
     "type": MessageLookupByLibrary.simpleMessage("Type"),
     "unknownRequest": MessageLookupByLibrary.simpleMessage("Unknown request"),
+    "userMustHaveASpeciality": MessageLookupByLibrary.simpleMessage(
+      "User must have a speciality",
+    ),
     "welcomeToMycaselog": MessageLookupByLibrary.simpleMessage(
       "Welcome to MyCaselog",
     ),

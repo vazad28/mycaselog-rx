@@ -1,7 +1,7 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
@@ -9,17 +9,14 @@ import '../../add_case/view/add_case_page.dart';
 import '../../core/app_vars.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/async_widgets.dart';
-import '../../core/widgets/route_aware_wrapper.dart';
-import '../../router/app_router.gr.dart';
 import '../../router/router.dart';
 import '../../settings/settings.dart';
 import '../case_details.dart';
 
-@RoutePage()
 class CaseDetailsPage extends ConsumerStatefulWidget {
   const CaseDetailsPage({
-    @PathParam('caseID') required this.caseID,
-    @PathParam('activeTab') this.activeTab,
+    required this.caseID,
+    this.activeTab,
     super.key,
   });
 
@@ -94,25 +91,8 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
       ),
     );
 
-    final scaffold2 = BottomNavbarAwareWrapper(
-      onRouteStatus: (RouteStatus routeStatus) {
-        debugPrint('Case Details route status $routeStatus');
-        bool visibility;
-        if (routeStatus == RouteStatus.popped ||
-            routeStatus == RouteStatus.pushedNext) {
-          visibility = true;
-        } else {
-          visibility = false;
-        }
-        ref
-            .watch(bottomNavVisibilityProvider.notifier)
-            .update(value: visibility);
-      },
-      child: scaffold,
-    );
-
     return PopScope(
-      child: scaffold2,
+      child: scaffold,
       onPopInvokedWithResult: (didPop, _) {
         ref
             .read(localStorageProvider)
@@ -124,12 +104,13 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
   void _openAddCase(int index) {
     final currentCaseModel =
         ref.watch(caseDetailsNotifierProvider).requireValue;
-    AppVars.rootContext.pushRoute<void>(
-      AddCaseRoute(
-        caseID: currentCaseModel.id,
-        tabIndex: index,
-      ),
-    );
+    AddCaseRoute(caseID: currentCaseModel.id, tabIndex: _tabController.index)
+        .push<void>(AppVars.rootContext)
+        .catchError((Object err) {
+      if (mounted) {
+        ref.watch(dialogServiceProvider).showSnackBar(err.toString());
+      }
+    });
   }
 
   void _onCaseDetailsMoreMenuTap() {
@@ -141,12 +122,13 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
       switch (selected.action) {
         case CaseDetailsActionEnum.generateCasePdf:
           if (!AppVars.rootContext.mounted) return;
-          AppVars.rootContext.pushRoute<void>(
-            CasePdfRoute(caseID: widget.caseID),
-            onFailure: (failure) {
+          CasePdfRoute(widget.caseID)
+              .push<void>(AppVars.rootContext)
+              .catchError(
+            (error) {
               ref
                   .watch(dialogServiceProvider)
-                  .showSnackBar('Failed to go  to pdf route');
+                  .showSnackBar('Failed to go to pdf route');
             },
           );
 

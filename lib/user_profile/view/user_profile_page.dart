@@ -1,11 +1,9 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../user_profile.dart';
 
-@RoutePage()
 class UserProfilePage extends ConsumerWidget {
   const UserProfilePage({super.key});
 

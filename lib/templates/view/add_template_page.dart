@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -10,14 +9,13 @@ import 'package:ui_package/ui_package.dart';
 import '../../core/app_vars.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/unsaved_form_pop_scope.dart';
-import '../../router/app_router.gr.dart';
 import '../../user_profile/user_profile.dart';
 import '../templates.dart';
 
-@RoutePage()
 class AddTemplatePage extends ConsumerStatefulWidget {
-  const AddTemplatePage({super.key, this.templateModel});
-  final TemplateModel? templateModel;
+  const AddTemplatePage({required this.templateID, super.key});
+
+  final String templateID;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
@@ -44,14 +42,13 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
   void initState() {
     super.initState();
 
-    if (widget.templateModel != null) {
-      templateModel = widget.templateModel!.toUnmanaged();
-      _initializeForm();
-    } else {
-      SchedulerBinding.instance.addPostFrameCallback((_) {
-        _seedTemplateModel();
-      });
-    }
+    // if (widget.templateModel != null) {
+    //   templateModel = widget.templateModel!.toUnmanaged();
+    //   _initializeForm();
+    // } else {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _seedTemplateModel();
+    });
   }
 
   Future<SurgicalSpeciality?> _showSpecialitySelectionSheet() {
@@ -68,8 +65,10 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
   }
 
   Future<void> _openFieldEditor([TemplateFieldModel? field]) async {
-    final edited = await context.router
-        .push<TemplateFieldModel>(AddTemplateFieldRoute(field: field));
+    final edited =
+        await AppVars.rootContext.openAnimationModal<TemplateFieldModel?>(
+      AddTemplateFieldPage(field: field),
+    );
 
     if (edited != null) {
       setState(() {

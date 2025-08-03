@@ -6,7 +6,8 @@ part '../../generated/autocomplete/provider/autocomplete_provider.g.dart';
 /// ////////////////////////////////////////////////////////////////////
 /// Main Provider
 /// ////////////////////////////////////////////////////////////////////
-class AutoCompleteItem { // Optional if needed
+class AutoCompleteItem {
+  // Optional if needed
 
   AutoCompleteItem(this.value, {this.extraData});
   final String value;
@@ -16,7 +17,7 @@ class AutoCompleteItem { // Optional if needed
 @riverpod
 class AutocompleteNotifier extends _$AutocompleteNotifier {
   @override
-  StateOf<AutoCompleteItem> build() {
-    return const StateOf<AutoCompleteItem>.init();
+  AsyncState<AutoCompleteItem> build() {
+    return const AsyncStateInit<AutoCompleteItem>();
   }
 }

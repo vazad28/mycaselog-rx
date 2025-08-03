@@ -59,7 +59,8 @@ class CasesListItem extends StatelessWidget {
     BuildContext context,
     CaseModel caseModel,
   ) {
-    AppVars.rootContext.navigateToPath('/${caseModel.id}/null/false');
+    AddCaseRoute(caseID: caseModel.id).push<void>(AppVars.rootContext);
+    //AppVars.rootContext.navigateToPath('/${caseModel.id}/null/false');
     //AppVars.rootContext.pushRoute<void>(AddCaseRoute(caseID: caseModel.id));
   }
 

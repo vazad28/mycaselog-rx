@@ -1,5 +1,5 @@
 import 'package:assets_package/assets.gen.dart';
-import 'package:auto_route/auto_route.dart';
+
 import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
@@ -7,7 +7,6 @@ import 'package:ui_package/ui_package.dart';
 import '../onboarding.dart';
 import 'onboarding_content.dart';
 
-@RoutePage()
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 

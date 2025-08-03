@@ -12,16 +12,16 @@ class SignIn {}
 @riverpod
 class SigninNotifier extends _$SigninNotifier {
   @override
-  StateOf<SignIn> build() {
-    return const StateOf<SignIn>.init();
+  AsyncState<SignIn> build() {
+    return const AsyncStateInit<SignIn>();
   }
 
   Future<void> signinWithGoogle() async {
-    state = const StateOf<SignIn>.loading();
+    state = const AsyncStateLoading<SignIn>();
     try {
       await ref.watch(authServiceProvider).signInWithGoogle();
     } on AuthFailure catch (e, st) {
-      state = StateOf<SignIn>.failure(e);
+      state = AsyncStateFailure<SignIn>(e);
       e.toAppFailure(stackTrace: st).showSnackBar();
     }
   }

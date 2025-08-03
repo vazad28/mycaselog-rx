@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,9 +7,7 @@ import 'package:ui_package/ui_package.dart';
 import '../core/app_vars.dart';
 import '../core/providers/providers.dart';
 import '../core/widgets/async_widgets.dart';
-import '../router/provider/router_provider.dart';
-
-final routeObserver = AutoRouteObserver();
+import '../router/router.dart';
 
 class MycaselogApp extends ConsumerWidget {
   const MycaselogApp({super.key});
@@ -18,22 +15,9 @@ class MycaselogApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentTheme = ref.watch(currentThemeProvider(context));
-    final appRouter = ref.watch(mycaselogRouterProvider);
 
-    //final routeObserver = ref.watch(autoRoutesObserverProvider);
-
-    //final _app_router = AppRouter();
     final materialApp = MaterialApp.router(
-      routerDelegate: appRouter.delegate(
-        reevaluateListenable: ref.read(authStateListenerProvider.notifier),
-        navigatorObservers: () => [routeObserver], // ✅ This works safely
-      ),
-      routeInformationParser: appRouter.defaultRouteParser(),
-      // routerConfig: ref.read(mycaselogRouterProvider).config(
-      //       reevaluateListenable: ref.watch(authStateListenerProvider.notifier),
-      //       navigatorObservers: () => [routeObserver],
-      //     ),
-      //routerConfig: _app_router.config(),
+      routerConfig: ref.read(mycaselogRouterProvider),
       scaffoldMessengerKey: AppVars.appScaffoldMessengerKey,
       theme: currentTheme,
       localizationsDelegates: const [
