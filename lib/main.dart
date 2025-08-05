@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' show log;
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -6,11 +7,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logger_client/logger_client.dart';
 
-import 'core/failure/logger.dart';
+import 'core/providers/providers.dart';
 import 'firebase_options.dart';
 import 'main/bootstrap.dart';
 import 'main/mycaselog_app.dart';
+import 'main/mycaselog_auth_app.dart';
 
 Future<void> main() async {
   // runZoneGuarder will run the body of this function in an error zone
@@ -21,8 +24,8 @@ Future<void> main() async {
       // Keep native splash screen up until app is finished bootstrapping
       FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
-      // Initialize Logger instance
-      LoggerInitializer.setupLogger();
+      /// Initialize logger service in app logger package
+      initializeLogger();
 
       /// Specifies the style to use for overlays like status bar
       SystemChrome.setSystemUIOverlayStyle(
@@ -41,12 +44,18 @@ Future<void> main() async {
       final providerContainer = await bootstrap(firebaseAuthInstance);
 
       /// call main functon for app
+      /// Using AppStartupWidget has many benifits and trying other ways like router
+      /// has always messed up the auth and signout.
+      /// This has gives me best flow of auth flow
       runApp(
         UncontrolledProviderScope(
           container: providerContainer,
-          child: const Directionality(
+          child: Directionality(
             textDirection: TextDirection.ltr,
-            child: MycaselogApp(),
+            child: AppStartupWidget(
+              onAuthenticated: (context) => const MycaselogApp(),
+              needsAuthentication: (context) => const MycaselogAuthApp(),
+            ),
           ),
         ),
       );
@@ -55,29 +64,29 @@ Future<void> main() async {
       FlutterNativeSplash.remove();
     },
     (error, st) {
-      //console.log('Error', error: error);
-      logger.e(error.toString());
+      //FirebaseCrashlytics.instance.recordError(error, stack, fatal: true),
+      log(error.toString());
     },
   );
 }
 
-// /// Widget class to manage asynchronous app initialization
-// class AppStartupWidget extends ConsumerWidget {
-//   const AppStartupWidget({
-//     required this.onAuthenticated,
-//     required this.needsAuthentication,
-//     super.key,
-//   });
+/// Widget class to manage asynchronous app initialization
+class AppStartupWidget extends ConsumerWidget {
+  const AppStartupWidget({
+    required this.onAuthenticated,
+    required this.needsAuthentication,
+    super.key,
+  });
 
-//   final WidgetBuilder onAuthenticated;
-//   final WidgetBuilder needsAuthentication;
+  final WidgetBuilder onAuthenticated;
+  final WidgetBuilder needsAuthentication;
 
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final authUserState = ref.watch(authStateProvider);
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authUserState = ref.watch(authStateProvider);
 
-//     return authUserState == AuthStatus.authenticated
-//         ? onAuthenticated(context)
-//         : needsAuthentication(context);
-//   }
-// }
+    return authUserState == AuthStatus.authenticated
+        ? onAuthenticated(context)
+        : needsAuthentication(context);
+  }
+}

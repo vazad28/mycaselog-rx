@@ -104,7 +104,8 @@ class _CaseTimelineItemViewState extends ConsumerState<CaseTimelineItemView> {
         ),
         // Vertical Divider Container
         Container(
-          padding: const EdgeInsets.only(left: kToolbarHeight),
+          padding: const EdgeInsets.only(left: kMinInteractiveDimension),
+          height: kMinInteractiveDimension,
           child: VerticalDivider(
             color: colorScheme.surfaceContainerHighest,
             thickness: 2,

@@ -5,6 +5,8 @@ import 'package:l10n_package/l10n_package.dart';
 class SplashPage extends ConsumerWidget {
   const SplashPage({this.message, super.key});
 
+  static const String path = '/splash';
+
   final String? message;
 
   @override

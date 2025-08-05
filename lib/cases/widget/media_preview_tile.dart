@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../media_gallery/media_gallery.dart';
-import '../../../router/router.dart';
+import '../../router/router.dart';
 
 /// ////////////////////////////////////////////////////////////////////
 /// Picture preview list in case tile
@@ -31,8 +31,8 @@ class MediaPreviewTile extends ConsumerWidget {
 
     const height = kToolbarHeight + 12;
 
-    // final routeObserver =
-    //     ref.read(shellRoutesObserversProvider).casesRouteObserver;
+    final routeObserver =
+        ref.read(shellRoutesObserversProvider).casesRouteObserver;
 
     return SizedBox(
       height: height,
@@ -46,7 +46,7 @@ class MediaPreviewTile extends ConsumerWidget {
               (index, e) => _MediaPreviewTile(
                 mediaModels: mediaModels,
                 index: index,
-                //routeObserver: routeObserver,
+                routeObserver: routeObserver,
               ),
             )
             .toList(),
@@ -59,12 +59,12 @@ class _MediaPreviewTile extends StatelessWidget {
   const _MediaPreviewTile({
     required this.mediaModels,
     required this.index,
-    //required this.routeObserver,
+    required this.routeObserver,
   });
 
   final List<MediaModel> mediaModels;
   final int index;
-  //final RouteObserver<ModalRoute<void>>? routeObserver;
+  final RouteObserver<ModalRoute<void>>? routeObserver;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +83,7 @@ class _MediaPreviewTile extends StatelessWidget {
         final mediaGalleryModel = MediaGalleryModel(
           mediaModels: mediaModels,
           index: index,
-          //routeObserver: routeObserver,
+          routeObserver: routeObserver,
         );
         return MediaGalleryPage(mediaGalleryModel: mediaGalleryModel);
       },

@@ -7,7 +7,7 @@ ImageUploadService imageUploadService(Ref ref) {
 }
 
 /// provider class
-class ImageUploadService implements MediaUploadService {
+class ImageUploadService with LoggerMixin implements MediaUploadService {
   ImageUploadService(this.ref);
 
   final Ref ref;
@@ -59,7 +59,7 @@ class ImageUploadService implements MediaUploadService {
     String? mediumUri,
     String? fullUri,
   }) async {
-    logger.i('reached onUploadSucces $thumbUri');
+    logger.info('reached onUploadSucces $thumbUri');
 
     ///  update the database
     await ref.watch(dbProvider).mediaCollection.upsert(

@@ -43,6 +43,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "contentHardDeleteWarning": MessageLookupByLibrary.simpleMessage(
       "Please note that the content will be deleted for good.\\nThis action can not be undone",
     ),
+    "continueWithEmail": MessageLookupByLibrary.simpleMessage(
+      "Continue with Email",
+    ),
     "create": MessageLookupByLibrary.simpleMessage("Create"),
     "createNew": MessageLookupByLibrary.simpleMessage("Create New"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
@@ -52,6 +55,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "field": MessageLookupByLibrary.simpleMessage("Field"),
     "genderList": MessageLookupByLibrary.simpleMessage("Male,Female,NA"),
     "general": MessageLookupByLibrary.simpleMessage("General"),
+    "goBack": MessageLookupByLibrary.simpleMessage("Go Back"),
     "import": MessageLookupByLibrary.simpleMessage("Import"),
     "left": MessageLookupByLibrary.simpleMessage("Left"),
     "location": MessageLookupByLibrary.simpleMessage("location"),
@@ -74,7 +78,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select sign in option to continue",
     ),
     "setting": MessageLookupByLibrary.simpleMessage("Setting"),
+    "signIn": MessageLookupByLibrary.simpleMessage("Sign In"),
     "signOut": MessageLookupByLibrary.simpleMessage("Sign Out"),
+    "signUp": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "speciality": MessageLookupByLibrary.simpleMessage("Speciality"),
     "submit": MessageLookupByLibrary.simpleMessage("submit"),
     "supportData": MessageLookupByLibrary.simpleMessage("Support Data"),

@@ -26,7 +26,7 @@ final firebaseAuthInstanceProvider = Provider<FirebaseAuth>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef FirebaseAuthInstanceRef = ProviderRef<FirebaseAuth>;
-String _$authServiceHash() => r'ed0872794ec8e4cb3f50cb37b9c0b9467eb51ddb';
+String _$authServiceHash() => r'9e9efb2e6bb52b378c7ae70647b6b3116194f473';
 
 /// See also [authService].
 @ProviderFor(authService)
@@ -386,7 +386,7 @@ final imageUploadServiceProvider = Provider<ImageUploadService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef ImageUploadServiceRef = ProviderRef<ImageUploadService>;
-String _$authStateHash() => r'54ef7d54b8eeb9fd322150535c8f1a3665665533';
+String _$authStateHash() => r'257b7e7e5e7999d63c75a8880d1f25bc5317eff4';
 
 /// See also [AuthState].
 @ProviderFor(AuthState)
@@ -400,22 +400,6 @@ final authStateProvider = NotifierProvider<AuthState, AuthStatus>.internal(
 );
 
 typedef _$AuthState = Notifier<AuthStatus>;
-String _$authStateListenerHash() => r'4ddc8f434f6e6bfa3836a9f29ad252aff5a62d94';
-
-/// See also [AuthStateListener].
-@ProviderFor(AuthStateListener)
-final authStateListenerProvider =
-    NotifierProvider<AuthStateListener, void>.internal(
-  AuthStateListener.new,
-  name: r'authStateListenerProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$authStateListenerHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-typedef _$AuthStateListener = Notifier<void>;
 String _$connectivityNotifierHash() =>
     r'1d9ec74e671a2f973ba69674b2ea446697390a44';
 

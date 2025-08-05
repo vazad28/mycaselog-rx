@@ -13,6 +13,7 @@ linter:
     curly_braces_in_flow_control_structures: true
     sort_pub_dependencies: false
     extends_non_class: true
+    avoid_positional_boolean_parameters: false
 
 analyzer:
   errors:

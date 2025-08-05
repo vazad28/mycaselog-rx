@@ -1,7 +1,7 @@
 part of 'collections.dart';
 
 class MediaCollection extends BaseCollection<MediaModel>
-    with SyncManager<MediaModel> {
+    with SyncManager<MediaModel>, LoggerMixin {
   MediaCollection(super.realmDatabase);
 
   /// The path to the media collection in the Firestore database.
@@ -22,10 +22,18 @@ class MediaCollection extends BaseCollection<MediaModel>
   Future<void> addToFirestore(MediaModel model) => pushToFirestore(model);
 
   @override
-  Future<void> add(MediaModel model) {
-    return realm.writeAsync(() {
-      model.timestamp = ModelUtils.getTimestamp;
+  Future<void> add(MediaModel model) async {
+    logger.fine('Adding media');
+    await realm.writeAsync(() {
       realm.add<MediaModel>(model, update: true);
+
+      /// Update case object if needed
+      final caseModel = realm.find<CaseModel>(model.caseID);
+      if (caseModel != null && !caseModel.medias.contains(model)) {
+        logger.fine('Media model added to caseModel in AddMedia');
+        caseModel.medias.add(model);
+      }
+
       pushToFirestore(model);
     });
   }

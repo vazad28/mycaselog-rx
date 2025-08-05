@@ -25,6 +25,7 @@ class AsyncStateInit<T> extends AsyncState<T> {
 
 class AsyncStateInitialized<T> extends AsyncState<T> {
   const AsyncStateInitialized([this.data]);
+  @override
   final T? data;
 }
 
@@ -39,13 +40,13 @@ class AsyncStateSuccess<T> extends AsyncState<T> {
   final T data;
 }
 
+class AsyncStateCancelled<T> extends AsyncState<T> {
+  const AsyncStateCancelled();
+}
+
 class AsyncStateFailure<T> extends AsyncState<T> {
   const AsyncStateFailure(this.error);
   final Exception error;
-}
-
-class AsyncStateCancelled<T> extends AsyncState<T> {
-  const AsyncStateCancelled();
 }
 
 extension AsyncStateMaybeX<T> on AsyncState<T> {
@@ -55,8 +56,8 @@ extension AsyncStateMaybeX<T> on AsyncState<T> {
     R Function(T? data)? initialized,
     R Function(String? message)? loading,
     R Function(T data)? success,
-    R Function(Exception e)? failure,
     R Function()? cancelled,
+    R Function(Exception e)? failure,
   }) {
     return switch (this) {
       AsyncStateInit<T>() when init != null => init(),
@@ -64,8 +65,8 @@ extension AsyncStateMaybeX<T> on AsyncState<T> {
         initialized(d),
       AsyncStateLoading<T>(message: final m) when loading != null => loading(m),
       AsyncStateSuccess<T>(data: final d) when success != null => success(d),
+      AsyncStateSuccess<T>() when cancelled != null => cancelled(),
       AsyncStateFailure<T>(error: final e) when failure != null => failure(e),
-      AsyncStateCancelled<T>() when cancelled != null => cancelled(),
       _ => orElse(),
     };
   }

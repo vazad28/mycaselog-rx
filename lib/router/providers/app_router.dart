@@ -1,95 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logger_client/logger_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/app_vars.dart';
+import '../../core/providers/providers.dart';
 import '../routes/routes.dart';
 import '../views/page_not_found.dart';
-import 'routes_provider.dart';
+import 'routes.dart';
 
 part '../../generated/router/providers/app_router.g.dart';
 
 /// A state provider holding the state for the visibility of the
 /// bottom navigation bar
 @Riverpod(keepAlive: true)
-class MycaselogRouter extends _$MycaselogRouter {
+class MycaselogRouter extends _$MycaselogRouter with LoggerMixin {
   @override
   GoRouter build() {
+    //ref.watch(authUserProvider);
+
     final router = GoRouter(
       navigatorKey: AppVars.appRootNavigatorKey,
       initialLocation: CasesRoute.path,
       routes: ref.read(routesProvider),
-      errorPageBuilder: (context, state) => const NoTransitionPage(
-        child: PageNotFoundScreen(),
+      errorPageBuilder: (context, GoRouterState state) => NoTransitionPage(
+        child: PageNotFoundScreen(
+          error: state.error.toString(),
+        ),
       ),
-      //redirect: _redirector,
+      //refreshListenable: ref.watch(routerNotifierProvider),
+      // redirect: (context, state) {
+      //   final authStatus = ref.read(authStateProvider);
+
+      //   if (authStatus == AuthStatus.authenticated) {
+      //     if (state.matchedLocation == SigninPage.path) return CasesRoute.path;
+      //     return null;
+      //   }
+
+      //   if (authStatus == AuthStatus.unboarded) return OnboardingPage.path;
+
+      //   if (authStatus == AuthStatus.unauthenticated &&
+      //       state.matchedLocation != SigninPage.path) {
+      //     return SigninPage.path;
+      //   }
+
+      //   return null;
+      // },
     );
 
     return router;
   }
 }
 
-//   FutureOr<String?> _redirector(BuildContext context, GoRouterState state) {
-//     // Here we need to read the context `context.read()` and
-//     //decide what to do with its new values. we don't want to
-//     // trigger any new rebuild through `context.watch`
-//     final authFlowState = ref.read(authFlowNotifierProvider);
+final routerNotifierProvider = ChangeNotifierProvider<RouterNotifier>((ref) {
+  return RouterNotifier(ref);
+});
 
-//     // final isAuthorizing = state.matchedLocation == AuthFlowRoute.path;
+class RouterNotifier extends ChangeNotifier {
+  RouterNotifier(this.ref) {
+    ref.listen<AuthStatus>(
+      authStateProvider,
+      (_, __) => notifyListeners(),
+    );
+  }
 
-//     final isAuthorized = authFlowState.isAuthorized;
-
-//     // // Go to /auth_flow if the user is not final authorized
-//     // if (!isAuthorized && !isAuthorizing) {
-//     //   //print('!isAuthorized && !isAuthorizing');
-//     //   return AuthFlowRoute.path;
-//     // }
-
-//     // // Go to /cases in root tabs if the user is signed in and tries to go to /signin.
-//     // else if (isAuthorized && isAuthorizing) {
-//     //   //print('isAuthorized && isAuthorizing');
-//     //   return CasesRoute.path;
-//     // }
-
-//     if (isAuthorized) return CasesRoute.path;
-//     // no redirect
-//     return null;
-//   }
-// }
-
-// @Riverpod(keepAlive: true)
-// GoRouter appRouter(AppRouterRef ref) {
-//   return GoRouter(
-//     navigatorKey: AppVars.appRootNavigatorKey,
-//     debugLogDiagnostics: false,
-//     refreshListenable: null,
-//     initialLocation: AuthFlowRoute.path,
-//     routes: ref.read(routesProvider),
-//     errorPageBuilder: (context, state) => const NoTransitionPage(
-//       child: PageNotFoundScreen(),
-//     ),
-//     redirect: (BuildContext context, GoRouterState state) {
-//       // Here we need to read the context `context.read()` and
-//       // decide what to do with its new values. we don't want to
-//       // trigger any new rebuild through `watch`
-//       final authFlowState = ref.read(authFlowNotifierProvider);
-
-//       final isAuthorizing = state.matchedLocation == AuthFlowRoute.path;
-//       print('isAuthorizing $isAuthorizing');
-//       final isAuthenticated = authFlowState.isAuthenticated;
-//       print('isAuthenticated $isAuthenticated');
-
-//       // Go to /auth_flow if the user is not final authorized
-//       if (!isAuthenticated && !isAuthorizing) {
-//         return AuthFlowRoute.path;
-//       }
-
-//       // Go to /cases in root tabs if the user is signed in and tries to go to /signin.
-//       else if (isAuthenticated && isAuthorizing) {
-//         return CasesRoute.path;
-//       }
-
-//       // no redirect
-//       return null;
-//     },
-//   );
-// }
+  final Ref ref;
+}

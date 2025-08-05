@@ -10,6 +10,8 @@ import 'onboarding_content.dart';
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 
+  static const String path = '/onboarding';
+
   @override
   State<OnboardingPage> createState() => _OnboardingPageState();
 }

@@ -3,11 +3,9 @@ import 'package:go_router/go_router.dart';
 
 class PageNotFoundScreen extends StatelessWidget {
   const PageNotFoundScreen({this.error, super.key});
-  final Exception? error;
+  final String? error;
 
-  static Page<void> page([Exception? err]) => MaterialPage<void>(
-        child: PageNotFoundScreen(error: err),
-      );
+  static const String path = '/page-not-found';
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +28,7 @@ class PageNotFoundScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                //const SizedBox(height: 30),
+                if (error != null) Text(error!),
                 Text(
                   '404',
                   textAlign: TextAlign.center,

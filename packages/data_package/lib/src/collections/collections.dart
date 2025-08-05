@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show File;
 
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:logger_client/logger_client.dart';
 import 'package:realm/realm.dart';
 
 import '../../data_package.dart';

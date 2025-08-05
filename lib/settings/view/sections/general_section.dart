@@ -7,12 +7,13 @@ class GeneralSettingsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return const Column(
       children: [
-        VerticalSpacer.sm,
+        //VerticalSpacer.sm,
         _ThemeModeSettingTile(),
-        Divider(indent: AppSpacing.lg),
+        SettingsTileDivider(),
         _ThemeContrastTile(),
-        Divider(indent: AppSpacing.lg),
+        SettingsTileDivider(),
         _CaseNavigateToTile(),
+
         // SyncDataOnAppStartTile(),
         // LocalAuthEnabledTile(),
       ],

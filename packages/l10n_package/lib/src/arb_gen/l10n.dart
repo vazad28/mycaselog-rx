@@ -433,6 +433,31 @@ class S {
       args: [],
     );
   }
+
+  /// `Go Back`
+  String get goBack {
+    return Intl.message('Go Back', name: 'goBack', desc: '', args: []);
+  }
+
+  /// `Continue with Email`
+  String get continueWithEmail {
+    return Intl.message(
+      'Continue with Email',
+      name: 'continueWithEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign In`
+  String get signIn {
+    return Intl.message('Sign In', name: 'signIn', desc: '', args: []);
+  }
+
+  /// `Sign Up`
+  String get signUp {
+    return Intl.message('Sign Up', name: 'signUp', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

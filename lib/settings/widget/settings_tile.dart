@@ -117,7 +117,7 @@ class SettingsTileDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Divider(
-      indent: full ? 0.0 : 64.0,
+      indent: full ? 0.0 : 56.0,
       height: 1,
       thickness: 0.5,
     );

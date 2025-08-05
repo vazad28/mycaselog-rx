@@ -15,17 +15,17 @@ class SettingsView extends ConsumerWidget {
       delegate: SliverChildListDelegate(
         [
           /// main setting
-          SettingsTileHeader(title: S.of(context).general),
+          SettingsTileHeader(title: S.of(context).general.toUpperCase()),
           const SettingsTileDivider(full: true),
           const GeneralSettingsSection(),
 
           /// Support Data setting
-          SettingsTileHeader(title: S.of(context).supportData),
+          SettingsTileHeader(title: S.of(context).supportData.toUpperCase()),
           const SettingsTileDivider(full: true),
           const SupportDataSettingsSection(),
 
           /// Sync Data setting
-          SettingsTileHeader(title: S.of(context).sync),
+          SettingsTileHeader(title: S.of(context).sync.toUpperCase()),
           const SettingsTileDivider(full: true),
           const SyncSettingsSection(),
 

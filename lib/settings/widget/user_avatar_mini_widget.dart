@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logger_client/logger_client.dart';
 import 'package:media_manager/media_manager.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/failure/logger.dart';
 import '../../core/providers/providers.dart';
 
-class UserAvatarMiniWidget extends ConsumerWidget {
+class UserAvatarMiniWidget extends ConsumerWidget with LoggerMixin {
   const UserAvatarMiniWidget({super.key});
 
   @override
@@ -22,7 +22,7 @@ class UserAvatarMiniWidget extends ConsumerWidget {
             image: MediaCacheManager(
               authenticationUser.photo!,
               errorListener: (err) {
-                logger.e(err);
+                logger.severe(err);
               },
             ),
             placeholder: const Spinner(

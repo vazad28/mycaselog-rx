@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:logger_client/logger_client.dart';
 import 'package:media_manager/media_manager.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -23,7 +24,6 @@ import 'package:ui_package/ui_package.dart';
 import '../../settings/settings.dart';
 import '../app_vars.dart';
 import '../failure/app_failure.dart';
-import '../failure/logger.dart';
 
 part '../../generated/core/providers/providers.g.dart';
 part 'auth_providers.dart';

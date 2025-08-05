@@ -20,7 +20,6 @@ class UserProfileView extends StatelessWidget {
         Divider(height: 4, thickness: 1),
         UserMiniStatsWidget(),
         Divider(height: 4, thickness: 1),
-        // //const UserPracticeLocations(),
         UserAboutWidget(),
       ],
     );

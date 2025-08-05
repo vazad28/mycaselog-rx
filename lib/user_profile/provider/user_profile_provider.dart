@@ -18,15 +18,16 @@ part '../../generated/user_profile/provider/user_profile_provider.g.dart';
 class UserProfileNotifier extends _$UserProfileNotifier {
   @override
   UserModel build() {
-    final sub =
-        ref.watch(dbProvider).userCollection.getAll().changes.listen((data) {
-      //print(data.toString());
-      if (data.results.isNotEmpty) {
-        state = data.results.last.toUnmanaged();
-      }
+    final sub = ref
+        .watch(dbProvider)
+        .userCollection
+        .getSingle(ref.read(authUserProvider).id)
+        ?.changes
+        .listen((data) {
+      state = data.object.toUnmanaged();
     });
 
-    ref.onDispose(sub.cancel);
+    ref.onDispose(() => sub?.cancel());
 
     return UserModelX.fromUser(ref.read(authUserProvider));
   }
@@ -54,8 +55,8 @@ class UserProfileNotifier extends _$UserProfileNotifier {
     final localFile = await ImagePicker().pickImage(
       source: imageSource,
       imageQuality: 90,
-      maxHeight: 600,
-      maxWidth: 600,
+      maxHeight: 300,
+      maxWidth: 300,
     );
 
     if (localFile == null) return; //like a pick was cancelled

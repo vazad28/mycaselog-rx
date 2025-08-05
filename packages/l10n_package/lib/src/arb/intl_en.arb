@@ -53,5 +53,9 @@
   "create": "Create",
   "import": "Import",
   "createNew": "Create New",
-  "userMustHaveASpeciality": "User must have a speciality"
+  "userMustHaveASpeciality": "User must have a speciality",
+  "goBack": "Go Back",
+  "continueWithEmail": "Continue with Email",
+  "signIn": "Sign In",
+  "signUp": "Sign Up"
 }

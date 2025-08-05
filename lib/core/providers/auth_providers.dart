@@ -7,7 +7,9 @@ FirebaseAuth firebaseAuthInstance(Ref ref) {
 }
 
 @riverpod
-AuthService authService(Ref ref) => AuthService();
+AuthService authService(Ref ref) => AuthService(
+      firebaseAuth: ref.watch(firebaseAuthInstanceProvider),
+    );
 
 @riverpod
 Stream<AuthUser> authUserStream(Ref ref) {
@@ -63,20 +65,11 @@ class AuthState extends _$AuthState {
     }
   }
 
-  Future<void> onLogoutRequested() async {
-    try {
-      await _authService.signOut();
-    } on Exception catch (e, st) {
-      e.toAppFailure(st).log();
-    }
-  }
-
   void _userChanged(AuthUser user) {
     state = _getAuthState(user);
   }
 
   AuthStatus _getAuthState(AuthUser user) {
-    //print(user.id);
     return user.isAnonymous && !isUserOnBoarded
         ? AuthStatus.unboarded
         : user.isAnonymous || !user.isEmailVerified
@@ -85,15 +78,16 @@ class AuthState extends _$AuthState {
   }
 }
 
-@Riverpod(keepAlive: true)
-class AuthStateListener extends _$AuthStateListener with ChangeNotifier {
-  @override
-  void build() {
-    // Listen to authFlow and react when it changes
-    ref.listen<AuthStatus>(authStateProvider, (previous, next) {
-      // do something on change
-      logger.i('AuthStatus changed $next');
-      notifyListeners();
-    });
-  }
-}
+// @Riverpod(keepAlive: true)
+// class AuthStateListener extends _$AuthStateListener
+//     with ChangeNotifier, LoggerMixin {
+//   @override
+//   void build() {
+//     // Listen to authFlow and react when it changes
+//     ref.listen<AuthStatus>(authStateProvider, (previous, next) {
+//       // do something on change
+//       logger.info('AuthStatus changed $next');
+//       notifyListeners();
+//     });
+//   }
+// }

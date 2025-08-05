@@ -41,7 +41,6 @@ dependencies:
   l10n_package:
     path: packages/l10n_package
   local_auth: ^2.3.0
-  logger: ^2.5.0
   ocr_package:
     path: packages/ocr_package
   path_provider: ^2.1.5
@@ -60,7 +59,11 @@ dependencies:
     path: packages/utils_package
   media_manager:
     path: packages/media_manager
+  logger_client:
+    path: packages/logger_client
   go_router: ^16.0.0
+  firebase_ui_auth: ^3.0.0
+  flow_builder: ^0.1.0
  
 dev_dependencies:
   build_runner: ^2.4.0

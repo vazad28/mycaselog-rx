@@ -24,9 +24,9 @@ abstract class AppSpacing {
   /// xlg spacing value (24pt)
   static const double xlg = 1.5 * spaceUnit;
 
-  /// xxlg spacing value (40pt)
-  static const double xxlg = 2.5 * spaceUnit;
+  /// xxlg spacing value (32pt)
+  static const double xxlg = 2.0 * spaceUnit;
 
-  /// xxxlg pacing value (64pt)
-  static const double xxxlg = 4 * spaceUnit;
+  /// xxxlg pacing value (80 pt)
+  static const double xxxlg = 4.0 * spaceUnit;
 }

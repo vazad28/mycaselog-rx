@@ -5,17 +5,18 @@ class SyncSettingsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Column(children: [
-      VerticalSpacer.sm,
-      SettingsTile(
-        title: 'Sync Data'.hardcoded,
-        subTitle: 'Sync Data',
-        leading: const Icon(Icons.wysiwyg),
-        onTap: () {
-          AppVars.rootContext.openAnimationModal<void>(const SyncPage());
-        },
-      ),
-      //const Divider(indent: AppSpacing.xlg),
-    ],);
+    return Column(
+      children: [
+        SettingsTile(
+          title: 'Sync Data'.hardcoded,
+          subTitle: 'Sync Data',
+          leading: const Icon(Icons.wysiwyg),
+          onTap: () {
+            AppVars.rootContext.openAnimationModal<void>(const SyncPage());
+          },
+        ),
+        const SettingsTileDivider(),
+      ],
+    );
   }
 }

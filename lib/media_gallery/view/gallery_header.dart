@@ -26,8 +26,8 @@ class MediaGalleryHeader extends ConsumerWidget implements PreferredSizeWidget {
           ),
         ),
         child: AppBar(
-          toolbarHeight: kToolbarHeight +
-              MediaQuery.of(AppVars.rootContext).viewPadding.top,
+          toolbarHeight: kToolbarHeight,
+          //MediaQuery.of(AppVars.rootContext).viewPadding.top,
           backgroundColor: Colors.transparent,
           title: caseProvider.maybeWhen(
             data: (caseModel) => caseModel == null

@@ -20,13 +20,12 @@ class CaseDetailsTimelineTab extends ConsumerWidget {
                 SliverToBoxAdapter(
                   child: Container(
                     alignment: AlignmentDirectional.topStart,
-                    padding: const EdgeInsets.only(left: kToolbarHeight - 11),
-                    width: 4,
+                    padding:
+                        const EdgeInsets.only(left: kMinInteractiveDimension),
                     height: kToolbarHeight * 2,
                     child: VerticalDivider(
                       color: context.colorScheme.surfaceContainerHighest,
                       thickness: 2,
-                      width: kMinInteractiveDimension * 0.5,
                     ),
                   ),
                 ),
