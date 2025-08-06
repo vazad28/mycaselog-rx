@@ -77,7 +77,7 @@ class _CaseTemplateWidget extends ConsumerWidget {
             _TemplatedDataFieldsWidget(
               caseModel: caseModel,
               templateModel: templateModel,
-            ).paddingAll(AppSpacing.xs)
+            ).paddingAll(AppSpacing.xs),
           ],
         );
       },

@@ -50,7 +50,7 @@ class MediaGalleryHeader extends ConsumerWidget implements PreferredSizeWidget {
             loading: () => const SizedBox.shrink(),
             orElse: () => Text(S.current.noData),
           ),
-        ));
+        ),);
   }
 
   @override

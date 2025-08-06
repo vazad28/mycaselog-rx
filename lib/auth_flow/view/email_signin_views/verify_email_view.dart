@@ -2,14 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:l10n_package/l10n_package.dart';
-import 'package:logger_client/logger_client.dart';
-import 'package:reactive_forms/reactive_forms.dart';
-import 'package:ui_package/ui_package.dart';
 
-import '../../../core/widgets/button_async.dart';
+import '../../../core/providers/providers.dart';
 import '../../auth_flow.dart';
-import '../../provider/auth_form_group_provider.dart';
 import '../../provider/signin_provider.dart';
 
 class VerifyEmailView extends StatelessWidget {
@@ -20,7 +15,6 @@ class VerifyEmailView extends StatelessWidget {
     return AuthViewScaffold(
       title: 'Verify Email',
       subtitle: 'click to verify your email',
-      error: null, // Add error widget if needed
       form: const _VerifyEmailForm(),
       footer: TextButton(
         onPressed: () {
@@ -32,44 +26,53 @@ class VerifyEmailView extends StatelessWidget {
   }
 }
 
-class _VerifyEmailForm extends ConsumerWidget with LoggerMixin, SignInMixin {
+class _VerifyEmailForm extends ConsumerWidget {
   const _VerifyEmailForm();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final form = ref.watch(authFormGroupProvider);
+    final controller = ref.watch(emailVerificationControllerProvider.notifier);
+    final status = ref.watch(emailVerificationControllerProvider);
+    final cooldown = controller.cooldown;
 
-    return ReactiveForm(
-      formGroup: form,
-      child: Column(
-        spacing: AppSpacing.md,
-        children: [
-          ReactiveTextField<String>(
-            formControlName: AuthFormProps.email.name,
-            decoration:
-                AuthFormProps.email.inputDecor(context, showSuffix: true),
-            readOnly: true,
+    if (status == EmailVerificationStatus.verified) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        // Redirect to home or success screen
+        ref
+            .watch(dialogServiceProvider)
+            .showInfoDialog('Email verification completed')
+            .then<void>((_) {
+          if (context.mounted) Navigator.of(context).pop();
+        });
+      });
+    }
+
+    return Column(
+      children: [
+        if (status == EmailVerificationStatus.sent)
+          const Text(
+            'Verification email sent. Please check your inbox.',
+            style: TextStyle(color: Colors.green),
           ),
-          ReactiveTextField<String>(
-            formControlName: AuthFormProps.password.name,
-            decoration:
-                AuthFormProps.password.inputDecor(context, showSuffix: true),
-            readOnly: true,
+        if (status == EmailVerificationStatus.error)
+          const Text(
+            'Failed to send verification email.',
+            style: TextStyle(color: Colors.red),
           ),
-          AsyncActionButton(
-            id: '__auth_flow_verify_email_button__',
-            onPressed: () async => verifyEmail(ref),
-            builder: (context, onTap, isLoading) {
-              logger.info('is loading $isLoading');
-              return ElevatedButton.icon(
-                icon: isLoading ? const Spinner() : const Icon(Icons.login),
-                onPressed: onTap,
-                label: Text(isLoading ? '...' : S.of(context).signIn),
-              );
-            },
-          )
-        ],
-      ),
+        const SizedBox(height: 16),
+        ElevatedButton(
+          onPressed: cooldown > 0 ? null : controller.sendVerificationEmail,
+          child: cooldown > 0
+              ? Text('Resend in $cooldown s')
+              : const Text('Send Verification Email'),
+        ),
+        const SizedBox(height: 16),
+        OutlinedButton.icon(
+          onPressed: controller.refreshVerificationStatus,
+          icon: const Icon(Icons.refresh),
+          label: const Text("I've Verified My Email"),
+        ),
+      ],
     );
   }
 }

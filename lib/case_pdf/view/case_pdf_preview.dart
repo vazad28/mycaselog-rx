@@ -5,7 +5,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
 import 'package:recase/recase.dart';
 
-import '../../core/failure/app_failure.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../case_pdf.dart';
 
 // Using this function as Widget

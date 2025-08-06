@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 import 'package:utils_package/utils_package.dart';
 
-import '../../core/failure/app_failure.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../sync.dart';
 
 final collectionsOrder = [

@@ -9,7 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../case_timeline/case_timeline.dart';
-import '../../core/failure/app_failure.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/case_pdf/provider/case_pdf_provider.g.dart';

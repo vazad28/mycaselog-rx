@@ -7,10 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:media_manager/media_manager.dart';
 import 'package:ui_package/ui_package.dart';
+import 'package:utils_package/utils_package.dart';
 
 import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
-import '../../core/failure/app_failure.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
 
 import '../../router/router.dart';

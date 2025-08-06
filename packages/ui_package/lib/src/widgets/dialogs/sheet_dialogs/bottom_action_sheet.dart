@@ -23,9 +23,9 @@ class BottomActionSheet<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget content = switch (layout) {
       SheetLayoutType.list => _BottomActionSheetListView(
-          actions: actions, contentPadding: contentPadding),
+          actions: actions, contentPadding: contentPadding,),
       SheetLayoutType.grid => _BottomActionSheetGridView(
-          actions: actions, contentPadding: contentPadding),
+          actions: actions, contentPadding: contentPadding,),
     };
 
     return Padding(
@@ -75,7 +75,7 @@ class BottomActionSheet<T> extends StatelessWidget {
 
 class _BottomActionSheetListView extends StatelessWidget {
   const _BottomActionSheetListView(
-      {required this.actions, this.contentPadding});
+      {required this.actions, this.contentPadding,});
   final List<BottomSheetTileModel> actions;
   final EdgeInsetsGeometry? contentPadding;
 
@@ -134,7 +134,7 @@ class _BottomActionSheetListView extends StatelessWidget {
 
 class _BottomActionSheetGridView extends StatelessWidget {
   const _BottomActionSheetGridView(
-      {required this.actions, this.contentPadding});
+      {required this.actions, this.contentPadding,});
   final List<BottomSheetTileModel> actions;
   final EdgeInsetsGeometry? contentPadding;
 

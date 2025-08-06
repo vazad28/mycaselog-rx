@@ -5,7 +5,6 @@ import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 
 import '../../media_manager.dart';
-import '../annotations/media_type.dart';
 
 class CachedImage extends StatelessWidget {
   const CachedImage({

@@ -1,3 +1,5 @@
+import 'app_failure.dart';
+
 sealed class AsyncState<T> {
   const AsyncState();
 
@@ -46,7 +48,7 @@ class AsyncStateCancelled<T> extends AsyncState<T> {
 
 class AsyncStateFailure<T> extends AsyncState<T> {
   const AsyncStateFailure(this.error);
-  final Exception error;
+  final AppFailure error;
 }
 
 extension AsyncStateMaybeX<T> on AsyncState<T> {

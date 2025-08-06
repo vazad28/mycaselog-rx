@@ -176,90 +176,115 @@ class RadioSelectModalState extends State<RadioSelectModal> {
         ),
       ),
       body: Center(
-        // Center the Column vertically in the body
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          // Ensures the Column takes minimal vertical space
           children: [
             const SizedBox(height: 56),
-            // Scrollable List
             ConstrainedBox(
               constraints: BoxConstraints(
                 minHeight: minHeight,
                 maxHeight: maxHeight,
-              ), // Constrain the scrollable area height
-              child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: _allOptions.length,
-                  itemBuilder: (context, index) {
-                    final option = _allOptions[index];
-                    final isSelected = _selectedOptionOptions.contains(option);
-
-                    return ListTile(
-                      title: Text(option.title ?? option.value),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (option.editable)
-                            IconButton(
-                              icon: const Icon(Icons.close),
-                              onPressed: () => _removeOption(option),
-                            )
-                          else
-                            const SizedBox(width: 48), // placeholder
-                          // trailing
-                          if (widget.isMultiSelect)
-                            Checkbox(
-                              value: isSelected,
-                              onChanged: (_) => _onItemTapped(option),
-                            )
-                          else
-                            Radio<RadioSelectOption>(
-                              value: option,
-                              groupValue: _selectedOptionOptions.isEmpty
-                                  ? null
-                                  : _selectedOptionOptions.first,
-                              onChanged: (_) => _onItemTapped(option),
-                            ),
-                        ],
-                      ),
-                      onTap: () => _onItemTapped(option),
-                    );
-                  }),
+              ),
+              child: widget.isMultiSelect
+                  ? _buildCheckboxList()
+                  : _buildRadioList(),
             ),
-
-            const SizedBox(height: 16),
-
-            // Row of two buttons
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Divider(height: AppSpacing.sm),
-                VerticalSpacer.lg,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    FabButton(
-                      icon: Icons.close,
-                      fillColor: Theme.of(context).colorScheme.surfaceContainer,
-                      onColor: Theme.of(context).colorScheme.onSurface,
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                    if (widget.isMultiSelect) ...[
-                      const SizedBox(width: AppSpacing.xlg),
-                      FabButton(
-                        icon: Icons.check,
-                        onPressed: () =>
-                            Navigator.of(context).pop(_selectedOptionOptions),
-                      ),
-                    ],
-                  ],
-                ),
-              ],
+            _RadioSelectButtonBar(
+              isMultiSelect: widget.isMultiSelect,
+              onDone: () => Navigator.of(context).pop(_selectedOptionOptions),
             ),
+            const SizedBox(height: AppSpacing.md),
           ],
         ),
       ),
+    );
+  }
+
+  // ✅ Shared UI for trailing (remove icon or spacer)
+  Widget _buildTrailing(RadioSelectOption option) {
+    return option.editable
+        ? IconButton(
+            icon: const Icon(Icons.close),
+            onPressed: () => _removeOption(option),
+          )
+        : const SizedBox(width: AppSpacing.md);
+  }
+
+// ✅ Checkbox list builder
+  Widget _buildCheckboxList() {
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: _allOptions.length,
+      itemBuilder: (context, index) {
+        final option = _allOptions[index];
+        return CheckboxListTile(
+          value: _selectedOptionOptions.contains(option),
+          controlAffinity: ListTileControlAffinity.trailing,
+          title: Text(option.title.toString()),
+          onChanged: (_) => _onItemTapped(option),
+          secondary: _buildTrailing(option),
+        );
+      },
+    );
+  }
+
+// ✅ Radio list builder using RadioGroup
+  Widget _buildRadioList() {
+    final selected =
+        _selectedOptionOptions.isEmpty ? null : _selectedOptionOptions.first;
+
+    return RadioGroup<RadioSelectOption>(
+      groupValue: selected,
+      onChanged: (value) {
+        if (value != null) _onItemTapped(value);
+      },
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: _allOptions.length,
+        itemBuilder: (context, index) {
+          final option = _allOptions[index];
+          return RadioListTile<RadioSelectOption>(
+            value: option,
+            controlAffinity: ListTileControlAffinity.trailing,
+            title: Text(option.title.toString()),
+            secondary: _buildTrailing(option),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _RadioSelectButtonBar extends StatelessWidget {
+  const _RadioSelectButtonBar(
+      {required this.isMultiSelect, required this.onDone});
+
+  final bool isMultiSelect;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Divider(height: AppSpacing.sm),
+        VerticalSpacer.lg,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FabButton(
+              icon: Icons.close,
+              fillColor: Theme.of(context).colorScheme.surfaceContainer,
+              onColor: Theme.of(context).colorScheme.onSurface,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            if (isMultiSelect) ...[
+              const SizedBox(width: AppSpacing.xlg),
+              FabButton(icon: Icons.check, onPressed: onDone),
+            ],
+          ],
+        ),
+      ],
     );
   }
 }

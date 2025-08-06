@@ -7,10 +7,13 @@ import 'package:logger_client/logger_client.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../../core/failure/app_failure_extension.dart';
+import '../../../core/providers/providers.dart';
 import '../../../core/widgets/button_async.dart';
 import '../../auth_flow.dart';
 import '../../provider/auth_form_group_provider.dart';
 import '../../provider/signin_provider.dart';
+import '../../widget/signin_fields.dart';
 
 class ForgotPasswordView extends StatelessWidget {
   const ForgotPasswordView({super.key});
@@ -20,7 +23,6 @@ class ForgotPasswordView extends StatelessWidget {
     return AuthViewScaffold(
       title: 'Forgot Password',
       subtitle: 'Access your account to continue',
-      error: null, // Add error widget if needed
       form: const _ForgotPasswordForm(),
       footer: TextButton(
         onPressed: () {
@@ -32,27 +34,42 @@ class ForgotPasswordView extends StatelessWidget {
   }
 }
 
-class _ForgotPasswordForm extends ConsumerWidget with LoggerMixin, SignInMixin {
+class _ForgotPasswordForm extends ConsumerWidget with LoggerMixin {
   const _ForgotPasswordForm();
+
+  Future<void> _onSubmit(WidgetRef ref, FormGroup form) async {
+    try {
+      if (form.valid) {
+        final email = form.control(AuthFormProp.email.name).value.toString();
+        await ref
+            .watch(signInNotifierProvider.notifier)
+            .onForgotPasswordSubmitted(email);
+
+        await ref
+            .watch(dialogServiceProvider)
+            .showInfoDialog('Email to reset password sent');
+      } else {
+        form.markAllAsTouched();
+      }
+    } on Exception catch (e, st) {
+      e.toAppFailure(st).showSnackBar();
+      rethrow; // Ensure ButtonAsyncNotifier can set state to `error`
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final form = ref.watch(authFormGroupProvider);
+    final form = buildAuthFormGroup(ref, [AuthFormProp.email]);
 
     return ReactiveForm(
       formGroup: form,
       child: Column(
         spacing: AppSpacing.md,
         children: [
-          ReactiveTextField<String>(
-            formControlName: AuthFormProps.email.name,
-            decoration:
-                AuthFormProps.email.inputDecor(context, showSuffix: true),
-            readOnly: true,
-          ),
+          EmailField(controlName: AuthFormProp.email.name),
           AsyncActionButton(
             id: '__auth_flow_forgot_password_button__',
-            onPressed: () async => forgotPassword(ref),
+            onPressed: () async => _onSubmit(ref, form),
             builder: (context, onTap, isLoading) {
               logger.info('is loading $isLoading');
               return ElevatedButton.icon(
@@ -61,7 +78,7 @@ class _ForgotPasswordForm extends ConsumerWidget with LoggerMixin, SignInMixin {
                 label: Text(isLoading ? '...' : S.of(context).submit),
               );
             },
-          )
+          ),
         ],
       ),
     );

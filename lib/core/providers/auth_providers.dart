@@ -27,7 +27,7 @@ AuthUser authUser(Ref ref) {
   );
 }
 
-enum AuthStatus { authenticated, unauthenticated, unboarded }
+enum AuthStatus { authenticated, unverified, unauthenticated, unboarded }
 
 @Riverpod(keepAlive: true)
 class AuthState extends _$AuthState {
@@ -45,13 +45,13 @@ class AuthState extends _$AuthState {
       _userSubscription.cancel();
     });
 
-    return _getAuthState(_authUser);
+    return _getAuthStatus(_authUser);
   }
 
   // Example: expose current user
-  bool get isUserOnBoarded =>
-      ref.watch(sharedPrefsProvider).getBool(SharedPrefsKeys.hasOnboarded) ??
-      false;
+  // bool get isUserOnBoarded =>
+  //     ref.watch(sharedPrefsProvider).getBool(SharedPrefsKeys.hasOnboarded) ??
+  //     false;
 
   void onOnboardingCompleted() {
     if (state == AuthStatus.unboarded) {
@@ -66,15 +66,23 @@ class AuthState extends _$AuthState {
   }
 
   void _userChanged(AuthUser user) {
-    state = _getAuthState(user);
+    state = _getAuthStatus(user);
   }
 
-  AuthStatus _getAuthState(AuthUser user) {
-    return user.isAnonymous && !isUserOnBoarded
-        ? AuthStatus.unboarded
-        : user.isAnonymous || !user.isEmailVerified
-            ? AuthStatus.unauthenticated
-            : AuthStatus.authenticated;
+  AuthStatus _getAuthStatus(AuthUser user) {
+    final isUserOnBoarded =
+        ref.watch(sharedPrefsProvider).getBool(SharedPrefsKeys.hasOnboarded) ??
+            false;
+
+    if (user.isAnonymous) {
+      return isUserOnBoarded
+          ? AuthStatus.unauthenticated
+          : AuthStatus.unboarded;
+    }
+
+    if (!user.isEmailVerified) return AuthStatus.unverified;
+
+    return AuthStatus.authenticated;
   }
 }
 

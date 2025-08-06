@@ -40,33 +40,22 @@ class AuthFlowNotifier extends _$AuthFlowNotifier {
   AuthFlowState build() {
     final authStatus = ref.watch(authStateProvider);
 
-    if (authStatus == AuthStatus.unboarded) {
-      return const AuthFlowStateOnboarding();
-    } else if (authStatus == AuthStatus.unauthenticated) {
-      return const AuthFlowStateSocialSignIn();
-    } else {
-      return const AuthFlowStateInitial();
-    }
+    return switch (authStatus) {
+      AuthStatus.unboarded => const AuthFlowStateOnboarding(),
+      AuthStatus.unauthenticated => const AuthFlowStateSocialSignIn(),
+      AuthStatus.unverified => const AuthFlowStateVerifyEmail(),
+      _ => const AuthFlowStateInitial(),
+    };
   }
 
   // Methods to update the state.
-  void setInitial() {
-    state = const AuthFlowStateInitial();
-  }
+  void setInitial() => state = const AuthFlowStateInitial();
 
-  void setOnboarding() {
-    state = const AuthFlowStateOnboarding();
-  }
+  void setOnboarding() => state = const AuthFlowStateOnboarding();
 
-  void setEmailSignIn() {
-    state = const AuthFlowStateEmailSignIn();
-  }
+  void setEmailSignIn() => state = const AuthFlowStateEmailSignIn();
 
-  void setVerifyEmail() {
-    state = const AuthFlowStateVerifyEmail();
-  }
+  void setVerifyEmail() => state = const AuthFlowStateVerifyEmail();
 
-  void setSocialSignIn() {
-    state = const AuthFlowStateSocialSignIn();
-  }
+  void setSocialSignIn() => state = const AuthFlowStateSocialSignIn();
 }

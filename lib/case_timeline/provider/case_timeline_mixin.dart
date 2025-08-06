@@ -98,7 +98,7 @@ mixin TimelineMixin {
           fileUri: imageXFile.path,
           createdAt: timestamp,
           timestamp: ModelUtils.getTimestamp,
-          fileName: '$mediaID.${imageXFile.name.split('.').skip(1).join('.')}');
+          fileName: '$mediaID.${imageXFile.name.split('.').skip(1).join('.')}',);
 
       /// add image to database
       ref.watch(dbProvider).mediaCollection.add(mediaModel);

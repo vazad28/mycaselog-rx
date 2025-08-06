@@ -17,8 +17,6 @@ class AuthFlowPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authFlowState = ref.watch(authFlowNotifierProvider);
 
-    print(authFlowState);
-
     return FlowBuilder<AuthFlowState>(
       state: authFlowState,
       onGeneratePages: onGenerateAuthPages,
@@ -32,6 +30,12 @@ List<Page> onGenerateAuthPages(AuthFlowState state, List<Page> pages) {
         SharedAxisTransitionPage(
           key: const ValueKey('__AuthFlowPage_InitialPage_route_key__'),
           child: const SplashPage(),
+        ),
+      ],
+    AuthFlowStateSocialSignIn() => [
+        FadeThroughTransitionPage(
+          key: const ValueKey('__AuthFlowPage_SocialSignInPage_route_key__'),
+          child: const SocialSigninPage(),
         ),
       ],
     AuthFlowStateEmailSignIn() => [
@@ -50,12 +54,6 @@ List<Page> onGenerateAuthPages(AuthFlowState state, List<Page> pages) {
         SharedAxisTransitionPage(
           key: const ValueKey('__AuthFlowPage_OnboardingPage_route_key__'),
           child: const OnboardingPage(),
-        ),
-      ],
-    AuthFlowStateSocialSignIn() => [
-        FadeThroughTransitionPage(
-          key: const ValueKey('__AuthFlowPage_SocialSignInPage_route_key__'),
-          child: const SocialSigninPage(),
         ),
       ],
   };

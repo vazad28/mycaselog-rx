@@ -141,6 +141,8 @@ class AuthService {
         email: email,
         password: password,
       );
+    } on firebase_auth.FirebaseAuthException catch (e, st) {
+      throw SignInFailure(e.message, st);
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
@@ -152,10 +154,12 @@ class AuthService {
   }
 
   Future<void> signUpWithEmailPassword(
-      {required String email, required String password}) async {
+      {required String email, required String password,}) async {
     try {
-      await _firebaseAuth.signInWithEmailAndPassword(
-          email: email, password: password);
+      await _firebaseAuth.createUserWithEmailAndPassword(
+          email: email, password: password,);
+    } on firebase_auth.FirebaseAuthException {
+      rethrow;
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
@@ -166,15 +170,15 @@ class AuthService {
     }
   }
 
+  Future<void> forgotPassword({required String email}) async {}
+
+  Future<void> verifyEmail() async {}
+
   /// Sign in with Apple
   Future<void> signInWithApple() async {}
 
   // Sign out
   Future<void> signOut() => _firebaseAuth.signOut();
-
-  Future<void> forgotPassword({required String email}) async {}
-
-  Future<void> verifyEmail() async {}
 }
 
 extension on firebase_auth.User {

@@ -31,17 +31,9 @@ part '../../generated/router/routes/settings_routes.g.dart';
     ),
     TypedGoRoute<AssistantsRoute>(
       path: AssistantsRoute.path,
-      routes: [
-        //TypedGoRoute<AddAssistantRoute>(path: AddAssistantRoute.path),
-      ],
     ),
     TypedGoRoute<SurgeryLocationsRoute>(
       path: SurgeryLocationsRoute.path,
-      routes: [
-        // TypedGoRoute<AddSurgeryLocationRoute>(
-        //   path: AddSurgeryLocationRoute.path,
-        // ),
-      ],
     ),
 
     /// Templates routes

@@ -38,8 +38,8 @@ class SyncNotifier extends _$SyncNotifier {
     final collection = collectionsMap[dbCollection];
 
     if (collection == null) {
-      state = AsyncStateFailure<List<String>>(
-        Exception('No such collection'),
+      state = const AsyncStateFailure<List<String>>(
+        AppFailure(message: 'No such collection'),
       );
       return;
     }
@@ -49,7 +49,8 @@ class SyncNotifier extends _$SyncNotifier {
     collection.syncByTimestamp(timestamp: timestamp).then((ids) async {
       state = AsyncStateSuccess<List<String>>(ids);
     }).catchError((Object? err) {
-      state = AsyncStateFailure<List<String>>(Exception(err));
+      state =
+          AsyncStateFailure<List<String>>(AppFailure(message: err.toString()));
     });
   }
 }

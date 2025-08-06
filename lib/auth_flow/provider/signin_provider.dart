@@ -1,94 +1,23 @@
+import 'dart:async';
+
 import 'package:auth_package/auth_package.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logger_client/logger_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:utils_package/utils_package.dart';
 
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
-import 'auth_form_group_provider.dart';
 
 part '../../generated/auth_flow/provider/signin_provider.g.dart';
 
+/// For asyncState Type
 class SignIn {}
-
-/// ////////////////////////////////////////////////////////////////////
-/// Event and Mixins
-/// ////////////////////////////////////////////////////////////////////
-sealed class SignInEvent {
-  const SignInEvent();
-}
-
-class SignInAppleSubmitted extends SignInEvent {
-  const SignInAppleSubmitted();
-}
-
-class SignInGoogleSubmitted extends SignInEvent {
-  const SignInGoogleSubmitted();
-}
-
-class SignInFacebookSubmitted extends SignInEvent {
-  const SignInFacebookSubmitted();
-}
-
-class SignInWithEmailSubmitted extends SignInEvent {
-  const SignInWithEmailSubmitted();
-}
-
-class ForgotPasswordSubmitted extends SignInEvent {
-  const ForgotPasswordSubmitted();
-}
-
-class VerifyEmailSubmitted extends SignInEvent {
-  const VerifyEmailSubmitted();
-}
-
-/// Mixin
-mixin SignInMixin {
-  AsyncState<SignIn> signInState(WidgetRef ref) =>
-      ref.watch(signInNotifierProvider);
-
-  void signInWithApple(WidgetRef ref) => ref
-      .watch(signInNotifierProvider.notifier)
-      .on(const SignInAppleSubmitted());
-
-  void signInWithGoogle(WidgetRef ref) => ref
-      .watch(signInNotifierProvider.notifier)
-      .on(const SignInGoogleSubmitted());
-
-  void signInWithFacebook(WidgetRef ref) => ref
-      .watch(signInNotifierProvider.notifier)
-      .on(const SignInFacebookSubmitted());
-
-  void signInWithEmailPassword(WidgetRef ref) => ref
-      .watch(signInNotifierProvider.notifier)
-      .on(const SignInWithEmailSubmitted());
-
-  void forgotPassword(WidgetRef ref) => ref
-      .watch(signInNotifierProvider.notifier)
-      .on(const ForgotPasswordSubmitted());
-
-  void verifyEmail(WidgetRef ref) => ref
-      .watch(signInNotifierProvider.notifier)
-      .on(const VerifyEmailSubmitted());
-}
 
 @riverpod
 class SignInNotifier extends _$SignInNotifier with LoggerMixin {
   @override
   AsyncState<SignIn> build() {
     return const AsyncStateInit<SignIn>();
-  }
-
-  /// Map events to state
-  Future<void> on(SignInEvent event) {
-    return switch (event) {
-      SignInAppleSubmitted() => _onSignInAppleSubmitted(),
-      SignInGoogleSubmitted() => _onSignInGoogleSubmitted(),
-      SignInFacebookSubmitted() => _onSignInFacebookSubmitted(),
-      SignInWithEmailSubmitted() => _onSignInWithEmailSubmitted(),
-      ForgotPasswordSubmitted() => _onForgotPasswordSubmitted(),
-      VerifyEmailSubmitted() => _onVerifyEmailSubmitted(),
-    };
   }
 
   // The new, reusable function that handles the auth flow.
@@ -99,52 +28,126 @@ class SignInNotifier extends _$SignInNotifier with LoggerMixin {
     } on SignInCancelled {
       state = const AsyncStateCancelled<SignIn>();
     } on SignInFailure catch (err) {
-      state = AsyncStateFailure<SignIn>(err);
+      state = AsyncStateFailure<SignIn>(err.toAppFailure());
     } on Exception catch (e) {
-      state = AsyncStateFailure<SignIn>(e);
+      state = AsyncStateFailure<SignIn>(e.toAppFailure());
       logger.severe(e.toString());
     }
   }
 
-// The refactored functions, now calling the new helper.
-  Future<void> _onSignInAppleSubmitted() async {
+  // The refactored functions, now calling the new helper.
+  Future<void> onSignInAppleSubmitted() async {
     await _handleSignIn(
       () => ref.read(authServiceProvider).signInWithApple(),
     );
   }
 
-  Future<void> _onSignInGoogleSubmitted() async {
+  Future<void> onSignInGoogleSubmitted() async {
     await _handleSignIn(
       () => ref.watch(authServiceProvider).signInWithGoogle(),
     );
   }
 
-  Future<void> _onSignInWithEmailSubmitted() async {
-    final formValues = ref.read(authFormGroupProvider).value;
+  Future<void> onSignInWithEmailSubmitted(
+      {required String email, required String password,}) async {
     await _handleSignIn(
       () => ref.watch(authServiceProvider).signInWithEmailPassword(
-            email: formValues[AuthFormProps.email.name].toString(),
-            password: formValues[AuthFormProps.password.name].toString(),
+            email: email,
+            password: password,
           ),
     );
   }
 
-  Future<void> _onForgotPasswordSubmitted() async {
-    final formValues = ref.read(authFormGroupProvider).value;
+  Future<void> onSignUpWithEmailSubmitted(
+      {required String email, required String password,}) async {
+    await _handleSignIn(
+      () => ref.watch(authServiceProvider).signUpWithEmailPassword(
+            email: email,
+            password: password,
+          ),
+    );
+  }
+
+  Future<void> onForgotPasswordSubmitted(String email) async {
     await _handleSignIn(
       () => ref.watch(authServiceProvider).forgotPassword(
-            email: formValues[AuthFormProps.email.name].toString(),
+            email: email,
           ),
     );
   }
 
-  Future<void> _onVerifyEmailSubmitted() async {
+  Future<void> onVerifyEmailSubmitted() async {
     await _handleSignIn(
       () => ref.watch(authServiceProvider).verifyEmail(),
     );
   }
 
-  Future<void> _onSignInFacebookSubmitted() {
+  Future<void> onSignInFacebookSubmitted() {
     throw UnimplementedError();
+  }
+}
+
+enum EmailVerificationStatus {
+  initial,
+  sending,
+  sent,
+  error,
+  verified,
+}
+
+@riverpod
+class EmailVerificationController extends _$EmailVerificationController {
+  Timer? _timer;
+
+  @override
+  EmailVerificationStatus build() {
+    ref.onDispose(() {
+      _timer?.cancel();
+    });
+
+    return EmailVerificationStatus.initial;
+  }
+
+  int _cooldownSeconds = 0;
+  int get cooldown => _cooldownSeconds;
+
+  void _startCooldown() {
+    _cooldownSeconds = 60;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      _cooldownSeconds--;
+      if (_cooldownSeconds <= 0) {
+        timer.cancel();
+      }
+      // trigger UI update
+      // ignore: no_self_assignments
+      state = state;
+    });
+  }
+
+  Future<void> sendVerificationEmail() async {
+    final user = ref.read(firebaseAuthInstanceProvider).currentUser;
+
+    if (user != null && !user.emailVerified) {
+      state = EmailVerificationStatus.sending;
+      try {
+        await ref
+            .watch(signInNotifierProvider.notifier)
+            .onVerifyEmailSubmitted();
+        state = EmailVerificationStatus.sent;
+        _startCooldown();
+      } on Exception {
+        state = EmailVerificationStatus.error;
+      }
+    }
+  }
+
+  Future<void> refreshVerificationStatus() async {
+    final user = ref.read(firebaseAuthInstanceProvider).currentUser;
+
+    await user?.reload();
+    if (user != null && user.emailVerified) {
+      state = EmailVerificationStatus.verified;
+    }
   }
 }

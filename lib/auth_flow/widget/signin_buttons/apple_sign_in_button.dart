@@ -1,11 +1,11 @@
 part of 'sign_in_buttons.dart';
 
-class AppleSignInButton extends ConsumerWidget with SignInMixin {
+class AppleSignInButton extends ConsumerWidget {
   const AppleSignInButton({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final signInStatus = signInState(ref);
+    final signInStatus = ref.watch(signInNotifierProvider);
 
     return FilledButton(
       key: const Key('loginForm_appleLogin_appButton'),
@@ -13,7 +13,9 @@ class AppleSignInButton extends ConsumerWidget with SignInMixin {
         backgroundColor: Colors.black,
         padding: const EdgeInsets.all(AppSpacing.lg),
       ),
-      onPressed: () => signInStatus.isLoading ? null : signInWithApple(ref),
+      onPressed: () => signInStatus.isLoading
+          ? null
+          : ref.watch(signInNotifierProvider.notifier).onSignInAppleSubmitted(),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

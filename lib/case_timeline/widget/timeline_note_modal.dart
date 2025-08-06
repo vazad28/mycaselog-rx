@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/failure/app_failure.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
 
 class CaseTimelineNoteModal extends ConsumerStatefulWidget {

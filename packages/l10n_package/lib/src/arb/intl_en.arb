@@ -57,5 +57,6 @@
   "goBack": "Go Back",
   "continueWithEmail": "Continue with Email",
   "signIn": "Sign In",
-  "signUp": "Sign Up"
+  "signUp": "Sign Up",
+  "verifyEmail": "Verify Email"
 }

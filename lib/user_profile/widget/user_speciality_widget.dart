@@ -26,7 +26,7 @@ class UserSpecialityWidget extends ConsumerWidget with UserProfileMixin {
         final items = specialitiesMap.entries
             .map(
               (e) => RadioSelectOption(
-                  title: e.value.name.titleCase, value: e.key),
+                  title: e.value.name.titleCase, value: e.key,),
             )
             .toList();
 

@@ -4,6 +4,7 @@ import 'package:reactive_forms/reactive_forms.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:utils_package/utils_package.dart';
 
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
 import '../../core/utils/provider_mixin.dart';
 
@@ -55,7 +56,7 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
     return guardedFuture(
       ref.read(dbProvider).templatesCollection.add(templateModel),
       onAppFailure: (f) {
-        f.showDialog();
+        f.showInfoDialog();
       },
     );
   }

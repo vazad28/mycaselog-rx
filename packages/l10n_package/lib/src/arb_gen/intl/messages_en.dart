@@ -103,6 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "userMustHaveASpeciality": MessageLookupByLibrary.simpleMessage(
       "User must have a speciality",
     ),
+    "verifyEmail": MessageLookupByLibrary.simpleMessage("Verify Email"),
     "welcomeToMycaselog": MessageLookupByLibrary.simpleMessage(
       "Welcome to MyCaselog",
     ),

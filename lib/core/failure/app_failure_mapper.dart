@@ -1,4 +1,4 @@
-part of 'app_failure.dart';
+part of 'app_failure_extension.dart';
 
 extension ExceptionFailure on Exception {
   AppFailure toAppFailure([StackTrace? stackTrace]) {

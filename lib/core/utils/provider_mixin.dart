@@ -1,4 +1,6 @@
-import '../failure/app_failure.dart';
+import 'package:utils_package/utils_package.dart';
+
+import '../failure/app_failure_extension.dart';
 
 mixin ProviderMixin {
   Future<void> guardedFuture(

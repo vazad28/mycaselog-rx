@@ -5,7 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/failure/app_failure.dart';
+import '../../core/app_mixins.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../add_case.dart';
 import 'tabs/basic_data_tab_view.dart';
@@ -13,7 +14,7 @@ import 'tabs/template_data_tab_view.dart';
 
 class AddCasePage extends ConsumerStatefulWidget {
   const AddCasePage({
-    this.caseID = 'new',
+    required this.caseID,
     this.tabIndex = 0,
     this.toDuplicate = false,
     super.key,
@@ -28,7 +29,7 @@ class AddCasePage extends ConsumerStatefulWidget {
 }
 
 class _AddCasePageState extends ConsumerState<AddCasePage>
-    with SingleTickerProviderStateMixin, AddCaseMixin {
+    with SingleTickerProviderStateMixin, AddCaseMixin, AppMixins {
   late TabController _tabController;
 
   FormGroup get _patientDataForm => patientDataForm(ref);
@@ -42,6 +43,7 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
 
     /// Seed the case provider
     SchedulerBinding.instance.addPostFrameCallback((_) {
+      hideBottomNavbar(ref);
       Future<void>.delayed(const Duration(milliseconds: 300)).then((value) {
         if (widget.tabIndex > 0) _tabController.animateTo(widget.tabIndex);
       });
@@ -131,6 +133,7 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
+        showBottomNavbar(ref);
         if (didPop) return;
 
         if (!isAnyFormDirty) {

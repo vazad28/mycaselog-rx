@@ -4,20 +4,30 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part '../../generated/auth_flow/provider/auth_form_group_provider.g.dart';
 
-enum AuthFormProps { name, email, password }
+enum AuthFormProp { name, email, password }
 
-@riverpod
-FormGroup authFormGroup(Ref ref) {
-  final controls = <String, AbstractControl<Object?>>{
-    AuthFormProps.name.name: FormControl<String>(
+@Riverpod(keepAlive: true)
+Map<AuthFormProp, FormControl> authFormControls(Ref ref) {
+  return {
+    AuthFormProp.name: FormControl<String>(
       validators: [Validators.required],
     ),
-    AuthFormProps.email.name: FormControl<String>(
-      validators: [Validators.required],
+    AuthFormProp.email: FormControl<String>(
+      validators: [Validators.required, Validators.email],
     ),
-    AuthFormProps.password.name: FormControl<String>(
-      validators: [Validators.required],
+    AuthFormProp.password: FormControl<String>(
+      validators: [Validators.required, Validators.minLength(6)],
     ),
   };
-  return FormGroup(controls);
+}
+
+FormGroup buildAuthFormGroup(
+  WidgetRef ref,
+  List<AuthFormProp> fields,
+) {
+  final allControls = ref.read(authFormControlsProvider);
+  final selected = {
+    for (final field in fields) field.name: allControls[field]!,
+  };
+  return FormGroup(selected);
 }

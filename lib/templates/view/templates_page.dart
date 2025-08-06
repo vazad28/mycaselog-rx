@@ -78,7 +78,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
               } else {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                      content: Text(S.of(context).userMustHaveASpeciality)),
+                      content: Text(S.of(context).userMustHaveASpeciality),),
                 );
               }
             },

@@ -63,7 +63,6 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
                 .update(value: _tabController.index != 2);
             _activeTab = _tabController.index;
           });
-    ;
 
     /// Seed the provider
     WidgetsBinding.instance.addPostFrameCallback((_) {

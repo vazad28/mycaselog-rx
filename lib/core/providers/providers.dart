@@ -23,7 +23,6 @@ import 'package:ui_package/ui_package.dart';
 
 import '../../settings/settings.dart';
 import '../app_vars.dart';
-import '../failure/app_failure.dart';
 
 part '../../generated/core/providers/providers.g.dart';
 part 'auth_providers.dart';

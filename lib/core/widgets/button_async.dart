@@ -16,20 +16,19 @@ class ButtonAsync extends _$ButtonAsync with LoggerMixin {
     if (state == ButtonAsyncState.loading) return;
 
     state = ButtonAsyncState.loading;
-    logger.info('$id | state: loading');
+    //logger.info('$id | state: loading');
 
     try {
       await action();
       state = ButtonAsyncState.success;
-      logger.info('$id | state: success');
-    } catch (e) {
+      //logger.info('$id | state: success');
+    } on Exception {
       state = ButtonAsyncState.error;
-      logger.info('$id | state: error');
+      //logger.info('$id | state: error');
     }
 
-    await Future.delayed(const Duration(milliseconds: 300));
     state = ButtonAsyncState.idle;
-    logger.info('$id | state: idle');
+    //logger.info('$id | state: idle');
   }
 }
 

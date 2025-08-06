@@ -14,6 +14,7 @@ linter:
     sort_pub_dependencies: false
     extends_non_class: true
     avoid_positional_boolean_parameters: false
+    document_ignores: false
 
 analyzer:
   errors:

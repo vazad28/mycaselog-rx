@@ -386,7 +386,7 @@ final imageUploadServiceProvider = Provider<ImageUploadService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef ImageUploadServiceRef = ProviderRef<ImageUploadService>;
-String _$authStateHash() => r'257b7e7e5e7999d63c75a8880d1f25bc5317eff4';
+String _$authStateHash() => r'27bd3bff8d301f48f2e5a6e7f2a49f50fe940b2a';
 
 /// See also [AuthState].
 @ProviderFor(AuthState)

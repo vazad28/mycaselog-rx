@@ -44,11 +44,11 @@ class _EmailSignInPageState extends ConsumerState<EmailSignInPage> {
         },
         child: _page == AuthPageType.signIn
             ? SignInView(
-                key: const ValueKey('sign-in'),
+                key: const ValueKey('__EmailSignInPage-sign-in__'),
                 onSwitchToSignUp: () => _switchPage(AuthPageType.signUp),
               )
             : SignUpView(
-                key: const ValueKey('sign-up'),
+                key: const ValueKey('__EmailSignInPage-sign-up__'),
                 onSwitchToSignIn: () => _switchPage(AuthPageType.signIn),
               ),
       ),

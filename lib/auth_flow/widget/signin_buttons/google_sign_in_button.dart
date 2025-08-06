@@ -1,16 +1,20 @@
 part of 'sign_in_buttons.dart';
 
-class GoogleSignInButton extends ConsumerWidget with SignInMixin {
+class GoogleSignInButton extends ConsumerWidget {
   const GoogleSignInButton({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final signInStatus = signInState(ref);
+    final signInStatus = ref.watch(signInNotifierProvider);
 
     return FilledButton(
       key: const Key('loginForm_googleLogin_appButton'),
-      onPressed: () => signInStatus.isLoading ? null : signInWithGoogle(ref),
+      onPressed: () => signInStatus.isLoading
+          ? null
+          : ref
+              .watch(signInNotifierProvider.notifier)
+              .onSignInGoogleSubmitted(),
       style: FilledButton.styleFrom(
         backgroundColor: Colors.white,
         padding: const EdgeInsets.all(AppSpacing.lg),

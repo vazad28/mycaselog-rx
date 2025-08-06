@@ -8,7 +8,7 @@ class ExpandableActionItem {
     this.iconBuilder,
     this.tooltip,
   }) : assert(icon != null || iconBuilder != null,
-            'Either icon or iconBuilder must be provided.');
+            'Either icon or iconBuilder must be provided.',);
 
   final Widget Function(BuildContext)? iconBuilder;
   final Widget? icon;

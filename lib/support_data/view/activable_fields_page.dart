@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/app_vars.dart';
-import '../../core/failure/app_failure.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../support_data.dart';
 
 enum ActivableFields {
@@ -95,7 +95,7 @@ class _ActivableFieldsPageState extends ConsumerState<ActivableFieldsPage> {
 
       Navigator.of(context).pop();
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showDialog();
+      e.toAppFailure(st).showInfoDialog();
     }
   }
 

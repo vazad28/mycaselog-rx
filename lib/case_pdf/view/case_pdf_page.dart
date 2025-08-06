@@ -6,7 +6,7 @@ import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/app_mixins.dart';
-import '../../core/failure/app_failure.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../provider/case_pdf_provider.dart';

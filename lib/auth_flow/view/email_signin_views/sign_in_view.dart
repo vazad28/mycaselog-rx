@@ -5,13 +5,15 @@ import 'package:logger_client/logger_client.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../../core/failure/app_failure_extension.dart';
 import '../../../core/widgets/button_async.dart';
 import '../../auth_flow.dart';
 import '../../provider/auth_form_group_provider.dart';
 import '../../provider/signin_provider.dart';
+import '../../widget/signin_fields.dart';
 import 'forgot_password_view.dart';
 
-class SignInView extends ConsumerWidget with SignInMixin {
+class SignInView extends ConsumerWidget {
   const SignInView({required this.onSwitchToSignUp, super.key});
 
   final void Function() onSwitchToSignUp;
@@ -21,7 +23,6 @@ class SignInView extends ConsumerWidget with SignInMixin {
     return AuthViewScaffold(
       title: 'Sign In',
       subtitle: 'Access your account to continue',
-      error: null, // Add error widget if needed
       form: const _SignInForm(),
       footer: Column(
         mainAxisSize: MainAxisSize.min,
@@ -36,11 +37,14 @@ class SignInView extends ConsumerWidget with SignInMixin {
             },
             child: const Text('Forgot password?'),
           ),
+          const SizedBox(height: AppSpacing.lg),
           TextButton(
             onPressed: () {
               ref.watch(authFlowNotifierProvider.notifier).setSocialSignIn();
             },
-            child: const Text('User Social sign in options'),
+            style: TextButton.styleFrom(
+                foregroundColor: context.colorScheme.onSurface.withAlpha(150),),
+            child: Text(S.of(context).goBack),
           ),
         ],
       ),
@@ -48,35 +52,45 @@ class SignInView extends ConsumerWidget with SignInMixin {
   }
 }
 
-class _SignInForm extends ConsumerWidget with LoggerMixin, SignInMixin {
+class _SignInForm extends ConsumerWidget with LoggerMixin {
   const _SignInForm();
+
+  Future<void> _onSubmit(WidgetRef ref, FormGroup form) async {
+    try {
+      if (form.valid) {
+        final email = form.control(AuthFormProp.email.name).value.toString();
+        final password =
+            form.control(AuthFormProp.password.name).value.toString();
+        await ref
+            .watch(signInNotifierProvider.notifier)
+            .onSignInWithEmailSubmitted(email: email, password: password);
+      } else {
+        form.markAllAsTouched();
+      }
+    } on Exception catch (e, st) {
+      e.toAppFailure(st).showSnackBar();
+      rethrow; // Ensure ButtonAsyncNotifier can set state to `error`
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final form = ref.watch(authFormGroupProvider);
+    final form = buildAuthFormGroup(
+      ref,
+      [AuthFormProp.email, AuthFormProp.password],
+    );
 
     return ReactiveForm(
       formGroup: form,
       child: Column(
         spacing: AppSpacing.md,
         children: [
-          ReactiveTextField<String>(
-            formControlName: AuthFormProps.email.name,
-            decoration:
-                AuthFormProps.email.inputDecor(context, showSuffix: true),
-            readOnly: true,
-          ),
-          ReactiveTextField<String>(
-            formControlName: AuthFormProps.password.name,
-            decoration:
-                AuthFormProps.password.inputDecor(context, showSuffix: true),
-            readOnly: true,
-          ),
+          EmailField(controlName: AuthFormProp.email.name),
+          PasswordField(controlName: AuthFormProp.password.name),
           AsyncActionButton(
             id: '__auth_flow_sign_in_button__',
-            onPressed: () async => signInWithEmailPassword(ref),
+            onPressed: () async => _onSubmit(ref, form),
             builder: (context, onTap, isLoading) {
-              logger.info('is loading $isLoading');
               return ElevatedButton.icon(
                 icon: isLoading ? const Spinner() : const Icon(Icons.login),
                 onPressed: onTap,

@@ -15,7 +15,6 @@ class MaterialTheme {
   static ColorScheme lightMediumContrastScheme() {
     return ColorScheme.fromSeed(
       seedColor: const Color(0xFF094070),
-      contrastLevel: 0,
     );
   }
 
@@ -38,7 +37,6 @@ class MaterialTheme {
     return ColorScheme.fromSeed(
       brightness: Brightness.dark,
       seedColor: const Color.fromARGB(255, 189, 138, 10),
-      contrastLevel: 0,
     );
   }
 

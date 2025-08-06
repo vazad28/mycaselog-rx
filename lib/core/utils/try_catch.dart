@@ -1,6 +1,6 @@
 import 'package:utils_package/utils_package.dart';
 
-import '../failure/app_failure.dart';
+import '../failure/app_failure_extension.dart';
 
 Future<Result<T>> tryResult<T>(
   Future<T> Function() op, {

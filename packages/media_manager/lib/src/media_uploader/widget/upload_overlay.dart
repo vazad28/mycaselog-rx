@@ -146,7 +146,7 @@ class ButtonShapeWidget extends StatelessWidget {
     if (isUploading || isProcessing) {
       shape = ShapeDecoration(
         shape: const CircleBorder(),
-        color: Colors.white.withOpacity(0),
+        color: Colors.white.withAlpha(0),
       );
     }
 
@@ -199,7 +199,7 @@ class ProgressIndicatorWidget extends StatelessWidget {
           return CircularProgressIndicator(
             backgroundColor: isUploading
                 ? Theme.of(context).colorScheme.primaryContainer
-                : Colors.white.withOpacity(0),
+                : Colors.white.withAlpha(0),
             valueColor: AlwaysStoppedAnimation(
               isProcessing
                   ? Theme.of(context).colorScheme.primaryContainer

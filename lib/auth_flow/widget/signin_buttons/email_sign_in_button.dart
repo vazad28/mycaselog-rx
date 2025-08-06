@@ -1,6 +1,6 @@
 part of 'sign_in_buttons.dart';
 
-class EmailSignInButton extends ConsumerWidget with SignInMixin {
+class EmailSignInButton extends ConsumerWidget {
   const EmailSignInButton({super.key});
 
   @override

@@ -12,7 +12,7 @@ class CaseTimelineItemHeader extends ConsumerWidget
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final eventDateTime = DateTime.fromMillisecondsSinceEpoch(
-        timelineItemModel.date.millisecondsSinceEpoch);
+        timelineItemModel.date.millisecondsSinceEpoch,);
 
     final isTodayTimeline = eventDateTime.isToday;
 
@@ -46,7 +46,7 @@ class CaseTimelineItemHeader extends ConsumerWidget
 
   String _getTimeAgo() {
     final eventDateTime = DateTime.fromMillisecondsSinceEpoch(
-        timelineItemModel.date.millisecondsSinceEpoch);
+        timelineItemModel.date.millisecondsSinceEpoch,);
 
     final surgeryDateTime =
         DateTime.fromMillisecondsSinceEpoch(timelineItemModel.surgeryDate);
