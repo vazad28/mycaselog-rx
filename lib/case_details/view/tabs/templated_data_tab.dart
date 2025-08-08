@@ -19,16 +19,21 @@ class CaseDetailsTemplatedDataTab extends ConsumerWidget {
                     context,
                   ),
                 ),
-                SliverList(
-                  key: Key(
-                    '__case_details_templated_tab_${caseModel.timestamp}__',
+                // Show full-screen empty state when no data
+                if (caseModel.templateID == null)
+                  LoadingSliver(
+                    child: Text(S.of(context).noData),
+                  )
+
+                // Or show actual templated content as a list
+                else
+                  SliverList(
+                    key: Key(
+                        '__case_details_templated_tab_${caseModel.timestamp}__'),
+                    delegate: SliverChildListDelegate([
+                      _CaseTemplateWidget(caseModel: caseModel),
+                    ]),
                   ),
-                  delegate: SliverChildListDelegate([
-                    _CaseTemplateWidget(
-                      caseModel: caseModel,
-                    ),
-                  ]),
-                ),
               ],
             );
           },
@@ -50,14 +55,7 @@ class _CaseTemplateWidget extends ConsumerWidget {
     return AsyncValueWidget(
       value: templateModelAsync,
       data: (templateModel) {
-        if (templateModel == null) {
-          return Center(
-            child: Text(
-              S.of(context).noData,
-              style: context.textTheme.bodyMedium,
-            ),
-          );
-        }
+        if (templateModel == null) return const SizedBox.shrink();
 
         return Column(
           children: [

@@ -1,6 +1,7 @@
 import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
@@ -29,53 +30,51 @@ class _TemplatedDataFormState extends ConsumerState<TemplatedDataForm> {
       );
     }
 
+    final child = Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.md,
+      children: [
+        for (final field in templateModel.fields) ...[
+          () {
+            final formControl = form.control(field.slug) as FormControl;
+
+            // Set default value only if control has no value yet
+            if (formControl.value == null && field.defaultValue != null) {
+              formControl.value = field.defaultValue;
+            }
+
+            return switch (field.fieldType) {
+              FieldType.text || FieldType.number => _DynamicTextField(
+                  templateFieldModel: field,
+                  formControl: formControl,
+                  fieldType: field.fieldType,
+                ),
+              FieldType.radio || FieldType.select => _DynamicRadioSelectField(
+                  templateFieldModel: field,
+                  formControl: formControl as FormControl<String>,
+                  isMultiSelect: field.fieldType == FieldType.select,
+                ),
+              FieldType.toggle => _DynamicSwitchField(
+                  templateFieldModel: field,
+                  formControl: formControl as FormControl<bool>,
+                ),
+              FieldType.dropdown => _DynamicDropdownField(
+                  templateFieldModel: field,
+                  formControl: formControl as FormControl<String>,
+                ),
+              FieldType.date => _DynamicDateField(
+                  templateFieldModel: field,
+                  formControl: formControl as FormControl<String>,
+                ),
+            };
+          }(),
+        ],
+      ],
+    );
+
     return ReactiveForm(
       formGroup: form,
-      child: Column(
-        spacing: AppSpacing.md,
-        children: [
-          for (final field in templateModel.fields) ...[
-            () {
-              final formControl = form.control(field.slug) as FormControl;
-              // Set default value only if control has no value yet
-              if (formControl.value == null && field.defaultValue != null) {
-                formControl.value = field.defaultValue;
-              }
-
-              switch (field.fieldType) {
-                case FieldType.text:
-                case FieldType.number:
-                case FieldType.date:
-                  return _DynamicTextField(
-                    templateFieldModel: field,
-                    formControl: formControl as FormControl<String>,
-                    fieldType: field.fieldType,
-                  );
-
-                case FieldType.radio:
-                case FieldType.select:
-                  return _DynamicRadioSelectField(
-                    templateFieldModel: field,
-                    formControl: formControl as FormControl<String>,
-                    isMultiSelect: field.fieldType == FieldType.select,
-                  );
-
-                case FieldType.toggle:
-                  return _DynamicSwitchField(
-                    templateFieldModel: field,
-                    formControl: formControl as FormControl<bool>,
-                  );
-
-                case FieldType.dropdown:
-                  return _DynamicDropdownField(
-                    templateFieldModel: field,
-                    formControl: formControl as FormControl<String>,
-                  );
-              }
-            }(),
-          ],
-        ],
-      ).paddingAll(AppSpacing.md),
+      child: child.paddingAll(AppSpacing.md),
     );
   }
 }
@@ -102,20 +101,19 @@ class _DynamicTextField extends StatelessWidget {
       hintText: templateFieldModel.title?.sentenceCase,
     );
 
-    if (fieldType case FieldType.number) {
-      return _buildNumberField(inputDecor: inputDecor);
-    } else if (fieldType case FieldType.text) {
-      return _buildTextField(inputDecor: inputDecor);
-    } else if (fieldType case FieldType.date) {
-      return _buildDateField(inputDecor: inputDecor);
-    } else {
-      return _buildTextField(inputDecor: inputDecor);
-    }
+    //return Text(formControl.runtimeType.toString());
+
+    return switch (fieldType) {
+      FieldType.number => _buildNumberField(inputDecor: inputDecor),
+      FieldType.text => _buildTextField(inputDecor: inputDecor),
+      FieldType.date => _buildDateField(inputDecor: inputDecor),
+      _ => _buildTextField(inputDecor: inputDecor),
+    };
   }
 
   Widget _buildNumberField({required InputDecoration inputDecor}) {
-    return ReactiveTextField<int>(
-      formControl: formControl as FormControl<int>?,
+    return ReactiveTextField<String>(
+      formControl: formControl as FormControl<String>?,
       keyboardType: TextInputType.number,
       decoration: inputDecor,
     );
@@ -138,7 +136,7 @@ class _DynamicTextField extends StatelessWidget {
 
   Widget _buildTextField({required InputDecoration inputDecor}) {
     return ReactiveTextField<String>(
-      formControl: formControl as FormControl<String>,
+      formControl: formControl as FormControl<String>?,
       keyboardType: TextInputType.text,
       decoration: inputDecor,
     );
@@ -158,48 +156,47 @@ class _DynamicRadioSelectField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final options = templateFieldModel.options;
+    // The options are strings, so we can use a direct mapping for T=String.
+    final items = templateFieldModel.options;
 
-    final items =
-        options.map((e) => RadioSelectOption(title: e, value: e)).toList();
-
-    return ReactiveTextField<String>(
-      formControl: formControl,
-      readOnly: true,
-      decoration: InputDecoration(
-        labelText: templateFieldModel.title,
-        suffixIcon: const Icon(Icons.unfold_more),
-      ),
-      onTap: (control) async {
-        if (isMultiSelect) {
-          final selected = await AppVars.rootContext.openMultiSelectModal(
-            title: templateFieldModel.title ?? '',
-            options: items,
-            value: formControl.value
-                ?.split(',')
-                .map((v) => RadioSelectOption(title: v, value: v))
-                .toList(),
-          );
-          if (selected != null) {
-            formControl.value = selected.map((e) => e).join(',');
-          }
-        } else {
-          final selected = await AppVars.rootContext.openRadioSelectModal(
-            title: templateFieldModel.title ?? '',
-            options: items,
-            value: formControl.value != null
-                ? RadioSelectOption(
-                    title: formControl.value,
-                    value: formControl.value!,
-                  )
-                : null,
-          );
-          if (selected != null) {
-            formControl.value = selected;
-          }
-        }
-      },
+    // Use a unified decoration for both fields.
+    final decoration = InputDecoration(
+      labelText: templateFieldModel.title,
+      suffixIcon: const Icon(Icons.unfold_more),
     );
+
+    // This callback is used by both fields to build the display title from the string value.
+    String itemTitleBuilder(String value) => value.titleCase;
+
+    // This callback is used by both fields to get the string value for the form control.
+    String valueToString(String value) => value;
+
+    if (isMultiSelect) {
+      // For multi-select, the formControl needs to be of type List<String>
+      // The current formControl is FormControl<String>, which won't work directly.
+      // You'll need to handle the type casting or ensure the form control is created with the correct type.
+      // Assuming a compatible FormControl<List<String>>:
+      final formControlMulti = formControl as FormControl<List<String>>;
+
+      return ReactiveMultiSelectField<String>(
+        formControl: formControlMulti,
+        title: templateFieldModel.title ?? '',
+        decoration: decoration,
+        items: items,
+        itemTitleBuilder: itemTitleBuilder,
+        valueToString: valueToString,
+      );
+    } else {
+      // For single select, the form control is a String.
+      return ReactiveSingleSelectField<String>(
+        formControl: formControl,
+        title: templateFieldModel.title ?? '',
+        decoration: decoration,
+        items: items,
+        itemTitleBuilder: itemTitleBuilder,
+        valueToString: valueToString,
+      );
+    }
   }
 }
 
@@ -247,6 +244,26 @@ class _DynamicDropdownField extends StatelessWidget {
       items: options
           .map((val) => DropdownMenuItem(value: val, child: Text(val)))
           .toList(),
+    );
+  }
+}
+
+class _DynamicDateField extends StatelessWidget {
+  const _DynamicDateField({
+    required this.templateFieldModel,
+    required this.formControl,
+  });
+
+  final TemplateFieldModel templateFieldModel;
+  final FormControl<String> formControl;
+
+  @override
+  Widget build(BuildContext context) {
+    return ReactiveTimestampPicker(
+      formControl: formControl as FormControl<int>,
+      type: ReactiveTimestampPickerFieldType.date,
+      dateFormat: DateFormat('MMM dd, yyyy'),
+      decoration: InputDecoration(labelText: templateFieldModel.title),
     );
   }
 }

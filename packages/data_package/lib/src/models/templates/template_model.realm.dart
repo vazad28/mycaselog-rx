@@ -16,7 +16,7 @@ class TemplateModel extends _TemplateModel
   TemplateModel(
     String id,
     String templateID, {
-    int versionID = 1,
+    int versionID = 0,
     String? userID,
     String? speciality,
     String? title,
@@ -30,7 +30,7 @@ class TemplateModel extends _TemplateModel
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<TemplateModel>({
-        'versionID': 1,
+        'versionID': 0,
         'type': 'surgery',
         'shared': false,
         'createdAt': 0,
@@ -169,7 +169,7 @@ class TemplateModel extends _TemplateModel
         TemplateModel(
           fromEJson(id),
           fromEJson(templateID),
-          versionID: fromEJson(ejson['versionID'], defaultValue: 1),
+          versionID: fromEJson(ejson['versionID'], defaultValue: 0),
           userID: fromEJson(ejson['userID']),
           speciality: fromEJson(ejson['speciality']),
           title: fromEJson(ejson['title']),

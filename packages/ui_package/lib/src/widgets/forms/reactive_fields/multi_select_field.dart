@@ -1,15 +1,17 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-import 'package:recase/recase.dart';
 
 import '../../widgets.dart';
 
-class ReactiveMultiSelectField
-    extends ReactiveFormField<List<String>, List<String>> {
+class ReactiveMultiSelectField<T>
+    extends ReactiveFormField<List<String>?, List<String>?> {
   ReactiveMultiSelectField({
     required String title,
     required InputDecoration decoration,
-    required List<RadioSelectOption> items,
+    required List<T> items,
+    required String Function(T value) itemTitleBuilder,
+    required String Function(T value) valueToString,
     super.key,
     super.formControlName,
     super.formControl,
@@ -21,31 +23,56 @@ class ReactiveMultiSelectField
           builder: (field) {
             final isEmptyValue = field.value?.isEmpty ?? true;
 
+            final selectedItems = field.value
+                    ?.map((e) => items
+                        .firstWhereOrNull((item) => valueToString(item) == e))
+                    .whereType<T>()
+                    .toList() ??
+                [];
+
             return IgnorePointer(
               ignoring: !field.control.enabled,
               child: Opacity(
                 opacity: field.control.enabled ? 1 : disabledOpacity,
                 child: GestureDetector(
                   onTap: () async {
-                    //if (items.isEmpty) return;
-
                     field.control
                       ..focus()
                       ..updateValueAndValidity();
 
-                    final value = field.control.value;
-                    final selectedValues = value
-                        ?.map((e) => RadioSelectOption(value: e, title: e))
+                    final options = items
+                        .map(
+                          (item) => RadioSelectOption<T>(
+                            value: item,
+                            title: itemTitleBuilder(item),
+                          ),
+                        )
                         .toList();
 
-                    final newValue = await field.context.openMultiSelectModal(
-                      options: items,
+                    final selectedOptions = selectedItems
+                        .map(
+                          (item) => RadioSelectOption<T>(
+                            value: item,
+                            title: itemTitleBuilder(item),
+                          ),
+                        )
+                        .toList();
+
+                    final newSelection =
+                        await field.context.openMultiSelectModal<T>(
+                      options: options,
                       title: title,
                       footerTrailing: footerTrailing,
-                      value: selectedValues,
+                      value: selectedOptions,
                     );
 
-                    if (newValue != null) field.didChange(newValue);
+                    if (newSelection != null) {
+                      field.didChange(
+                        newSelection.map((e) => valueToString(e)).toList(),
+                      );
+                    } else {
+                      field.didChange(null);
+                    }
 
                     field.control
                       ..unfocus()
@@ -56,11 +83,13 @@ class ReactiveMultiSelectField
                     decoration: decoration.copyWith(
                       errorText: field.errorText,
                       enabled: field.control.enabled,
-                      //suffixIcon: const Icon(Icons.unfold_more),
                     ),
                     isEmpty: isEmptyValue,
                     child: Text(
-                      field.value?.map((e) => e.titleCase).join(',') ?? '',
+                      selectedItems
+                              .map((e) => itemTitleBuilder(e))
+                              .join(', ') ??
+                          '',
                       style: Theme.of(field.context).textTheme.titleMedium,
                     ),
                   ),

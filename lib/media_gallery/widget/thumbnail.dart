@@ -22,22 +22,22 @@ class ThumbnailAction extends AppAction {
 final thumbnailActions = [
   ThumbnailAction(
     action: ThumbnailActionsEnum.deleteMedia,
-    title: ThumbnailActionsEnum.deleteMedia.enumToTitleCase,
+    title: ThumbnailActionsEnum.deleteMedia.titleCase,
     leading: const Icon(Icons.delete),
   ),
   ThumbnailAction(
     action: ThumbnailActionsEnum.shareMedia,
-    title: ThumbnailActionsEnum.shareMedia.enumToTitleCase,
+    title: ThumbnailActionsEnum.shareMedia.titleCase,
     leading: const Icon(Icons.share),
   ),
   ThumbnailAction(
     action: ThumbnailActionsEnum.retry,
-    title: ThumbnailActionsEnum.retry.enumToTitleCase,
+    title: ThumbnailActionsEnum.retry.titleCase,
     leading: const Icon(Icons.upload),
   ),
   ThumbnailAction(
     action: ThumbnailActionsEnum.changeDate,
-    title: ThumbnailActionsEnum.retry.enumToTitleCase,
+    title: ThumbnailActionsEnum.retry.titleCase,
     leading: const Icon(Icons.calendar_month),
   ),
 ];

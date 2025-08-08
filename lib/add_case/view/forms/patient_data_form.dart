@@ -7,6 +7,7 @@ import 'package:ocr_package/ocr_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../../core/app_annotations.dart';
 import '../../../core/app_mixins.dart';
 import '../../../core/app_vars.dart';
 import '../../../core/providers/providers.dart';

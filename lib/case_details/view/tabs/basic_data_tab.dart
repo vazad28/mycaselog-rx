@@ -140,27 +140,11 @@ class _BasicCaseDataWidget extends ConsumerWidget with AppMixins {
 
     return Column(
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Flexible(
-              flex: 2,
-              child: CaseDetailsField(
-                label: BasicDataModelProps.surgeryDate.name,
-                value: caseModel.surgeryDate.formatMDY(),
-                suffix: caseModel.surgeryDate.formatHM(),
-              ),
-            ),
-            if (activeFieldsList.contains(ActivableCaseField.asa))
-              Flexible(
-                child: CaseDetailsField(
-                  label: BasicDataModelProps.asa.name,
-                  value: caseModel.asa,
-                ),
-              ),
-          ],
+        CaseDetailsField(
+          label: BasicDataModelProps.surgeryDate.name,
+          value: caseModel.surgeryDate.formatMDY(),
+          suffix: caseModel.surgeryDate.formatHM(),
         ),
-
         CaseDetailsField(
           label: BasicDataModelProps.diagnosis.name,
           value: caseModel.diagnosis,
@@ -200,23 +184,30 @@ class _BasicCaseDataWidget extends ConsumerWidget with AppMixins {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
+            Flexible(
+              flex: 2,
               child: CaseDetailsField(
                 label: S.of(context).anesthesia,
                 value: caseModel.anesthesia,
               ),
             ),
-            if (activeFieldsList
-                .contains(ActivableCaseField.anesthesiaBlock)) ...[
-              Expanded(
+            if (activeFieldsList.contains(ActivableCaseField.asa))
+              Flexible(
                 child: CaseDetailsField(
-                  label: BasicDataModelProps.anesthesiaBlock.name,
-                  value: caseModel.anesthesiaBlock.join(','),
+                  label: BasicDataModelProps.asa.name,
+                  value: caseModel.asa,
                 ),
               ),
-            ],
           ],
         ),
+
+        if (activeFieldsList.contains(ActivableCaseField.anesthesiaBlock)) ...[
+          CaseDetailsField(
+            label: BasicDataModelProps.anesthesiaBlock.name,
+            value: caseModel.anesthesiaBlock.join(','),
+          ),
+        ],
+
         if (activeFieldsList.contains(ActivableCaseField.assistants)) ...[
           CaseDetailsField(
             label: BasicDataModelProps.assistant.name,

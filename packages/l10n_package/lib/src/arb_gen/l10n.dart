@@ -392,7 +392,7 @@ class S {
   /// `Please note that the content will be deleted for good.\nThis action can not be undone`
   String get contentHardDeleteWarning {
     return Intl.message(
-      'Please note that the content will be deleted for good.\\nThis action can not be undone',
+      'Please note that the content will be deleted for good.\nThis action can not be undone',
       name: 'contentHardDeleteWarning',
       desc: '',
       args: [],

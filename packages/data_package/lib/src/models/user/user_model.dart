@@ -7,6 +7,10 @@ import '../models.dart';
 part 'user_model.g.dart';
 part 'user_model.realm.dart';
 
+enum UserModelProps {
+  speciality,
+}
+
 @RealmModel()
 @JsonSerializable(explicitToJson: true)
 class _UserModel {

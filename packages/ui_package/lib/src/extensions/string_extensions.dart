@@ -10,9 +10,16 @@ extension StringExtensionsX on String {
   String get sentenceCase => toBeginningOfSentenceCase(this);
 
   String get camelToTitleCase {
-    final result = replaceAll(RegExp('(?<!^)(?=[A-Z])'), ' ');
-    final finalResult = result[0].toUpperCase() + result.substring(1);
-    return finalResult;
+    // final result = replaceAll(RegExp('(?<!^)(?=[A-Z])'), ' ');
+    // final finalResult = result[0].toUpperCase() + result.substring(1);
+    // return finalResult;
+    return replaceAllMapped(
+      RegExp('([a-z])([A-Z])'),
+      (m) => '${m[1]} ${m[2]}',
+    ).replaceFirstMapped(
+      RegExp(r'^\w'),
+      (m) => m[0]!.toUpperCase(),
+    );
   }
 
   String get titleCase {
@@ -26,11 +33,5 @@ extension StringExtensionsX on String {
               : word,
         )
         .join(' ');
-  }
-}
-
-extension EnumX on Enum {
-  String get enumToTitleCase {
-    return name.camelToTitleCase;
   }
 }

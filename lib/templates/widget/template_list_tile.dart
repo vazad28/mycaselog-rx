@@ -21,23 +21,23 @@ class TemplateListTile extends ConsumerWidget {
         Icon(
           Icons.event,
           size: 14,
-          color: context.colorScheme.surfaceContainerHighest,
+          color: context.colorScheme.onSurfaceVariant,
         ),
         const SizedBox(width: 4),
         Text(
           'Created: ${templateModel.createdAt?.formatYMMMD()}',
-          style: Theme.of(context).textTheme.bodySmall,
+          style: Theme.of(context).textTheme.labelSmall,
         ),
         const SizedBox(width: 16),
         Icon(
           Icons.update,
           size: 14,
-          color: context.colorScheme.surfaceContainerHighest,
+          color: context.colorScheme.onSurfaceVariant,
         ),
         const SizedBox(width: 4),
         Text(
           'Updated: ${templateModel.timestamp.formatYMMMD()}',
-          style: Theme.of(context).textTheme.bodySmall,
+          style: Theme.of(context).textTheme.labelSmall,
         ),
         const Spacer(),
         Text(

@@ -6,10 +6,12 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_annotations.dart';
+import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
+import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/unsaved_form_pop_scope.dart';
-import '../../user_profile/user_profile.dart';
 import '../templates.dart';
 
 class AddTemplatePage extends ConsumerStatefulWidget {
@@ -22,17 +24,6 @@ class AddTemplatePage extends ConsumerStatefulWidget {
       _AddTemplatePageState();
 }
 
-FormGroup _buildTemplateForm(TemplateModel templateModel) {
-  return FormGroup({
-    TemplateModelProps.title.name: FormControl<String>(
-      value: templateModel.title,
-      validators: [const RequiredValidator()],
-    ),
-    TemplateModelProps.desc.name:
-        FormControl<String>(value: templateModel.desc),
-  });
-}
-
 class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
   late TemplateModel templateModel;
   late FormGroup form;
@@ -41,27 +32,44 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
   @override
   void initState() {
     super.initState();
-
-    // if (widget.templateModel != null) {
-    //   templateModel = widget.templateModel!.toUnmanaged();
-    //   _initializeForm();
-    // } else {
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      _seedTemplateModel();
+      seed();
     });
   }
 
-  Future<SurgicalSpeciality?> _showSpecialitySelectionSheet() {
-    return AppVars.rootContext
-        .showDraggableBottomActionSheet<SurgicalSpeciality>(
-      actions: SurgicalSpeciality.values.map((e) {
-        return BottomSheetTileModel<SurgicalSpeciality>(
-          title: e.name.titleCase,
-          value: e,
-        );
-      }).toList(),
-      title: '${S.of(context).selectAction} ${S.of(context).speciality}',
-    );
+  void seed() {
+    try {
+      final userID = ref.watch(authUserProvider).id;
+      final model =
+          ref.read(dbProvider).templatesCollection.getSingle(widget.templateID);
+
+      setState(() {
+        templateModel = model?.toUnmanaged() ??
+            TemplateModelX.zero(
+              userID: userID,
+              speciality: SurgicalSpeciality.noSpeciality.name,
+            );
+        form = _buildTemplateForm(templateModel);
+        initialized = true;
+      });
+    } on Exception catch (e) {
+      e.toAppFailure().showSnackBar();
+    }
+  }
+
+  FormGroup _buildTemplateForm(TemplateModel templateModel) {
+    return FormGroup({
+      TemplateModelProps.title.name: FormControl<String>(
+        value: templateModel.title,
+        validators: [const RequiredValidator()],
+      ),
+      TemplateModelProps.speciality.name: FormControl<String>(
+        value: templateModel.speciality,
+        validators: [const RequiredValidator()],
+      ),
+      TemplateModelProps.desc.name:
+          FormControl<String>(value: templateModel.desc),
+    });
   }
 
   Future<void> _openFieldEditor([TemplateFieldModel? field]) async {
@@ -116,26 +124,24 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
       appBar: AppBar(
         title: Text('${S.of(context).add} ${S.of(context).template}'),
         actions: [
-          FormSaveButton(
-            onPressed: _saveTemplate,
-          ),
+          FormSaveButton(onPressed: _saveTemplate),
         ],
       ),
       body: !initialized
           ? const Loading()
-          : ReactiveForm(
-              formGroup: form,
-              child: Column(
-                children: [
-                  _TemplateFormFields(form: form),
-                  _TemplateFieldsSection(
-                    fields: templateModel.fields,
-                    onAddField: _openFieldEditor,
-                    onFieldTap: _openFieldEditor,
-                    onFieldRemove: _onFieldRemove,
-                  ),
-                ],
-              ),
+          : Column(
+              children: [
+                ReactiveForm(
+                  formGroup: form,
+                  child: const _TemplateFormFields(),
+                ),
+                _TemplateFieldsSection(
+                  fields: templateModel.fields,
+                  onAddField: _openFieldEditor,
+                  onFieldTap: _openFieldEditor,
+                  onFieldRemove: _onFieldRemove,
+                ),
+              ],
             ),
     );
 
@@ -144,54 +150,28 @@ class _AddTemplatePageState extends ConsumerState<AddTemplatePage> {
       child: scaffold,
     );
   }
-
-  void _initializeForm() {
-    setState(() {
-      form = _buildTemplateForm(templateModel);
-      initialized = true;
-    });
-  }
-
-  void _seedTemplateModel() {
-    final userID = ref.read(authUserProvider).id;
-    final speciality =
-        ref.read(dbProvider).userCollection.getSingle(userID)?.speciality;
-
-    if (speciality != null) {
-      templateModel =
-          TemplateModelX.zero(userID: userID, speciality: speciality);
-      _initializeForm();
-    } else {
-      _showSpecialitySelectionSheet().then((result) {
-        if (result == null) {
-          if (mounted) Navigator.of(context).pop();
-          return; // pop the calling page
-        }
-        ref
-            .watch(userProfileNotifierProvider.notifier)
-            .updateSpeciality(result);
-
-        templateModel =
-            TemplateModelX.zero(userID: userID, speciality: result.name);
-        _initializeForm();
-      });
-    }
-  }
 }
 
-class _TemplateFormFields extends StatelessWidget {
-  const _TemplateFormFields({required this.form});
-
-  final FormGroup form;
+class _TemplateFormFields extends ConsumerWidget with AppMixins {
+  const _TemplateFormFields();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Column(
       children: [
         ReactiveTextField<String>(
           formControlName: TemplateModelProps.title.name,
           decoration: TemplateModelProps.title.inputDecor(context),
           onTapOutside: (_) => primaryFocus?.unfocus(),
+        ).formFieldPadding(),
+        ReactiveSingleSelectField<SurgicalSpeciality>(
+          title: UserModelProps.speciality.name,
+          decoration:
+              UserModelProps.speciality.inputDecor(context, showSuffix: true),
+          items: SurgicalSpeciality.values,
+          itemTitleBuilder: (e) => e.name.camelToTitleCase,
+          valueToString: (value) => value.name,
+          formControlName: UserModelProps.speciality.name,
         ).formFieldPadding(),
         ReactiveTextField<String>(
           formControlName: TemplateModelProps.desc.name,
@@ -208,10 +188,12 @@ class _TemplateFieldsList extends StatelessWidget {
   const _TemplateFieldsList({
     required this.fields,
     required this.onFieldTap,
+    required this.onFieldRemove, // New callback
   });
 
   final List<TemplateFieldModel> fields;
   final void Function(TemplateFieldModel) onFieldTap;
+  final void Function(TemplateFieldModel) onFieldRemove; // New callback
 
   @override
   Widget build(BuildContext context) {
@@ -227,13 +209,27 @@ class _TemplateFieldsList extends StatelessWidget {
       },
       itemBuilder: (context, index) {
         final field = fields[index];
-        return ListTile(
+        return Dismissible(
           key: ValueKey(field.fieldID),
-          visualDensity: VisualDensity.compact,
-          title: Text(field.title ?? 'Untitled'),
-          subtitle: Text(field.fieldType.name),
-          onTap: () => onFieldTap(field),
-          trailing: const Icon(Icons.drag_handle),
+          direction:
+              DismissDirection.endToStart, // Only swipe from right to left
+          background: Container(
+            color: Colors.red,
+            alignment: Alignment.centerRight,
+            child: const Icon(Icons.delete, color: Colors.white),
+          ),
+          confirmDismiss: (direction) =>
+              context.showConfirmDialog(S.of(context).contentHardDeleteWarning),
+          onDismissed: (direction) {
+            onFieldRemove(field);
+          },
+          child: ListTile(
+            visualDensity: VisualDensity.compact,
+            title: Text(field.title ?? 'Untitled'),
+            subtitle: Text(field.fieldType.name),
+            onTap: () => onFieldTap(field),
+            trailing: const Icon(Icons.drag_handle),
+          ),
         );
       },
     );
@@ -274,6 +270,7 @@ class _TemplateFieldsSection extends StatelessWidget {
               child: _TemplateFieldsList(
                 fields: fields,
                 onFieldTap: onFieldTap,
+                onFieldRemove: onFieldRemove,
               ),
             ),
           ),

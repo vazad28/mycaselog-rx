@@ -24,10 +24,9 @@ class FormSubmitButtonBar extends StatelessWidget {
               },
               style: OutlinedButton.styleFrom(
                 side: BorderSide(
-                  color: Theme.of(context).colorScheme.onSurface.withAlpha(100),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
-                foregroundColor:
-                    Theme.of(context).colorScheme.onSurface.withAlpha(150),
+                foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               child: const Text('Cancel'),
             ),
@@ -51,12 +50,18 @@ class FormSubmitButtonBar extends StatelessWidget {
             TextButton(
               onPressed: onCancel,
               style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.onSurface,
+                foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               child: const Text('Cancel'),
             ),
             const SizedBox(width: kRadialReactionRadius),
-            TextButton(onPressed: onSubmit, child: Text(buttonText ?? 'Save')),
+            TextButton(
+              onPressed: onSubmit,
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.primary,
+              ),
+              child: Text(buttonText ?? 'Save'),
+            ),
           ];
 
     return SizedBox(

@@ -20,21 +20,22 @@ final caseIdProvider = StateProvider.autoDispose<String?>((ref) => null);
 class CaseDetailsNotifier extends _$CaseDetailsNotifier {
   @override
   AsyncValue<CaseModel> build() {
-    ref.listen<String?>(caseIdProvider, (_, next) {
-      if (next != null) seed(next);
+    final caseID = ref.watch(caseIdProvider);
+
+    if (caseID == null) return const AsyncLoading();
+
+    final sub = ref
+        .watch(dbProvider)
+        .casesCollection
+        .getSingle(caseID)
+        ?.changes
+        .listen((data) {
+      state = AsyncData(data.object);
     });
 
-    return const AsyncValue.loading();
-  }
+    ref.onDispose(() => sub?.cancel());
 
-  void seed(String caseID) {
-    final caseModel = ref.watch(dbProvider).casesCollection.getSingle(caseID);
-
-    if (caseModel == null) {
-      state = AsyncValue.error('No case', StackTrace.current);
-    } else {
-      state = AsyncValue.data(caseModel);
-    }
+    return const AsyncLoading();
   }
 
   /// delete case media

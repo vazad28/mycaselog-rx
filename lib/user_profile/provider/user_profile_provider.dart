@@ -4,8 +4,8 @@ import 'package:data_package/data_package.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_annotations.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/user_profile/provider/user_profile_provider.g.dart';

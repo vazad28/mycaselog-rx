@@ -57,8 +57,7 @@ class _SelectTemplateBar extends ConsumerWidget with AddCaseMixin {
     BuildContext context,
     TemplateModel? templateModel,
   ) async {
-    final templates =
-        ref.read(dbProvider).templatesCollection.getAll(removed: 1);
+    final templates = ref.watch(dbProvider).templatesCollection.getAll();
 
     final groupedTemplates = templates.groupLatestBy(
       (t) => t.templateID,

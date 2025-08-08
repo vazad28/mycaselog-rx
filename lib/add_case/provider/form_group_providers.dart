@@ -62,17 +62,16 @@ class TemplatedDataFormGroup extends _$TemplatedDataFormGroup {
     FieldType type,
     Object? initialValue,
   ) {
-    switch (type) {
-      case FieldType.text:
-      case FieldType.number:
-      case FieldType.date:
-      case FieldType.dropdown:
-      case FieldType.radio:
-      case FieldType.select:
-        return FormControl<String>(value: initialValue as String?);
-      case FieldType.toggle:
-        return FormControl<bool>(value: initialValue as bool?);
-    }
+    return switch (type) {
+      FieldType.date => FormControl<int>(value: initialValue as int?),
+      FieldType.toggle => FormControl<bool>(value: initialValue as bool?),
+      FieldType.text ||
+      FieldType.number ||
+      FieldType.dropdown ||
+      FieldType.radio ||
+      FieldType.select =>
+        FormControl<String>(value: initialValue as String?),
+    };
   }
 }
 
@@ -206,27 +205,3 @@ class BirthYearValidator extends Validator<String> {
     return null;
   }
 }
-
-// @riverpod
-// FormGroup templatedDataFormGroup(Ref ref) {
-//   final templateModel = ref.watch(currentCaseTemplateProvider);
-
-//   if (templateModel == null) {
-//     // return an empty form group if needed
-//     return FormGroup({});
-//   }
-
-//   // final formValues =
-//   //     ref.read(templatedDataFormGroupProvider); // assume you store values here
-
-//   final controls = <String, AbstractControl<Object?>>{};
-
-//   for (final field in templateModel.fields) {
-//     final type = field.fieldType;
-//     final slug = field.slug;
-//     final initialValue = field.defaultValue;
-//     controls[slug] = _createControl(type, initialValue);
-//   }
-
-//   return FormGroup(controls);
-// }

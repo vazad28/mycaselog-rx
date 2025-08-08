@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_annotations.dart';
+
 class CaseDetailsAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CaseDetailsAppBar({
     required this.tabController,

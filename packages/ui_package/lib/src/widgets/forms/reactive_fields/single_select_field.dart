@@ -1,15 +1,16 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:reactive_forms/reactive_forms.dart';
-import 'package:recase/recase.dart';
 
-import '../../../extensions/list_extensions.dart';
 import '../../widgets.dart';
 
-class ReactiveSingleSelectField extends ReactiveFormField<String, String> {
+class ReactiveSingleSelectField<T> extends ReactiveFormField<String?, String?> {
   ReactiveSingleSelectField({
     required String title,
     required InputDecoration decoration,
-    required List<RadioSelectOption> items,
+    required List<T> items,
+    required String Function(T value) itemTitleBuilder,
+    required String Function(T value) valueToString,
     Widget? footerTrailing,
     super.key,
     super.formControlName,
@@ -19,7 +20,8 @@ class ReactiveSingleSelectField extends ReactiveFormField<String, String> {
     double disabledOpacity = 0.5,
   }) : super(
           builder: (field) {
-            final isEmptyValue = field.value?.isEmpty ?? true;
+            final currentItem =
+                items.firstWhereOrNull((e) => valueToString(e) == field.value);
 
             return IgnorePointer(
               ignoring: !field.control.enabled,
@@ -31,32 +33,34 @@ class ReactiveSingleSelectField extends ReactiveFormField<String, String> {
                       ..focus()
                       ..updateValueAndValidity();
 
-                    final value = field.control.value;
-                    final selectedValue = value == null
-                        ? null
-                        : RadioSelectOption(value: value, title: value);
+                    final options = items
+                        .map(
+                          (item) => RadioSelectOption<T>(
+                            value: item,
+                            title: itemTitleBuilder(item),
+                          ),
+                        )
+                        .toList();
 
-                    final newValue = await field.context.openRadioSelectModal(
-                      options: items,
+                    final selectedOption = currentItem == null
+                        ? null
+                        : RadioSelectOption<T>(
+                            value: currentItem,
+                            title: itemTitleBuilder(currentItem),
+                          );
+
+                    final newSelection =
+                        await field.context.openRadioSelectModal<T>(
+                      options: options,
                       title: title,
-                      value: selectedValue,
+                      value: selectedOption,
                       footerTrailing: footerTrailing,
                     );
 
-                    if (newValue == null) return; //back button
-
-                    /// does selected item exist in list
-                    final exist = items
-                        .map((e) => e.value)
-                        .toList()
-                        .containsStringIgnoreCase(newValue.trim());
-
-                    /// we are allowing deselecting so we need to take that
-                    /// into account
-                    if (exist && newValue == value) {
-                      if (exist) field.didChange(null);
+                    if (newSelection != null) {
+                      field.didChange(valueToString(newSelection));
                     } else {
-                      field.didChange(newValue.trim());
+                      field.didChange(null);
                     }
 
                     field.control
@@ -70,9 +74,9 @@ class ReactiveSingleSelectField extends ReactiveFormField<String, String> {
                       enabled: field.control.enabled,
                       suffixIcon: const Icon(Icons.unfold_more),
                     ),
-                    isEmpty: isEmptyValue,
+                    isEmpty: field.value == null,
                     child: Text(
-                      field.value?.titleCase ?? '',
+                      currentItem == null ? '' : itemTitleBuilder(currentItem),
                       style: Theme.of(field.context).textTheme.titleMedium,
                     ),
                   ),

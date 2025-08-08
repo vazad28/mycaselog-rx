@@ -7,6 +7,7 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../case_timeline/case_timeline.dart';
+import '../../core/app_annotations.dart';
 import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
 import '../../core/widgets/async_widgets.dart';

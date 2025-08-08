@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_annotations.dart';
 import 'user_profile_provider.dart';
 
 mixin UserProfileMixin {

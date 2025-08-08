@@ -50,13 +50,14 @@ class SettingsTile extends StatelessWidget {
       contentPadding: const EdgeInsets.only(left: 16, right: 8),
       title: Text(
         title,
-        style: Theme.of(context).textTheme.titleMedium,
+        style: context.textTheme.titleMedium,
       ),
       subtitle: subTitle == null
           ? null
           : Text(
               subTitle!,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: context.textTheme.bodySmall
+                  ?.copyWith(color: context.subTitleColor),
             ),
       trailing: trailing,
       leading: leading,
@@ -79,8 +80,6 @@ class SettingToggleTile extends StatelessWidget {
 
   final bool? dense;
   final Widget? leading;
-  // avoid redundancy
-  // ignore: avoid_positional_boolean_parameters
   final void Function(bool) onToggle;
   final String? subTitle;
   final bool switchValue;
@@ -94,13 +93,13 @@ class SettingToggleTile extends StatelessWidget {
       secondary: leading,
       title: Text(
         title ?? '',
-        style: Theme.of(context).textTheme.titleMedium,
+        style: context.textTheme.titleMedium,
       ),
       subtitle: subTitle == null
           ? null
           : Text(
               subTitle!,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: context.textTheme.bodySmall,
             ),
       value: switchValue,
       onChanged: onToggle,
@@ -135,19 +134,7 @@ class SettingsTrailing extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text ?? '',
-      style: Theme.of(context).textTheme.titleSmall,
+      style: context.textTheme.titleSmall,
     );
-    // return Expanded(
-    //     child: Row(
-    //   crossAxisAlignment: CrossAxisAlignment.center,
-    //   children: <Widget>[
-    //     Text(
-    //       text ?? '',
-    //       style: Theme.of(context).textTheme.titleSmall,
-    //     ),
-    //     if (icon != null) const SizedBox(width: 4),
-    //     if (icon != null) icon!,
-    //   ],
-    // ));
   }
 }

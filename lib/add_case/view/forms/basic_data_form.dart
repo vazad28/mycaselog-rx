@@ -7,6 +7,7 @@ import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../autocomplete/autocomplete.dart';
+import '../../../core/app_annotations.dart';
 import '../../../core/app_mixins.dart';
 import '../../../core/app_vars.dart';
 import '../../add_case.dart';
@@ -17,7 +18,7 @@ class BasicDataForm extends ConsumerWidget with AppMixins {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final activeFields = watchActiveFieldsList(ref);
-    //print(activeFields);
+
     final form = ref.watch(basicDataFormGroupProvider);
 
     return ReactiveForm(
@@ -139,8 +140,8 @@ class _SurgeryLocationField extends StatelessWidget {
           BasicDataModelProps.location.inputDecor(context, showSuffix: true),
       readOnly: true,
       onTap: (control) async {
-        final selectedLocation =
-            await AppVars.rootContext.openAnimationModal<RadioSelectOption?>(
+        final selectedLocation = await AppVars.rootContext
+            .openAnimationModal<RadioSelectOption<String>?>(
           SurgeryLocationSelector(selectedValue: control.value),
         );
         control.value = selectedLocation?.value;
@@ -191,20 +192,14 @@ class _AnesthesiaField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    /// all options for radio screen
-    final items = S
-        .of(context)
-        .anesthesiaTypes
-        .split(',')
-        .map((e) => RadioSelectOption(title: e.titleCase, value: e))
-        .toList();
-
-    return ReactiveSingleSelectField(
+    return ReactiveSingleSelectField<AnesthesiaTypes>(
       title: BasicDataModelProps.anesthesia.name,
-      formControlName: BasicDataModelProps.anesthesia.name,
       decoration:
           BasicDataModelProps.anesthesia.inputDecor(context, showSuffix: true),
-      items: items,
+      items: AnesthesiaTypes.values,
+      itemTitleBuilder: (e) => e.name.camelToTitleCase,
+      valueToString: (value) => value.name,
+      formControlName: BasicDataModelProps.anesthesia.name,
     );
   }
 }
@@ -215,32 +210,14 @@ class _AnesthesiaBlockField extends ConsumerWidget with AddCaseMixin {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ReactiveFormField<List<String>, List<String>>(
+    return ReactiveMultiSelectField<AnesthesiaBlock>(
+      title: BasicDataModelProps.anesthesiaBlock.name,
       formControlName: BasicDataModelProps.anesthesiaBlock.name,
-      builder: (field) {
-        return GestureDetector(
-          child: InputDecorator(
-            decoration: BasicDataModelProps.anesthesiaBlock
-                .inputDecor(context, showSuffix: true),
-            isEmpty: field.value?.isEmpty ?? true,
-            child: Text(
-              field.value?.map((e) => e.titleCase).join(', ') ?? '',
-              style: Theme.of(field.context).textTheme.titleMedium,
-            ),
-          ),
-          onTap: () async {
-            final selected = await AppVars.rootContext
-                .openAnimationModal<List<RadioSelectOption>?>(
-              AnesthesiaBlockSelector(selectedValue: field.value),
-            );
-
-            if (selected == null) return; // keep old value on null
-
-            final newBlocks = selected.map((e) => e.value).toList();
-            field.didChange(newBlocks);
-          },
-        );
-      },
+      decoration: BasicDataModelProps.anesthesiaBlock
+          .inputDecor(context, showSuffix: true),
+      items: AnesthesiaBlock.values,
+      itemTitleBuilder: (e) => e.name.camelToTitleCase,
+      valueToString: (value) => value.name,
     );
   }
 }
@@ -266,7 +243,7 @@ class _AssistantsField extends StatelessWidget {
           ),
           onTap: () async {
             final selected = await AppVars.rootContext
-                .openAnimationModal<List<RadioSelectOption>?>(
+                .openAnimationModal<List<RadioSelectOption<String>>?>(
               AssistantSelector(selectedValue: field.value),
             );
 

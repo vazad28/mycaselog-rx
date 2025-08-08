@@ -13,3 +13,17 @@ extension EnumIterableX<T extends Enum> on Iterable<T> {
     return null;
   }
 }
+
+extension EnumX on Enum {
+  String get titleCase {
+    return name
+        .replaceAllMapped(
+          RegExp('([a-z])([A-Z])'),
+          (m) => '${m[1]} ${m[2]}',
+        )
+        .replaceFirstMapped(
+          RegExp(r'^\w'),
+          (m) => m[0]!.toUpperCase(),
+        );
+  }
+}

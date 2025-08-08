@@ -121,6 +121,7 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
         ref.watch(caseDetailsNotifierProvider).requireValue;
     AddCaseRoute(caseID: currentCaseModel.id, tabIndex: _tabController.index)
         .push<void>(AppVars.rootContext)
+        .then((res) {})
         .catchError((Object err) {
       if (mounted) {
         ref.watch(dialogServiceProvider).showSnackBar(err.toString());

@@ -1,8 +1,6 @@
 import 'package:data_package/data_package.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:reactive_forms/reactive_forms.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:utils_package/utils_package.dart';
 
 import '../../core/failure/app_failure_extension.dart';
 import '../../core/providers/providers.dart';
@@ -75,65 +73,4 @@ class TemplatesNotifier extends _$TemplatesNotifier with ProviderMixin {
       return templateModel..shared = !templateModel.shared;
     });
   }
-}
-
-/// ////////////////////////////////////////////////////////////////////
-/// Add Template
-/// ////////////////////////////////////////////////////////////////////
-@riverpod
-class AddTemplateSeeder extends _$AddTemplateSeeder {
-  @override
-  TemplateModel? build() => null;
-
-  /// called by view with passed param caseID to load case model
-  void seed(String templateID, String userSpeciality) {
-    final userID = ref.watch(authUserProvider).id;
-    final templateModel =
-        ref.watch(dbProvider).templatesCollection.getSingle(templateID);
-
-    final model = templateModel ??
-        TemplateModelX.zero(userID: userID, speciality: userSpeciality)
-      ..speciality = userSpeciality;
-
-    state = model;
-    originalModelJson = model.toJson();
-  }
-
-  void seedWithImportedTemplate(TemplateModel templateModel) {
-    state = templateModel;
-    originalModelJson = templateModel.toJson();
-  }
-
-  Map<String, dynamic> originalModelJson = {};
-}
-
-@riverpod
-class AddTemplateNotifier extends _$AddTemplateNotifier {
-  late TemplateModel _templateModel;
-
-  @override
-  AsyncState<TemplateModel> build() {
-    final model = ref.watch(addTemplateSeederProvider);
-    if (model == null) return const AsyncStateInit<TemplateModel>();
-
-    _initialize(model);
-    return const AsyncStateInit<TemplateModel>();
-  }
-
-  FormGroup _createFormGroup(TemplateModel templateModel) {
-    return FormGroup({
-      TemplateModelProps.title.name:
-          FormControl<String>(value: templateModel.title),
-      TemplateModelProps.desc.name:
-          FormControl<String>(value: templateModel.desc),
-    });
-  }
-
-  void _initialize(TemplateModel model) {
-    _templateModel = model;
-    //_originalModelJson = model.toJson();
-    _createFormGroup(model);
-  }
-
-  TemplateModel get templateModel => _templateModel;
 }
