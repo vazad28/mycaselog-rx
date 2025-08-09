@@ -8,34 +8,35 @@ enum CaseDetailsActionEnum {
   generateCasePdf,
 }
 
-class CaseDetailsAction extends AppAction {
-  CaseDetailsAction({
-    required CaseDetailsActionEnum super.action,
-    String? title,
-    super.isActive,
-    super.leading,
-    super.subTitle,
-    super.trailing,
-  }) : super(title: title ?? action.name);
-}
+// class CaseDetailsAction extends AppAction {
+//   CaseDetailsAction({
+//     required CaseDetailsActionEnum super.action,
+//     String? title,
+//     super.isActive,
+//     super.leading,
+//     super.subTitle,
+//     super.trailing,
+//   }) : super(title: title ?? action.name);
+// }
 
-Map<String, CaseDetailsAction> get caseDetailsActions => {
-      CaseDetailsActionEnum.generateCasePdf.name: CaseDetailsAction(
-        action: CaseDetailsActionEnum.generateCasePdf,
-        leading: const Icon(
-          Icons.picture_as_pdf,
-        ),
+Map<String, BottomSheetAction<CaseDetailsActionEnum>> get caseDetailsActions =>
+    {
+      CaseDetailsActionEnum.generateCasePdf.name:
+          BottomSheetAction<CaseDetailsActionEnum>(
+        title: CaseDetailsActionEnum.generateCasePdf.name.camelToTitleCase,
+        value: CaseDetailsActionEnum.generateCasePdf,
+        icon: Icons.picture_as_pdf,
       ),
-      CaseDetailsActionEnum.duplicateCase.name: CaseDetailsAction(
-        action: CaseDetailsActionEnum.duplicateCase,
-        leading: const Icon(
-          Icons.copy,
-        ),
+      CaseDetailsActionEnum.duplicateCase.name:
+          BottomSheetAction<CaseDetailsActionEnum>(
+        title: CaseDetailsActionEnum.duplicateCase.name.camelToTitleCase,
+        value: CaseDetailsActionEnum.duplicateCase,
+        icon: Icons.copy,
       ),
-      CaseDetailsActionEnum.deleteCase.name: CaseDetailsAction(
-        action: CaseDetailsActionEnum.deleteCase,
-        leading: const Icon(
-          Icons.delete,
-        ),
+      CaseDetailsActionEnum.deleteCase.name:
+          BottomSheetAction<CaseDetailsActionEnum>(
+        title: CaseDetailsActionEnum.deleteCase.name.camelToTitleCase,
+        value: CaseDetailsActionEnum.deleteCase,
+        icon: Icons.delete,
       ),
     };

@@ -1,6 +1,6 @@
 import 'package:utils_package/utils_package.dart';
 
-import '../failure/app_failure_extension.dart';
+import '../failure/app_failures.dart';
 
 Future<Result<T>> tryResult<T>(
   Future<T> Function() op, {
@@ -10,6 +10,6 @@ Future<Result<T>> tryResult<T>(
     final result = await op();
     return Success(result);
   } on Exception catch (e, st) {
-    return FailureResult(e.toAppFailure(st));
+    return FailureResult(e.toAppFailure(stackTrace: st));
   }
 }

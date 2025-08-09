@@ -6,7 +6,7 @@ import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/app_mixins.dart';
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../add_case.dart';
 import 'tabs/basic_data_tab_view.dart';
@@ -103,7 +103,7 @@ class _AddCasePageState extends ConsumerState<AddCasePage>
                 await ref.watch(addCaseNotifierProvider.notifier).submit();
                 if (context.mounted) context.pop(true);
               } on Exception catch (e, st) {
-                e.toAppFailure(st).showSnackBar();
+                e.toAppFailure(stackTrace: st).showSnackBar();
               }
             },
           ),

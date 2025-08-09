@@ -5,7 +5,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
 import 'package:recase/recase.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../case_pdf.dart';
 
 // Using this function as Widget
@@ -188,7 +188,7 @@ Future<Uint8List> makeCasePdf({
                         child: Image(memoryImage, fit: BoxFit.cover),
                       );
                     } on Exception catch (e, st) {
-                      e.toAppFailure(st).log();
+                      e.toAppFailure(stackTrace: st).log();
                       return SizedBox.square(
                         dimension: 90,
                         child: Center(child: Text('Missing')),

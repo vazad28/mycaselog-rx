@@ -15,6 +15,8 @@ extension TextThemeX on TextStyle? {
       color: Theme.of(context).colorScheme.onSurface.withAlpha(alpha),
     );
   }
+
+  TextStyle? get bold => this?.copyWith(fontWeight: FontWeight.bold);
 }
 
 extension ColorModifierX on Color {

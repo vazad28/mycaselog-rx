@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_vars.dart';
+import '../../core/failure/app_failures.dart';
 import '../../router/router.dart';
+import '../provider/templates_provider.dart';
 
 class TemplateListTile extends ConsumerWidget {
   const TemplateListTile({
@@ -51,40 +54,47 @@ class TemplateListTile extends ConsumerWidget {
       title: templateModel.title ?? S.of(context).noData,
       subtitle: templateModel.desc ?? '',
       footer: footer,
-      //padding: EdgeInsets.symmetric(),
       onTap: () {
         AddTemplateRoute(templateModel.id).push<void>(context);
       },
       onLongPress: () {
-        // showModalBottomSheet<void>(
-        //   context: AppVars.rootContext,
-        //   isScrollControlled: true,
-        //   builder: (context) => BottomTileActionSheet.list(
-        //     title: S.of(context).selectAction,
-        //     actions: [
-        //       SheetTileAction(
-        //         title: 'Disable Template'.hardcoded,
-        //         subtitle: 'Enable disable template'.hardcoded,
-        //         icon: Icons.event_available,
-        //         isActive: templateModel.removed == 1,
-        //         onTap: () => ref
-        //             .read(templatesNotifierProvider.notifier)
-        //             .changeTemplateStatus(
-        //                 templateModel: templateModel, status: 0),
-        //       ),
-        //       SheetTileAction(
-        //         title: '${templateModel.shared ? "Un-share" : "Share"} Template'
-        //             .hardcoded,
-        //         subtitle: 'Share or un-share template',
-        //         icon: Icons.share_rounded,
-        //         isActive: templateModel.shared,
-        //         onTap: () => ref
-        //             .read(templatesNotifierProvider.notifier)
-        //             .changeTemplateShareStatus(templateModel),
-        //       ),
-        //     ],
-        //   ),
-        // );
+        final actions = [
+          BottomSheetAction<TemplateListAction>(
+            title: 'Disable Template'.hardcoded,
+            subtitle: 'Enable disable template'.hardcoded,
+            icon: Icons.event_available,
+            isActive: templateModel.removed == 1,
+            value: TemplateListAction.deactivate,
+          ),
+          BottomSheetAction<TemplateListAction>(
+            title: '${templateModel.shared ? "Un-share" : "Share"} Template'
+                .hardcoded,
+            subtitle: 'Share or un-share template',
+            icon: Icons.share_rounded,
+            isActive: templateModel.shared,
+            value: TemplateListAction.share,
+          ),
+        ];
+        AppVars.rootContext
+            .openBottomActionSheet<TemplateListAction>(
+          actionSheet: BottomActionSheet<TemplateListAction>(
+            actions: actions,
+            title: S.of(context).selectAction,
+          ),
+        )
+            .then((res) {
+          if (res == TemplateListAction.deactivate) {
+            ref
+                .read(templatesNotifierProvider.notifier)
+                .changeTemplateStatus(templateModel: templateModel, status: 0);
+          } else if (res == TemplateListAction.share) {
+            ref
+                .read(templatesNotifierProvider.notifier)
+                .changeTemplateShareStatus(templateModel);
+          } else {
+            throw UnknownAppActionFailure();
+          }
+        });
       },
     );
     return MaterialCard.outlined(

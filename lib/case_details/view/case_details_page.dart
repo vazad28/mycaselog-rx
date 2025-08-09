@@ -131,11 +131,16 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
 
   void _onCaseDetailsMoreMenuTap() {
     context
-        .openActionsBottomSheet(caseDetailsActions.values.toList())
+        .openBottomActionSheet<CaseDetailsActionEnum>(
+      actionSheet: BottomActionSheet<CaseDetailsActionEnum>(
+        title: S.of(context).selectAction,
+        actions: caseDetailsActions.values.toList(),
+      ),
+    )
         .then((selected) {
       if (selected == null) return null;
 
-      switch (selected.action) {
+      switch (selected) {
         case CaseDetailsActionEnum.generateCasePdf:
           if (!AppVars.rootContext.mounted) return;
           CasePdfRoute(widget.caseID)
@@ -175,9 +180,6 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
               if (mounted) context.showSnackbar(err.toString());
             });
           });
-
-        default:
-          context.showConfirmDialog(S.of(context).unknownRequest);
       }
     });
   }

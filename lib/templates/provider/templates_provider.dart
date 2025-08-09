@@ -2,7 +2,7 @@ import 'package:data_package/data_package.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../../core/utils/provider_mixin.dart';
 
@@ -12,7 +12,15 @@ part '../../generated/templates/provider/templates_provider.g.dart';
 /// Templates Provider
 /// ////////////////////////////////////////////////////////////////////
 /// Templates Events enum
-enum TemplateEvent { deactivate, delete, reactivate, share, unShare }
+enum TemplateListAction {
+  create,
+  import,
+  deactivate,
+  delete,
+  reactivate,
+  share,
+  unShare
+}
 
 /// Flag to show only active templates or all templates
 final showActiveTemplatesProvider =

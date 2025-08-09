@@ -74,7 +74,7 @@ mixin TimelineMixin {
             dateTimePicked.millisecondsSinceEpoch,
           );
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showSnackBar(e.toString());
+      e.toAppFailure(stackTrace: st).showSnackBar(e.toString());
     }
   }
 
@@ -92,13 +92,14 @@ mixin TimelineMixin {
 
       final mediaID = ModelUtils.uniqueID;
       final mediaModel = MediaModel(
-          mediaID, ref.watch(authUserProvider).id, //author
-          fileType: MediaType.image.name,
-          caseID: caseID,
-          fileUri: imageXFile.path,
-          createdAt: timestamp,
-          timestamp: ModelUtils.getTimestamp,
-          fileName: '$mediaID.${imageXFile.name.split('.').skip(1).join('.')}',);
+        mediaID, ref.watch(authUserProvider).id, //author
+        fileType: MediaType.image.name,
+        caseID: caseID,
+        fileUri: imageXFile.path,
+        createdAt: timestamp,
+        timestamp: ModelUtils.getTimestamp,
+        fileName: '$mediaID.${imageXFile.name.split('.').skip(1).join('.')}',
+      );
 
       /// add image to database
       ref.watch(dbProvider).mediaCollection.add(mediaModel);

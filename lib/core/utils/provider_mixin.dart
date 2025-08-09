@@ -1,6 +1,6 @@
 import 'package:utils_package/utils_package.dart';
 
-import '../failure/app_failure_extension.dart';
+import '../failure/app_failures.dart';
 
 mixin ProviderMixin {
   Future<void> guardedFuture(
@@ -12,7 +12,7 @@ mixin ProviderMixin {
     } on AppFailure catch (e) {
       onAppFailure?.call(e);
     } on Exception catch (e, st) {
-      e.toAppFailure(st).log();
+      e.toAppFailure(stackTrace: st).log();
     }
   }
 }

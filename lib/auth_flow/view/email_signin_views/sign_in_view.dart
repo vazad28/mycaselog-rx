@@ -5,7 +5,7 @@ import 'package:logger_client/logger_client.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../../core/failure/app_failure_extension.dart';
+import '../../../core/failure/app_failures.dart';
 import '../../../core/widgets/button_async.dart';
 import '../../auth_flow.dart';
 import '../../provider/auth_form_group_provider.dart';
@@ -43,7 +43,8 @@ class SignInView extends ConsumerWidget {
               ref.watch(authFlowNotifierProvider.notifier).setSocialSignIn();
             },
             style: TextButton.styleFrom(
-                foregroundColor: context.colorScheme.onSurface.withAlpha(150),),
+              foregroundColor: context.colorScheme.onSurface.withAlpha(150),
+            ),
             child: Text(S.of(context).goBack),
           ),
         ],
@@ -68,7 +69,7 @@ class _SignInForm extends ConsumerWidget with LoggerMixin {
         form.markAllAsTouched();
       }
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showSnackBar();
+      e.toAppFailure(stackTrace: st).showSnackBar();
       rethrow; // Ensure ButtonAsyncNotifier can set state to `error`
     }
   }

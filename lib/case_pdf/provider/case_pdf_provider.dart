@@ -9,7 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../case_timeline/case_timeline.dart';
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/case_pdf/provider/case_pdf_provider.g.dart';
@@ -177,7 +177,7 @@ class CasePdfNotifier extends _$CasePdfNotifier {
 
       state = AsyncData(casePdfModel);
     } on Exception catch (e, st) {
-      e.toAppFailure(st).log();
+      e.toAppFailure(stackTrace: st).log();
       rethrow;
     }
   }

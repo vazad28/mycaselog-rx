@@ -51,18 +51,20 @@ class _CaseTimelineItemNotesState extends ConsumerState<CaseTimelineItemNotes>
 
   Future<void> _onLongPress(TimelineNoteModel noteModel) async {
     return context
-        .openActionsBottomSheet(timelineNoteActions)
+        .openBottomActionSheet<TimelineActionEnum>(
+      actionSheet: BottomActionSheet<TimelineActionEnum>(
+        actions: timelineNoteActions,
+        title: S.of(context).selectAction,
+      ),
+    )
         .then((headerAction) {
-      if (headerAction == null) return;
-      switch (headerAction.action) {
-        case TimelineActionEnum.changeNoteDate:
-          changeTimelineNoteDate(ref, noteModel);
-        case TimelineActionEnum.deleteNote:
-          deleteTimelineNote(ref, noteModel);
-        // ignore: no_default_cases
-        default:
-          break;
-      }
+      if (headerAction == null) return null;
+      return switch (headerAction) {
+        TimelineActionEnum.changeNoteDate =>
+          changeTimelineNoteDate(ref, noteModel),
+        TimelineActionEnum.deleteNote => deleteTimelineNote(ref, noteModel),
+        _ => throw UnknownAppActionFailure()
+      };
     });
   }
 }

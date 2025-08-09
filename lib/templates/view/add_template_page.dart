@@ -9,7 +9,7 @@ import 'package:ui_package/ui_package.dart';
 import '../../core/app_annotations.dart';
 import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/unsaved_form_pop_scope.dart';
 import '../templates.dart';
@@ -209,27 +209,18 @@ class _TemplateFieldsList extends StatelessWidget {
       },
       itemBuilder: (context, index) {
         final field = fields[index];
-        return Dismissible(
+        return ListTile(
+          visualDensity: VisualDensity.compact,
+          title: Text(field.title ?? S.of(context).untitled),
+          subtitle: Text(field.fieldType.name),
+          onTap: () => onFieldTap(field),
+          trailing: const Icon(Icons.drag_handle),
+        ).withDismissible(
+          context,
           key: ValueKey(field.fieldID),
-          direction:
-              DismissDirection.endToStart, // Only swipe from right to left
-          background: Container(
-            color: Colors.red,
-            alignment: Alignment.centerRight,
-            child: const Icon(Icons.delete, color: Colors.white),
-          ),
-          confirmDismiss: (direction) =>
+          onDismissed: () => onFieldRemove(field),
+          confirmDismiss: (_) =>
               context.showConfirmDialog(S.of(context).contentHardDeleteWarning),
-          onDismissed: (direction) {
-            onFieldRemove(field);
-          },
-          child: ListTile(
-            visualDensity: VisualDensity.compact,
-            title: Text(field.title ?? 'Untitled'),
-            subtitle: Text(field.fieldType.name),
-            onTap: () => onFieldTap(field),
-            trailing: const Icon(Icons.drag_handle),
-          ),
         );
       },
     );

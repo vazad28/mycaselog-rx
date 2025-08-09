@@ -1,7 +1,7 @@
 import 'package:data_package/data_package.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/settings/provider/settings_provider.g.dart';
@@ -39,7 +39,7 @@ class SettingsNotifier extends _$SettingsNotifier {
         state = res.toUnmanaged();
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showSnackBar();
+      e.toAppFailure(stackTrace: st).showSnackBar();
     }
   }
 

@@ -58,11 +58,11 @@ class AuthService {
       );
       // #enddocregion CheckAuthorization
       if (user == null) {
-        throw SignInCancelled();
+        throw const SignInCancelled();
       }
 
       if (authorization == null) {
-        throw SignInFailure('Authorization failed');
+        throw const SignInFailure(message: 'Authorization failed');
       }
       final credential = firebase_auth.GoogleAuthProvider.credential(
         idToken: user.authentication.idToken,
@@ -72,7 +72,7 @@ class AuthService {
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
-      Error.throwWithStackTrace(SignInFailure(), stackTrace);
+      Error.throwWithStackTrace(const UnknwownSignInFailure(), stackTrace);
     }
   }
 
@@ -81,14 +81,14 @@ class AuthService {
     try {
       final loginResult = await FacebookAuth.instance.login();
       if (loginResult.status == LoginStatus.cancelled) {
-        throw SignInCancelled();
+        throw const SignInCancelled();
       } else if (loginResult.status == LoginStatus.failed) {
-        throw SignInFailure(loginResult.message);
+        throw SignInFailure(message: loginResult.message);
       }
 
       final accessToken = loginResult.accessToken?.tokenString;
       if (accessToken == null) {
-        throw SignInFailure('Empty access token');
+        throw const MissingAuthTokenFailure();
       }
 
       final credential =
@@ -98,10 +98,7 @@ class AuthService {
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
-      Error.throwWithStackTrace(
-        SignInFailure('FaceBook sign in failure'),
-        stackTrace,
-      );
+      Error.throwWithStackTrace(const UnknwownSignInFailure(), stackTrace);
     }
   }
 
@@ -125,10 +122,7 @@ class AuthService {
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
-      Error.throwWithStackTrace(
-        SignInFailure('Twitter sign in failure'),
-        stackTrace,
-      );
+      Error.throwWithStackTrace(const UnknwownSignInFailure(), stackTrace);
     }
   }
 
@@ -142,31 +136,29 @@ class AuthService {
         password: password,
       );
     } on firebase_auth.FirebaseAuthException catch (e, st) {
-      throw SignInFailure(e.message, st);
+      throw SignInFailure(message: e.message, code: e.code, stackTrace: st);
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
-      Error.throwWithStackTrace(
-        SignInFailure('Email sign in failure'),
-        stackTrace,
-      );
+      Error.throwWithStackTrace(const UnknwownSignInFailure(), stackTrace);
     }
   }
 
-  Future<void> signUpWithEmailPassword(
-      {required String email, required String password,}) async {
+  Future<void> signUpWithEmailPassword({
+    required String email,
+    required String password,
+  }) async {
     try {
       await _firebaseAuth.createUserWithEmailAndPassword(
-          email: email, password: password,);
+        email: email,
+        password: password,
+      );
     } on firebase_auth.FirebaseAuthException {
       rethrow;
     } on SignInCancelled {
       rethrow;
     } catch (error, stackTrace) {
-      Error.throwWithStackTrace(
-        SignInFailure('Email sign in failure'),
-        stackTrace,
-      );
+      Error.throwWithStackTrace(const UnknwownSignInFailure(), stackTrace);
     }
   }
 

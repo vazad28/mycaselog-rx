@@ -58,5 +58,8 @@
   "continueWithEmail": "Continue with Email",
   "signIn": "Sign In",
   "signUp": "Sign Up",
-  "verifyEmail": "Verify Email"
+  "verifyEmail": "Verify Email",
+  "untitled": "Untitled",
+  "unknownAppFailure": "Unknown App Failure",
+  "unknownAppActionFailure": "Unknown app action failure"
 }

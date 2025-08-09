@@ -63,6 +63,7 @@ extension DismissibleX on Widget {
     BuildContext context, {
     required Key key,
     required void Function() onDismissed,
+    Future<bool?> Function(DismissDirection)? confirmDismiss,
     Color backgroundColor = Colors.red,
     Icon backgroundIcon = const Icon(Icons.delete, color: Colors.white),
   }) {
@@ -75,25 +76,7 @@ extension DismissibleX on Widget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: backgroundIcon,
       ),
-      confirmDismiss: (_) {
-        return showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text('Delete'),
-            content: const Text('Are you sure you want to delete this item?'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Delete'),
-              ),
-            ],
-          ),
-        );
-      },
+      confirmDismiss: confirmDismiss,
       onDismissed: (_) => onDismissed(),
       child: this,
     );

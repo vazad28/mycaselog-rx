@@ -25,87 +25,78 @@ class TimelineHeaderAction {
   final IconData icon;
 }
 
-/// App action for timelines
-class TimelineAction extends AppAction {
-  // ignore: use_super_parameters
-  TimelineAction({
-    required TimelineActionEnum action,
-    String? title,
-    super.isActive,
-    super.leading,
-    super.subTitle,
-    super.trailing,
-  }) : super(action: action, title: title ?? action.name);
-}
-
+//Timeline actions
 final timelineItemActions = [
-  TimelineAction(
-    action: TimelineActionEnum.addCameraPhoto,
-    title: TimelineActionEnum.addCameraPhoto.name,
-    leading: const Icon(Icons.camera_alt),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.addCameraPhoto.name.camelToTitleCase,
+    value: TimelineActionEnum.addCameraPhoto,
+    icon: Icons.camera_alt,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.addGalleryPhoto,
-    title: TimelineActionEnum.addGalleryPhoto.name,
-    leading: const Icon(Icons.photo_library),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.addGalleryPhoto.name.camelToTitleCase,
+    value: TimelineActionEnum.addGalleryPhoto,
+    icon: Icons.photo_library,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.addNote,
-    title: TimelineActionEnum.addNote.name,
-    leading: const Icon(Icons.mode_edit),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.addNote.name.camelToTitleCase,
+    value: TimelineActionEnum.addNote,
+    icon: Icons.mode_edit,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.changeTimelineDate,
-    title: TimelineActionEnum.changeTimelineDate.name,
-    leading: const Icon(Icons.calendar_today),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.changeTimelineDate.name.camelToTitleCase,
+    value: TimelineActionEnum.changeTimelineDate,
+    icon: Icons.calendar_today,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.shareMedia,
-    title: TimelineActionEnum.shareMedia.name,
-    leading: const Icon(Icons.share),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.shareMedia.name.camelToTitleCase,
+    value: TimelineActionEnum.shareMedia,
+    icon: Icons.share,
   ),
 ];
 
+// Media actions long
 final mediaActionsLong = [
-  TimelineAction(
-    action: TimelineActionEnum.changeMediaDate,
-    title: TimelineActionEnum.changeMediaDate.name,
-    leading: const Icon(Icons.camera_alt),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.changeMediaDate.name.camelToTitleCase,
+    value: TimelineActionEnum.changeMediaDate,
+    icon: Icons.calendar_today,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.deleteMedia,
-    title: TimelineActionEnum.deleteMedia.name,
-    leading: const Icon(Icons.delete),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.deleteMedia.name.camelToTitleCase,
+    value: TimelineActionEnum.deleteMedia,
+    icon: Icons.delete,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.shareMedia,
-    title: TimelineActionEnum.shareMedia.name,
-    leading: const Icon(Icons.share),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.shareMedia.name.camelToTitleCase,
+    value: TimelineActionEnum.shareMedia,
+    icon: Icons.share,
   ),
 ];
 
+// mediaActionsShort
 final mediaActionsShort = [
-  TimelineAction(
-    action: TimelineActionEnum.deleteMedia,
-    title: TimelineActionEnum.deleteMedia.name,
-    leading: const Icon(Icons.delete),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.deleteMedia.name.camelToTitleCase,
+    value: TimelineActionEnum.deleteMedia,
+    icon: Icons.delete,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.shareMedia,
-    title: TimelineActionEnum.shareMedia.name,
-    leading: const Icon(Icons.share),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.shareMedia.name.camelToTitleCase,
+    value: TimelineActionEnum.shareMedia,
+    icon: Icons.share,
   ),
 ];
 
+// timelineNoteActions
 final timelineNoteActions = [
-  TimelineAction(
-    action: TimelineActionEnum.changeNoteDate,
-    title: TimelineActionEnum.changeNoteDate.name,
-    leading: const Icon(Icons.camera_alt),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.changeNoteDate.name.camelToTitleCase,
+    value: TimelineActionEnum.changeNoteDate,
+    icon: Icons.calendar_today,
   ),
-  TimelineAction(
-    action: TimelineActionEnum.deleteNote,
-    title: TimelineActionEnum.deleteNote.name,
-    leading: const Icon(Icons.delete),
+  BottomSheetAction<TimelineActionEnum>(
+    title: TimelineActionEnum.deleteNote.name.camelToTitleCase,
+    value: TimelineActionEnum.deleteNote,
+    icon: Icons.delete,
   ),
 ];

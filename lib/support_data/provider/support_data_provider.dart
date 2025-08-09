@@ -2,7 +2,7 @@ import 'package:data_package/data_package.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../view/anesthesia_blocks_page.dart';
 import '../view/assistants_page.dart';
@@ -43,7 +43,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showInfoDialog();
+      e.toAppFailure(stackTrace: st).showInfoDialog();
     }
   }
 
@@ -61,7 +61,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showInfoDialog();
+      e.toAppFailure(stackTrace: st).showInfoDialog();
     }
   }
 
@@ -73,7 +73,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showInfoDialog();
+      e.toAppFailure(stackTrace: st).showInfoDialog();
     }
   }
 
@@ -85,7 +85,7 @@ class SupportDataNotifier extends _$SupportDataNotifier {
         return state;
       });
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showInfoDialog();
+      e.toAppFailure(stackTrace: st).showInfoDialog();
     }
   }
 }

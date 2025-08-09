@@ -7,7 +7,7 @@ import 'package:logger_client/logger_client.dart';
 
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/button_async.dart';
 
@@ -33,7 +33,7 @@ class SignOutButton extends ConsumerWidget with LoggerMixin {
       // Do actual signout actions here:
       await ref.watch(authServiceProvider).signOut();
     } on Exception catch (e, st) {
-      e.toAppFailure(st).showSnackBar();
+      e.toAppFailure(stackTrace: st).showSnackBar();
       rethrow; // Ensure ButtonAsyncNotifier can set state to `error`
     }
   }
@@ -87,7 +87,7 @@ class SignOutButton extends ConsumerWidget with LoggerMixin {
 //       if (mounted) {
 //         ref.watch(signOutButtonNotifierProvider.notifier).update(value: false);
 //       }
-//       e.toAppFailure(st).showSnackBar();
+//       e.toAppFailure(stackTrace: st).showSnackBar();
 //     }
 //   }
 // }

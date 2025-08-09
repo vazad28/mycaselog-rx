@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 enum SheetLayoutType { list, grid }
 
-class BottomSheetTileModel<T> {
-  BottomSheetTileModel({
+@immutable
+class BottomSheetAction<T> {
+  const BottomSheetAction({
     required this.title,
     required this.value,
     this.subtitle,

@@ -1,4 +1,4 @@
-export './bottom_sheet_extension.dart';
-export 'bottom_action_sheet.dart';
-export 'bottom_prompt_sheet.dart';
-export 'domain/sheet_model.dart';
+export './dialogs/bottom_action_sheet.dart';
+export './dialogs/bottom_prompt_sheet.dart';
+export './dialogs_extension.dart';
+export './domain/bottom_sheet_action.dart';

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../provider/signin_provider.dart';
 
 class AuthViewScaffold extends ConsumerWidget {
@@ -41,11 +41,12 @@ class AuthViewScaffold extends ConsumerWidget {
     );
 
     final boxedContent = ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 500),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xxlg),
-          child: content,
-        ),);
+      constraints: const BoxConstraints(maxWidth: 500),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.xxlg),
+        child: content,
+      ),
+    );
 
     return Scaffold(
       body: SafeArea(

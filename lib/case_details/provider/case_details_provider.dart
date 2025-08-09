@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:utils_package/utils_package.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/case_details/provider/case_details_provider.g.dart';
@@ -47,7 +47,7 @@ class CaseDetailsNotifier extends _$CaseDetailsNotifier {
         await ref.watch(dbProvider).storageCollection.deleteMedia(mediaModel);
       }
     } on FirebaseException catch (e, st) {
-      e.toAppFailure(st).log();
+      e.toAppFailure(stackTrace: st).log();
       throw AppFailure(
         message: 'Failed to delete media files',
         stackTrace: StackTrace.current,

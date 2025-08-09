@@ -5,7 +5,7 @@ import 'package:logger_client/logger_client.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:utils_package/utils_package.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/auth_flow/provider/signin_provider.g.dart';
@@ -48,8 +48,10 @@ class SignInNotifier extends _$SignInNotifier with LoggerMixin {
     );
   }
 
-  Future<void> onSignInWithEmailSubmitted(
-      {required String email, required String password,}) async {
+  Future<void> onSignInWithEmailSubmitted({
+    required String email,
+    required String password,
+  }) async {
     await _handleSignIn(
       () => ref.watch(authServiceProvider).signInWithEmailPassword(
             email: email,
@@ -58,8 +60,10 @@ class SignInNotifier extends _$SignInNotifier with LoggerMixin {
     );
   }
 
-  Future<void> onSignUpWithEmailSubmitted(
-      {required String email, required String password,}) async {
+  Future<void> onSignUpWithEmailSubmitted({
+    required String email,
+    required String password,
+  }) async {
     await _handleSignIn(
       () => ref.watch(authServiceProvider).signUpWithEmailPassword(
             email: email,

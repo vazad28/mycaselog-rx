@@ -392,7 +392,7 @@ class S {
   /// `Please note that the content will be deleted for good.\nThis action can not be undone`
   String get contentHardDeleteWarning {
     return Intl.message(
-      'Please note that the content will be deleted for good.\nThis action can not be undone',
+      'Please note that the content will be deleted for good.\\nThis action can not be undone',
       name: 'contentHardDeleteWarning',
       desc: '',
       args: [],
@@ -464,6 +464,31 @@ class S {
     return Intl.message(
       'Verify Email',
       name: 'verifyEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Untitled`
+  String get untitled {
+    return Intl.message('Untitled', name: 'untitled', desc: '', args: []);
+  }
+
+  /// `Unknown App Failure`
+  String get unknownAppFailure {
+    return Intl.message(
+      'Unknown App Failure',
+      name: 'unknownAppFailure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unknown app action failure`
+  String get unknownAppActionFailure {
+    return Intl.message(
+      'Unknown app action failure',
+      name: 'unknownAppActionFailure',
       desc: '',
       args: [],
     );

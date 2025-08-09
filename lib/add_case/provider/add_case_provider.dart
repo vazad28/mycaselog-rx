@@ -10,7 +10,7 @@ import 'package:utils_package/utils_package.dart';
 
 import '../../autocomplete/autocomplete.dart';
 import '../../core/app_annotations.dart';
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../../support_data/provider/support_data_provider.dart';
 
@@ -146,7 +146,7 @@ class AddCaseNotifier extends _$AddCaseNotifier {
 
       return ref.watch(dbProvider).casesCollection.add(createdModel);
     } on Exception catch (e, st) {
-      e.toAppFailure(st).log();
+      e.toAppFailure(stackTrace: st).log();
       rethrow;
     }
   }

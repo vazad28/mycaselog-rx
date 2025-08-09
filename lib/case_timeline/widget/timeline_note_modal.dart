@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 
 class CaseTimelineNoteModal extends ConsumerStatefulWidget {
@@ -58,7 +58,7 @@ class _CaseTimelineNoteModalState extends ConsumerState<CaseTimelineNoteModal> {
           );
       Navigator.of(context).pop();
     } on Exception catch (e, st) {
-      e.toAppFailure(st)
+      e.toAppFailure(stackTrace: st)
         ..log()
         ..showSnackBar('Failed to save note');
     }

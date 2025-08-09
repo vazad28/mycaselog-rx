@@ -1,46 +1,52 @@
-part of 'app_failure_extension.dart';
+part of './app_failures.dart';
 
-extension ExceptionFailure on Exception {
-  AppFailure toAppFailure([StackTrace? stackTrace]) {
+extension ExceptionToFailureX on Exception {
+  AppFailure toAppFailure({StackTrace? stackTrace, String? code}) {
     if (this is AppFailure) return this as AppFailure;
     return AppFailure(
       message: toString(),
       stackTrace:
           stackTrace ?? (this is Error ? (this as Error).stackTrace : null),
+      code: code,
     );
   }
 }
 
-extension FirestoreFailureMapper on FirestoreFailure {
-  AppFailure toAppFailure({StackTrace? stackTrace}) {
+extension FirestoreFailureMapperX on FirestoreFailure {
+  AppFailure toAppFailure({StackTrace? stackTrace, String? code}) {
     if (this is AppFailure) return this as AppFailure; // Don't wrap again
     return AppFailure(
       message: switch (this) {
         NetworkFailure() =>
-          'You appear to be offline. Please check your internet',
-        PermissionDeniedFailure() => 'You do not have permission to do that',
+          'You appear to be offline. Please check your internet'.hardcoded,
+        PermissionDeniedFailure() =>
+          'You do not have permission to do that'.hardcoded,
         UnauthenticatedFailure() =>
-          'Your session expired. Please sign in again',
-        InvalidRequestFailure() => 'The data sent was invalid',
-        InvalidStateFailure() => 'App is in an unexpected state',
-        ConflictFailure() => 'Data conflict occurred. Please retry',
-        RateLimitFailure() => 'Too many requests. Please try later',
+          'Your session expired. Please sign in again'.hardcoded,
+        InvalidRequestFailure() => 'The data sent was invalid'.hardcoded,
+        InvalidStateFailure() => 'App is in an unexpected state'.hardcoded,
+        ConflictFailure() => 'Data conflict occurred. Please retry'.hardcoded,
+        RateLimitFailure() => 'Too many requests. Please try later'.hardcoded,
         UnknownFirestoreFailure(:final message) => message,
       },
       stackTrace: stackTrace,
+      code: code,
     );
   }
 }
 
-extension AuthFailureMapper on AuthFailure {
-  AppFailure toAppFailure({StackTrace? stackTrace}) {
+extension AuthFailureMapperX on AuthFailure {
+  AppFailure toAppFailure({StackTrace? stackTrace, String? code}) {
     if (this is AppFailure) return this as AppFailure; // Don't wrap again
 
     return AppFailure(
       message: switch (this) {
-        SignInCancelled() => message ?? 'Sign in was cancelled',
-        SignInFailure() => message ?? 'Sign in failed',
+        SignInCancelled() => message ?? 'Sign in was cancelled'.hardcoded,
+        SignInFailure() => message ?? 'Sign in failed'.hardcoded,
+        UnknwownSignInFailure() => message ?? 'Unknown sign in error'.hardcoded,
+        MissingAuthTokenFailure() => message ?? 'Missing auth token'.hardcoded,
       },
+      code: code,
       stackTrace: stackTrace,
     );
   }

@@ -1,14 +1,4 @@
-// lib/core/failure/app_failure.dart
-
-import 'package:auth_package/auth_package.dart';
-import 'package:data_package/data_package.dart';
-import 'package:flutter/material.dart';
-import 'package:ui_package/ui_package.dart';
-import 'package:utils_package/utils_package.dart';
-
-import '../app_vars.dart';
-
-part './app_failure_mapper.dart';
+part of './app_failures.dart';
 
 // Extension methods for AppFailure
 extension AppFailureX on AppFailure {

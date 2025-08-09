@@ -12,7 +12,8 @@ class CaseTimelineItemHeader extends ConsumerWidget
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final eventDateTime = DateTime.fromMillisecondsSinceEpoch(
-        timelineItemModel.date.millisecondsSinceEpoch,);
+      timelineItemModel.date.millisecondsSinceEpoch,
+    );
 
     final isTodayTimeline = eventDateTime.isToday;
 
@@ -46,7 +47,8 @@ class CaseTimelineItemHeader extends ConsumerWidget
 
   String _getTimeAgo() {
     final eventDateTime = DateTime.fromMillisecondsSinceEpoch(
-        timelineItemModel.date.millisecondsSinceEpoch,);
+      timelineItemModel.date.millisecondsSinceEpoch,
+    );
 
     final surgeryDateTime =
         DateTime.fromMillisecondsSinceEpoch(timelineItemModel.surgeryDate);
@@ -69,40 +71,44 @@ class CaseTimelineItemHeader extends ConsumerWidget
   }
 
   void _onHeaderTap(WidgetRef ref, BuildContext context) {
-    context.openActionsBottomSheet(timelineItemActions).then((headerAction) {
+    context
+        .openBottomActionSheet<TimelineActionEnum>(
+      actionSheet: BottomActionSheet<TimelineActionEnum>(
+        actions: timelineItemActions,
+        title: S.of(context).selectAction,
+      ),
+    )
+        .then((headerAction) {
       if (headerAction == null) return;
 
-      switch (headerAction.action) {
-        case TimelineActionEnum.addCameraPhoto:
-          addTimelinePhoto(
+      return switch (headerAction) {
+        TimelineActionEnum.addCameraPhoto => addTimelinePhoto(
             ref,
             caseID: timelineItemModel.caseID,
             source: ImageSource.camera,
             timestamp: timelineItemModel.date.millisecondsSinceEpoch,
-          );
-        case TimelineActionEnum.addGalleryPhoto:
-          addTimelinePhoto(
+          ),
+        TimelineActionEnum.addGalleryPhoto => addTimelinePhoto(
             ref,
             caseID: timelineItemModel.caseID,
             source: ImageSource.gallery,
             timestamp: timelineItemModel.date.millisecondsSinceEpoch,
-          );
-        case TimelineActionEnum.addNote:
-          openTimelineNote(
+          ),
+        TimelineActionEnum.addNote => openTimelineNote(
             ref,
             TimelineNoteModelX.zero(
               caseID: timelineItemModel.caseID,
               authorID: ref.read(authUserProvider).id,
             )..createdAt = timelineItemModel.date.millisecondsSinceEpoch,
-          );
-        case TimelineActionEnum.shareMedia:
-          shareMedia(
+          ),
+        TimelineActionEnum.shareMedia => shareMedia(
             ref,
             mediaModels: timelineItemModel.mediaList,
-          );
-        case TimelineActionEnum.changeTimelineDate:
-          changeTimelineEventDate(ref, timelineItemModel);
-      }
+          ),
+        TimelineActionEnum.changeTimelineDate =>
+          changeTimelineEventDate(ref, timelineItemModel),
+        _ => throw UnknownAppActionFailure(message: 'Missing timeline action'),
+      };
     });
   }
 }

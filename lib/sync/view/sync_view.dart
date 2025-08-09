@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 import 'package:utils_package/utils_package.dart';
 
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../sync.dart';
 
 final collectionsOrder = [
@@ -106,26 +106,28 @@ class SyncView extends ConsumerWidget {
   }
 
   Future<Duration?> _onPressed(BuildContext context, SyncNotifier notifier) {
-    return context.showDraggableBottomActionSheet<Duration>(
-      title: 'Select sync duration',
-      actions: syncDurations.mapIndexed((index, duration) {
-        final durationInDays = duration.inDays;
+    return context.openDraggableBottomActionSheet<Duration>(
+      actionSheet: BottomActionSheet<Duration>(
+        title: 'Select sync duration',
+        actions: syncDurations.mapIndexed((index, duration) {
+          final durationInDays = duration.inDays;
 
-        final title = durationInDays > 7
-            ? '${(durationInDays / 7).round()} weeks'
-            : '$durationInDays days';
+          final title = durationInDays > 7
+              ? '${(durationInDays / 7).round()} weeks'
+              : '$durationInDays days';
 
-        return BottomSheetTileModel(
-          title: title,
-          value: duration,
-        );
-      }).toList()
-        ..add(
-          BottomSheetTileModel<Duration>(
-            title: 'All',
-            value: Duration.zero,
+          return BottomSheetAction(
+            title: title,
+            value: duration,
+          );
+        }).toList()
+          ..add(
+            const BottomSheetAction<Duration>(
+              title: 'All',
+              value: Duration.zero,
+            ),
           ),
-        ),
+      ),
     );
   }
 }

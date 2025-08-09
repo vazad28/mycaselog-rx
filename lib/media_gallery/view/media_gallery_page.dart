@@ -11,7 +11,7 @@ import 'package:utils_package/utils_package.dart';
 
 import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
-import '../../core/failure/app_failure_extension.dart';
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 
 import '../../router/router.dart';
@@ -109,7 +109,7 @@ class _MediaGalleryPageController extends ConsumerState<MediaGalleryPage>
         setState(() {});
       }
     } on Exception catch (e, st) {
-      e.toAppFailure(st).log();
+      e.toAppFailure(stackTrace: st).log();
       ref.watch(dialogServiceProvider).showSnackBar('failed to delete media');
     }
   }
@@ -142,7 +142,7 @@ class _MediaGalleryPageController extends ConsumerState<MediaGalleryPage>
         ..insert(index, mediaModel);
     } on Exception catch (e, st) {
       if (mounted) {
-        e.toAppFailure(st)
+        e.toAppFailure(stackTrace: st)
           ..showSnackBar()
           ..log();
       }

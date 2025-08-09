@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../../router/router.dart';
@@ -55,36 +56,58 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
         },
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: ScrollReactiveFabButton(
-        _scrollController,
-        key: const Key('__add_template_fab_button_key__'),
-        title: S.of(context).addTemplate,
-        onTap: () => context.openModalBottomSheet<void>(
-          builder: (ctx) => TemplatesBottomSheetWidget(
-            addNewTemplate: () {
-              AddTemplateRoute(AddTemplateRoute.newItemParam)
-                  .push<void>(context);
-            },
-            addSharedTemplate: () {
-              final userID = ref.read(authUserProvider).id;
-              final speciality = ref
-                  .read(dbProvider)
-                  .userCollection
-                  .getSingle(userID)
-                  ?.speciality;
-
-              if (speciality != null) {
-                SharedTemplatesRoute(speciality).push<void>(context);
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                      content: Text(S.of(context).userMustHaveASpeciality),),
-                );
-              }
-            },
+      floatingActionButton: ScrollReactiveFabButton(_scrollController,
+          key: const Key('__add_template_fab_button_key__'),
+          title: S.of(context).addTemplate, onTap: () {
+        final actions = [
+          BottomSheetAction<TemplateListAction>(
+            title: '${S.of(context).create} ${S.of(context).template}',
+            subtitle: 'Create template from scratch',
+            icon: Icons.create,
+            value: TemplateListAction.create,
           ),
-        ),
-      ),
+          BottomSheetAction<TemplateListAction>(
+            title:
+                '${S.of(context).import} ${S.of(context).template}'.hardcoded,
+            subtitle: 'Create template by importing shared template',
+            icon: Icons.import_export,
+            value: TemplateListAction.import,
+          ),
+        ];
+
+        context
+            .openBottomActionSheet<TemplateListAction>(
+          actionSheet: BottomActionSheet<TemplateListAction>(
+            actions: actions,
+            title: S.of(context).selectAction.titleCase,
+          ),
+        )
+            .then((res) {
+          if (!context.mounted) return;
+          if (res == TemplateListAction.create) {
+            AddTemplateRoute(AddTemplateRoute.newItemParam).push<void>(context);
+          } else if (res == TemplateListAction.import) {
+            final userID = ref.read(authUserProvider).id;
+            final speciality = ref
+                .read(dbProvider)
+                .userCollection
+                .getSingle(userID)
+                ?.speciality;
+
+            if (speciality != null) {
+              SharedTemplatesRoute(speciality).push<void>(context);
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(S.of(context).userMustHaveASpeciality),
+                ),
+              );
+            }
+          } else {
+            throw UnknownAppActionFailure();
+          }
+        });
+      }),
     );
   }
 }

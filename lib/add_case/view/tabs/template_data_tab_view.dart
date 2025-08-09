@@ -70,7 +70,7 @@ class _SelectTemplateBar extends ConsumerWidget with AddCaseMixin {
 
     final actions = groupedTemplates
         .map(
-          (e) => BottomSheetTileModel<TemplateModel>(
+          (e) => BottomSheetAction<TemplateModel>(
             title: e.title ?? 'No title'.hardcoded,
             subtitle: e.desc,
             value: e,
@@ -80,11 +80,13 @@ class _SelectTemplateBar extends ConsumerWidget with AddCaseMixin {
         .toList();
 
     final selectedTemplate = await AppVars.rootContext
-        .showDraggableBottomActionSheet<TemplateModel?>(
-      title: S.of(context).template.titleCase.pluralize(),
-      actions: actions,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
+        .openDraggableBottomActionSheet<TemplateModel?>(
+      actionSheet: BottomActionSheet<TemplateModel>(
+        actions: actions,
+        title: S.of(context).template.titleCase.pluralize(),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+        ),
       ),
     );
 

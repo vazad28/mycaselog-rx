@@ -11,34 +11,26 @@ import '../../core/widgets/async_widgets.dart';
 
 enum ThumbnailActionsEnum { deleteMedia, shareMedia, changeDate, retry }
 
-class ThumbnailAction extends AppAction {
-  ThumbnailAction({
-    required super.action,
-    required super.title,
-    required super.leading,
-  });
-}
-
 final thumbnailActions = [
-  ThumbnailAction(
-    action: ThumbnailActionsEnum.deleteMedia,
+  BottomSheetAction<ThumbnailActionsEnum>(
+    value: ThumbnailActionsEnum.deleteMedia,
     title: ThumbnailActionsEnum.deleteMedia.titleCase,
-    leading: const Icon(Icons.delete),
+    icon: Icons.delete,
   ),
-  ThumbnailAction(
-    action: ThumbnailActionsEnum.shareMedia,
+  BottomSheetAction<ThumbnailActionsEnum>(
+    value: ThumbnailActionsEnum.shareMedia,
     title: ThumbnailActionsEnum.shareMedia.titleCase,
-    leading: const Icon(Icons.share),
+    icon: Icons.share,
   ),
-  ThumbnailAction(
-    action: ThumbnailActionsEnum.retry,
+  BottomSheetAction<ThumbnailActionsEnum>(
+    value: ThumbnailActionsEnum.retry,
     title: ThumbnailActionsEnum.retry.titleCase,
-    leading: const Icon(Icons.upload),
+    icon: Icons.upload,
   ),
-  ThumbnailAction(
-    action: ThumbnailActionsEnum.changeDate,
+  BottomSheetAction<ThumbnailActionsEnum>(
+    value: ThumbnailActionsEnum.changeDate,
     title: ThumbnailActionsEnum.retry.titleCase,
-    leading: const Icon(Icons.calendar_month),
+    icon: Icons.calendar_month,
   ),
 ];
 
@@ -145,26 +137,26 @@ class _Thumbnail extends ConsumerWidget with AppMixins {
       onLongPress: onLongPress ??
           () async {
             final appAction =
-                await context.openActionsBottomSheet(thumbnailActions);
+                await context.openBottomActionSheet<ThumbnailActionsEnum>(
+              actionSheet: BottomActionSheet<ThumbnailActionsEnum>(
+                actions: thumbnailActions,
+                title: S.of(context).selectAction,
+              ),
+            );
             if (appAction == null) return;
-
-            switch (appAction.action) {
-              case ThumbnailActionsEnum.deleteMedia:
-                if (!context.mounted) return;
-                return context
+            if (!context.mounted) return;
+            return switch (appAction) {
+              ThumbnailActionsEnum.deleteMedia => context
                     .showConfirmDialog(S.current.contentHardDeleteWarning)
                     .then((res) {
                   if (res) deleteMedia(ref, mediaModel);
-                });
-              case ThumbnailActionsEnum.shareMedia:
-                return shareMedia(ref, mediaModels: [mediaModel]);
-              case ThumbnailActionsEnum.retry:
-                return retryMediaUpload(ref, mediaModel);
-              case ThumbnailActionsEnum.changeDate:
-                return changeMediaDate(ref, mediaModel);
-              default:
-                break;
-            }
+                }),
+              ThumbnailActionsEnum.shareMedia =>
+                shareMedia(ref, mediaModels: [mediaModel]),
+              ThumbnailActionsEnum.retry => retryMediaUpload(ref, mediaModel),
+              ThumbnailActionsEnum.changeDate =>
+                changeMediaDate(ref, mediaModel),
+            };
           },
       child: CachedImage(
         key: ValueKey(mediaModel),

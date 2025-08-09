@@ -1,18 +1,32 @@
 part of 'auth_service.dart';
 
 sealed class AuthFailure implements Exception {
-  const AuthFailure(this.message, [this.stackTrace]);
+  const AuthFailure({
+    this.message,
+    this.code,
+    this.stackTrace,
+  });
 
   final String? message;
+  final String? code;
   final StackTrace? stackTrace;
+
+  @override
+  String toString() => '[${code ?? 'code'}]: ${message ?? 'no message'}';
 }
 
-/// define Signin exceptions to catch in frontend UI
-/// if user pressed cancel while signing in
 class SignInCancelled extends AuthFailure {
-  SignInCancelled([super.message, super.stackTrace]);
+  const SignInCancelled({super.message, super.code, super.stackTrace});
 }
 
 class SignInFailure extends AuthFailure {
-  SignInFailure([super.message, super.stackTrace]);
+  const SignInFailure({super.message, super.code, super.stackTrace});
+}
+
+class UnknwownSignInFailure extends AuthFailure {
+  const UnknwownSignInFailure({super.message, super.code, super.stackTrace});
+}
+
+class MissingAuthTokenFailure extends AuthFailure {
+  const MissingAuthTokenFailure({super.message, super.code, super.stackTrace});
 }
