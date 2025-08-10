@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/app_annotations.dart';
+import '../../core/enums/app_enums.dart';
 
 class CaseDetailsAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CaseDetailsAppBar({

@@ -107,7 +107,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
             throw UnknownAppActionFailure();
           }
         });
-      }),
+      },),
     );
   }
 }

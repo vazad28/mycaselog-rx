@@ -134,12 +134,36 @@ class _CaseNavigateToTile extends ConsumerWidget {
       title: 'On surgery case tap',
       subTitle: caseTileNavigateTo.name.titleCase,
       onTap: () {
+        // AppVars.rootContext
+        //     .openAnimationModal<CaseDetailsTabsEnum>(
+        //   SelectionList<CaseDetailsTabsEnum>(
+        //     title: 'On Surgery Navigate',
+        //     options: CaseDetailsTabsEnum.values.map((e) {
+        //       return SelectOption<CaseDetailsTabsEnum>(
+        //         value: e,
+        //         title: e.name,
+        //       );
+        //     }).toList(),
+        //   ),
+        // )
+        //     .then((result) {
+        //   if (result == null) return;
+        //   final newCaseTileNavigate =
+        //       CaseDetailsTabsEnum.values.indexWhere((i) => i == result);
+
+        //   ref.watch(settingsNotifierProvider.notifier).updateSettings(
+        //         (e) => e
+        //           ..caseTileNavigate =
+        //               newCaseTileNavigate == -1 ? 0 : newCaseTileNavigate,
+        //       );
+        // });
+
         AppVars.rootContext
-            .openRadioSelectModal(
+            .openAnimationModal<String>(RadioSelectModal(
           options: items,
-          value: RadioSelectOption(value: caseTileNavigateTo.name),
           title: 'On surgery case tap',
-        )
+          selectedOption: [caseTileNavigateTo.name],
+        ),)
             .then((result) {
           if (result == null) return;
           final newCaseTileNavigate =

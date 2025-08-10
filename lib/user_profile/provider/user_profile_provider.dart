@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../core/app_annotations.dart';
+import '../../core/enums/app_enums.dart';
 import '../../core/providers/providers.dart';
 
 part '../../generated/user_profile/provider/user_profile_provider.g.dart';

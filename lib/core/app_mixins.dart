@@ -9,8 +9,8 @@ import 'package:ui_package/ui_package.dart';
 
 import '../router/router.dart';
 import '../support_data/support_data.dart';
-import 'app_annotations.dart';
 import 'app_vars.dart';
+import 'enums/app_enums.dart';
 import 'providers/providers.dart';
 
 mixin AppMixins {
@@ -146,10 +146,12 @@ mixin AppMixins {
         )
         .toList();
 
-    final selected = await AppVars.rootContext.openRadioSelectModal(
-      value: speciality == null ? null : RadioSelectOption(value: speciality),
-      options: items,
-      title: '${S.of(context).select} ${S.of(context).speciality}',
+    final selected = await AppVars.rootContext.openAnimationModal<String>(
+      RadioSelectModal(
+        selectedOption: speciality == null ? [] : [speciality],
+        options: items,
+        title: '${S.of(context).select} ${S.of(context).speciality}',
+      ),
     );
 
     if (selected == null) return null;

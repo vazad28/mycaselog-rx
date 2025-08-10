@@ -1,3 +1,5 @@
+import 'string_extensions.dart';
+
 extension EnumIterableX<T extends Enum> on Iterable<T> {
   T? byName(String name) {
     for (final e in this) {
@@ -12,6 +14,9 @@ extension EnumIterableX<T extends Enum> on Iterable<T> {
     }
     return null;
   }
+
+  List<String> get names => map((e) => e.name).toList();
+  List<String> get namesTitleCase => map((e) => e.titleCase).toList();
 }
 
 extension EnumX on Enum {
@@ -26,4 +31,17 @@ extension EnumX on Enum {
           (m) => m[0]!.toUpperCase(),
         );
   }
+
+  // String get camelToTitleCase {
+  //   // final result = replaceAll(RegExp('(?<!^)(?=[A-Z])'), ' ');
+  //   // final finalResult = result[0].toUpperCase() + result.substring(1);
+  //   // return finalResult;
+  //   return replaceAllMapped(
+  //     RegExp('([a-z])([A-Z])'),
+  //     (m) => '${m[1]} ${m[2]}',
+  //   ).replaceFirstMapped(
+  //     RegExp(r'^\w'),
+  //     (m) => m[0]!.toUpperCase(),
+  //   );
+  // }
 }

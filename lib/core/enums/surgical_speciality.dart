@@ -1,0 +1,28 @@
+part of 'app_enums.dart';
+
+enum SurgicalSpeciality {
+  bariatricSurgery,
+  cardiothoracicSurgery,
+  colonAndRectalSurgery,
+  craniofacialSurgery,
+  esophagealSurgery,
+  generalSurgery,
+  gynecologicSurgery,
+  handSurgery,
+  neuroSurgery,
+  oncologySurgery,
+  ophthalmologySurgery,
+  oralAndMaxillofacialSurgery,
+  orthopedicSurgery,
+  otolaryngologySurgery,
+  pediatricSurgery,
+  plasticSurgery,
+  surgicalCriticalCareSurgery,
+  surgicalOncologySurgery,
+  thoracicSurgery,
+  transplantSurgery,
+  traumaSurgery,
+  urologySurgery,
+  vascularSurgery,
+  noSpeciality,
+}

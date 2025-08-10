@@ -13,6 +13,7 @@ dependencies:
   collection: ^1.18.0
   data_package:
     path: ../data_package
+  equatable: ^2.0.7
   flutter:
     sdk: flutter
   flutter_colorpicker: ^1.0.3

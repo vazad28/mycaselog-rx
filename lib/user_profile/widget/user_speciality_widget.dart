@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/app_annotations.dart';
+import '../../core/enums/app_enums.dart';
 import '../../core/app_mixins.dart';
 import '../user_profile.dart';
 

@@ -28,27 +28,27 @@ class TimelineHeaderAction {
 //Timeline actions
 final timelineItemActions = [
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.addCameraPhoto.name.camelToTitleCase,
+    title: TimelineActionEnum.addCameraPhoto.titleCase,
     value: TimelineActionEnum.addCameraPhoto,
     icon: Icons.camera_alt,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.addGalleryPhoto.name.camelToTitleCase,
+    title: TimelineActionEnum.addGalleryPhoto.titleCase,
     value: TimelineActionEnum.addGalleryPhoto,
     icon: Icons.photo_library,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.addNote.name.camelToTitleCase,
+    title: TimelineActionEnum.addNote.titleCase,
     value: TimelineActionEnum.addNote,
     icon: Icons.mode_edit,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.changeTimelineDate.name.camelToTitleCase,
+    title: TimelineActionEnum.changeTimelineDate.titleCase,
     value: TimelineActionEnum.changeTimelineDate,
     icon: Icons.calendar_today,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.shareMedia.name.camelToTitleCase,
+    title: TimelineActionEnum.shareMedia.titleCase,
     value: TimelineActionEnum.shareMedia,
     icon: Icons.share,
   ),
@@ -57,17 +57,17 @@ final timelineItemActions = [
 // Media actions long
 final mediaActionsLong = [
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.changeMediaDate.name.camelToTitleCase,
+    title: TimelineActionEnum.changeMediaDate.titleCase,
     value: TimelineActionEnum.changeMediaDate,
     icon: Icons.calendar_today,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.deleteMedia.name.camelToTitleCase,
+    title: TimelineActionEnum.deleteMedia.titleCase,
     value: TimelineActionEnum.deleteMedia,
     icon: Icons.delete,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.shareMedia.name.camelToTitleCase,
+    title: TimelineActionEnum.shareMedia.titleCase,
     value: TimelineActionEnum.shareMedia,
     icon: Icons.share,
   ),
@@ -76,12 +76,12 @@ final mediaActionsLong = [
 // mediaActionsShort
 final mediaActionsShort = [
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.deleteMedia.name.camelToTitleCase,
+    title: TimelineActionEnum.deleteMedia.titleCase,
     value: TimelineActionEnum.deleteMedia,
     icon: Icons.delete,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.shareMedia.name.camelToTitleCase,
+    title: TimelineActionEnum.shareMedia.titleCase,
     value: TimelineActionEnum.shareMedia,
     icon: Icons.share,
   ),
@@ -90,12 +90,12 @@ final mediaActionsShort = [
 // timelineNoteActions
 final timelineNoteActions = [
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.changeNoteDate.name.camelToTitleCase,
+    title: TimelineActionEnum.changeNoteDate.titleCase,
     value: TimelineActionEnum.changeNoteDate,
     icon: Icons.calendar_today,
   ),
   BottomSheetAction<TimelineActionEnum>(
-    title: TimelineActionEnum.deleteNote.name.camelToTitleCase,
+    title: TimelineActionEnum.deleteNote.titleCase,
     value: TimelineActionEnum.deleteNote,
     icon: Icons.delete,
   ),

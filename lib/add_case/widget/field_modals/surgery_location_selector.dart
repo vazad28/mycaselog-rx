@@ -39,14 +39,10 @@ class _SurgeryLocationSelectorState
       selectedOption: widget.selectedValue == null
           ? []
           : [
-              RadioSelectOption(
-                title: widget.selectedValue?.titleCase ?? S.of(context).noData,
-                value: widget.selectedValue?.titleCase ?? S.of(context).noData,
-              ),
+              widget.selectedValue?.titleCase ?? S.of(context).noData,
             ],
-      isMultiSelect: false,
-      footerTitle: S.of(context).location.titleCase,
-      footerTrailing: IconButton(
+      title: S.of(context).location.titleCase,
+      trailing: IconButton(
         icon: const Icon(Icons.place_outlined),
         onPressed: () async {
           final newModel = await ref

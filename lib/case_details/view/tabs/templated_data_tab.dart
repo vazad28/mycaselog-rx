@@ -29,7 +29,7 @@ class CaseDetailsTemplatedDataTab extends ConsumerWidget {
                 else
                   SliverList(
                     key: Key(
-                        '__case_details_templated_tab_${caseModel.timestamp}__'),
+                        '__case_details_templated_tab_${caseModel.timestamp}__',),
                     delegate: SliverChildListDelegate([
                       _CaseTemplateWidget(caseModel: caseModel),
                     ]),

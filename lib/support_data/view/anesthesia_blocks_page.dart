@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/enums/app_enums.dart';
 import '../../core/app_vars.dart';
 import '../provider/support_data_provider.dart';
 
@@ -10,7 +11,7 @@ class AnesthesiaBlocksPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final anesthesiaBlocks = ref
+    var anesthesiaBlocks = ref
         .watch(
           supportDataNotifierProvider.select(
             (e) => e.anesthesiaBlocks,
@@ -18,6 +19,10 @@ class AnesthesiaBlocksPage extends ConsumerWidget {
         )
         .toList()
       ..sort();
+
+    if (anesthesiaBlocks.isEmpty) {
+      anesthesiaBlocks = AnesthesiaBlock.values.namesTitleCase;
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Anesthesia Blocks')),

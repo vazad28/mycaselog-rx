@@ -30,7 +30,7 @@ class SupportDataSettingsSection extends ConsumerWidget {
         ),
         const SettingsTileDivider(),
         SettingsTile(
-          title: S.of(context).anesthesia,
+          title: S.of(context).anesthesiaBlocks,
           subTitle: 'Anesthesia blocks'.hardcoded,
           leading: const Icon(Icons.nat_rounded),
           trailing: const _AnesthesiaBlocksCount(),

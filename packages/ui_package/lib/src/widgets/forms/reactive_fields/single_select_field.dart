@@ -2,16 +2,15 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
+import '../../../extensions/extensions.dart';
 import '../../widgets.dart';
 
-class ReactiveSingleSelectField<T> extends ReactiveFormField<String?, String?> {
+class ReactiveSingleSelectField extends ReactiveFormField<String?, String?> {
   ReactiveSingleSelectField({
     required String title,
     required InputDecoration decoration,
-    required List<T> items,
-    required String Function(T value) itemTitleBuilder,
-    required String Function(T value) valueToString,
-    Widget? footerTrailing,
+    required List<String> items,
+    Widget? trailing,
     super.key,
     super.formControlName,
     super.formControl,
@@ -20,8 +19,7 @@ class ReactiveSingleSelectField<T> extends ReactiveFormField<String?, String?> {
     double disabledOpacity = 0.5,
   }) : super(
           builder: (field) {
-            final currentItem =
-                items.firstWhereOrNull((e) => valueToString(e) == field.value);
+            final currentItem = items.firstWhereOrNull((e) => e == field.value);
 
             return IgnorePointer(
               ignoring: !field.control.enabled,
@@ -35,32 +33,26 @@ class ReactiveSingleSelectField<T> extends ReactiveFormField<String?, String?> {
 
                     final options = items
                         .map(
-                          (item) => RadioSelectOption<T>(
+                          (item) => RadioSelectOption(
                             value: item,
-                            title: itemTitleBuilder(item),
+                            title: item.titleCase,
                           ),
                         )
                         .toList();
 
-                    final selectedOption = currentItem == null
-                        ? null
-                        : RadioSelectOption<T>(
-                            value: currentItem,
-                            title: itemTitleBuilder(currentItem),
-                          );
-
                     final newSelection =
-                        await field.context.openRadioSelectModal<T>(
-                      options: options,
-                      title: title,
-                      value: selectedOption,
-                      footerTrailing: footerTrailing,
+                        await field.context.openAnimationModal<String?>(
+                      RadioSelectModal(
+                        options: options,
+                        title: title,
+                        selectedOption:
+                            currentItem == null ? [] : [currentItem],
+                        trailing: trailing,
+                      ),
                     );
 
                     if (newSelection != null) {
-                      field.didChange(valueToString(newSelection));
-                    } else {
-                      field.didChange(null);
+                      field.didChange(newSelection);
                     }
 
                     field.control
@@ -76,7 +68,7 @@ class ReactiveSingleSelectField<T> extends ReactiveFormField<String?, String?> {
                     ),
                     isEmpty: field.value == null,
                     child: Text(
-                      currentItem == null ? '' : itemTitleBuilder(currentItem),
+                      currentItem ?? '',
                       style: Theme.of(field.context).textTheme.titleMedium,
                     ),
                   ),

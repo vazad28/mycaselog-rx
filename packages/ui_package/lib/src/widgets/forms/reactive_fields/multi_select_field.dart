@@ -2,31 +2,29 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
+import '../../../extensions/string_extensions.dart';
 import '../../widgets.dart';
 
-class ReactiveMultiSelectField<T>
+class ReactiveMultiSelectField
     extends ReactiveFormField<List<String>?, List<String>?> {
   ReactiveMultiSelectField({
     required String title,
     required InputDecoration decoration,
-    required List<T> items,
-    required String Function(T value) itemTitleBuilder,
-    required String Function(T value) valueToString,
+    required List<String> items,
     super.key,
     super.formControlName,
     super.formControl,
     super.validationMessages,
     super.showErrors,
-    Widget? footerTrailing,
+    Widget? trailing,
     double disabledOpacity = 0.5,
   }) : super(
           builder: (field) {
             final isEmptyValue = field.value?.isEmpty ?? true;
 
             final selectedItems = field.value
-                    ?.map((e) => items
-                        .firstWhereOrNull((item) => valueToString(item) == e))
-                    .whereType<T>()
+                    ?.map((e) => items.firstWhereOrNull((item) => item == e))
+                    .whereType<String>()
                     .toList() ??
                 [];
 
@@ -42,37 +40,30 @@ class ReactiveMultiSelectField<T>
 
                     final options = items
                         .map(
-                          (item) => RadioSelectOption<T>(
+                          (item) => RadioSelectOption(
                             value: item,
-                            title: itemTitleBuilder(item),
-                          ),
-                        )
-                        .toList();
-
-                    final selectedOptions = selectedItems
-                        .map(
-                          (item) => RadioSelectOption<T>(
-                            value: item,
-                            title: itemTitleBuilder(item),
+                            title: item.titleCase,
                           ),
                         )
                         .toList();
 
                     final newSelection =
-                        await field.context.openMultiSelectModal<T>(
-                      options: options,
-                      title: title,
-                      footerTrailing: footerTrailing,
-                      value: selectedOptions,
+                        await field.context.openAnimationModal<List<String>?>(
+                      RadioSelectModal(
+                        options: options,
+                        title: title,
+                        trailing: trailing,
+                        isMultiSelect: true,
+                        selectedOption: selectedItems,
+                      ),
                     );
 
                     if (newSelection != null) {
-                      field.didChange(
-                        newSelection.map((e) => valueToString(e)).toList(),
-                      );
-                    } else {
-                      field.didChange(null);
+                      field.didChange(newSelection);
                     }
+                    // else {
+                    //   field.didChange(null);
+                    // }
 
                     field.control
                       ..unfocus()
@@ -86,10 +77,7 @@ class ReactiveMultiSelectField<T>
                     ),
                     isEmpty: isEmptyValue,
                     child: Text(
-                      selectedItems
-                              .map((e) => itemTitleBuilder(e))
-                              .join(', ') ??
-                          '',
+                      selectedItems.map((e) => e.titleCase).join(', '),
                       style: Theme.of(field.context).textTheme.titleMedium,
                     ),
                   ),

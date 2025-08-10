@@ -6,7 +6,7 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/app_annotations.dart';
+import '../../core/enums/app_enums.dart';
 import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
 import '../../core/failure/app_failures.dart';
@@ -164,13 +164,13 @@ class _TemplateFormFields extends ConsumerWidget with AppMixins {
           decoration: TemplateModelProps.title.inputDecor(context),
           onTapOutside: (_) => primaryFocus?.unfocus(),
         ).formFieldPadding(),
-        ReactiveSingleSelectField<SurgicalSpeciality>(
+        ReactiveSingleSelectField(
           title: UserModelProps.speciality.name,
           decoration:
               UserModelProps.speciality.inputDecor(context, showSuffix: true),
-          items: SurgicalSpeciality.values,
-          itemTitleBuilder: (e) => e.name.camelToTitleCase,
-          valueToString: (value) => value.name,
+          items: SurgicalSpeciality.values.names,
+          // itemTitleBuilder: (e) => e.name.camelToTitleCase,
+          // valueToString: (value) => value.name,
           formControlName: UserModelProps.speciality.name,
         ).formFieldPadding(),
         ReactiveTextField<String>(

@@ -35,19 +35,10 @@ class _AnesthesiaBlockSelectorState
     return RadioSelectModal(
       key: ValueKey(options),
       options: options,
-      selectedOption: widget.selectedValue == null
-          ? []
-          : widget.selectedValue!
-              .map(
-                (e) => RadioSelectOption(
-                  title: e,
-                  value: e,
-                ),
-              )
-              .toList(),
+      selectedOption: widget.selectedValue ?? [],
       isMultiSelect: true,
-      footerTitle: S.of(context).anesthesiaBlocks.titleCase,
-      footerTrailing: IconButton(
+      title: S.of(context).anesthesiaBlocks.titleCase,
+      trailing: IconButton(
         icon: const Icon(Icons.add),
         onPressed: () async {
           final newModel = await ref

@@ -9,7 +9,7 @@ import 'package:ui_package/ui_package.dart';
 import 'package:utils_package/utils_package.dart';
 
 import '../../autocomplete/autocomplete.dart';
-import '../../core/app_annotations.dart';
+import '../../core/enums/app_enums.dart';
 import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../../support_data/provider/support_data_provider.dart';

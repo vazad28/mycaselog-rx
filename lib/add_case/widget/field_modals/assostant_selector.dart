@@ -35,19 +35,10 @@ class _AssistantSelectorState extends ConsumerState<AssistantSelector> {
     return RadioSelectModal(
       key: ValueKey(options),
       options: options,
-      selectedOption: widget.selectedValue == null
-          ? []
-          : widget.selectedValue!
-              .map(
-                (e) => RadioSelectOption(
-                  title: e.titleCase,
-                  value: e,
-                ),
-              )
-              .toList(),
+      selectedOption: widget.selectedValue == null ? [] : widget.selectedValue!,
       isMultiSelect: true,
-      footerTitle: S.of(context).assistant.titleCase,
-      footerTrailing: IconButton(
+      title: S.of(context).assistant.titleCase,
+      trailing: IconButton(
         icon: const Icon(Icons.person_add_alt_1_rounded),
         onPressed: () async {
           final newModel =

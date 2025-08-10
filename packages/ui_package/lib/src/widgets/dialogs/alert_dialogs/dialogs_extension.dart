@@ -183,7 +183,8 @@ extension AlertDialogsExtensionX on BuildContext {
     );
   }
 
-  Future<T?> openAnimationModal<T>(Widget child) {
+  Future<T?> openAnimationModal<T>(Widget child,
+      {SharedAxisTransitionType? transitionType,}) {
     return Navigator.of(this).push(
       PageRouteBuilder(
         pageBuilder: (_, animation, secondaryAnimation) => child,
@@ -191,7 +192,7 @@ extension AlertDialogsExtensionX on BuildContext {
           return SharedAxisTransition(
             animation: animation,
             secondaryAnimation: secondaryAnimation,
-            transitionType: SharedAxisTransitionType.vertical,
+            transitionType: transitionType ?? SharedAxisTransitionType.vertical,
             child: child,
           );
         },

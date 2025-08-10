@@ -136,13 +136,13 @@ class _DefaultValueRadioSelectField extends ConsumerWidget {
           ? null
           : isMultiSelect
               ? AppVars.rootContext
-                  .openMultiSelectModal(
-                  options: items,
-                  value: formCtrl.value
-                      ?.split(',')
-                      .map((e) => RadioSelectOption(title: e, value: e))
-                      .toList(),
-                  title: TemplateFieldModelProps.defaultValue.name,
+                  .openAnimationModal<List<String>>(
+                  RadioSelectModal(
+                    options: items,
+                    isMultiSelect: true,
+                    selectedOption: formCtrl.value?.split(',') ?? [],
+                    title: TemplateFieldModelProps.defaultValue.name,
+                  ),
                 )
                   .then((newValue) {
                   if (newValue != null) {
@@ -150,15 +150,13 @@ class _DefaultValueRadioSelectField extends ConsumerWidget {
                   }
                 })
               : AppVars.rootContext
-                  .openRadioSelectModal(
-                  value: formCtrl.value != null
-                      ? RadioSelectOption(
-                          title: formCtrl.value,
-                          value: formCtrl.value!,
-                        )
-                      : null,
-                  options: items,
-                  title: TemplateFieldModelProps.defaultValue.name,
+                  .openAnimationModal<String>(
+                  RadioSelectModal(
+                    selectedOption:
+                        formCtrl.value != null ? [formCtrl.value!] : [],
+                    options: items,
+                    title: TemplateFieldModelProps.defaultValue.name,
+                  ),
                 )
                   .then((newValue) {
                   if (newValue != null) {

@@ -166,10 +166,10 @@ class _DynamicRadioSelectField extends StatelessWidget {
     );
 
     // This callback is used by both fields to build the display title from the string value.
-    String itemTitleBuilder(String value) => value.titleCase;
+    //String itemTitleBuilder(String value) => value.titleCase;
 
     // This callback is used by both fields to get the string value for the form control.
-    String valueToString(String value) => value;
+    //String valueToString(String value) => value;
 
     if (isMultiSelect) {
       // For multi-select, the formControl needs to be of type List<String>
@@ -178,23 +178,23 @@ class _DynamicRadioSelectField extends StatelessWidget {
       // Assuming a compatible FormControl<List<String>>:
       final formControlMulti = formControl as FormControl<List<String>>;
 
-      return ReactiveMultiSelectField<String>(
+      return ReactiveMultiSelectField(
         formControl: formControlMulti,
         title: templateFieldModel.title ?? '',
         decoration: decoration,
         items: items,
-        itemTitleBuilder: itemTitleBuilder,
-        valueToString: valueToString,
+        // itemTitleBuilder: itemTitleBuilder,
+        // valueToString: valueToString,
       );
     } else {
       // For single select, the form control is a String.
-      return ReactiveSingleSelectField<String>(
+      return ReactiveSingleSelectField(
         formControl: formControl,
         title: templateFieldModel.title ?? '',
         decoration: decoration,
         items: items,
-        itemTitleBuilder: itemTitleBuilder,
-        valueToString: valueToString,
+        // itemTitleBuilder: itemTitleBuilder,
+        // valueToString: valueToString,
       );
     }
   }
@@ -261,7 +261,6 @@ class _DynamicDateField extends StatelessWidget {
   Widget build(BuildContext context) {
     return ReactiveTimestampPicker(
       formControl: formControl as FormControl<int>,
-      type: ReactiveTimestampPickerFieldType.date,
       dateFormat: DateFormat('MMM dd, yyyy'),
       decoration: InputDecoration(labelText: templateFieldModel.title),
     );
