@@ -13,29 +13,37 @@ class GalleryFooter extends ConsumerStatefulWidget {
   final void Function(MediaModel?) onShare;
 
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() => _GalleryFooterState();
+  ConsumerState<GalleryFooter> createState() => _GalleryFooterState();
 }
 
 class _GalleryFooterState extends ConsumerState<GalleryFooter> {
   final _controller = TextEditingController();
   final _focusNode = FocusNode();
 
-  bool _showSendButton = false;
+  late final ProviderSubscription<MediaModel?> _cancelListener;
+  bool _hasFocus = false;
 
   @override
   void initState() {
-    _focusNode.addListener(focusListener);
     super.initState();
-  }
 
-  void focusListener() {
-    setState(() {
-      _showSendButton = _focusNode.hasFocus;
+    _focusNode.addListener(() {
+      setState(() => _hasFocus = _focusNode.hasFocus);
     });
+
+    _cancelListener = ref.listenManual<MediaModel?>(
+      currMediaModelProvider,
+      (previous, next) {
+        if (previous != next) {
+          _controller.text = next?.comment ?? '';
+        }
+      },
+    );
   }
 
   @override
   void dispose() {
+    _cancelListener.close();
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
@@ -43,61 +51,45 @@ class _GalleryFooterState extends ConsumerState<GalleryFooter> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<MediaModel?>(currMediaModelProvider, (previous, next) {
-      if (previous != next) {
-        _controller.value = TextEditingValue(text: next?.comment ?? '');
-      }
-    });
+    final media = ref.watch(currMediaModelProvider);
 
-    return Container(
-      color: Colors.transparent,
-      padding: const EdgeInsets.all(AppSpacing.sm),
-      height: MediaQuery.of(AppVars.rootContext).viewPadding.bottom +
-          kToolbarHeight,
-      child: Focus(
-        child: Row(
-          children: [
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: TextField(
-                decoration: const InputDecoration(
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  hintText: 'comment',
-                ),
-                maxLines: null,
-                controller: _controller,
-                focusNode: _focusNode,
-                style: Theme.of(context).textTheme.bodyMedium,
+    return SafeArea(
+      minimum: const EdgeInsets.all(AppSpacing.md),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: _controller,
+              focusNode: _focusNode,
+              maxLines: null,
+              decoration: const InputDecoration(
+                hintText: 'comment',
+                border: InputBorder.none,
               ),
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
-            if (_showSendButton)
-              IconButton(
-                icon: const Icon(Icons.send),
-                onPressed: () =>
-                    widget.onCommentSave(ref.read(currMediaModelProvider)),
-              ),
-            if (!_showSendButton) ...[
-              IconButton(
-                onPressed: () =>
-                    widget.onShare(ref.read(currMediaModelProvider)),
-                icon: const Icon(Icons.share),
-              ),
-              IconButton(
-                onPressed: () => context
-                    .showConfirmDialog(
+          ),
+          if (_hasFocus)
+            IconButton(
+              icon: const Icon(Icons.send),
+              onPressed: () => widget.onCommentSave(media),
+            )
+          else ...[
+            IconButton(
+              icon: const Icon(Icons.share),
+              onPressed: () => widget.onShare(media),
+            ),
+            IconButton(
+              icon: const Icon(Icons.delete),
+              onPressed: () async {
+                final confirmed = await context.showConfirmDialog(
                   S.of(context).contentHardDeleteWarning,
-                )
-                    .then((res) {
-                  if (!res) return;
-
-                  widget.onRemove(ref.read(currMediaModelProvider));
-                }),
-                icon: const Icon(Icons.delete),
-              ),
-            ],
+                );
+                if (confirmed) widget.onRemove(media);
+              },
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

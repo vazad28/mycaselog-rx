@@ -11,6 +11,7 @@ class BottomActionSheet<T> extends StatelessWidget {
     this.subTitle,
     this.trailingButton,
     this.contentPadding,
+    this.crossAxisCount,
   });
   final String? title;
   final String? subTitle;
@@ -18,6 +19,7 @@ class BottomActionSheet<T> extends StatelessWidget {
   final SheetLayoutType layout;
   final Widget? trailingButton;
   final EdgeInsetsGeometry? contentPadding;
+  final int? crossAxisCount;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +28,11 @@ class BottomActionSheet<T> extends StatelessWidget {
           actions: actions,
           contentPadding: contentPadding,
         ),
-      SheetLayoutType.grid => _BottomActionSheetGridViewTile(
+      SheetLayoutType.grid => _BottomActionSheetGridView(
           actions: actions,
           contentPadding: contentPadding,
+          crossAxisCount: crossAxisCount ??
+              (MediaQuery.of(context).size.width / 112).floor(),
         ),
     };
 
@@ -62,7 +66,8 @@ class BottomActionSheet<T> extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        header,
+        header.paddingSymmetric(
+            vertical: AppSpacing.sm, horizontal: AppSpacing.md),
         const SizedBox(height: AppSpacing.sm),
         content,
       ],
@@ -98,30 +103,31 @@ class _BottomActionSheetListView extends StatelessWidget {
   }
 }
 
-class _BottomActionSheetGridViewTile extends StatelessWidget {
-  const _BottomActionSheetGridViewTile({
+class _BottomActionSheetGridView extends StatelessWidget {
+  const _BottomActionSheetGridView({
     required this.actions,
+    required this.crossAxisCount,
     this.contentPadding,
   });
   final List<BottomSheetAction> actions;
   final EdgeInsetsGeometry? contentPadding;
+  final int crossAxisCount;
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: contentPadding,
       itemCount: actions.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 8,
-        childAspectRatio: 0.75,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        mainAxisSpacing: AppSpacing.md,
+        crossAxisSpacing: AppSpacing.md,
       ),
       itemBuilder: (context, index) {
         final action = actions[index];
-        return _ActionSheetGridWidget(action: action);
+        return _BottomActionSheetGridViewTile(action: action);
       },
     );
   }
@@ -181,8 +187,8 @@ class _BottomActionSheetListViewTile extends StatelessWidget {
   }
 }
 
-class _ActionSheetGridWidget extends StatelessWidget {
-  const _ActionSheetGridWidget({
+class _BottomActionSheetGridViewTile extends StatelessWidget {
+  const _BottomActionSheetGridViewTile({
     required this.action,
   });
 

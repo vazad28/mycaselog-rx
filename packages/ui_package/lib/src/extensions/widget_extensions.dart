@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/widgets.dart';
+
 extension TappableExtension on Widget {
   Widget tappable(
     BuildContext context, {
@@ -12,12 +14,13 @@ extension TappableExtension on Widget {
     Color? borderColor,
     Color? splashColor,
     Color? highlightColor,
-    EdgeInsetsGeometry margin =
-        const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-    EdgeInsetsGeometry padding =
-        const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+    EdgeInsetsGeometry margin = const EdgeInsets.symmetric(
+        vertical: AppSpacing.xs, horizontal: AppSpacing.sm),
+    EdgeInsetsGeometry padding = const EdgeInsets.symmetric(
+        vertical: AppSpacing.xs, horizontal: AppSpacing.xs),
   }) {
     final theme = Theme.of(context);
+
     return Container(
       margin: margin,
       decoration: BoxDecoration(
@@ -73,7 +76,7 @@ extension DismissibleX on Widget {
       background: Container(
         color: backgroundColor,
         alignment: Alignment.centerRight,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
         child: backgroundIcon,
       ),
       confirmDismiss: confirmDismiss,

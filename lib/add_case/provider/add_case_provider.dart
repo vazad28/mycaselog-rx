@@ -80,6 +80,13 @@ class CurrentCaseTemplate extends _$CurrentCaseTemplate {
   }
 }
 
+// A provider to fetch and cache the latest templates.
+@riverpod
+FutureOr<List<TemplateModel>> latestTemplates(Ref ref) {
+  final templates = ref.watch(dbProvider).templatesCollection.getAll();
+  return templates.groupLatestBy((t) => t.templateID, (r) => r.versionID);
+}
+
 @riverpod
 List<ActivableCaseField> addCaseActiveFields(Ref ref) {
   return ref.watch(

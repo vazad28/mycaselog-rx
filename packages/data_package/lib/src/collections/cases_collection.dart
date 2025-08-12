@@ -47,7 +47,7 @@ class CasesCollection extends BaseCollection<CaseModel>
     } else {
       throw Exception('Unknown field for autocomplete');
     }
-    return resList.nonNulls.toList();
+    return resList.nonNulls.toSet().toList()..sort();
   }
 
   /// Retrieves a RealmResults object containing cases used for autocomplete

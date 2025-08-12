@@ -45,4 +45,13 @@ class TemplatesCollection extends BaseCollection<TemplateModel>
 
     return templates.isEmpty ? null : templates.first;
   }
+
+  TemplateModel getLatestTemplate(String templateID) {
+    final template = realm.query<TemplateModel>(
+      r'removed == 0 AND templateID == $0 AND TRUEPREDICATE SORT(versionID DESC)',
+      [templateID],
+    ).first;
+
+    return template;
+  }
 }

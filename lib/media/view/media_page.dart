@@ -53,7 +53,12 @@ class _MediaPageState extends ConsumerState<MediaPage> {
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
         ),
-        slivers: const [_MediaAppBar(), MediaSearchBar(), _MediaView()],
+        slivers: const [
+          _MediaAppBar(),
+          MediaSearchBar(),
+          SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sm)),
+          _MediaView()
+        ],
       ),
     );
   }

@@ -76,6 +76,9 @@ class CaseTimelineItemHeader extends ConsumerWidget
       actionSheet: BottomActionSheet<TimelineActionEnum>(
         actions: timelineItemActions,
         title: S.of(context).selectAction,
+        contentPadding: const EdgeInsets.all(AppSpacing.lg),
+        layout: SheetLayoutType.grid,
+        //crossAxisCount: 3,
       ),
     )
         .then((headerAction) {

@@ -29,19 +29,28 @@ class _CaseTimelineItemNotesState extends ConsumerState<CaseTimelineItemNotes>
         children: noteModels
             .mapIndexed(
               (index, noteModel) => noteModel.note != null
-                  ? OpenContainer<TimelineNoteModel>(
-                      closedElevation: 0,
-                      closedColor: Colors.transparent,
-                      tappable: false,
-                      closedBuilder: (_, action) => InkWell(
-                        onTap: action,
-                        onLongPress: () => _onLongPress(noteModel),
-                        child: _NoteModelTile(noteModel: noteModel),
-                      ),
-                      openBuilder: (_, action) => CaseTimelineNoteModal(
+                  ? GestureDetector(
+                      child: _NoteModelTile(noteModel: noteModel),
+                      onLongPress: () => _onLongPress(noteModel),
+                      onTap: () =>
+                          context.openAnimationModal<TimelineNoteModel>(
+                              CaseTimelineNoteModal(
                         timelineNoteModel: noteModel,
-                      ),
+                      )),
                     )
+                  // ? OpenContainer<TimelineNoteModel>(
+                  //     closedElevation: 0,
+                  //     closedColor: Colors.transparent,
+                  //     tappable: false,
+                  //     closedBuilder: (_, action) => InkWell(
+                  //       onTap: action,
+                  //       onLongPress: () => _onLongPress(noteModel),
+                  //       child: _NoteModelTile(noteModel: noteModel),
+                  //     ),
+                  //     openBuilder: (_, action) => CaseTimelineNoteModal(
+                  //       timelineNoteModel: noteModel,
+                  //     ),
+                  //   )
                   : const SizedBox.shrink(),
             )
             .toList(),
