@@ -5,6 +5,7 @@ export 'extensions.dart';
 export 'media/media_upload_model.dart';
 export 'model_utils.dart';
 export 'notes/note_model.dart';
+export 'search/search_synonym.dart';
 export 'settings/settings_model.dart';
 export 'stats/chart_req_model.dart';
 export 'stats/user_stats_model.dart';

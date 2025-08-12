@@ -9,7 +9,7 @@ class UserCollection extends BaseCollection<UserModel>
   String get path => '$root/$userID/${DbCollection.user.name}';
 
   @override
-  String getPrimaryKey(UserModel model) => model.id;
+  String getPrimaryKey(UserModel model) => model.userID;
 
   @override
   UserModel mapToModel(Map<String, dynamic> json) => UserModelX.fromJson(json);

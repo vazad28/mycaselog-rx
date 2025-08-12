@@ -33,7 +33,7 @@ class SearchViewController<T> {
     }
   }
 
-  Future<void> onSubmit(BuildContext context, String query) async {
+  Future<void> _onSubmit(BuildContext context, String query) async {
     try {
       _updateHistory(query);
       searchController.text = query;
@@ -72,8 +72,25 @@ class SearchViewController<T> {
             focusNode.requestFocus();
           },
         ),
-        onTap: () => onSubmit(context, suggestion),
+
+        onTap: () => _onSubmit(context, suggestion),
+        // searchController.text = suggestion;
+        // widget.onSearch(s.toString());
       ),
+      //  ListTile(
+      //   dense: true,
+      //   leading: const Icon(Icons.history),
+      //   title: Text(suggestion),
+      //   trailing: IconButton(
+      //     icon: const Icon(Icons.call_missed),
+      //     onPressed: () {
+      //       searchController.text = suggestion;
+      //       searchController.selection =
+      //           TextSelection.collapsed(offset: suggestion.length);
+      //       focusNode.requestFocus();
+      //     },
+      //   ),
+      //   onTap: () => onSubmit(context, suggestion),
     );
   }
 }

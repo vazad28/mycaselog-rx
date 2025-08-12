@@ -26,7 +26,7 @@ mixin RealmBacklinkMixin {
       // Add missing media to the case model
       caseModel.medias.addAll(
         mediaList.where(
-          (media) => !caseModel.medias.any((m) => m.id == media.id),
+          (media) => !caseModel.medias.any((m) => m.mediaID == media.mediaID),
         ),
       );
     }
@@ -36,7 +36,7 @@ mixin RealmBacklinkMixin {
     // Query all TimelineNoteModel objects
     final noteModels = ids == null
         ? realm.all<TimelineNoteModel>()
-        : realm.query<TimelineNoteModel>(r'noteID IN $0', [ids]);
+        : realm.query<TimelineNoteModel>(r'timelineNoteID IN $0', [ids]);
 
     // Group notes by caseID
     final groupedNotes =
@@ -73,9 +73,9 @@ mixin RealmBacklinkMixin {
     for (final caseModel in caseModels) {
       // Query media and timeline notes for the current case
       final mediaList =
-          realm.query<MediaModel>(r'caseID == $0', [caseModel.id]);
+          realm.query<MediaModel>(r'caseID == $0', [caseModel.caseID]);
       final timelineNotesList =
-          realm.query<TimelineNoteModel>(r'caseID == $0', [caseModel.id]);
+          realm.query<TimelineNoteModel>(r'caseID == $0', [caseModel.caseID]);
 
       // Add missing media and notes to the case model
       caseModel.medias.addAll(

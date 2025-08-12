@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,7 +13,7 @@ class AutoCompletePage extends ConsumerStatefulWidget {
     required this.searchCallback,
     super.key,
     this.query,
-    this.hintText = 'Search...',
+    this.hintText = 'search...',
   });
 
   final Future<List<AutoCompleteItem>> Function(String query) searchCallback;
@@ -24,8 +26,9 @@ class AutoCompletePage extends ConsumerStatefulWidget {
 
 class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
   late final TextEditingController _controller;
-
   late AutoCompleteNotifier _autoCompleteNotifier;
+
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -38,16 +41,18 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
       _autoCompleteNotifier = ref
           .watch(autoCompleteNotifierProvider(widget.searchCallback).notifier);
 
-      // Manual listener instead of ref.listen
       _controller.addListener(() {
-        final value = _controller.text;
-        _autoCompleteNotifier.search(value);
+        if (_debounce?.isActive ?? false) _debounce!.cancel();
+        _debounce = Timer(const Duration(milliseconds: 200), () {
+          _autoCompleteNotifier.search(_controller.text);
+        });
       });
     });
   }
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _controller.dispose();
     super.dispose();
   }
@@ -60,15 +65,14 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
     disabledBorder: InputBorder.none,
     focusedErrorBorder: InputBorder.none,
     isDense: true, // optional, reduces padding
-    contentPadding: EdgeInsets.zero, // optional, removes inner padding
+    floatingLabelBehavior:
+        FloatingLabelBehavior.never, // optional, removes inner padding
+    hintStyle: TextStyle(height: 1), // keeps vertical alignment stable
+    alignLabelWithHint: true, // avoids label shift
   );
 
   @override
   Widget build(BuildContext context) {
-    // Determine the theme's colors
-    final colorScheme = Theme.of(context).colorScheme;
-    final onSurfaceColor = colorScheme.onSurface;
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
@@ -84,39 +88,28 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
           controller: _controller,
           autocorrect: false,
           autofocus: true,
+          keyboardType: TextInputType.webSearch,
           decoration: borderlessInputDecoration.copyWith(
             hintText: 'search...',
-            suffixIcon: _controller.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear),
-                    onPressed: _controller.clear,
-                  )
-                : null,
+            // suffixIcon: _controller.text.isNotEmpty
+            //     ? IconButton(
+            //         icon: const Icon(Icons.clear),
+            //         onPressed: _controller.clear,
+            //       )
+            //     : null,
           ),
         ),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.mic),
-            onPressed: () {
-              // Your voice search logic here.
-            },
-          ),
+          if (_controller.text.isNotEmpty)
+            IconButton(
+              icon: const Icon(Icons.clear),
+              onPressed: _controller.clear,
+            )
+          else
+            const SizedBox.shrink(),
         ],
       ),
       body: Column(children: [
-        // This is the row of filter chips, like "Labels", "From", etc.
-        // SingleChildScrollView(
-        //   scrollDirection: Axis.horizontal,
-        //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
-        //   child: Row(
-        //     children: [
-        //       _buildFilterChip('Labels', Icons.unfold_more),
-        //       _buildFilterChip('From', Icons.unfold_more),
-        //       _buildFilterChip('To', Icons.unfold_more),
-        //       _buildFilterChip('Attachment', Icons.unfold_more),
-        //     ],
-        //   ),
-        // ),
         // A divider to separate the filter chips from the content.
         const Divider(height: 1, thickness: 1),
 
@@ -126,12 +119,12 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
             value:
                 ref.watch(autoCompleteNotifierProvider(widget.searchCallback)),
             data: (results) {
+              if (results.isEmpty && _controller.text.isNotEmpty) {
+                return const Center(child: Text('No results found.'));
+              }
+
               if (results.isEmpty) {
-                if (_controller.text.isNotEmpty) {
-                  return const Center(child: Text('No results found.'));
-                } else {
-                  return const Center(child: Text('type to search..'));
-                }
+                return const Center(child: Text('type to search..'));
               }
 
               return AutoCompleteResults(
@@ -146,17 +139,6 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
       ]),
     );
   }
-
-  // // A helper function to create the filter chips.
-  // Widget _buildFilterChip(String label, IconData icon) {
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(horizontal: 4.0),
-  //     child: Chip(
-  //       label: Text(label),
-  //       // Add your chip-specific styling and on-tap logic.
-  //     ),
-  //   );
-  // }
 
   void _onItemSelected(String value) {
     Navigator.of(context).pop(value);

@@ -143,6 +143,26 @@ final dialogServiceProvider = Provider<DialogService>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef DialogServiceRef = ProviderRef<DialogService>;
+String _$imageUploadServiceHash() =>
+    r'b90e0e27a293abbb65ee2daee83d24382d91b328';
+
+/// Riverpod provider to use the dialog service
+///
+/// Copied from [imageUploadService].
+@ProviderFor(imageUploadService)
+final imageUploadServiceProvider = Provider<ImageUploadService>.internal(
+  imageUploadService,
+  name: r'imageUploadServiceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$imageUploadServiceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef ImageUploadServiceRef = ProviderRef<ImageUploadService>;
 String _$appDirPathHash() => r'14a17662bd0eaccbffc8ed81e35e1860b968cbeb';
 
 /// app dir path
@@ -366,26 +386,6 @@ class _CurrentThemeProviderElement extends AutoDisposeProviderElement<ThemeData>
   BuildContext get context => (origin as CurrentThemeProvider).context;
 }
 
-String _$imageUploadServiceHash() =>
-    r'b90e0e27a293abbb65ee2daee83d24382d91b328';
-
-/// Riverpod provider to use the dialog service
-///
-/// Copied from [imageUploadService].
-@ProviderFor(imageUploadService)
-final imageUploadServiceProvider = Provider<ImageUploadService>.internal(
-  imageUploadService,
-  name: r'imageUploadServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$imageUploadServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef ImageUploadServiceRef = ProviderRef<ImageUploadService>;
 String _$authStateHash() => r'27bd3bff8d301f48f2e5a6e7f2a49f50fe940b2a';
 
 /// See also [AuthState].
@@ -418,6 +418,23 @@ final connectivityNotifierProvider = AutoDisposeAsyncNotifierProvider<
 
 typedef _$ConnectivityNotifier
     = AutoDisposeAsyncNotifier<InternetConnectionStatus>;
+String _$caseModelSearchIndexerHash() =>
+    r'ea665cca77d54a8d7a764eee2971648aaba7be83';
+
+/// See also [CaseModelSearchIndexer].
+@ProviderFor(CaseModelSearchIndexer)
+final caseModelSearchIndexerProvider =
+    AutoDisposeNotifierProvider<CaseModelSearchIndexer, void>.internal(
+  CaseModelSearchIndexer.new,
+  name: r'caseModelSearchIndexerProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$caseModelSearchIndexerHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$CaseModelSearchIndexer = AutoDisposeNotifier<void>;
 String _$themeConfigHash() => r'7c8b580b0fe337df3e3a5d85fb7141e00b474465';
 
 /// See also [ThemeConfig].

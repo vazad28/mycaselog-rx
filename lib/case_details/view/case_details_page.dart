@@ -119,7 +119,8 @@ class _CaseDetailsPageState extends ConsumerState<CaseDetailsPage>
   void _openAddCase(int index) {
     final currentCaseModel =
         ref.watch(caseDetailsNotifierProvider).requireValue;
-    AddCaseRoute(caseID: currentCaseModel.id, tabIndex: _tabController.index)
+    AddCaseRoute(
+            caseID: currentCaseModel.caseID, tabIndex: _tabController.index)
         .push<void>(AppVars.rootContext)
         .then((res) {})
         .catchError((Object err) {

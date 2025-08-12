@@ -93,8 +93,8 @@ class _MediaGalleryPageController extends ConsumerState<MediaGalleryPage>
   Future<void> onRemoveMedia(MediaModel? mediaModel) async {
     if (mediaModel == null) return;
 
-    final index =
-        mediaModels.indexWhere((element) => element.id == mediaModel.id);
+    final index = mediaModels
+        .indexWhere((element) => element.mediaID == mediaModel.mediaID);
 
     if (index == -1) {
       ref.read(dialogServiceProvider).showSnackBar(S.current.noData);
@@ -129,7 +129,7 @@ class _MediaGalleryPageController extends ConsumerState<MediaGalleryPage>
     if (mediaModel == null) return;
     try {
       final index = mediaModels.indexWhere(
-        (element) => element.id == mediaModel.id,
+        (element) => element.mediaID == mediaModel.mediaID,
       );
       if (index == -1) {
         throw const AppFailure(message: 'Media not found');
@@ -170,7 +170,7 @@ class _MediaGalleryPageView
     final appBar = MediaGalleryHeader(
       navigateOnTap: state.navigateOnTap,
       onPush: (caseModel) {
-        CaseDetailsRoute(caseModel.id, activeTab: 2).push<void>(context);
+        CaseDetailsRoute(caseModel.caseID, activeTab: 2).push<void>(context);
       },
     );
 

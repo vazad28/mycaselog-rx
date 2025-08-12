@@ -23,7 +23,7 @@ enum TemplateModelProps {
 @JsonSerializable(explicitToJson: true)
 class _TemplateModel {
   @PrimaryKey()
-  late String id; // UNIQUE: id = templateID + version
+  late String id; // UNIQUE: id = templateID + versionID
   late String templateID; // logical shared ID across versions
   late int versionID = 0;
   late String? userID;

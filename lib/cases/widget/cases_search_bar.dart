@@ -96,9 +96,9 @@ class _CasesSearchBarState extends ConsumerState<CasesSearchBar> {
               onSearch: (searchTerm) {
                 if (searchTerm == null || searchTerm.isEmpty) {
                   ref.watch(casesNotifierProvider.notifier).resetSearch();
-                  return;
+                  return null;
                 }
-                ref
+                return ref
                     .watch(casesNotifierProvider.notifier)
                     .searchCases(searchTerm);
               },

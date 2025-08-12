@@ -7,7 +7,7 @@ part 'media_upload_model.realm.dart';
 @RealmModel()
 class _MediaUploadModel {
   @PrimaryKey()
-  late String id;
+  late String mediaID;
   late String? caseID;
   late String fileUri = '';
   late String? medium;
@@ -16,6 +16,9 @@ class _MediaUploadModel {
 
   @MapTo('status')
   late String? _status;
+
+  /// custom field for search optimization
+  late String searchText;
 
   @Ignored()
   MediaStatus get status {

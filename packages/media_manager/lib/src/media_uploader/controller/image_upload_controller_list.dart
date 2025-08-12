@@ -37,7 +37,7 @@ class ImageUploadControllersList {
       },
     );
 
-    _uploadList.putIfAbsent(mediaModel.id, () => controller);
+    _uploadList.putIfAbsent(mediaModel.mediaID, () => controller);
 
     log('upload controller list ${_uploadList.length}');
     return controller;
@@ -53,7 +53,7 @@ class ImageUploadControllersList {
     }
 
     final entry = _uploadList.entries
-        .firstWhereOrNull((element) => element.key == mediaModel.id);
+        .firstWhereOrNull((element) => element.key == mediaModel.mediaID);
 
     return entry?.value ??
         addController(

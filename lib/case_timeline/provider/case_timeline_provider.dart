@@ -59,7 +59,7 @@ class CaseTimelineNotifier extends _$CaseTimelineNotifier {
     void addGroupItem(String date, dynamic item) {
       if (!groupedData.containsKey(date)) {
         groupedData[date] = TimelineItemModel(
-          caseID: caseModel.id,
+          caseID: caseModel.caseID,
           surgeryDate: caseModel.surgeryDate,
           mediaList: [],
           noteList: [],
@@ -99,7 +99,7 @@ class CaseTimelineNotifier extends _$CaseTimelineNotifier {
         // id: ModelUtils.uniqueID, // Assuming this is a unique ID generator
         // eventDate: dateTime.toIso8601String().split('T').first,
         // eventTimestamp: dateTime.millisecondsSinceEpoch,
-        caseID: caseModel.id,
+        caseID: caseModel.caseID,
         surgeryDate: caseModel.surgeryDate,
         mediaList: [],
         noteList: [],

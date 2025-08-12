@@ -15,7 +15,7 @@ enum UserModelProps {
 @JsonSerializable(explicitToJson: true)
 class _UserModel {
   @PrimaryKey()
-  late String id;
+  late String userID;
   late String? email;
   late String? displayName;
   late String? photoUrl;
@@ -42,7 +42,7 @@ class _UserModel {
 
   UserModel toUnmanaged() {
     return UserModel(
-      id,
+      userID,
       email: email,
       displayName: displayName,
       photoUrl: photoUrl,

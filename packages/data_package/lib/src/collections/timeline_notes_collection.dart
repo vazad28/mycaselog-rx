@@ -9,7 +9,7 @@ class TimelineNotesCollection extends BaseCollection<TimelineNoteModel>
   String get path => '$root/$userID/${DbCollection.timelineNotes.name}';
 
   @override
-  String getPrimaryKey(TimelineNoteModel model) => model.id;
+  String getPrimaryKey(TimelineNoteModel model) => model.timelineNoteID;
 
   @override
   TimelineNoteModel mapToModel(Map<String, dynamic> json) =>

@@ -80,6 +80,7 @@ class _InputDialogWidgetState extends State<InputDialogWidget> {
               dialogModel.textCapitalization ?? TextCapitalization.words,
           controller: _controller,
           autofocus: true,
+          enabled: dialogModel.enabled,
           inputFormatters: dialogModel.inputFormatters,
           obscureText: dialogModel.obscureText,
           placeholder: dialogModel.placeholderText,

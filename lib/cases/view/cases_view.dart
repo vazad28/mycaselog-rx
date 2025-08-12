@@ -31,7 +31,7 @@ class CasesView extends ConsumerWidget {
           itemBuilder: (BuildContext context, int index) {
             final caseModel = caseModels[index];
             return CasesListItem(
-              key: Key('__cases_list_item_${caseModel.id}_key__'),
+              key: Key('__cases_list_item_${caseModel.caseID}_key__'),
               caseModel: caseModel,
               caseTileStyle: caseTileStyle,
               caseTileBorderStyle: caseTileBorderStyle,
@@ -59,7 +59,7 @@ class CasesListItem extends StatelessWidget {
     BuildContext context,
     CaseModel caseModel,
   ) {
-    AddCaseRoute(caseID: caseModel.id).push<void>(AppVars.rootContext);
+    AddCaseRoute(caseID: caseModel.caseID).push<void>(AppVars.rootContext);
   }
 
   @override
@@ -70,7 +70,7 @@ class CasesListItem extends StatelessWidget {
       openColor: context.colorScheme.surface,
       closedElevation: 0,
       openBuilder: (context, action) {
-        return CaseDetailsPage(caseID: caseModel.id);
+        return CaseDetailsPage(caseID: caseModel.caseID);
       },
       tappable: false,
       closedBuilder: (context, action) {

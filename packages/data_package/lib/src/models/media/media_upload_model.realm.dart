@@ -14,7 +14,8 @@ class MediaUploadModel extends _MediaUploadModel
   static var _defaultsSet = false;
 
   MediaUploadModel(
-    String id, {
+    String mediaID,
+    String searchText, {
     String? caseID,
     String fileUri = '',
     String? medium,
@@ -28,21 +29,22 @@ class MediaUploadModel extends _MediaUploadModel
         'uploadProgress': 0,
       });
     }
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'mediaID', mediaID);
     RealmObjectBase.set(this, 'caseID', caseID);
     RealmObjectBase.set(this, 'fileUri', fileUri);
     RealmObjectBase.set(this, 'medium', medium);
     RealmObjectBase.set(this, 'thumb', thumb);
     RealmObjectBase.set(this, 'uploadProgress', uploadProgress);
     RealmObjectBase.set(this, 'status', status);
+    RealmObjectBase.set(this, 'searchText', searchText);
   }
 
   MediaUploadModel._();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  String get mediaID => RealmObjectBase.get<String>(this, 'mediaID') as String;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set mediaID(String value) => RealmObjectBase.set(this, 'mediaID', value);
 
   @override
   String? get caseID => RealmObjectBase.get<String>(this, 'caseID') as String?;
@@ -77,6 +79,13 @@ class MediaUploadModel extends _MediaUploadModel
   set _status(String? value) => RealmObjectBase.set(this, 'status', value);
 
   @override
+  String get searchText =>
+      RealmObjectBase.get<String>(this, 'searchText') as String;
+  @override
+  set searchText(String value) =>
+      RealmObjectBase.set(this, 'searchText', value);
+
+  @override
   Stream<RealmObjectChanges<MediaUploadModel>> get changes =>
       RealmObjectBase.getChanges<MediaUploadModel>(this);
 
@@ -91,13 +100,14 @@ class MediaUploadModel extends _MediaUploadModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'id': id.toEJson(),
+      'mediaID': mediaID.toEJson(),
       'caseID': caseID.toEJson(),
       'fileUri': fileUri.toEJson(),
       'medium': medium.toEJson(),
       'thumb': thumb.toEJson(),
       'uploadProgress': uploadProgress.toEJson(),
       'status': _status.toEJson(),
+      'searchText': searchText.toEJson(),
     };
   }
 
@@ -106,10 +116,12 @@ class MediaUploadModel extends _MediaUploadModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'id': EJsonValue id,
+        'mediaID': EJsonValue mediaID,
+        'searchText': EJsonValue searchText,
       } =>
         MediaUploadModel(
-          fromEJson(id),
+          fromEJson(mediaID),
+          fromEJson(searchText),
           caseID: fromEJson(ejson['caseID']),
           fileUri: fromEJson(ejson['fileUri'], defaultValue: ''),
           medium: fromEJson(ejson['medium']),
@@ -126,7 +138,7 @@ class MediaUploadModel extends _MediaUploadModel
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, MediaUploadModel, 'MediaUploadModel', [
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('mediaID', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('caseID', RealmPropertyType.string, optional: true),
       SchemaProperty('fileUri', RealmPropertyType.string),
       SchemaProperty('medium', RealmPropertyType.string, optional: true),
@@ -134,6 +146,7 @@ class MediaUploadModel extends _MediaUploadModel
       SchemaProperty('uploadProgress', RealmPropertyType.double),
       SchemaProperty('_status', RealmPropertyType.string,
           mapTo: 'status', optional: true),
+      SchemaProperty('searchText', RealmPropertyType.string),
     ]);
   }();
 

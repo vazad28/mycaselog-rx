@@ -183,8 +183,10 @@ extension AlertDialogsExtensionX on BuildContext {
     );
   }
 
-  Future<T?> openAnimationModal<T>(Widget child,
-      {SharedAxisTransitionType? transitionType,}) {
+  Future<T?> openAnimationModal<T>(
+    Widget child, {
+    SharedAxisTransitionType? transitionType,
+  }) {
     return Navigator.of(this).push(
       PageRouteBuilder(
         pageBuilder: (_, animation, secondaryAnimation) => child,

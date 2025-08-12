@@ -14,7 +14,7 @@ class CaseModel extends _CaseModel
   static var _defaultsSet = false;
 
   CaseModel(
-    String id, {
+    String caseID, {
     int surgeryDate = 0,
     int createdAt = 0,
     String? anesthesia,
@@ -37,6 +37,7 @@ class CaseModel extends _CaseModel
     String? fieldValuesJson,
     Iterable<MediaModel> medias = const [],
     Iterable<TimelineNoteModel> notes = const [],
+    String? searchText,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<CaseModel>({
@@ -48,7 +49,7 @@ class CaseModel extends _CaseModel
         'timestamp': 0,
       });
     }
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'caseID', caseID);
     RealmObjectBase.set(this, 'surgeryDate', surgeryDate);
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'anesthesia', anesthesia);
@@ -75,14 +76,15 @@ class CaseModel extends _CaseModel
         this, 'medias', RealmList<MediaModel>(medias));
     RealmObjectBase.set<RealmList<TimelineNoteModel>>(
         this, 'notes', RealmList<TimelineNoteModel>(notes));
+    RealmObjectBase.set(this, 'searchText', searchText);
   }
 
   CaseModel._();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  String get caseID => RealmObjectBase.get<String>(this, 'caseID') as String;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set caseID(String value) => RealmObjectBase.set(this, 'caseID', value);
 
   @override
   int get surgeryDate => RealmObjectBase.get<int>(this, 'surgeryDate') as int;
@@ -216,6 +218,13 @@ class CaseModel extends _CaseModel
       throw RealmUnsupportedSetError();
 
   @override
+  String? get searchText =>
+      RealmObjectBase.get<String>(this, 'searchText') as String?;
+  @override
+  set searchText(String? value) =>
+      RealmObjectBase.set(this, 'searchText', value);
+
+  @override
   Stream<RealmObjectChanges<CaseModel>> get changes =>
       RealmObjectBase.getChanges<CaseModel>(this);
 
@@ -228,7 +237,7 @@ class CaseModel extends _CaseModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'id': id.toEJson(),
+      'caseID': caseID.toEJson(),
       'surgeryDate': surgeryDate.toEJson(),
       'createdAt': createdAt.toEJson(),
       'anesthesia': anesthesia.toEJson(),
@@ -251,6 +260,7 @@ class CaseModel extends _CaseModel
       'fieldValuesJson': fieldValuesJson.toEJson(),
       'medias': medias.toEJson(),
       'notes': notes.toEJson(),
+      'searchText': searchText.toEJson(),
     };
   }
 
@@ -259,10 +269,10 @@ class CaseModel extends _CaseModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'id': EJsonValue id,
+        'caseID': EJsonValue caseID,
       } =>
         CaseModel(
-          fromEJson(id),
+          fromEJson(caseID),
           surgeryDate: fromEJson(ejson['surgeryDate'], defaultValue: 0),
           createdAt: fromEJson(ejson['createdAt'], defaultValue: 0),
           anesthesia: fromEJson(ejson['anesthesia']),
@@ -286,6 +296,7 @@ class CaseModel extends _CaseModel
           fieldValuesJson: fromEJson(ejson['fieldValuesJson']),
           medias: fromEJson(ejson['medias'], defaultValue: const []),
           notes: fromEJson(ejson['notes'], defaultValue: const []),
+          searchText: fromEJson(ejson['searchText']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -295,7 +306,7 @@ class CaseModel extends _CaseModel
     RealmObjectBase.registerFactory(CaseModel._);
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, CaseModel, 'CaseModel', [
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('caseID', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('surgeryDate', RealmPropertyType.int),
       SchemaProperty('createdAt', RealmPropertyType.int),
       SchemaProperty('anesthesia', RealmPropertyType.string, optional: true),
@@ -330,6 +341,7 @@ class CaseModel extends _CaseModel
       SchemaProperty('notes', RealmPropertyType.object,
           linkTarget: 'TimelineNoteModel',
           collectionType: RealmCollectionType.list),
+      SchemaProperty('searchText', RealmPropertyType.string, optional: true),
     ]);
   }();
 
@@ -340,7 +352,7 @@ class CaseModel extends _CaseModel
 class PatientModel extends _PatientModel
     with RealmEntity, RealmObjectBase, RealmObject {
   PatientModel(
-    String? id, {
+    String? patientID, {
     String? crypt,
     String? initials,
     String? name,
@@ -351,7 +363,7 @@ class PatientModel extends _PatientModel
     String? phone,
     String? address,
   }) {
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'patientID', patientID);
     RealmObjectBase.set(this, 'crypt', crypt);
     RealmObjectBase.set(this, 'initials', initials);
     RealmObjectBase.set(this, 'name', name);
@@ -366,9 +378,10 @@ class PatientModel extends _PatientModel
   PatientModel._();
 
   @override
-  String? get id => RealmObjectBase.get<String>(this, 'id') as String?;
+  String? get patientID =>
+      RealmObjectBase.get<String>(this, 'patientID') as String?;
   @override
-  set id(String? value) => RealmObjectBase.set(this, 'id', value);
+  set patientID(String? value) => RealmObjectBase.set(this, 'patientID', value);
 
   @override
   String? get crypt => RealmObjectBase.get<String>(this, 'crypt') as String?;
@@ -431,7 +444,7 @@ class PatientModel extends _PatientModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'id': id.toEJson(),
+      'patientID': patientID.toEJson(),
       'crypt': crypt.toEJson(),
       'initials': initials.toEJson(),
       'name': name.toEJson(),
@@ -449,10 +462,10 @@ class PatientModel extends _PatientModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'id': EJsonValue id,
+        'patientID': EJsonValue patientID,
       } =>
         PatientModel(
-          fromEJson(ejson['id']),
+          fromEJson(ejson['patientID']),
           crypt: fromEJson(ejson['crypt']),
           initials: fromEJson(ejson['initials']),
           name: fromEJson(ejson['name']),
@@ -472,7 +485,7 @@ class PatientModel extends _PatientModel
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, PatientModel, 'PatientModel', [
-      SchemaProperty('id', RealmPropertyType.string,
+      SchemaProperty('patientID', RealmPropertyType.string,
           optional: true, primaryKey: true),
       SchemaProperty('crypt', RealmPropertyType.string, optional: true),
       SchemaProperty('initials', RealmPropertyType.string,
@@ -497,7 +510,7 @@ class MediaModel extends _MediaModel
   static var _defaultsSet = false;
 
   MediaModel(
-    String id,
+    String mediaID,
     String authorID, {
     String caseID = 'unknown',
     String? fileType,
@@ -519,7 +532,7 @@ class MediaModel extends _MediaModel
         'timestamp': 0,
       });
     }
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'mediaID', mediaID);
     RealmObjectBase.set(this, 'authorID', authorID);
     RealmObjectBase.set(this, 'caseID', caseID);
     RealmObjectBase.set(this, 'fileType', fileType);
@@ -537,9 +550,9 @@ class MediaModel extends _MediaModel
   MediaModel._();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  String get mediaID => RealmObjectBase.get<String>(this, 'mediaID') as String;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set mediaID(String value) => RealmObjectBase.set(this, 'mediaID', value);
 
   @override
   String get authorID =>
@@ -634,7 +647,7 @@ class MediaModel extends _MediaModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'id': id.toEJson(),
+      'mediaID': mediaID.toEJson(),
       'authorID': authorID.toEJson(),
       'caseID': caseID.toEJson(),
       'fileType': fileType.toEJson(),
@@ -655,11 +668,11 @@ class MediaModel extends _MediaModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'id': EJsonValue id,
+        'mediaID': EJsonValue mediaID,
         'authorID': EJsonValue authorID,
       } =>
         MediaModel(
-          fromEJson(id),
+          fromEJson(mediaID),
           fromEJson(authorID),
           caseID: fromEJson(ejson['caseID'], defaultValue: 'unknown'),
           fileType: fromEJson(ejson['fileType']),
@@ -682,7 +695,7 @@ class MediaModel extends _MediaModel
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, MediaModel, 'MediaModel', [
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('mediaID', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('authorID', RealmPropertyType.string),
       SchemaProperty('caseID', RealmPropertyType.string),
       SchemaProperty('fileType', RealmPropertyType.string, optional: true),
@@ -714,7 +727,7 @@ class TimelineNoteModel extends _TimelineNoteModel
   static var _defaultsSet = false;
 
   TimelineNoteModel(
-    String id, {
+    String timelineNoteID, {
     String authorID = 'unknown',
     String caseID = 'unknown',
     String? note,
@@ -731,7 +744,7 @@ class TimelineNoteModel extends _TimelineNoteModel
         'removed': 0,
       });
     }
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'timelineNoteID', timelineNoteID);
     RealmObjectBase.set(this, 'authorID', authorID);
     RealmObjectBase.set(this, 'caseID', caseID);
     RealmObjectBase.set(this, 'note', note);
@@ -743,9 +756,11 @@ class TimelineNoteModel extends _TimelineNoteModel
   TimelineNoteModel._();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  String get timelineNoteID =>
+      RealmObjectBase.get<String>(this, 'timelineNoteID') as String;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set timelineNoteID(String value) =>
+      RealmObjectBase.set(this, 'timelineNoteID', value);
 
   @override
   String get authorID =>
@@ -806,7 +821,7 @@ class TimelineNoteModel extends _TimelineNoteModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'id': id.toEJson(),
+      'timelineNoteID': timelineNoteID.toEJson(),
       'authorID': authorID.toEJson(),
       'caseID': caseID.toEJson(),
       'note': note.toEJson(),
@@ -821,10 +836,10 @@ class TimelineNoteModel extends _TimelineNoteModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'id': EJsonValue id,
+        'timelineNoteID': EJsonValue timelineNoteID,
       } =>
         TimelineNoteModel(
-          fromEJson(id),
+          fromEJson(timelineNoteID),
           authorID: fromEJson(ejson['authorID'], defaultValue: 'unknown'),
           caseID: fromEJson(ejson['caseID'], defaultValue: 'unknown'),
           note: fromEJson(ejson['note']),
@@ -841,7 +856,8 @@ class TimelineNoteModel extends _TimelineNoteModel
     register(_toEJson, _fromEJson);
     return const SchemaObject(
         ObjectType.realmObject, TimelineNoteModel, 'TimelineNoteModel', [
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('timelineNoteID', RealmPropertyType.string,
+          primaryKey: true),
       SchemaProperty('authorID', RealmPropertyType.string),
       SchemaProperty('caseID', RealmPropertyType.string),
       SchemaProperty('note', RealmPropertyType.string,

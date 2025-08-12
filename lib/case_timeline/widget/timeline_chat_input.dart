@@ -65,7 +65,7 @@ class _TimelineChatInputState extends ConsumerState<TimelineChatInput>
     openTimelineNote(
       ref,
       TimelineNoteModelX.zero(
-        caseID: widget.caseModel.id,
+        caseID: widget.caseModel.caseID,
         authorID: ref.read(authUserProvider).id,
       ),
     );
@@ -76,8 +76,8 @@ class _TimelineChatInputState extends ConsumerState<TimelineChatInput>
           initialDate: DateTime.now(),
         );
     if (dateTimePicked == null) return;
-    final notifier =
-        ref.watch(caseTimelineNotifierProvider(widget.caseModel.id).notifier);
+    final notifier = ref
+        .watch(caseTimelineNotifierProvider(widget.caseModel.caseID).notifier);
     //ignore: cascade_invocations
     notifier.createEmptyTimelineItem(widget.caseModel, dateTimePicked);
   }
@@ -85,7 +85,7 @@ class _TimelineChatInputState extends ConsumerState<TimelineChatInput>
   void _openAddMedia(MediaType image, ImageSource source) {
     addTimelinePhoto(
       ref,
-      caseID: widget.caseModel.id,
+      caseID: widget.caseModel.caseID,
       source: source,
       timestamp: ModelUtils.getTimestamp,
     );

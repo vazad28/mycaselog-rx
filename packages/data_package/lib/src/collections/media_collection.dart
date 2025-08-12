@@ -9,7 +9,7 @@ class MediaCollection extends BaseCollection<MediaModel>
   String get path => '$root/$userID/${DbCollection.media.name}';
 
   @override
-  String getPrimaryKey(MediaModel model) => model.id;
+  String getPrimaryKey(MediaModel model) => model.mediaID;
 
   @override
   MediaModel mapToModel(Map<String, dynamic> json) =>

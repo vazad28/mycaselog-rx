@@ -61,5 +61,6 @@
   "verifyEmail": "Verify Email",
   "untitled": "Untitled",
   "unknownAppFailure": "Unknown App Failure",
-  "unknownAppActionFailure": "Unknown app action failure"
+  "unknownAppActionFailure": "Unknown app action failure",
+  "search": "search"
 }

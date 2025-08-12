@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:realm/realm.dart';
 
 import '../search.dart';
 
@@ -16,7 +17,7 @@ class SearchView<T> extends ConsumerStatefulWidget {
   });
 
   final SearchBarStyle anchorStyle;
-  final void Function(String?) onSearch;
+  final RealmResults<T>? Function(String?) onSearch;
   final Widget? trailingWidget;
   final String? hintText;
 
@@ -38,6 +39,9 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
       onSearch: widget.onSearch,
     );
 
+    // Attach listener here
+    controller.searchController.addListener(_searchTextListener);
+
     // Initialize the controller and load search history after the first frame
     SchedulerBinding.instance.addPostFrameCallback((_) {
       controller.loadHistory();
@@ -46,9 +50,8 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
 
   @override
   void dispose() {
-    debugPrint('SearchView: Disposing controller and clearing search history');
-    controller.dispose();
     controller.searchController.removeListener(_searchTextListener);
+    controller.dispose();
     super.dispose();
   }
 
@@ -56,42 +59,85 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
   Widget build(BuildContext context) {
     return SearchAnchor(
       searchController: controller.searchController,
-      textInputAction: TextInputAction.search,
-      keyboardType: TextInputType.visiblePassword,
       viewHintText: widget.hintText,
-      // viewBackgroundColor: context.colorScheme.surfaceTint,
-      // viewSurfaceTintColor: context.colorScheme.surfaceTint,
       viewLeading: BackButton(
         onPressed: () {
           Navigator.of(context).pop();
           controller.searchController.clear();
-          controller.focusNode.unfocus(); // call this after popping
+          controller.focusNode.unfocus();
         },
       ),
-      // viewOnOpen: () => ref.watch(bottomNavVisibilityProvider.notifier).hide(),
-      // viewOnClose: () => ref.watch(bottomNavVisibilityProvider.notifier).show(),
       builder: (context, searchController) {
-        return widget.anchorStyle == SearchBarStyle.bar
-            ? SearchBar(
-                controller: searchController,
-                focusNode: controller.focusNode,
-                elevation: const WidgetStatePropertyAll(0),
-                padding: const WidgetStatePropertyAll(
-                  EdgeInsets.symmetric(horizontal: 16),
-                ),
-                onTap: searchController.openView,
-                leading: _leadingIconWidget ?? _createLeadingIconWidget(),
-                hintText: widget.hintText,
-                trailing: [widget.trailingWidget ?? const SizedBox.shrink()],
-              )
-            : IconButton(
-                padding: EdgeInsets.zero,
-                icon: const Icon(Icons.search),
-                onPressed: searchController.openView,
-              );
+        return SearchBar(
+          controller: searchController,
+          focusNode: controller.focusNode,
+          elevation: const WidgetStatePropertyAll(0),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 16),
+          ),
+          onTap: searchController.openView,
+          onChanged: (query) {
+            widget.onSearch(query); // search as you type
+            if (!searchController.isOpen) {
+              searchController.openView();
+            }
+          },
+          leading: _leadingIconWidget ?? _createLeadingIconWidget(),
+          hintText: widget.hintText,
+          trailing: [widget.trailingWidget ?? const SizedBox.shrink()],
+        );
       },
-      viewOnSubmitted: (value) => controller.onSubmit(context, value.trim()),
-      suggestionsBuilder: (context, _) => controller.buildSuggestions(context),
+      suggestionsBuilder: (context, _) {
+        final suggestions =
+            controller.buildSuggestions(context); // e.g. history
+        //viewOnSubmitted: (value) => controller.onSubmit(context, value.trim()),
+        final results = widget.onSearch(
+          controller.searchController.text,
+        ); // live filtered results
+
+        final widgets = <Widget>[];
+
+        // Suggestions section
+        if (suggestions.isNotEmpty) {
+          widgets
+            ..add(
+              const Padding(
+                padding: EdgeInsets.all(8),
+                child: Text(
+                  'Suggestions',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            )
+            ..addAll(suggestions);
+        }
+
+        // Results section
+        if (results?.isEmpty ?? false) {
+          widgets
+            ..add(
+              const Padding(
+                padding: EdgeInsets.all(8),
+                child: Text(
+                  'Results',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            )
+            ..addAll(
+              results!.map(
+                (r) => ListTile(
+                  title: Text(r.toString()),
+                  onTap: () {
+                    // handle tap
+                  },
+                ),
+              ),
+            );
+        }
+
+        return widgets;
+      },
     );
   }
 

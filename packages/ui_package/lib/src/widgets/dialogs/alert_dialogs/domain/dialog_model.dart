@@ -72,6 +72,7 @@ class InputDialogModel {
     this.textCapitalization,
     this.inputFormatters,
     this.multiline = false,
+    this.enabled = true,
     this.validator,
   });
 
@@ -82,43 +83,6 @@ class InputDialogModel {
   final TextCapitalization? textCapitalization;
   final List<TextInputFormatter>? inputFormatters;
   final bool multiline;
+  final bool enabled;
   final String? Function(String?)? validator;
 }
-
-// class InputDialogModel {
-//   final String label;
-//   final bool obscureText;
-//   final String? value;
-//   final String? placeholderText;
-//   final TextCapitalization? textCapitalization;
-//   final List<TextInputFormatter>? inputFormatters;
-//   final bool multiline;
-//   final String? Function(String?)? validator;
-
-//   const InputDialogModel({
-//     required this.label,
-//     this.obscureText = false,
-//     this.value,
-//     this.placeholderText,
-//     this.textCapitalization,
-//     this.inputFormatters,
-//     this.multiline = false,
-//     this.validator,
-//   });
-// }
-
-// class MultiInputDialogModel {
-//   const MultiInputDialogModel({
-//     required this.title,
-//     required this.fields, // List of initial values
-//     this.textCapitalization,
-//     this.cancelActionText,
-//     this.defaultActionText,
-//   });
-
-//   final String? title;
-//   final Map<String, String?> fields;
-//   final TextCapitalization? textCapitalization;
-//   final String? cancelActionText;
-//   final String? defaultActionText;
-// }

@@ -7,7 +7,7 @@ part of 'case_model.dart';
 // **************************************************************************
 
 _CaseModel _$CaseModelFromJson(Map<String, dynamic> json) => _CaseModel()
-  ..id = json['id'] as String
+  ..caseID = json['caseID'] as String
   ..surgeryDate = (json['surgeryDate'] as num).toInt()
   ..createdAt = (json['createdAt'] as num).toInt()
   ..anesthesia = json['anesthesia'] as String?
@@ -36,7 +36,7 @@ _CaseModel _$CaseModelFromJson(Map<String, dynamic> json) => _CaseModel()
 
 Map<String, dynamic> _$CaseModelToJson(_CaseModel instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'caseID': instance.caseID,
       'surgeryDate': instance.surgeryDate,
       'createdAt': instance.createdAt,
       'anesthesia': instance.anesthesia,
@@ -61,7 +61,7 @@ Map<String, dynamic> _$CaseModelToJson(_CaseModel instance) =>
 
 _PatientModel _$PatientModelFromJson(Map<String, dynamic> json) =>
     _PatientModel()
-      ..id = json['id'] as String?
+      ..patientID = json['patientID'] as String?
       ..crypt = json['crypt'] as String?
       ..initials = json['initials'] as String?
       ..name = json['name'] as String?
@@ -74,7 +74,7 @@ _PatientModel _$PatientModelFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$PatientModelToJson(_PatientModel instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'patientID': instance.patientID,
       'crypt': instance.crypt,
       'initials': instance.initials,
       'name': instance.name,
@@ -87,7 +87,7 @@ Map<String, dynamic> _$PatientModelToJson(_PatientModel instance) =>
     };
 
 _MediaModel _$MediaModelFromJson(Map<String, dynamic> json) => _MediaModel()
-  ..id = json['id'] as String
+  ..mediaID = json['mediaID'] as String
   ..authorID = json['authorID'] as String
   ..caseID = json['caseID'] as String
   ..fileType = json['fileType'] as String?
@@ -103,7 +103,7 @@ _MediaModel _$MediaModelFromJson(Map<String, dynamic> json) => _MediaModel()
 
 Map<String, dynamic> _$MediaModelToJson(_MediaModel instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'mediaID': instance.mediaID,
       'authorID': instance.authorID,
       'caseID': instance.caseID,
       'fileType': instance.fileType,
@@ -130,7 +130,7 @@ const _$MediaStatusEnumMap = {
 
 _TimelineNoteModel _$TimelineNoteModelFromJson(Map<String, dynamic> json) =>
     _TimelineNoteModel()
-      ..id = json['id'] as String
+      ..timelineNoteID = json['timelineNoteID'] as String
       ..authorID = json['authorID'] as String
       ..caseID = json['caseID'] as String
       ..note = json['note'] as String?
@@ -140,7 +140,7 @@ _TimelineNoteModel _$TimelineNoteModelFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$TimelineNoteModelToJson(_TimelineNoteModel instance) =>
     <String, dynamic>{
-      'id': instance.id,
+      'timelineNoteID': instance.timelineNoteID,
       'authorID': instance.authorID,
       'caseID': instance.caseID,
       'note': instance.note,

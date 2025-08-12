@@ -71,24 +71,7 @@ class SyncView extends ConsumerWidget {
             },
             orElse: () => TextButton(
               onPressed: () async {
-                if (!syncState.isLoading) {
-                  final duration = await _onPressed(context, notifier);
-
-                  if (duration == null && context.mounted) {
-                    Navigator.pop(context);
-                  }
-
-                  /// if we have selected all the duration is zero
-                  if (duration == Duration.zero) {
-                    return notifier.syncCollection();
-                  }
-
-                  notifier.syncCollection(
-                    timestamp: DateTime.now()
-                        .subtract(duration!)
-                        .millisecondsSinceEpoch,
-                  );
-                }
+                if (!syncState.isLoading) await _callSync(context, notifier);
               },
               child: const Text('sync'),
             ),
@@ -128,6 +111,23 @@ class SyncView extends ConsumerWidget {
             ),
           ),
       ),
+    );
+  }
+
+  Future<void> _callSync(BuildContext context, SyncNotifier notifier) async {
+    final duration = await _onPressed(context, notifier);
+
+    if (duration == null && context.mounted) {
+      Navigator.pop(context);
+    }
+
+    /// if we have selected all the duration is zero
+    if (duration == Duration.zero) {
+      return notifier.syncCollection();
+    }
+
+    notifier.syncCollection(
+      timestamp: DateTime.now().subtract(duration!).millisecondsSinceEpoch,
     );
   }
 }

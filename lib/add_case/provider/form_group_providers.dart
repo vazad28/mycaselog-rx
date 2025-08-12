@@ -158,8 +158,8 @@ class PatientDataFormGroup extends _$PatientDataFormGroup {
     final patientModel = caseModel.patientModel ?? PatientModelX.zero();
 
     final controls = <String, AbstractControl<Object?>>{
-      PatientDataModelProps.id.name:
-          FormControl<String>(value: patientModel.id),
+      PatientDataModelProps.patientID.name:
+          FormControl<String>(value: patientModel.patientID),
       PatientDataModelProps.name.name: FormControl<String>(
         value: patientModel.name,
       ),

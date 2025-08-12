@@ -142,7 +142,7 @@ class CasePdfNotifier extends _$CasePdfNotifier {
     try {
       // Get timeline items
       final timelineItems =
-          ref.read(caseTimelineNotifierProvider(caseModel.id));
+          ref.read(caseTimelineNotifierProvider(caseModel.caseID));
 
       // Check if data is available
       if (timelineItems.value == null) return;
@@ -166,7 +166,7 @@ class CasePdfNotifier extends _$CasePdfNotifier {
       );
 
       final dir = (await getTemporaryDirectory()).path;
-      final path = '$dir/${caseModel.id}.pdf';
+      final path = '$dir/${caseModel.caseID}.pdf';
 
       final casePdfModel = CasePdfModel(
         caseModel: caseModel,

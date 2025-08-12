@@ -2,6 +2,7 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../search_synonym/view/search_synonym_page.dart';
 import '../../settings/settings.dart';
 import '../../support_data/view/activable_fields_page.dart';
 import '../../support_data/view/anesthesia_blocks_page.dart';
@@ -53,6 +54,10 @@ part '../../generated/router/routes/settings_routes.g.dart';
     /// sync route
     TypedGoRoute<SyncRoute>(
       path: SyncRoute.path,
+    ),
+    //SearchSynonymRoute
+    TypedGoRoute<SearchSynonymRoute>(
+      path: SearchSynonymRoute.path,
     ),
   ],
 )
@@ -118,16 +123,15 @@ class AssistantsRoute extends GoRouteData with _$AssistantsRoute {
       const AssistantsPage();
 }
 
-// class AddAssistantRoute extends GoRouteData {
-//   AddAssistantRoute({this.assistantID = 'new'});
-//   static const name = 'add_assistant';
-//   static const path = ':assistantID';
-//   final String assistantID;
+class SearchSynonymRoute extends GoRouteData with _$SearchSynonymRoute {
+  const SearchSynonymRoute();
+  static const name = 'search_synonym';
+  static const path = name;
 
-//   @override
-//   Widget build(BuildContext context, GoRouterState state) =>
-//       AddAssistantPage(assistantID: assistantID);
-// }
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SearchSynonymPage();
+}
 
 class SurgeryLocationsRoute extends GoRouteData with _$SurgeryLocationsRoute {
   const SurgeryLocationsRoute();

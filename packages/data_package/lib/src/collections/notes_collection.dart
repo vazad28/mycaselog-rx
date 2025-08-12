@@ -9,7 +9,7 @@ class NotesCollection extends BaseCollection<NoteModel>
   String get path => '$root/$userID/${DbCollection.notes.name}';
 
   @override
-  String getPrimaryKey(NoteModel model) => model.id;
+  String getPrimaryKey(NoteModel model) => model.noteID;
 
   @override
   NoteModel mapToModel(Map<String, dynamic> json) => NoteModelX.fromJson(json);

@@ -136,7 +136,7 @@ class ImageUploadController extends UploadController with ChangeNotifier {
     }
   }
 
-  void _removeUploadController() => onRemoveController(mediaModel.id);
+  void _removeUploadController() => onRemoveController(mediaModel.mediaID);
 
   @override
   void retryUpload() {

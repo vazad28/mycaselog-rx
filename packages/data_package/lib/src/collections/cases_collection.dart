@@ -9,7 +9,7 @@ class CasesCollection extends BaseCollection<CaseModel>
   String get path => '$root/$userID/${DbCollection.cases.name}';
 
   @override
-  String getPrimaryKey(CaseModel model) => model.id;
+  String getPrimaryKey(CaseModel model) => model.caseID;
 
   @override
   CaseModel mapToModel(Map<String, dynamic> json) => CaseModelX.fromJson(json);
@@ -27,6 +27,12 @@ class CasesCollection extends BaseCollection<CaseModel>
       realm.add<CaseModel>(model, update: true);
       pushToFirestore(model);
     });
+  }
+
+  /// Retrieves the year of the first case in the database.
+  int? firstCaseYear() {
+    final cases = realm.query<CaseModel>('TRUEPREDICATE SORT(surgeryDate ASC)');
+    return cases.isEmpty ? null : cases.first.surgeryDate;
   }
 
   /// Retrieves autocomplete data for a specific field in cases.
@@ -81,5 +87,67 @@ class CasesCollection extends BaseCollection<CaseModel>
         patientModel.name TEXT $0 AND removed == 0 SORT(timestamp DESC)''',
       ['$searchTerm*'],
     );
+  }
+
+  /// stats
+  /// Get cases between two timestamps among caseIDs
+  RealmResults<CaseModel> searchStats({
+    required int fromTimestamp,
+    required int toTimestamp,
+    String? searchTerm,
+  }) {
+    // The base parameters for the query
+    final params = <Object?>[0, fromTimestamp, toTimestamp];
+
+    // Start with the base query string
+    var queryString = r'removed == $0 AND surgeryDate BETWEEN {$1, $2}';
+
+    // If a searchTerm is provided, modify the query
+    if (searchTerm != null && searchTerm.isNotEmpty) {
+      // Generate the search query
+      final searchQuery = _createSearchQuery(searchTerm);
+
+      // Append the search query to the main query string
+      queryString += ' AND ($searchQuery)';
+    }
+
+    return realm.query<CaseModel>(queryString, params);
+  }
+
+  RealmResults<CaseModel> searchCases(String searchTerm) {
+    final query = _createSearchQuery(searchTerm);
+    return realm.query<CaseModel>(r'removed == $0 AND $1', [0, query]);
+  }
+
+  /// ////////////////////////////////////////////////////////////////////
+  /// Local Methods
+  /// ////////////////////////////////////////////////////////////////////
+  String _createSearchQuery(String searchTerm) {
+    // User's search input
+    final normalizedInput = searchTerm.toLowerCase();
+
+    // Query the Synonym table for a matching synonym.
+    final synonymEntry = realm.query<SearchSynonym>(
+        r'synonymTerms CONTAINS \$0', [normalizedInput]).firstOrNull;
+
+    // Build the list of all search terms, starting with the user's input.
+    final allSearchTerms = <String>[normalizedInput];
+
+    if (synonymEntry != null) {
+      // If a synonym is found, add its synonyms to the list.
+      allSearchTerms
+          .addAll(synonymEntry.synonymTerms.map((term) => term.toLowerCase()));
+    }
+
+    // Remove duplicates using a Set
+    final uniqueSearchTerms = allSearchTerms.toSet().toList();
+
+    // Now, build and execute your final query on the CaseModel table.
+    final queryParts = uniqueSearchTerms.map((term) {
+      final escapedTerm = term.replaceAll("'", "''");
+      return 'searchText CONTAINS "$escapedTerm"';
+    }).join(' OR ');
+
+    return queryParts;
   }
 }

@@ -4,6 +4,6 @@ export './dialogs/input_dialog.dart';
 export './dialogs_extension.dart';
 export './domain/dialog_model.dart';
 export './widgets/adaptive_action.dart';
-export './widgets/dialog_page.dart';
 export 'dialogs/multi_input_dialog.dart';
 export 'dialogs/multi_input_modal.dart';
+export 'domain/dialog_page.dart';

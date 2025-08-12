@@ -79,7 +79,7 @@ class MediaNotifier extends _$MediaNotifier {
         ref.watch(dbProvider).casesCollection.search(searchTerm);
 
     // list of case IDs matching the search term
-    final ids = caseResults.map((e) => e.id);
+    final ids = caseResults.map((e) => e.caseID);
 
     final results = ref.watch(dbProvider).mediaCollection.search(ids);
     state = AsyncValue.data(results);

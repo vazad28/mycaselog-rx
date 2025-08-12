@@ -30,8 +30,8 @@ class CaseDetailsTimelineTab extends ConsumerWidget {
                   ),
                 ),
                 CaseTimelinePage(
-                  key: Key('CaseTimelineScreen-${caseModel.id}'),
-                  caseID: caseModel.id,
+                  key: Key('CaseTimelineScreen-${caseModel.caseID}'),
+                  caseID: caseModel.caseID,
                 ),
                 SliverToBoxAdapter(
                   child: SizedBox(height: kChatInputBoxHeight),

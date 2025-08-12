@@ -57,26 +57,28 @@ class RealmDatabase extends Disposable {
       );
     }
 
-    final config = Configuration.local([
-      AssistantModel.schema,
-      CaseModel.schema,
-      MediaModel.schema,
-      NoteModel.schema,
-      PatientModel.schema,
-      SettingsModel.schema,
-      //SharedTemplateModel.schema,
-      SupportDataModel.schema,
-      SurgeryLocationModel.schema,
-      TemplateFieldModel.schema,
-      TemplateModel.schema,
-      TimelineNoteModel.schema,
-      UserModel.schema,
-    ],
-        path: realmPath,
-        schemaVersion: 9, // added NoteText property in version 2
-        shouldDeleteIfMigrationNeeded: kDebugMode,
-        //migrationCallback: _migrationCallback,
-        );
+    final config = Configuration.local(
+      [
+        AssistantModel.schema,
+        CaseModel.schema,
+        MediaModel.schema,
+        NoteModel.schema,
+        PatientModel.schema,
+        SettingsModel.schema,
+        //SharedTemplateModel.schema,
+        SearchSynonym.schema,
+        SupportDataModel.schema,
+        SurgeryLocationModel.schema,
+        TemplateFieldModel.schema,
+        TemplateModel.schema,
+        TimelineNoteModel.schema,
+        UserModel.schema,
+      ],
+      path: realmPath,
+      schemaVersion: 9, // added NoteText property in version 2
+      shouldDeleteIfMigrationNeeded: kDebugMode,
+      //migrationCallback: _migrationCallback,
+    );
 
     return Realm(config);
   }

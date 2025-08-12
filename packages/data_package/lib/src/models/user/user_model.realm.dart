@@ -14,7 +14,7 @@ class UserModel extends _UserModel
   static var _defaultsSet = false;
 
   UserModel(
-    String id, {
+    String userID, {
     String? email,
     String? displayName,
     String? photoUrl,
@@ -31,7 +31,7 @@ class UserModel extends _UserModel
         'timestamp': 0,
       });
     }
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'userID', userID);
     RealmObjectBase.set(this, 'email', email);
     RealmObjectBase.set(this, 'displayName', displayName);
     RealmObjectBase.set(this, 'photoUrl', photoUrl);
@@ -47,9 +47,9 @@ class UserModel extends _UserModel
   UserModel._();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  String get userID => RealmObjectBase.get<String>(this, 'userID') as String;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set userID(String value) => RealmObjectBase.set(this, 'userID', value);
 
   @override
   String? get email => RealmObjectBase.get<String>(this, 'email') as String?;
@@ -127,7 +127,7 @@ class UserModel extends _UserModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'id': id.toEJson(),
+      'userID': userID.toEJson(),
       'email': email.toEJson(),
       'displayName': displayName.toEJson(),
       'photoUrl': photoUrl.toEJson(),
@@ -146,10 +146,10 @@ class UserModel extends _UserModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'id': EJsonValue id,
+        'userID': EJsonValue userID,
       } =>
         UserModel(
-          fromEJson(id),
+          fromEJson(userID),
           email: fromEJson(ejson['email']),
           displayName: fromEJson(ejson['displayName']),
           photoUrl: fromEJson(ejson['photoUrl']),
@@ -169,7 +169,7 @@ class UserModel extends _UserModel
     RealmObjectBase.registerFactory(UserModel._);
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, UserModel, 'UserModel', [
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('userID', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('email', RealmPropertyType.string, optional: true),
       SchemaProperty('displayName', RealmPropertyType.string, optional: true),
       SchemaProperty('photoUrl', RealmPropertyType.string, optional: true),

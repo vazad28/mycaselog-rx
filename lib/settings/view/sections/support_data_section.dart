@@ -57,6 +57,15 @@ class SupportDataSettingsSection extends ConsumerWidget {
             const ActivableFieldsRoute().push<void>(context);
           },
         ),
+        SettingsTile(
+          title: S.of(context).search,
+          subTitle: 'List of search synonyms',
+          leading: const Icon(Icons.manage_search_rounded),
+          //trailing: const _TemplatesCount(),
+          onTap: () {
+            const SearchSynonymRoute().push<void>(context);
+          },
+        ),
       ],
     );
   }

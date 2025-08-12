@@ -50,14 +50,18 @@ class _CasesPageState extends ConsumerState<CasesPage> {
       appBar: AppBar(
         elevation: 0,
         toolbarHeight: 0,
-        //surfaceTintColor: context.colorScheme.surfaceTint,
       ),
       body: CustomScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
         ),
-        slivers: const [_CasesAppBar(), CasesSearchBar(), _CasesView()],
+        slivers: const [
+          _CasesAppBar(),
+          CasesSearchBar(),
+          SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sm)),
+          _CasesView()
+        ],
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: ScrollReactiveFabButton(
@@ -81,7 +85,8 @@ class _CasesView extends ConsumerWidget {
       data: (data) {
         if (data.isEmpty) {
           return SliverFillRemaining(
-            child: Loading(text: S.of(context).noData),
+            hasScrollBody: false,
+            child: Center(child: Text(S.of(context).noData)),
           );
         }
         return CasesView(caseModels: data);

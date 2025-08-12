@@ -72,6 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "removeUpload": MessageLookupByLibrary.simpleMessage("Remove Upload"),
     "retryUpload": MessageLookupByLibrary.simpleMessage("Retry upload"),
     "right": MessageLookupByLibrary.simpleMessage("Right"),
+    "search": MessageLookupByLibrary.simpleMessage("search"),
     "select": MessageLookupByLibrary.simpleMessage("Select"),
     "selectAction": MessageLookupByLibrary.simpleMessage("Select action"),
     "selectSignInOption": MessageLookupByLibrary.simpleMessage(

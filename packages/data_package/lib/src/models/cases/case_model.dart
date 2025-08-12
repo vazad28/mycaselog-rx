@@ -8,7 +8,7 @@ part 'case_model.g.dart';
 part 'case_model.realm.dart';
 
 enum CaseModelProps {
-  id,
+  caseID,
   patientData,
   pcpModel,
   fieldsData,
@@ -40,7 +40,7 @@ enum BasicDataModelProps {
 @JsonSerializable(explicitToJson: true)
 class _CaseModel {
   @PrimaryKey()
-  late String id;
+  late String caseID;
   late int surgeryDate = 0;
   late int createdAt = 0;
   late String? anesthesia;
@@ -73,7 +73,7 @@ class _CaseModel {
 
   CaseModel toUnmanaged() {
     return CaseModel(
-      id,
+      caseID,
       surgeryDate: surgeryDate,
       createdAt: createdAt,
       anesthesia: anesthesia,
@@ -94,8 +94,8 @@ class _CaseModel {
       patientModel: patientModel?.toUnmanaged(),
       timestamp: timestamp,
       fieldValuesJson: fieldValuesJson,
-      medias: medias.map((e) => MediaModelX.fromJson(e.toJson())).toList(),
-      notes: notes.map((e) => TimelineNoteModelX.fromJson(e.toJson())).toList(),
+      // medias: medias.map((e) => MediaModelX.fromJson(e.toJson())).toList(),
+      // notes: notes.map((e) => TimelineNoteModelX.fromJson(e.toJson())).toList(),
     );
   }
 
@@ -115,6 +115,10 @@ class _CaseModel {
         'comments': comments,
       };
 
+  /// custom field for search optimization
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  String? searchText;
+
   ///create surgery date split field
   @JsonKey(includeFromJson: false, includeToJson: false)
   String get surgeryD =>
@@ -132,7 +136,6 @@ class _CaseModel {
 extension CaseModelX on CaseModel {
   static CaseModel fromJson(Map<String, dynamic> json) {
     json['fieldsData'] ??= <dynamic>[];
-    json['assistant'] ??= <String>[];
     json['assistant'] ??= <String>[];
     return _$CaseModelFromJson(json).toUnmanaged();
   }
@@ -159,7 +162,7 @@ extension CaseModelX on CaseModel {
 /// ////////////////////////////////////////////////////////////////////
 /// basic case data fields emun
 enum PatientDataModelProps {
-  id,
+  patientID,
   crypt,
   initials,
   name,
@@ -177,7 +180,7 @@ enum PatientDataModelProps {
 @JsonSerializable(explicitToJson: true)
 class _PatientModel {
   @PrimaryKey()
-  late String? id;
+  late String? patientID;
   late String? crypt;
   @Indexed(RealmIndexType.fullText)
   late String? initials;
@@ -192,7 +195,7 @@ class _PatientModel {
 
   PatientModel toUnmanaged() {
     return PatientModel(
-      id ?? ModelUtils.uniqueID,
+      patientID ?? ModelUtils.uniqueID,
       crypt: crypt,
       initials: initials,
       name: name,
@@ -289,7 +292,7 @@ enum MediaStatus {
 @JsonSerializable(explicitToJson: true)
 class _MediaModel {
   @PrimaryKey()
-  late String id;
+  late String mediaID;
   late String authorID;
   String caseID = 'unknown';
   late String? fileType;
@@ -321,7 +324,7 @@ class _MediaModel {
 
   MediaModel toUnmanaged() {
     return MediaModel(
-      id,
+      mediaID,
       authorID,
       fileType: fileType,
       fileName: fileName,
@@ -363,7 +366,7 @@ extension MediaModelX on MediaModel {
 @JsonSerializable(explicitToJson: true)
 class _TimelineNoteModel {
   @PrimaryKey()
-  late String id;
+  late String timelineNoteID;
   String authorID = 'unknown';
   String caseID = 'unknown';
   @Indexed(RealmIndexType.fullText)
@@ -379,7 +382,7 @@ class _TimelineNoteModel {
 
   TimelineNoteModel toUnmanaged() {
     return TimelineNoteModel(
-      id,
+      timelineNoteID,
       authorID: authorID,
       caseID: caseID,
       note: note,
@@ -402,6 +405,7 @@ extension TimelineNoteModelX on TimelineNoteModel {
   }) {
     final timestamp = ModelUtils.getTimestamp;
 
+// comment
     return TimelineNoteModel(
       ModelUtils.uniqueID,
       authorID: authorID,

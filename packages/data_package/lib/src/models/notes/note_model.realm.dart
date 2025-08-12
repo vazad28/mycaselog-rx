@@ -14,7 +14,7 @@ class NoteModel extends _NoteModel
   static var _defaultsSet = false;
 
   NoteModel(
-    String id, {
+    String noteID, {
     String? authorID,
     String? title,
     String? note,
@@ -22,6 +22,7 @@ class NoteModel extends _NoteModel
     int removed = 0,
     int createdAt = 0,
     int timestamp = 0,
+    String? searchText,
   }) {
     if (!_defaultsSet) {
       _defaultsSet = RealmObjectBase.setDefaults<NoteModel>({
@@ -30,7 +31,7 @@ class NoteModel extends _NoteModel
         'timestamp': 0,
       });
     }
-    RealmObjectBase.set(this, 'id', id);
+    RealmObjectBase.set(this, 'noteID', noteID);
     RealmObjectBase.set(this, 'authorID', authorID);
     RealmObjectBase.set(this, 'title', title);
     RealmObjectBase.set(this, 'note', note);
@@ -38,14 +39,15 @@ class NoteModel extends _NoteModel
     RealmObjectBase.set(this, 'removed', removed);
     RealmObjectBase.set(this, 'createdAt', createdAt);
     RealmObjectBase.set(this, 'timestamp', timestamp);
+    RealmObjectBase.set(this, 'searchText', searchText);
   }
 
   NoteModel._();
 
   @override
-  String get id => RealmObjectBase.get<String>(this, 'id') as String;
+  String get noteID => RealmObjectBase.get<String>(this, 'noteID') as String;
   @override
-  set id(String value) => RealmObjectBase.set(this, 'id', value);
+  set noteID(String value) => RealmObjectBase.set(this, 'noteID', value);
 
   @override
   String? get authorID =>
@@ -85,6 +87,13 @@ class NoteModel extends _NoteModel
   set timestamp(int value) => RealmObjectBase.set(this, 'timestamp', value);
 
   @override
+  String? get searchText =>
+      RealmObjectBase.get<String>(this, 'searchText') as String?;
+  @override
+  set searchText(String? value) =>
+      RealmObjectBase.set(this, 'searchText', value);
+
+  @override
   Stream<RealmObjectChanges<NoteModel>> get changes =>
       RealmObjectBase.getChanges<NoteModel>(this);
 
@@ -97,7 +106,7 @@ class NoteModel extends _NoteModel
 
   EJsonValue toEJson() {
     return <String, dynamic>{
-      'id': id.toEJson(),
+      'noteID': noteID.toEJson(),
       'authorID': authorID.toEJson(),
       'title': title.toEJson(),
       'note': note.toEJson(),
@@ -105,6 +114,7 @@ class NoteModel extends _NoteModel
       'removed': removed.toEJson(),
       'createdAt': createdAt.toEJson(),
       'timestamp': timestamp.toEJson(),
+      'searchText': searchText.toEJson(),
     };
   }
 
@@ -113,10 +123,10 @@ class NoteModel extends _NoteModel
     if (ejson is! Map<String, dynamic>) return raiseInvalidEJson(ejson);
     return switch (ejson) {
       {
-        'id': EJsonValue id,
+        'noteID': EJsonValue noteID,
       } =>
         NoteModel(
-          fromEJson(id),
+          fromEJson(noteID),
           authorID: fromEJson(ejson['authorID']),
           title: fromEJson(ejson['title']),
           note: fromEJson(ejson['note']),
@@ -124,6 +134,7 @@ class NoteModel extends _NoteModel
           removed: fromEJson(ejson['removed'], defaultValue: 0),
           createdAt: fromEJson(ejson['createdAt'], defaultValue: 0),
           timestamp: fromEJson(ejson['timestamp'], defaultValue: 0),
+          searchText: fromEJson(ejson['searchText']),
         ),
       _ => raiseInvalidEJson(ejson),
     };
@@ -133,7 +144,7 @@ class NoteModel extends _NoteModel
     RealmObjectBase.registerFactory(NoteModel._);
     register(_toEJson, _fromEJson);
     return const SchemaObject(ObjectType.realmObject, NoteModel, 'NoteModel', [
-      SchemaProperty('id', RealmPropertyType.string, primaryKey: true),
+      SchemaProperty('noteID', RealmPropertyType.string, primaryKey: true),
       SchemaProperty('authorID', RealmPropertyType.string, optional: true),
       SchemaProperty('title', RealmPropertyType.string,
           optional: true, indexType: RealmIndexType.fullText),
@@ -143,6 +154,7 @@ class NoteModel extends _NoteModel
       SchemaProperty('removed', RealmPropertyType.int),
       SchemaProperty('createdAt', RealmPropertyType.int),
       SchemaProperty('timestamp', RealmPropertyType.int),
+      SchemaProperty('searchText', RealmPropertyType.string, optional: true),
     ]);
   }();
 

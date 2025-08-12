@@ -72,7 +72,8 @@ class Thumbnail extends ConsumerWidget with AppMixins {
 
     return Consumer(
       builder: (context, ref, child) {
-        final mediaModelAsync = ref.watch(mediaModelProvider(mediaModel.id));
+        final mediaModelAsync =
+            ref.watch(mediaModelProvider(mediaModel.mediaID));
 
         return AsyncValueWidget(
           value: mediaModelAsync,
@@ -98,7 +99,7 @@ class Thumbnail extends ConsumerWidget with AppMixins {
                   mediaModel.status != MediaStatus.removed)
                 MediaUploadOverlayWidget(
                   key: Key(
-                    '__media_upload_overlay_widget_${mediaModel.id}__',
+                    '__media_upload_overlay_widget_${mediaModel.mediaID}__',
                   ),
                   mediaModel: model,
                   width: width,
