@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:realm/realm.dart';
+import 'package:ui_package/ui_package.dart';
 
+import '../domain/search_view_controller.dart';
 import '../search.dart';
 
 enum SearchBarStyle { icon, bar }
@@ -11,13 +12,15 @@ class SearchView<T> extends ConsumerStatefulWidget {
   const SearchView({
     required this.anchorStyle,
     required this.onSearch,
+    required this.controller,
     this.hintText = 'search',
     this.trailingWidget,
     super.key,
   });
 
   final SearchBarStyle anchorStyle;
-  final RealmResults<T>? Function(String?) onSearch;
+  final List<Widget>? Function(String?) onSearch;
+  final SearchViewController<T> controller;
   final Widget? trailingWidget;
   final String? hintText;
 
@@ -26,51 +29,46 @@ class SearchView<T> extends ConsumerStatefulWidget {
 }
 
 class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
-  late final SearchViewController<T> controller;
-
-  Widget? _leadingIconWidget;
-  bool _currSearchTextEmpty = true;
+  List<String> _history = [];
 
   @override
   void initState() {
     super.initState();
-    controller = SearchViewController<T>(
-      ref: ref,
-      onSearch: widget.onSearch,
-    );
-
-    // Attach listener here
-    controller.searchController.addListener(_searchTextListener);
-
     // Initialize the controller and load search history after the first frame
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      controller.loadHistory();
+      _history = widget.controller.getSearchHistory;
     });
   }
 
   @override
   void dispose() {
-    controller.searchController.removeListener(_searchTextListener);
-    controller.dispose();
     super.dispose();
+  }
+
+  void _updateSearchHistory(String query) {
+    if (!_history.contains(query)) {
+      _history.insert(0, query);
+      if (_history.length > 25) _history.removeLast();
+      widget.controller.setSearchHistory(_history);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return SearchAnchor(
-      searchController: controller.searchController,
+      searchController: widget.controller.searchController,
       viewHintText: widget.hintText,
       viewLeading: BackButton(
         onPressed: () {
           Navigator.of(context).pop();
-          controller.searchController.clear();
-          controller.focusNode.unfocus();
+          widget.controller.searchController.clear();
+          widget.controller.focusNode.unfocus();
         },
       ),
       builder: (context, searchController) {
         return SearchBar(
           controller: searchController,
-          focusNode: controller.focusNode,
+          focusNode: widget.controller.focusNode,
           elevation: const WidgetStatePropertyAll(0),
           padding: const WidgetStatePropertyAll(
             EdgeInsets.symmetric(horizontal: 16),
@@ -82,94 +80,37 @@ class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
               searchController.openView();
             }
           },
-          leading: _leadingIconWidget ?? _createLeadingIconWidget(),
+          leading: const Icon(Icons.search),
           hintText: widget.hintText,
           trailing: [widget.trailingWidget ?? const SizedBox.shrink()],
         );
       },
       suggestionsBuilder: (context, _) {
-        final suggestions =
-            controller.buildSuggestions(context); // e.g. history
-        //viewOnSubmitted: (value) => controller.onSubmit(context, value.trim()),
+        final suggestions = controller.buildSuggestions(context);
+
         final results = widget.onSearch(
           controller.searchController.text,
-        ); // live filtered results
+        );
 
         final widgets = <Widget>[];
 
         // Suggestions section
         if (suggestions.isNotEmpty) {
           widgets
-            ..add(
-              const Padding(
-                padding: EdgeInsets.all(8),
-                child: Text(
-                  'Suggestions',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            )
-            ..addAll(suggestions);
+            ..add(const TitleWidget(title: 'Suggestions').paddingAll(8))
+            ..addAll(suggestions.take(3));
         }
 
         // Results section
-        if (results?.isEmpty ?? false) {
+        if (controller.searchController.text.isNotEmpty) {
           widgets
-            ..add(
-              const Padding(
-                padding: EdgeInsets.all(8),
-                child: Text(
-                  'Results',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            )
-            ..addAll(
-              results!.map(
-                (r) => ListTile(
-                  title: Text(r.toString()),
-                  onTap: () {
-                    // handle tap
-                  },
-                ),
-              ),
-            );
+            ..add(const Divider())
+            ..add(const TitleWidget(title: 'Results').paddingAll(8))
+            ..addAll(controller.buildResults(context, results));
         }
 
         return widgets;
       },
     );
-  }
-
-  Widget _createLeadingIconWidget() {
-    const iconSize = 24.0;
-
-    return SizedBox(
-      width: 24,
-      height: 48,
-      child: Center(
-        child: controller.searchController.text.isNotEmpty
-            ? GestureDetector(
-                onTap: () {
-                  controller.searchController.clear();
-                  controller.focusNode.unfocus();
-                  widget.onSearch.call(null);
-                },
-                child: const Icon(Icons.close, size: iconSize),
-              )
-            : const Icon(Icons.search, size: iconSize),
-      ),
-    );
-  }
-
-  void _searchTextListener() {
-    final newSearchTextEmpty = controller.searchController.text.isEmpty;
-
-    if (_currSearchTextEmpty != newSearchTextEmpty) {
-      setState(() {
-        _currSearchTextEmpty = newSearchTextEmpty;
-        _leadingIconWidget = _createLeadingIconWidget();
-      });
-    }
   }
 }

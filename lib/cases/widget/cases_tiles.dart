@@ -81,9 +81,11 @@ class CaseTileAvatar extends StatelessWidget {
 }
 
 class CaseTileFlat extends StatelessWidget {
-  const CaseTileFlat({required this.caseModel, super.key});
+  const CaseTileFlat(
+      {required this.caseModel, this.showMedia = true, super.key});
 
   final CaseModel caseModel;
+  final bool showMedia;
 
   @override
   Widget build(BuildContext context) {
@@ -133,10 +135,11 @@ class CaseTileFlat extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           SurgeryTile(caseModel: caseModel),
           const SizedBox(height: AppSpacing.sm),
-          MediaPreviewTile(
-            caseModel: caseModel,
-            leftPadding: AppSpacing.sm,
-          ),
+          if (showMedia)
+            MediaPreviewTile(
+              caseModel: caseModel,
+              leftPadding: AppSpacing.sm,
+            ),
         ],
       ),
     );
