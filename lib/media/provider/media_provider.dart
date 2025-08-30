@@ -76,12 +76,12 @@ class MediaNotifier extends _$MediaNotifier {
     if (searchTerm.isEmpty) throw Exception('Search term cannot be empty');
     // This will search across all cases for the given term
     final caseResults =
-        ref.watch(dbProvider).casesCollection.search(searchTerm);
+        ref.watch(dbProvider).casesCollection.searchCases(searchTerm);
 
     // list of case IDs matching the search term
     final ids = caseResults.map((e) => e.caseID);
 
-    final results = ref.watch(dbProvider).mediaCollection.search(ids);
+    final results = ref.watch(dbProvider).mediaCollection.mediaByCaseIDs(ids);
     state = AsyncValue.data(results);
   }
 }

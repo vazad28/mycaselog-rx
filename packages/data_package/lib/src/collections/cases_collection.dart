@@ -23,7 +23,9 @@ class CasesCollection extends BaseCollection<CaseModel>
   @override
   Future<void> add(CaseModel model) {
     return realm.writeAsync(() {
-      model.timestamp = ModelUtils.getTimestamp;
+      model
+        ..timestamp = ModelUtils.getTimestamp
+        ..searchText = _buildSearchText(model);
       realm.add<CaseModel>(model, update: true);
       pushToFirestore(model);
     });
@@ -70,24 +72,9 @@ class CasesCollection extends BaseCollection<CaseModel>
         : realm.query<CaseModel>('$field CONTAINS[c] \$0', [query]);
   }
 
-  /// Searches for cases containing a specific search term in various fields.
-  ///
-  /// Takes the search term as a parameter.
-  /// Performs a case-insensitive text search on diagnosis, surgery, comments,
-  /// and PatientModel initials fields.
-  /// Sorts the results by timestamp in descending order.
-  /// Returns a RealmResults object containing the matching cases.
-  RealmResults<CaseModel> search(String searchTerm) {
-    return realm.query<CaseModel>(
-      r'''
-        diagnosis TEXT $0 OR 
-        surgery TEXT $0 OR 
-        comments TEXT $0 OR 
-        patientModel.initials TEXT $0 OR 
-        patientModel.name TEXT $0 AND removed == 0 SORT(timestamp DESC)''',
-      ['$searchTerm*'],
-    );
-  }
+  /// ////////////////////////////////////////////////////////////////////
+  /// Search
+  /// ////////////////////////////////////////////////////////////////////
 
   /// stats
   /// Get cases between two timestamps among caseIDs
@@ -115,39 +102,86 @@ class CasesCollection extends BaseCollection<CaseModel>
   }
 
   RealmResults<CaseModel> searchCases(String searchTerm) {
-    final query = _createSearchQuery(searchTerm);
-    return realm.query<CaseModel>(r'removed == $0 AND $1', [0, query]);
+    // 1. Get the search-specific query string.
+    final searchQuery = _createSearchQuery(searchTerm);
+
+    // 2. Combine the static and dynamic parts of the query string.
+    final fullQueryString = 'removed == \$0 AND ($searchQuery)';
+
+    return realm.query<CaseModel>(fullQueryString, [0]);
   }
+
+  Future<void> buildSearchIndex() async {
+    await realm.writeAsync(() {
+      for (final caseModel in realm.all<CaseModel>()) {
+        final searchText = _buildSearchText(caseModel);
+        if (caseModel.searchText != searchText) {
+          caseModel.searchText = searchText;
+        }
+      }
+    });
+  }
+
+  //searchMedia(String searchTerm) {}
 
   /// ////////////////////////////////////////////////////////////////////
   /// Local Methods
   /// ////////////////////////////////////////////////////////////////////
   String _createSearchQuery(String searchTerm) {
-    // User's search input
-    final normalizedInput = searchTerm.toLowerCase();
+    try {
+      // User's search input
+      final normalizedInput = searchTerm.toLowerCase();
 
-    // Query the Synonym table for a matching synonym.
-    final synonymEntry = realm.query<SearchSynonym>(
-        r'synonymTerms CONTAINS \$0', [normalizedInput]).firstOrNull;
+      // Query the Synonym table for a matching synonym.
+      final synonymEntry = realm.query<SearchSynonym>(
+        r'primaryTerm CONTAINS $0 OR synonymTerms CONTAINS $0',
+        [normalizedInput],
+      ).firstOrNull;
 
-    // Build the list of all search terms, starting with the user's input.
-    final allSearchTerms = <String>[normalizedInput];
+      // Build the list of all search terms, starting with the user's input.
+      final allSearchTerms = <String>[normalizedInput];
 
-    if (synonymEntry != null) {
-      // If a synonym is found, add its synonyms to the list.
-      allSearchTerms
-          .addAll(synonymEntry.synonymTerms.map((term) => term.toLowerCase()));
+      if (synonymEntry != null) {
+        // If a synonym is found, add its synonyms to the list.
+        allSearchTerms.addAll(
+          synonymEntry.synonymTerms.map((term) => term.toLowerCase()),
+        );
+      }
+
+      // Remove duplicates using a Set
+      final uniqueSearchTerms = allSearchTerms.toSet().toList();
+
+      // Split the input into individual words
+      // final uniqueSearchTerms =
+      //     normalizedInput.split(RegExp(r'\W+')).toSet().toList();
+
+      // Create a list of 'searchText CONTAINS "word"' clauses
+      final queryParts = uniqueSearchTerms.map((term) {
+        final escapedTerm = term.trim().replaceAll("'", "''");
+        return 'searchText CONTAINS "$escapedTerm"';
+      }).join(' OR ');
+      return queryParts;
+    } on Exception catch (e) {
+      print(e.toString());
+      throw e;
     }
+  }
 
-    // Remove duplicates using a Set
-    final uniqueSearchTerms = allSearchTerms.toSet().toList();
+  /// ////////////////////////////////////////////////////////////////////
+  // The helper method to combine searchable fields
+  String _buildSearchText(CaseModel caseModel) {
+    final searchableFields = <String?>[
+      caseModel.diagnosis,
+      caseModel.surgery,
+      caseModel.comments,
+      caseModel.patientModel?.initials,
+      caseModel.patientModel?.name,
+    ];
 
-    // Now, build and execute your final query on the CaseModel table.
-    final queryParts = uniqueSearchTerms.map((term) {
-      final escapedTerm = term.replaceAll("'", "''");
-      return 'searchText CONTAINS "$escapedTerm"';
-    }).join(' OR ');
-
-    return queryParts;
+    // Concatenate and normalize the non-null fields
+    return searchableFields
+        .where((e) => e != null && e.isNotEmpty)
+        .join(' ')
+        .toLowerCase();
   }
 }

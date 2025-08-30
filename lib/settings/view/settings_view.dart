@@ -24,6 +24,11 @@ class SettingsView extends ConsumerWidget {
           const SettingsTileDivider(full: true),
           const SupportDataSettingsSection(),
 
+          /// Search Data setting
+          SettingsTileHeader(title: S.of(context).search.toUpperCase()),
+          const SettingsTileDivider(full: true),
+          const SearchSettingsSection(),
+
           /// Sync Data setting
           SettingsTileHeader(title: S.of(context).sync.toUpperCase()),
           const SettingsTileDivider(full: true),

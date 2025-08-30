@@ -3,6 +3,7 @@ export './app_spacers.dart';
 export './app_spacing.dart';
 export './constrained_centered_widget.dart';
 export './dot_widget.dart';
+export './dots_indicator.dart';
 export './fab_button.dart';
 export './form_submit_button_bar.dart';
 export './form_widgets.dart';

@@ -62,5 +62,6 @@
   "untitled": "Untitled",
   "unknownAppFailure": "Unknown App Failure",
   "unknownAppActionFailure": "Unknown app action failure",
-  "search": "search"
+  "search": "search",
+  "recreateSearchIndex": "Recreate search index"
 }

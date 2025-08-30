@@ -1,119 +1,135 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/widgets/expandable_actions.dart';
+import '../../search/view/search_bar_view.dart';
 import '../stats.dart';
-import 'stats_search_anchor.dart';
+import 'stats_cases_count_widget.dart';
 
 part 'stats_search_phrase_list.dart';
 
-// class StatsSearchBar extends ConsumerWidget
-//     with StatsMixin
-//     implements PreferredSizeWidget {
-//   const StatsSearchBar({super.key});
+class StatsSearchBar extends ConsumerWidget implements PreferredSizeWidget {
+  const StatsSearchBar({super.key});
 
-//   @override
-//   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final orientation = MediaQuery.of(context).orientation;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final orientation = MediaQuery.of(context).orientation;
 
-//     final controller =
-//         ref.watch(statsNotifierProvider.notifier).searchController;
+    return orientation == Orientation.landscape
+        ? AppBar(
+            elevation: 0,
+            toolbarHeight: 0,
+            surfaceTintColor: context.colorScheme.surfaceTint,
+          )
+        : AppBar(
+            backgroundColor: context.colorScheme.surfaceTint,
+            titleSpacing: AppSpacing.md,
+            toolbarHeight: kToolbarHeight + AppSpacing.md,
+            elevation: 0,
+            title: const _StatsSearchBar(),
+          );
+  }
+}
 
-//     return orientation == Orientation.landscape
-//         ? AppBar(
-//             elevation: 0,
-//             toolbarHeight: 0,
-//             surfaceTintColor: context.colorScheme.primary,
-//           )
-//         : AppBar(
-//             backgroundColor: context.colorScheme.primary,
-//             titleSpacing: AppSpacing.md,
-//             toolbarHeight: kToolbarHeight + AppSpacing.md,
-//             elevation: 0,
-//             title: StatsSearchAnchor(
-//               hintText: 'search stats',
-//               onTap: (String? searchTermTokenized) {
-//                 searchStats(ref, searchTermTokenized, null);
-//               },
-//               searchController: controller,
-//               suggestions: StatsSearchPhrasesList(searchController: controller),
-//               trailing: const [
-//                 _StatsResultCount(),
-//               ],
-//             ),
-//             actions: [
-//               _StatsSearchBarTrailing(searchController: controller),
-//               const SizedBox(width: AppSpacing.sm),
-//             ],
-//           );
-//   }
-// }
+class _StatsSearchBar extends ConsumerStatefulWidget {
+  const _StatsSearchBar({super.key});
 
-// class _StatsResultCount extends ConsumerWidget {
-//   const _StatsResultCount();
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      __StatsSearchBarState();
+}
 
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final statsDataModelAsync = ref.watch(statsDataProvider);
-//     final textStyle = Theme.of(context).textTheme.bodyMedium;
+class __StatsSearchBarState extends ConsumerState<_StatsSearchBar> {
+  // final _controller = ExpandableActionsController();
 
-//     final child = statsDataModelAsync.maybeWhen(
-//       success: (chartDataModel) => Padding(
-//         padding: const EdgeInsets.only(right: AppSpacing.sm),
-//         child: Text(
-//           chartDataModel.data
-//               .map((e) => e.data)
-//               .toList()
-//               .flattened
-//               .length
-//               .toString(),
-//           textAlign: TextAlign.center,
-//           style: textStyle,
-//         ),
-//       ),
-//       failure: (f) => const Text(' '),
-//       orElse: () => const Text('0'),
-//     );
+  // late ExpandableActions _expandableActions;
 
-//     return AnimatedSwitcher(
-//       duration: const Duration(milliseconds: 300),
-//       transitionBuilder: (Widget child, Animation<double> animation) {
-//         return FadeTransition(opacity: animation, child: child);
-//       },
-//       child: child,
-//     );
-//   }
-// }
+  @override
+  void initState() {
+    super.initState();
+    //_buildExpandableActions();
+  }
 
-// class _StatsSearchBarTrailing extends ConsumerWidget {
-//   const _StatsSearchBarTrailing({required this.searchController});
+  @override
+  void dispose() {
+    super.dispose();
+  }
 
-//   final SearchController searchController;
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     //final chartReqModel = ref.watch(statsNotifierProvider);
+  // void _buildExpandableActions() {
+  //   _expandableActions = ExpandableActions(
+  //     controller: _controller,
+  //     actions: [
+  //       /// Case tile style toggle action
+  //       ExpandableActionItem(
+  //         iconBuilder: (context) => Consumer(
+  //           builder: (context, ref, _) {
+  //             final style = ref.watch(caseTileStyleProvider);
+  //             final icons = [
+  //               Icons.list_alt_outlined,
+  //               Icons.format_list_bulleted,
+  //               Icons.storage,
+  //             ];
+  //             return Icon(icons[style]);
+  //           },
+  //         ),
+  //         onTap: () {
+  //           final notifier = ref.read(caseTileStyleProvider.notifier);
+  //           final current = ref.read(caseTileStyleProvider);
+  //           final next = current == 2 ? 0 : current + 1;
+  //           notifier.update(next);
+  //         },
+  //         tooltip: 'Toggle view',
+  //       ),
 
-//     return AnimatedSwitcher(
-//       duration: const Duration(milliseconds: 300),
-//       transitionBuilder: (Widget child, Animation<double> animation) {
-//         return FadeTransition(opacity: animation, child: child);
-//       },
-//       child: ((chartReqModel.searchTerm?.isNotEmpty ?? false) ||
-//               (chartReqModel.filterClause?.isNotEmpty ?? false))
-//           ? IconButton.filled(
-//               color: context.colorScheme.onPrimary,
-//               visualDensity: VisualDensity.compact,
-//               icon: const Icon(Icons.close),
-//               onPressed: () {
-//                 searchStats(ref, null, null);
-//                 searchController.clear();
-//               },
-//             )
-//           : const SizedBox.shrink(),
-//     );
-//   }
-// }
+  //       /// Case Tile Border Style Toggle
+  //       ExpandableActionItem(
+  //         iconBuilder: (context) => Consumer(
+  //           builder: (context, ref, _) {
+  //             final style = ref.watch(caseTileBorderStyleProvider);
+  //             final icons = [
+  //               Icons.border_all,
+  //               Icons.border_bottom,
+  //               Icons.border_clear,
+  //             ];
+  //             return Icon(icons[style]);
+  //           },
+  //         ),
+  //         onTap: () {
+  //           final notifier = ref.read(caseTileBorderStyleProvider.notifier);
+  //           final current = ref.read(caseTileBorderStyleProvider);
+  //           final next = current == 2 ? 0 : current + 1;
+  //           notifier.update(next);
+  //         },
+  //         tooltip: 'Toggle border style',
+  //       ),
+  //     ],
+  //   );
+  // }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: SearchBarView(
+            onSearch: (searchTerm) {
+              ref
+                  .watch(statsSearchNotifierProvider.notifier)
+                  .updateSearchTerm(searchTerm);
+            },
+            onReset: () =>
+                ref.watch(statsSearchNotifierProvider.notifier).resetSearch(),
+            hintText: 'Search stats',
+            trailingWidgets: const [StatsCasesCountWidget()],
+          ),
+        ), // Your search bar widget
+        const SizedBox(width: 8),
+      ],
+    );
+  }
+}

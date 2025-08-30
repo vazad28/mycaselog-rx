@@ -498,6 +498,16 @@ class S {
   String get search {
     return Intl.message('search', name: 'search', desc: '', args: []);
   }
+
+  /// `Recreate search index`
+  String get recreateSearchIndex {
+    return Intl.message(
+      'Recreate search index',
+      name: 'recreateSearchIndex',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

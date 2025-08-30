@@ -69,6 +69,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "noData": MessageLookupByLibrary.simpleMessage("No Data"),
     "ok": MessageLookupByLibrary.simpleMessage("ok"),
     "option": MessageLookupByLibrary.simpleMessage("Option"),
+    "recreateSearchIndex": MessageLookupByLibrary.simpleMessage(
+      "Recreate search index",
+    ),
     "removeUpload": MessageLookupByLibrary.simpleMessage("Remove Upload"),
     "retryUpload": MessageLookupByLibrary.simpleMessage("Retry upload"),
     "right": MessageLookupByLibrary.simpleMessage("Right"),

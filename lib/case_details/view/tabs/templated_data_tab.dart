@@ -29,7 +29,8 @@ class CaseDetailsTemplatedDataTab extends ConsumerWidget {
                 else
                   SliverList(
                     key: Key(
-                        '__case_details_templated_tab_${caseModel.timestamp}__',),
+                      '__case_details_templated_tab_${caseModel.timestamp}__',
+                    ),
                     delegate: SliverChildListDelegate([
                       _CaseTemplateWidget(caseModel: caseModel),
                     ]),
@@ -52,7 +53,7 @@ class _CaseTemplateWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final templateModelAsync = ref.watch(caseDetailsTemplateModelProvider);
 
-    return AsyncValueWidget(
+    return AsyncValueWidget<TemplateModel?>(
       value: templateModelAsync,
       data: (templateModel) {
         if (templateModel == null) return const SizedBox.shrink();

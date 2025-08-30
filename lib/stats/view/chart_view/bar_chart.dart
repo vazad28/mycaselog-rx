@@ -1,60 +1,46 @@
-part of './chart_views.dart';
+part of 'chart_view.dart'; // The provider with time selection state
 
-class StatsLineChart extends ConsumerWidget {
-  const StatsLineChart({super.key});
+class StatsBarChart extends ConsumerWidget with StatsMixin {
+  const StatsBarChart({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final chartData = ref.watch(chartDataNotifierProvider);
     final timeSelectionState = ref.watch(timeSelectionNotifierProvider);
 
-    if (chartData.data.isEmpty) {
-      return const SizedBox(
-        height: 250,
-        child: Center(child: Text('No chart data available.')),
-      );
-    }
-
-    final spots =
-        chartData.data.map((e) => FlSpot(e.x.toDouble(), e.y)).toList();
+    if (chartData.data.isEmpty) return const NoChartData();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: LineChart(
-        LineChartData(
-          lineBarsData: [
-            LineChartBarData(
-              spots: spots,
-              isCurved: true,
-              color: Theme.of(context).primaryColor,
-              barWidth: 3,
-              isStrokeCapRound: true,
-              belowBarData: BarAreaData(show: false),
-            ),
-          ],
-          minY: 0,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: BarChart(
+        BarChartData(
+          alignment: BarChartAlignment.spaceAround,
           maxY: chartData.maxY * 1.2,
+          barTouchData: const BarTouchData(
+              enabled: false), // Disable tooltips for a clean look
           titlesData: FlTitlesData(
             show: true,
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
-                reservedSize: 30,
                 getTitlesWidget: (value, meta) {
-                  String titleText = '';
+                  var titleText = '';
+                  // Determine the x-axis title based on the grouping
                   if (timeSelectionState.selectedMonth != null &&
                       timeSelectionState.selectedYear != null) {
+                    // Grouping by day
                     titleText = '${value.toInt()}';
                   } else if (timeSelectionState.selectedYear != null) {
+                    // Grouping by month, format the month number to a name
                     final monthNumber = value.toInt();
                     titleText =
                         DateFormat('MMM').format(DateTime(2000, monthNumber));
                   } else {
+                    // Grouping by year
                     titleText = '${value.toInt()}';
                   }
-                  return SideTitleWidget(
-                    meta: meta, // Pass axisSide from the meta object
-                    space: 4,
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8),
                     child:
                         Text(titleText, style: const TextStyle(fontSize: 12)),
                   );
@@ -79,11 +65,24 @@ class StatsLineChart extends ConsumerWidget {
           gridData: const FlGridData(show: false),
           borderData: FlBorderData(
             show: true,
-            border: const Border(
-              bottom: BorderSide(color: Colors.grey, width: 1),
-              left: BorderSide(color: Colors.grey, width: 1),
+            border: Border(
+              bottom: BorderSide(color: StatsConsts.chartMarkerColor, width: 1),
+              left: BorderSide(color: StatsConsts.chartMarkerColor, width: 1),
             ),
           ),
+          barGroups: chartData.data.map((item) {
+            return BarChartGroupData(
+              x: item.x,
+              barRods: [
+                BarChartRodData(
+                  toY: item.y,
+                  color: item.barColor,
+                  width: 15,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ],
+            );
+          }).toList(),
         ),
       ),
     );

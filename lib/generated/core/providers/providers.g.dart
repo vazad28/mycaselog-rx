@@ -419,12 +419,12 @@ final connectivityNotifierProvider = AutoDisposeAsyncNotifierProvider<
 typedef _$ConnectivityNotifier
     = AutoDisposeAsyncNotifier<InternetConnectionStatus>;
 String _$caseModelSearchIndexerHash() =>
-    r'ea665cca77d54a8d7a764eee2971648aaba7be83';
+    r'3985798a907fad5380ebf8733d80ee7e42edaf78';
 
 /// See also [CaseModelSearchIndexer].
 @ProviderFor(CaseModelSearchIndexer)
 final caseModelSearchIndexerProvider =
-    AutoDisposeNotifierProvider<CaseModelSearchIndexer, void>.internal(
+    NotifierProvider<CaseModelSearchIndexer, void>.internal(
   CaseModelSearchIndexer.new,
   name: r'caseModelSearchIndexerProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -434,7 +434,7 @@ final caseModelSearchIndexerProvider =
   allTransitiveDependencies: null,
 );
 
-typedef _$CaseModelSearchIndexer = AutoDisposeNotifier<void>;
+typedef _$CaseModelSearchIndexer = Notifier<void>;
 String _$themeConfigHash() => r'7c8b580b0fe337df3e3a5d85fb7141e00b474465';
 
 /// See also [ThemeConfig].

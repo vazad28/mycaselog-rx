@@ -53,77 +53,76 @@ class _TimeSelectorViewState extends ConsumerState<TimeSelectorView> {
     final timeSelectionState = ref.watch(timeSelectionNotifierProvider);
     final theme = Theme.of(context);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Column(
-        children: [
-          SingleChildScrollView(
-            controller: _monthsScrollController,
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: timeSelectionState.months.map((month) {
-                final isSelected = timeSelectionState.selectedMonth == month;
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: OutlinedButton(
-                    onPressed: () {
-                      // **TOGGLE LOGIC**: If selected, set to null; otherwise, set to the month.
-                      final newMonth = isSelected ? null : month;
-                      ref
-                          .watch(timeSelectionNotifierProvider.notifier)
-                          .updateMonth(newMonth);
-                    },
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor:
-                          isSelected ? theme.primaryColor : Colors.transparent,
-                    ),
-                    child: Text(
-                      month,
-                      style: TextStyle(
-                        color: isSelected
-                            ? theme.colorScheme.onPrimary
-                            : theme.colorScheme.onSurface,
-                      ),
+    return Column(
+      children: [
+        SingleChildScrollView(
+          controller: _monthsScrollController,
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: timeSelectionState.months.map((month) {
+              final isSelected = timeSelectionState.selectedMonth == month;
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: OutlinedButton(
+                  onPressed: () {
+                    // **TOGGLE LOGIC**: If selected, set to null; otherwise, set to the month.
+                    final newMonth = isSelected ? null : month;
+                    ref
+                        .watch(timeSelectionNotifierProvider.notifier)
+                        .updateMonth(newMonth);
+                  },
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: isSelected
+                        ? StatsConsts.chartTimerActiveButtonColor
+                        : Colors.transparent,
+                  ),
+                  child: Text(
+                    month,
+                    style: TextStyle(
+                      color: isSelected
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.surface,
                     ),
                   ),
-                );
-              }).toList(),
-            ),
+                ),
+              );
+            }).toList(),
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: timeSelectionState.years.map((year) {
-                final isSelected = timeSelectionState.selectedYear == year;
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: OutlinedButton(
-                    onPressed: () {
-                      // **TOGGLE LOGIC**: If selected, set to null; otherwise, set to the year.
-                      final newYear = isSelected ? null : year;
-                      ref
-                          .watch(timeSelectionNotifierProvider.notifier)
-                          .updateYear(newYear);
-                    },
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor:
-                          isSelected ? theme.primaryColor : Colors.transparent,
-                    ),
-                    child: Text(
-                      year,
-                      style: TextStyle(
-                        color: isSelected
-                            ? theme.colorScheme.onPrimary
-                            : theme.colorScheme.onSurface,
-                      ),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: timeSelectionState.years.map((year) {
+              final isSelected = timeSelectionState.selectedYear == year;
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: OutlinedButton(
+                  onPressed: () {
+                    // **TOGGLE LOGIC**: If selected, set to null; otherwise, set to the year.
+                    final newYear = isSelected ? null : year;
+                    ref
+                        .watch(timeSelectionNotifierProvider.notifier)
+                        .updateYear(newYear);
+                  },
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: isSelected
+                        ? StatsConsts.chartTimerActiveButtonColor
+                        : Colors.transparent,
+                  ),
+                  child: Text(
+                    year,
+                    style: TextStyle(
+                      color: isSelected
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.surface,
                     ),
                   ),
-                );
-              }).toList(),
-            ),
+                ),
+              );
+            }).toList(),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

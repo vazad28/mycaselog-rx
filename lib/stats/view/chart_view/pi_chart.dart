@@ -1,4 +1,4 @@
-part of './chart_views.dart';
+part of 'chart_view.dart';
 
 class StatsPieChart extends ConsumerWidget {
   const StatsPieChart({super.key});
@@ -8,14 +8,9 @@ class StatsPieChart extends ConsumerWidget {
     final chartData = ref.watch(chartDataNotifierProvider);
     final timeSelectionState = ref.watch(timeSelectionNotifierProvider);
 
-    final factor = 250 ~/ chartData.data.length;
+    if (chartData.data.isEmpty) return NoChartData();
 
-    if (chartData.data.isEmpty) {
-      return const SizedBox(
-        height: 250,
-        child: Center(child: Text('No chart data available.')),
-      );
-    }
+    final factor = 250 ~/ chartData.data.length;
 
     final sections = chartData.data.asMap().entries.map((entry) {
       final index = entry.key;

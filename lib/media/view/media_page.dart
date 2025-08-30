@@ -11,7 +11,7 @@ import 'package:ui_package/ui_package.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../../media_gallery/media_gallery.dart';
 import '../media.dart';
-import '../widget/media_search_bar.dart';
+import '../search/media_search_bar.dart';
 
 part 'media_view.dart';
 

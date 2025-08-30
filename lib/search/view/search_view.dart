@@ -1,112 +1,154 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../domain/search_view_controller.dart';
-import '../search.dart';
+import '../domain/search_delegate.dart';
 
 enum SearchBarStyle { icon, bar }
 
 class SearchView<T> extends ConsumerStatefulWidget {
   const SearchView({
-    required this.anchorStyle,
-    required this.onSearch,
-    required this.controller,
-    this.hintText = 'search',
-    this.trailingWidget,
+    required this.searchDelegate,
+    this.anchorStyle = SearchBarStyle.bar,
+    this.hintText = 'Search...',
+    this.onSelected,
     super.key,
   });
 
-  final SearchBarStyle anchorStyle;
-  final List<Widget>? Function(String?) onSearch;
-  final SearchViewController<T> controller;
-  final Widget? trailingWidget;
-  final String? hintText;
+  final CustomSearchDelegate<T> searchDelegate;
+  final String hintText;
+  final void Function(T)? onSelected;
+  final SearchBarStyle? anchorStyle;
 
   @override
   ConsumerState<SearchView<T>> createState() => _SearchViewState<T>();
 }
 
 class _SearchViewState<T> extends ConsumerState<SearchView<T>> {
-  List<String> _history = [];
+  late SearchController _searchController;
+  late FocusNode _focusNode;
+
+  SearchController get searchController => _searchController;
+  FocusNode get focusNode => _focusNode;
+
+  Timer? _debounce;
+  //List<String> _history = [];
 
   @override
   void initState() {
     super.initState();
-    // Initialize the controller and load search history after the first frame
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      _history = widget.controller.getSearchHistory;
-    });
+    _searchController = SearchController();
+    _focusNode = FocusScopeNode();
+
+    // if the search bar lose focus add the text to search history
+    // _focusNode.addListener(() {
+    //   if (!_focusNode.hasFocus && _searchController.text.length > 1) {
+    //     _updateHistory();
+    //   }
+    // });
   }
+
+  // void _updateHistory() {
+  //   final query = _searchController.text;
+  //   if (query.isEmpty) return;
+  //   if (!_history.contains(query)) {
+  //     _history.insert(0, query);
+  //     if (_history.length > 25) _history.removeLast();
+  //   }
+  // }
 
   @override
   void dispose() {
     super.dispose();
-  }
-
-  void _updateSearchHistory(String query) {
-    if (!_history.contains(query)) {
-      _history.insert(0, query);
-      if (_history.length > 25) _history.removeLast();
-      widget.controller.setSearchHistory(_history);
-    }
+    _searchController.dispose();
+    _focusNode.dispose();
+    _debounce?.cancel();
   }
 
   @override
   Widget build(BuildContext context) {
+    // The main build method no longer watches the controller.
+    // This part of the widget will not rebuild when history changes.
     return SearchAnchor(
-      searchController: widget.controller.searchController,
+      searchController: _searchController,
       viewHintText: widget.hintText,
       viewLeading: BackButton(
         onPressed: () {
           Navigator.of(context).pop();
-          widget.controller.searchController.clear();
-          widget.controller.focusNode.unfocus();
+          _searchController.clear();
+          _focusNode.unfocus();
         },
       ),
-      builder: (context, searchController) {
+      viewOnOpen: () {
+        // _history = widget.searchDelegate.getSearchHistory(ref, null);
+      },
+      viewOnClose: () {
+        widget.searchDelegate.setSearchHistory(ref, _searchController.text);
+      },
+      viewTrailing: [
+        if (_searchController.text.isEmpty)
+          const SizedBox.shrink()
+        else
+          IconButton(onPressed: () {}, icon: const Icon(Icons.close)),
+      ],
+      builder: (context, controller) {
         return SearchBar(
-          controller: searchController,
-          focusNode: widget.controller.focusNode,
+          controller: controller,
+          focusNode: _focusNode,
           elevation: const WidgetStatePropertyAll(0),
           padding: const WidgetStatePropertyAll(
             EdgeInsets.symmetric(horizontal: 16),
           ),
-          onTap: searchController.openView,
+          onTap: () => searchController.openView(),
           onChanged: (query) {
-            widget.onSearch(query); // search as you type
+            if (_debounce?.isActive ?? false) _debounce!.cancel();
+            _debounce = Timer(const Duration(milliseconds: 200), () {
+              widget.searchDelegate.search(ref, _searchController.text);
+            });
+
             if (!searchController.isOpen) {
               searchController.openView();
             }
           },
           leading: const Icon(Icons.search),
           hintText: widget.hintText,
-          trailing: [widget.trailingWidget ?? const SizedBox.shrink()],
+          //trailing: [widget.trailingWidget ?? const SizedBox.shrink()],
         );
       },
-      suggestionsBuilder: (context, _) {
-        final suggestions = controller.buildSuggestions(context);
+      // viewBuilder:(suggestions) {
+      //   List
+      // },
+      suggestionsBuilder: (context, controller) {
+        final suggestions = widget.searchDelegate
+            .getSearchSuggestions(ref, controller.text)
+            .take(3);
 
-        final results = widget.onSearch(
-          controller.searchController.text,
-        );
+        final results = widget.searchDelegate.search(ref, controller.text);
 
         final widgets = <Widget>[];
 
         // Suggestions section
         if (suggestions.isNotEmpty) {
-          widgets
-            ..add(const TitleWidget(title: 'Suggestions').paddingAll(8))
-            ..addAll(suggestions.take(3));
+          widgets.add(
+            widget.searchDelegate.buildSuggestions(
+              context,
+              suggestions,
+              onTap: (suggestion) {
+                controller.text = suggestion;
+                _focusNode.unfocus();
+              },
+            ),
+          );
         }
 
         // Results section
-        if (controller.searchController.text.isNotEmpty) {
+        if (controller.text.isNotEmpty) {
           widgets
             ..add(const Divider())
             ..add(const TitleWidget(title: 'Results').paddingAll(8))
-            ..addAll(controller.buildResults(context, results));
+            ..addAll(widget.searchDelegate.buildResults(results));
         }
 
         return widgets;

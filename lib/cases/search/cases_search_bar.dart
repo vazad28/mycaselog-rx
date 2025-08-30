@@ -1,10 +1,9 @@
-import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../core/widgets/expandable_actions.dart';
-import '../../search/view/search_view.dart';
+import '../../search/search.dart';
 import '../provider/cases_provider.dart';
 import 'cases_count_widget.dart';
 
@@ -24,6 +23,11 @@ class _CasesSearchBarState extends ConsumerState<CasesSearchBar> {
   void initState() {
     super.initState();
     _buildExpandableActions();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   void _buildExpandableActions() {
@@ -90,19 +94,16 @@ class _CasesSearchBarState extends ConsumerState<CasesSearchBar> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
-            child: SearchView<CaseModel>(
-              anchorStyle: SearchBarStyle.bar,
-              hintText: 'Search cases',
+            child: SearchBarView(
               onSearch: (searchTerm) {
-                if (searchTerm == null || searchTerm.isEmpty) {
-                  ref.watch(casesNotifierProvider.notifier).resetSearch();
-                  return null;
-                }
-                return ref
+                ref
                     .watch(casesNotifierProvider.notifier)
                     .searchCases(searchTerm);
               },
-              trailingWidget: const CasesCountWidget(),
+              onReset: () =>
+                  ref.watch(casesNotifierProvider.notifier).resetSearch(),
+              hintText: 'Search cases',
+              trailingWidgets: const [CasesCountWidget()],
             ),
           ), // Your search bar widget
           const SizedBox(width: 8),
@@ -112,50 +113,3 @@ class _CasesSearchBarState extends ConsumerState<CasesSearchBar> {
     );
   }
 }
-
-// class _CaseTileStyleToggle extends ConsumerWidget {
-//   const _CaseTileStyleToggle();
-
-//   static const _tileDisplayIcons = [
-//     Icon(Icons.list_alt_outlined),
-//     Icon(Icons.format_list_bulleted),
-//     Icon(Icons.storage),
-//   ];
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final caseTileStyle = ref.watch(caseTileStyleProvider);
-
-//     return IconButton(
-//       onPressed: () {
-//         final toggledStyle = caseTileStyle == 2 ? 0 : caseTileStyle + 1;
-//         ref.watch(caseTileStyleProvider.notifier).update(toggledStyle);
-//       },
-//       icon: _tileDisplayIcons[caseTileStyle],
-//     );
-//   }
-// }
-
-// class _CaseTileBorderStyleToggle extends ConsumerWidget {
-//   const _CaseTileBorderStyleToggle();
-
-//   static const _tileDisplayIcons = [
-//     Icon(Icons.border_all),
-//     Icon(Icons.border_bottom),
-//     Icon(Icons.border_clear),
-//   ];
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final caseTileBorderStyle = ref.watch(caseTileBorderStyleProvider);
-
-//     return IconButton(
-//       onPressed: () {
-//         final toggledStyle =
-//             caseTileBorderStyle == 2 ? 0 : caseTileBorderStyle + 1;
-//         ref.watch(caseTileBorderStyleProvider.notifier).update(toggledStyle);
-//       },
-//       icon: _tileDisplayIcons[caseTileBorderStyle],
-//     );
-//   }
-// }

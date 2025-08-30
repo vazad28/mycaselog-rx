@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../search/search.dart';
 import '../../search/view/search_view.dart';
 import '../media.dart';
 import 'media_count_widget.dart';
@@ -28,19 +29,16 @@ class _MediaSearchBarState extends ConsumerState<MediaSearchBar> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
-            child: SearchView<MediaModel>(
-              anchorStyle: SearchBarStyle.bar,
-              hintText: 'Search media',
+            child: SearchBarView(
               onSearch: (searchTerm) {
-                if (searchTerm == null || searchTerm.isEmpty) {
-                  ref.watch(mediaNotifierProvider.notifier).resetSearch();
-                  return;
-                }
                 ref
                     .watch(mediaNotifierProvider.notifier)
                     .searchMedia(searchTerm);
               },
-              trailingWidget: const MediaCountWidget(),
+              onReset: () =>
+                  ref.watch(mediaNotifierProvider.notifier).resetSearch(),
+              hintText: 'Search media',
+              trailingWidgets: const [MediaCountWidget()],
             ),
           ), // Your search bar widget
           const SizedBox(width: AppSpacing.sm),

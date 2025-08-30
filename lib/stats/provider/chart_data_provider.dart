@@ -42,7 +42,7 @@ class ChartDataNotifier extends _$ChartDataNotifier {
         ChartDataModel(
           x: xValue,
           y: casesForGroup.length.toDouble(),
-          barColor: Colors.blue,
+          barColor: StatsConsts.chartColor,
         ),
       );
     });

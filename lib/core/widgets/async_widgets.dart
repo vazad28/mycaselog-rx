@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class AsyncValueWidget<T> extends StatelessWidget {
+class AsyncValueWidget<T extends Object?> extends StatelessWidget {
   const AsyncValueWidget({
     required this.value,
     required this.data,
@@ -20,7 +20,7 @@ class AsyncValueWidget<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return value.when(
       data: data,
-      loading: () => Center(child: loading ?? const SizedBox.shrink()),
+      loading: () => loading ?? const SizedBox.shrink(),
       error: (err, __) => _AsyncErrorWidget(err),
     );
   }
@@ -45,10 +45,9 @@ class AsyncValueSliverWidget<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return value.when(
       data: data,
-      loading:
-          () => SliverToBoxAdapter(
-            child: Center(child: loading ?? const SizedBox.shrink()),
-          ),
+      loading: () => SliverToBoxAdapter(
+        child: loading ?? const SizedBox.shrink(),
+      ),
       error: (err, __) => SliverToBoxAdapter(child: _AsyncErrorWidget(err)),
     );
   }
@@ -60,13 +59,11 @@ class _AsyncErrorWidget extends StatelessWidget {
   final Object err;
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        err.toString(),
-        style: Theme.of(
-          context,
-        ).textTheme.headlineSmall!.copyWith(color: Colors.red),
-      ),
+    return Text(
+      err.toString(),
+      style: Theme.of(
+        context,
+      ).textTheme.headlineSmall!.copyWith(color: Colors.red),
     );
   }
 }

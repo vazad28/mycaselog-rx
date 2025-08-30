@@ -125,16 +125,17 @@ class SettingsTileDivider extends StatelessWidget {
 
 /// setting stile trailign widget
 class SettingsTrailing extends StatelessWidget {
-  const SettingsTrailing({super.key, this.text, this.icon});
+  const SettingsTrailing({super.key, this.text, this.child});
 
-  final Icon? icon;
+  final Widget? child;
   final String? text;
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      text ?? '',
-      style: context.textTheme.titleSmall,
-    );
+    return child ??
+        Text(
+          text ?? '',
+          style: context.textTheme.titleSmall,
+        );
   }
 }

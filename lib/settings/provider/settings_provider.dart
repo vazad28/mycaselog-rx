@@ -1,5 +1,7 @@
 import 'package:data_package/data_package.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:ui_package/ui_package.dart';
 
 import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
@@ -67,5 +69,28 @@ class TemplatesCount extends _$TemplatesCount {
 
     ref.onDispose(sub.cancel);
     return 0;
+  }
+}
+
+@riverpod
+class SearchIndexerStatus extends _$SearchIndexerStatus {
+  @override
+  Future<void> build() async {
+    return;
+  }
+
+  Future<void> createIndex() async {
+    state = const AsyncLoading();
+    try {
+      await delay(1000);
+      await ref.read(dbProvider).casesCollection.buildSearchIndex();
+      await delay(1000);
+      ref
+          .watch(dialogServiceProvider)
+          .showSnackBar('Search index created successfully');
+      state = const AsyncData(null);
+    } on Exception catch (e, stackTrace) {
+      state = AsyncError(e, stackTrace);
+    }
   }
 }

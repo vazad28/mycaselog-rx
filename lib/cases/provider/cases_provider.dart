@@ -66,13 +66,6 @@ class CasesNotifier extends _$CasesNotifier {
     return results;
   }
 
-  /// Imperative search
-  RealmResults<CaseModel> searchCases(String searchTerm) {
-    return _db.casesCollection.search(searchTerm);
-    //final results = _db.casesCollection.search(searchTerm);
-    //state = AsyncValue.data(results);
-  }
-
   /// Clear search and resume live updates
   void resetSearch() {
     build(); // Re-invoke initial logic
@@ -85,7 +78,9 @@ class CasesNotifier extends _$CasesNotifier {
   }
 
   /// Full text search cases
-  RealmResults<CaseModel> searchCases1(String searchTerm) {
-    return ref.watch(dbProvider).casesCollection.search(searchTerm);
+  void searchCases(String searchTerm) {
+    final results =
+        ref.watch(dbProvider).casesCollection.searchCases(searchTerm);
+    state = AsyncValue.data(results);
   }
 }

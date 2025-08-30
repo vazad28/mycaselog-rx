@@ -1,19 +1,29 @@
 import 'package:collection/collection.dart';
 import 'package:data_package/data_package.dart' hide ChartDataModel;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:realm/realm.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../core/app_vars.dart';
 import '../../core/enums/app_enums.dart';
 import '../../core/providers/providers.dart';
 import 'chart_data_model.dart';
 
 part './time_selection_provider.dart';
 part './chart_data_provider.dart';
+part './chart_constants.dart';
 
 part '../../generated/stats/provider/stats_provider.g.dart';
+
+mixin StatsMixin {
+  double chartHeight(BuildContext context) => MediaQuery.of(context).size.width;
+}
+
+// The provider that holds the current page index.
+final currentChartPageIndexProvider = StateProvider<int>((ref) => 0);
 
 /// ////////////////////////////////////////////////////////////////////
 /// Main Provider
@@ -88,7 +98,7 @@ class StatsCasesNotifier extends _$StatsCasesNotifier {
 
   /// if both month and year are null we get all  casemodels
   RealmResults<CaseModel> getAllCaseModels(StatsSearchState searchState) {
-    return ref.watch(dbProvider).casesCollection.search(
+    return ref.watch(dbProvider).casesCollection.searchCases(
           searchState.searchTerm,
         );
   }
@@ -132,4 +142,6 @@ class StatsSearchNotifier extends _$StatsSearchNotifier {
   void updateSearchPhrase(String searchPhrase) {
     state = state.copyWith(searchPhrase: searchPhrase);
   }
+
+  void resetSearch() {}
 }

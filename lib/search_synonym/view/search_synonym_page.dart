@@ -84,13 +84,15 @@ class SearchSynonymPage extends ConsumerWidget {
       title: isEditing ? 'Edit Synonym' : 'Add Synonym',
       dialogModels: [
         InputDialogModel(
-            label: SearchSynonymProps.primaryTerm.name,
-            enabled: !isEditing,
-            value: synonym?.primaryTerm), // Prevent changing the primary key),
+          label: SearchSynonymProps.primaryTerm.name,
+          enabled: !isEditing,
+          value: synonym?.primaryTerm,
+        ), // Prevent changing the primary key),
         InputDialogModel(
-            multiline: true,
-            label: SearchSynonymProps.synonymTerms.name,
-            value: synonym?.synonymTerms.join(','))
+          multiline: true,
+          label: SearchSynonymProps.synonymTerms.name,
+          value: synonym?.synonymTerms.join(','),
+        ),
       ],
     );
 
@@ -99,7 +101,7 @@ class SearchSynonymPage extends ConsumerWidget {
     final primaryTerm = res[SearchSynonymProps.primaryTerm.name] as String;
     final terms = (res[SearchSynonymProps.synonymTerms.name] as String)
         .split(',')
-        .map((e) => e.trim())
+        .map((e) => e.trim().toLowerCase()) //important for search
         .toList();
 
     if (isEditing) {
@@ -107,9 +109,10 @@ class SearchSynonymPage extends ConsumerWidget {
           .read(searchSynonymNotifierProvider.notifier)
           .updateSynonym(synonym, terms);
     } else if (primaryTerm.isNotEmpty && terms.isNotEmpty) {
+      // important to add toLowerCase for primary term
       ref
           .read(searchSynonymNotifierProvider.notifier)
-          .addSynonym(primaryTerm, terms);
+          .addSynonym(primaryTerm.toLowerCase(), terms);
     }
   }
 }

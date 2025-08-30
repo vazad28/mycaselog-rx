@@ -1,6 +1,6 @@
 part of 'providers.dart'; // Your Realm models
 
-@riverpod
+@Riverpod(keepAlive: true)
 class CaseModelSearchIndexer extends _$CaseModelSearchIndexer {
   @override
   void build() {
@@ -9,6 +9,7 @@ class CaseModelSearchIndexer extends _$CaseModelSearchIndexer {
 
     // Listen for changes to the entire CaseModel collection
     realm.all<CaseModel>().changes.listen((changes) {
+      print('case indexer atched');
       if (changes.inserted.isNotEmpty) {
         _handleNewCases(realm, changes.inserted);
       }

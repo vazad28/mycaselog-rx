@@ -57,20 +57,12 @@ class SupportDataSettingsSection extends ConsumerWidget {
             const ActivableFieldsRoute().push<void>(context);
           },
         ),
-        SettingsTile(
-          title: S.of(context).search,
-          subTitle: 'List of search synonyms',
-          leading: const Icon(Icons.manage_search_rounded),
-          //trailing: const _TemplatesCount(),
-          onTap: () {
-            const SearchSynonymRoute().push<void>(context);
-          },
-        ),
       ],
     );
   }
 }
 
+/// Templates Count
 class _TemplatesCount extends ConsumerWidget {
   const _TemplatesCount();
 
@@ -78,23 +70,17 @@ class _TemplatesCount extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final templatesAsync = ref.watch(templatesGroupedProvider());
 
-    return templatesAsync.when(
+    return AsyncValueWidget(
+      value: templatesAsync,
       data: (data) => SettingsTrailing(
         text: data.length.toString().padRight(_settingsCountPadding),
-        icon: const Icon(Icons.navigate_next),
-      ),
-      loading: () => const SettingsTrailing(
-        text: '...',
-        icon: Icon(Icons.navigate_next),
-      ),
-      error: (err, _) => const SettingsTrailing(
-        text: '0',
-        icon: Icon(Icons.error),
+        child: const Icon(Icons.navigate_next),
       ),
     );
   }
 }
 
+/// Assistants count
 class _AssistantsCount extends ConsumerWidget {
   const _AssistantsCount();
 
@@ -105,11 +91,12 @@ class _AssistantsCount extends ConsumerWidget {
 
     return SettingsTrailing(
       text: count.toString().padRight(_settingsCountPadding),
-      icon: const Icon(Icons.navigate_next),
+      child: const Icon(Icons.navigate_next),
     );
   }
 }
 
+/// Anesthesia Blocks count
 class _AnesthesiaBlocksCount extends ConsumerWidget {
   const _AnesthesiaBlocksCount();
 
@@ -121,7 +108,7 @@ class _AnesthesiaBlocksCount extends ConsumerWidget {
 
     return SettingsTrailing(
       text: count.toString().padRight(_settingsCountPadding),
-      icon: const Icon(Icons.navigate_next),
+      child: const Icon(Icons.navigate_next),
     );
   }
 }
@@ -138,7 +125,7 @@ class _SurgeryLocationsCount extends ConsumerWidget {
 
     return SettingsTrailing(
       text: count.toString().padRight(_settingsCountPadding),
-      icon: const Icon(Icons.navigate_next),
+      child: const Icon(Icons.navigate_next),
     );
   }
 }

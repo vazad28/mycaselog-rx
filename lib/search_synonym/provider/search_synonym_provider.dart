@@ -26,7 +26,6 @@ class SearchSynonymNotifier extends _$SearchSynonymNotifier {
   }
 
   void addSynonym(String primaryTerm, List<String> terms) {
-    //final realm = ref.read(realmDatabaseProvider).requireValue.realm;
     realm.write(() {
       realm.add(SearchSynonym(primaryTerm, synonymTerms: terms));
     });
@@ -42,7 +41,6 @@ class SearchSynonymNotifier extends _$SearchSynonymNotifier {
   }
 
   void deleteSynonym(SearchSynonym synonym) {
-    //final realm = ref.read(realmDatabaseProvider).requireValue.realm;
     realm.write(() {
       realm.delete(synonym);
     });

@@ -6,7 +6,6 @@ import 'package:realm/realm.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../case_details/case_details.dart';
-import '../../cases/cases.dart';
 import '../stats.dart';
 
 /// StatsCasesViewer ROOT Widget

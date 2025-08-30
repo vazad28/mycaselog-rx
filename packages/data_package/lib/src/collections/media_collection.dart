@@ -48,8 +48,12 @@ class MediaCollection extends BaseCollection<MediaModel>
   }
 
   /// Searches for media items based on a list of IDs in Realm.
-  RealmResults<MediaModel> search(Iterable<String> ids) {
-    return realm.query<MediaModel>(r'caseID IN $0 AND removed == $1', [ids, 0]);
+  RealmResults<MediaModel> mediaByCaseIDs(
+    Iterable<String> ids, {
+    int removed = 0,
+  }) {
+    return realm
+        .query<MediaModel>(r'caseID IN $0 AND removed == $1', [ids, removed]);
   }
 
   /// Updates the timestamp for a list of media items in Realm and Firestore.

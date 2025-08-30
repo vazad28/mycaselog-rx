@@ -16,7 +16,7 @@ import '../../core/app_vars.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../../router/router.dart';
 import '../cases.dart';
-import '../widget/cases_search_bar.dart';
+import '../search/cases_search_bar.dart';
 
 part './cases_view.dart';
 
@@ -39,6 +39,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
   @override
   void dispose() {
     _scrollController.dispose();
+
     super.dispose();
   }
 
