@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:data_package/data_package.dart' hide ChartDataModel;
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -14,7 +15,7 @@ import 'chart_data_model.dart';
 
 part './time_selection_provider.dart';
 part './chart_data_provider.dart';
-part './chart_constants.dart';
+part 'chart_helper.dart';
 
 part '../../generated/stats/provider/stats_provider.g.dart';
 

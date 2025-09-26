@@ -9,7 +9,10 @@ class NoChartData extends StatelessWidget with StatsMixin {
   Widget build(BuildContext context) {
     return SizedBox(
       height: chartHeight(context),
-      child: const Center(child: Text('No chart data available.')),
+      child: Center(
+        child: Text('No chart data available.',
+            style: ChartHelper.chartAxisTextStyle),
+      ),
     );
   }
 }

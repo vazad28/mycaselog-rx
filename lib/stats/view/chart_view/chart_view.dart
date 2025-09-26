@@ -53,7 +53,7 @@ class _ChartViewState extends ConsumerState<ChartView>
       itemBuilder: (_, index) {
         // index gives you current page position.
         return Padding(
-          padding: StatsConsts.chartPadding,
+          padding: ChartHelper.chartPadding,
           child: tabWidgets.elementAt(index),
         );
       },
@@ -64,7 +64,7 @@ class _ChartViewState extends ConsumerState<ChartView>
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          height: StatsConsts.dotsHeight,
+          height: ChartHelper.dotsHeight,
           child: DotsIndicator(
             key: const Key('__stats_dots_indicator_key'),
             itemCount: 3,

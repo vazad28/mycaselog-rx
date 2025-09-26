@@ -8,20 +8,20 @@ class StatsLineChart extends ConsumerWidget {
     final chartData = ref.watch(chartDataNotifierProvider);
     final timeSelectionState = ref.watch(timeSelectionNotifierProvider);
 
-    if (chartData.data.isEmpty) return NoChartData();
+    if (chartData.data.isEmpty) return const NoChartData();
 
     final spots =
         chartData.data.map((e) => FlSpot(e.x.toDouble(), e.y)).toList();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: LineChart(
         LineChartData(
           lineBarsData: [
             LineChartBarData(
               spots: spots,
               isCurved: true,
-              color: Theme.of(context).primaryColor,
+              color: ChartHelper.chartColor,
               barWidth: 3,
               isStrokeCapRound: true,
               belowBarData: BarAreaData(show: false),
@@ -36,7 +36,7 @@ class StatsLineChart extends ConsumerWidget {
                 showTitles: true,
                 reservedSize: 30,
                 getTitlesWidget: (value, meta) {
-                  String titleText = '';
+                  var titleText = '';
                   if (timeSelectionState.selectedMonth != null &&
                       timeSelectionState.selectedYear != null) {
                     titleText = '${value.toInt()}';
@@ -51,34 +51,17 @@ class StatsLineChart extends ConsumerWidget {
                     meta: meta, // Pass axisSide from the meta object
                     space: 4,
                     child:
-                        Text(titleText, style: const TextStyle(fontSize: 12)),
+                        Text(titleText, style: ChartHelper.chartAxisTextStyle),
                   );
                 },
               ),
             ),
-            leftTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: 28,
-                getTitlesWidget: (value, meta) {
-                  return Text(value.toInt().toString(),
-                      style: const TextStyle(fontSize: 12));
-                },
-              ),
-            ),
-            topTitles:
-                const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-            rightTitles:
-                const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            leftTitles: ChartHelper.leftTitles,
+            topTitles: const AxisTitles(),
+            rightTitles: const AxisTitles(),
           ),
           gridData: const FlGridData(show: false),
-          borderData: FlBorderData(
-            show: true,
-            border: const Border(
-              bottom: BorderSide(color: Colors.grey, width: 1),
-              left: BorderSide(color: Colors.grey, width: 1),
-            ),
-          ),
+          borderData: ChartHelper.borderData,
         ),
       ),
     );

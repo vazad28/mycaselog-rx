@@ -31,8 +31,10 @@ class StatsPieChart extends ConsumerWidget {
         value: item.y,
         title: titleText,
         radius: 50,
-        titleStyle: const TextStyle(
-            fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+        titleStyle: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            color: context.colorScheme.primary),
       );
     }).toList();
 

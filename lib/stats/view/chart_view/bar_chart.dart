@@ -19,7 +19,6 @@ class StatsBarChart extends ConsumerWidget with StatsMixin {
           barTouchData: const BarTouchData(
               enabled: false), // Disable tooltips for a clean look
           titlesData: FlTitlesData(
-            show: true,
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
@@ -41,35 +40,20 @@ class StatsBarChart extends ConsumerWidget with StatsMixin {
                   }
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child:
-                        Text(titleText, style: const TextStyle(fontSize: 12)),
+                    child: Text(
+                      titleText,
+                      style: ChartHelper.chartAxisTextStyle,
+                    ),
                   );
                 },
               ),
             ),
-            leftTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: 28,
-                getTitlesWidget: (value, meta) {
-                  return Text(value.toInt().toString(),
-                      style: const TextStyle(fontSize: 12));
-                },
-              ),
-            ),
-            topTitles:
-                const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-            rightTitles:
-                const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            leftTitles: ChartHelper.leftTitles,
+            topTitles: const AxisTitles(),
+            rightTitles: const AxisTitles(),
           ),
           gridData: const FlGridData(show: false),
-          borderData: FlBorderData(
-            show: true,
-            border: Border(
-              bottom: BorderSide(color: StatsConsts.chartMarkerColor, width: 1),
-              left: BorderSide(color: StatsConsts.chartMarkerColor, width: 1),
-            ),
-          ),
+          borderData: ChartHelper.borderData,
           barGroups: chartData.data.map((item) {
             return BarChartGroupData(
               x: item.x,

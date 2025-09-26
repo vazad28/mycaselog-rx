@@ -32,7 +32,7 @@ class StatsBodyPortrait extends StatelessWidget {
         final chartWidgetHeight = availableHeight * 0.5;
 
         final statCaseViewerHeight =
-            chartWidgetHeight - (StatsConsts.timerHeight + AppSpacing.sm);
+            chartWidgetHeight - (ChartHelper.timerHeight + AppSpacing.sm);
 
         final initialChildSize =
             availableHeight == 0 ? 0.0 : statCaseViewerHeight / availableHeight;
@@ -41,7 +41,7 @@ class StatsBodyPortrait extends StatelessWidget {
           alignment: AlignmentDirectional.bottomStart,
           children: [
             ColoredBox(
-              color: StatsConsts.chartBackgroundColor,
+              color: ChartHelper.chartBackgroundColor,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -51,9 +51,9 @@ class StatsBodyPortrait extends StatelessWidget {
                     child: const ChartView(),
                   ),
                   SizedBox(
-                    height: StatsConsts.timerHeight,
+                    height: ChartHelper.timerHeight,
                     child: ColoredBox(
-                      color: StatsConsts.chartBackgroundColor,
+                      color: ChartHelper.chartBackgroundColor,
                       child: const TimeSelectorView(),
                     ),
                   ),
@@ -90,7 +90,7 @@ class StatsBodyLandscape extends StatelessWidget {
                 child: ChartView(),
               ),
               SizedBox(
-                width: StatsConsts.landscapeStatsTimerWidth,
+                width: ChartHelper.landscapeStatsTimerWidth,
                 height: availableHeight,
                 child: const TimeSelectorView(),
               ),

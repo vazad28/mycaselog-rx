@@ -73,7 +73,7 @@ class _TimeSelectorViewState extends ConsumerState<TimeSelectorView> {
                   },
                   style: OutlinedButton.styleFrom(
                     backgroundColor: isSelected
-                        ? StatsConsts.chartTimerActiveButtonColor
+                        ? ChartHelper.chartTimerActiveButtonColor
                         : Colors.transparent,
                   ),
                   child: Text(
@@ -106,7 +106,7 @@ class _TimeSelectorViewState extends ConsumerState<TimeSelectorView> {
                   },
                   style: OutlinedButton.styleFrom(
                     backgroundColor: isSelected
-                        ? StatsConsts.chartTimerActiveButtonColor
+                        ? ChartHelper.chartTimerActiveButtonColor
                         : Colors.transparent,
                   ),
                   child: Text(
