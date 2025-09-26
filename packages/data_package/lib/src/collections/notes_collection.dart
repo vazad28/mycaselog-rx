@@ -28,4 +28,14 @@ class NotesCollection extends BaseCollection<NoteModel>
       pushToFirestore(model);
     });
   }
+
+  RealmResults<NoteModel> searchNotes(String searchTerm) {
+    // User's search input
+    final normalizedInput = searchTerm.toLowerCase();
+
+    return realm.query<NoteModel>(
+      r'title TEXT $0 OR noteText TEXT $0',
+      ['$normalizedInput*'],
+    );
+  }
 }

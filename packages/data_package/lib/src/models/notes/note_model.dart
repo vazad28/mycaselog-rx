@@ -9,7 +9,7 @@ import '../../../data_package.dart';
 part 'note_model.realm.dart';
 part 'note_model.g.dart';
 
-enum NoteModelProps { title, note }
+enum NoteModelProps { title, note, createdAt, timestamp }
 
 @RealmModel()
 @JsonSerializable(explicitToJson: true)

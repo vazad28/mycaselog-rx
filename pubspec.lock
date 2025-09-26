@@ -470,6 +470,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.4.1"
+  dio:
+    dependency: transitive
+    description:
+      name: dio
+      sha256: d90ee57923d1828ac14e492ca49440f65477f4bb1263575900be731a3dac66a9
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.9.0"
+  dio_web_adapter:
+    dependency: transitive
+    description:
+      name: dio_web_adapter
+      sha256: "7586e476d70caecaf1686d21eee7247ea43ef5c345eab9e0cc3583ff13378d78"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.1"
   easy_image_viewer:
     dependency: "direct main"
     description:
@@ -865,13 +881,21 @@ packages:
     source: hosted
     version: "2.0.30"
   flutter_quill:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: flutter_quill
       sha256: "8e33ef670abad16405582a37ce63ac82b7531998682e8bd8348d0f3da998b8ce"
       url: "https://pub.dev"
     source: hosted
     version: "11.4.2"
+  flutter_quill_delta_easy_parser:
+    dependency: transitive
+    description:
+      name: flutter_quill_delta_easy_parser
+      sha256: "7bcfec352eba796cb94126f7e3e49cf0bbc51ad490e9c5e7f0dbb09405547cd4"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.8"
   flutter_quill_delta_from_html:
     dependency: transitive
     description:
@@ -880,6 +904,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.3"
+  flutter_quill_to_pdf:
+    dependency: "direct main"
+    description:
+      name: flutter_quill_to_pdf
+      sha256: "91ed8dc21fee89c9ed25bdcbbb27f8bb24c6ebf32b372103a60d651849f6e15a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.9"
   flutter_riverpod:
     dependency: "direct main"
     description:
@@ -1098,6 +1130,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
+  highlight:
+    dependency: transitive
+    description:
+      name: highlight
+      sha256: "5353a83ffe3e3eca7df0abfb72dcf3fa66cc56b953728e7113ad4ad88497cf21"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.7.0"
   html:
     dependency: transitive
     description:
@@ -1407,6 +1447,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.5.0"
+  numerus:
+    dependency: transitive
+    description:
+      name: numerus
+      sha256: a17a3f34527497e89378696a76f382b40dc534c4a57b3778de246ebc1ce2ca99
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.3.0"
   objectid:
     dependency: transitive
     description:

@@ -4,15 +4,19 @@ import 'package:flutter/material.dart';
 class ExpandableActionItem {
   const ExpandableActionItem({
     required this.onTap,
+    this.collapseOnSelect = false,
     this.icon,
     this.iconBuilder,
     this.tooltip,
-  }) : assert(icon != null || iconBuilder != null,
-            'Either icon or iconBuilder must be provided.',);
+  }) : assert(
+          icon != null || iconBuilder != null,
+          'Either icon or iconBuilder must be provided.',
+        );
 
   final Widget Function(BuildContext)? iconBuilder;
   final Widget? icon;
   final VoidCallback onTap;
+  final bool collapseOnSelect;
   final String? tooltip;
 
   Widget buildIcon(BuildContext context) =>
@@ -64,7 +68,7 @@ class ExpandableActions extends StatelessWidget {
                         tooltip: action.tooltip,
                         onPressed: () {
                           action.onTap();
-                          controller.collapse();
+                          if (action.collapseOnSelect) controller.collapse();
                         },
                       ),
                     IconButton(

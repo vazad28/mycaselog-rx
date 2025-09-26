@@ -67,6 +67,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "newText": MessageLookupByLibrary.simpleMessage("New"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
     "noData": MessageLookupByLibrary.simpleMessage("No Data"),
+    "note": MessageLookupByLibrary.simpleMessage("note"),
     "ok": MessageLookupByLibrary.simpleMessage("ok"),
     "option": MessageLookupByLibrary.simpleMessage("Option"),
     "recreateSearchIndex": MessageLookupByLibrary.simpleMessage(

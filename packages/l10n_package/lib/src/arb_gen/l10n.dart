@@ -508,6 +508,11 @@ class S {
       args: [],
     );
   }
+
+  /// `note`
+  String get note {
+    return Intl.message('note', name: 'note', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

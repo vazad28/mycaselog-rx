@@ -44,71 +44,15 @@ class _StatsSearchBar extends ConsumerStatefulWidget {
 }
 
 class __StatsSearchBarState extends ConsumerState<_StatsSearchBar> {
-  // final _controller = ExpandableActionsController();
-
-  // late ExpandableActions _expandableActions;
-
   @override
   void initState() {
     super.initState();
-    //_buildExpandableActions();
   }
 
   @override
   void dispose() {
     super.dispose();
   }
-
-  // void _buildExpandableActions() {
-  //   _expandableActions = ExpandableActions(
-  //     controller: _controller,
-  //     actions: [
-  //       /// Case tile style toggle action
-  //       ExpandableActionItem(
-  //         iconBuilder: (context) => Consumer(
-  //           builder: (context, ref, _) {
-  //             final style = ref.watch(caseTileStyleProvider);
-  //             final icons = [
-  //               Icons.list_alt_outlined,
-  //               Icons.format_list_bulleted,
-  //               Icons.storage,
-  //             ];
-  //             return Icon(icons[style]);
-  //           },
-  //         ),
-  //         onTap: () {
-  //           final notifier = ref.read(caseTileStyleProvider.notifier);
-  //           final current = ref.read(caseTileStyleProvider);
-  //           final next = current == 2 ? 0 : current + 1;
-  //           notifier.update(next);
-  //         },
-  //         tooltip: 'Toggle view',
-  //       ),
-
-  //       /// Case Tile Border Style Toggle
-  //       ExpandableActionItem(
-  //         iconBuilder: (context) => Consumer(
-  //           builder: (context, ref, _) {
-  //             final style = ref.watch(caseTileBorderStyleProvider);
-  //             final icons = [
-  //               Icons.border_all,
-  //               Icons.border_bottom,
-  //               Icons.border_clear,
-  //             ];
-  //             return Icon(icons[style]);
-  //           },
-  //         ),
-  //         onTap: () {
-  //           final notifier = ref.read(caseTileBorderStyleProvider.notifier);
-  //           final current = ref.read(caseTileBorderStyleProvider);
-  //           final next = current == 2 ? 0 : current + 1;
-  //           notifier.update(next);
-  //         },
-  //         tooltip: 'Toggle border style',
-  //       ),
-  //     ],
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {
