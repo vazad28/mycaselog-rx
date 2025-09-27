@@ -21,15 +21,12 @@ class NoteTileStyle extends _$NoteTileStyle {
   }
 
   // ignore: use_setters_to_change_properties
-  void update(NoteTileStyleEnum noteStyle) {
-    state = noteStyle;
-    ref
-        .read(localStorageProvider)
-        .setNoteListTileStyle(NoteTileStyleEnum.values.indexOf(noteStyle));
+  void toggle(NoteTileStyleEnum noteStyle) {
+    final index = NoteTileStyleEnum.values.indexOf(noteStyle);
+    final toggledIndex = index == 0 ? 1 : 0;
+    state = NoteTileStyleEnum.values.elementAt(toggledIndex);
+    ref.read(localStorageProvider).setNoteListTileStyle(toggledIndex);
   }
-
-  int indexOf(NoteTileStyleEnum element) =>
-      NoteTileStyleEnum.values.indexOf(element);
 }
 
 /// ////////////////////////////////////////////////////////////////////

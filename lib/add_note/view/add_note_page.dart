@@ -68,6 +68,7 @@ class _AddNotePageState extends ConsumerState<AddNotePage>
   @override
   Widget build(BuildContext context) {
     final scaffold = Scaffold(
+      key: const Key('__add_note_page_scaffold_key__'),
       appBar: AppBar(
         title: !_documentLoaded
             ? const Loading(
@@ -105,7 +106,7 @@ class _AddNotePageState extends ConsumerState<AddNotePage>
                   decoration: const InputDecoration(
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
-                    hintText: 'Title of your note',
+                    hintText: 'Title',
                     floatingLabelBehavior: FloatingLabelBehavior.auto,
                   ),
                   onTapOutside: (_) => primaryFocus?.unfocus(),
@@ -161,14 +162,16 @@ class _AddNotePageState extends ConsumerState<AddNotePage>
 
     if (widget.newRecord) {
       if (_titleFieldController.text.isNotEmpty ||
-          _controller.document.toPlainText().trim().isNotEmpty) return false;
+          _controller.document.toPlainText().trim().isNotEmpty) {
+        return false;
+      }
       return true;
     }
 
     if (_titleFieldController.text != _noteModel.title) return false;
 
     if (_noteModel.note != null) {
-      final noteEqual = _controller.document.toJsonString == _noteModel.note;
+      final noteEqual = _controller.document.toJsonString() == _noteModel.note;
       return noteEqual;
     }
 

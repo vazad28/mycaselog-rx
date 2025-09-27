@@ -6,6 +6,7 @@ class ScrollReactiveFabButton extends StatefulWidget {
   const ScrollReactiveFabButton(
     this.scrollController, {
     required this.title,
+    required this.heroTag,
     super.key,
     this.openBuilder,
     this.closedIcon,
@@ -21,6 +22,7 @@ class ScrollReactiveFabButton extends StatefulWidget {
   final IconData? openIcon;
   final ScrollController scrollController;
   final String title;
+  final String heroTag;
 
   @override
   State<StatefulWidget> createState() => _ScrollReactiveFabButtonState();
@@ -54,7 +56,7 @@ class _ScrollReactiveFabButtonState extends State<ScrollReactiveFabButton> {
 
   Widget _child(VoidCallback? action) {
     return FloatingActionButton.extended(
-      key: const Key('ScrollReactiveFabButtonKey'),
+      heroTag: widget.heroTag,
       onPressed: action,
       extendedPadding: (!isFabVisible && widget.hide) ? EdgeInsets.zero : null,
       elevation: (!isFabVisible && widget.hide) ? 0 : null,

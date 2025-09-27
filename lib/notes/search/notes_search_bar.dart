@@ -40,25 +40,26 @@ class _NotesSearchBarState extends ConsumerState<NotesSearchBar> {
             ),
           ), // Your search bar widget
           const SizedBox(width: AppSpacing.sm),
-          const NotesTileStyleToggle(),
+          const _NotesTileStyleToggle(),
         ],
       ),
     );
   }
 }
 
-class NotesTileStyleToggle extends ConsumerWidget {
-  const NotesTileStyleToggle({super.key});
+class _NotesTileStyleToggle extends ConsumerWidget {
+  const _NotesTileStyleToggle();
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final style = ref.watch(noteTileStyleProvider);
     // Toggle between grid and list style
     return IconButton(
       onPressed: () {
-        ref.watch(noteTileStyleProvider.notifier).update(style);
+        ref.watch(noteTileStyleProvider.notifier).toggle(style);
       },
-      icon: style == NoteTileStyleEnum.list
-          ? const Icon(Icons.grid_on)
+      icon: style == NoteTileStyleEnum.grid
+          ? const Icon(Icons.list_alt_outlined)
           : const Icon(Icons.grid_view),
     );
   }

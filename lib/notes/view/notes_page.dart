@@ -5,6 +5,8 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:realm/realm.dart';
 import 'package:ui_package/ui_package.dart';
 
+import '../../add_note/view/add_note_page.dart';
+import '../../core/app_vars.dart';
 import '../../core/widgets/async_widgets.dart';
 import '../../router/routes/notes_routes.dart';
 import '../notes.dart';
@@ -54,9 +56,13 @@ class _NotesPageState extends ConsumerState<NotesPage> {
       floatingActionButton: ScrollReactiveFabButton(
         _scrollController,
         key: const Key('__notes_page_fab_key__'),
+        heroTag: '__add_note_scroll_reactive_fab_button_hero_tag__',
         title: '${S.of(context).add} ${S.of(context).note}',
-        onTap: () {
-          AddNoteRoute().push<void>(context);
+        onTap: () async {
+          await AppVars.rootContext.openAnimationModal<NoteModel?>(
+            const AddNotePage(noteID: 'new'),
+          );
+          //AddNoteRoute().push<void>(context);
         },
       ),
     );

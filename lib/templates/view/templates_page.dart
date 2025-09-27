@@ -56,58 +56,63 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
         },
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      floatingActionButton: ScrollReactiveFabButton(_scrollController,
-          key: const Key('__add_template_fab_button_key__'),
-          title: S.of(context).addTemplate, onTap: () {
-        final actions = [
-          BottomSheetAction<TemplateListAction>(
-            title: '${S.of(context).create} ${S.of(context).template}',
-            subtitle: 'Create template from scratch',
-            icon: Icons.create,
-            value: TemplateListAction.create,
-          ),
-          BottomSheetAction<TemplateListAction>(
-            title:
-                '${S.of(context).import} ${S.of(context).template}'.hardcoded,
-            subtitle: 'Create template by importing shared template',
-            icon: Icons.import_export,
-            value: TemplateListAction.import,
-          ),
-        ];
+      floatingActionButton: ScrollReactiveFabButton(
+        _scrollController,
+        key: const Key('__add_template_fab_button_key__'),
+        heroTag: '__add_template_scroll_reactive_fab_button_hero_tag__',
+        title: S.of(context).addTemplate,
+        onTap: () {
+          final actions = [
+            BottomSheetAction<TemplateListAction>(
+              title: '${S.of(context).create} ${S.of(context).template}',
+              subtitle: 'Create template from scratch',
+              icon: Icons.create,
+              value: TemplateListAction.create,
+            ),
+            BottomSheetAction<TemplateListAction>(
+              title:
+                  '${S.of(context).import} ${S.of(context).template}'.hardcoded,
+              subtitle: 'Create template by importing shared template',
+              icon: Icons.import_export,
+              value: TemplateListAction.import,
+            ),
+          ];
 
-        context
-            .openBottomActionSheet<TemplateListAction>(
-          actionSheet: BottomActionSheet<TemplateListAction>(
-            actions: actions,
-            title: S.of(context).selectAction.titleCase,
-          ),
-        )
-            .then((res) {
-          if (!context.mounted) return;
-          if (res == TemplateListAction.create) {
-            AddTemplateRoute(AddTemplateRoute.newItemParam).push<void>(context);
-          } else if (res == TemplateListAction.import) {
-            final userID = ref.read(authUserProvider).id;
-            final speciality = ref
-                .read(dbProvider)
-                .userCollection
-                .getSingle(userID)
-                ?.speciality;
+          context
+              .openBottomActionSheet<TemplateListAction>(
+            actionSheet: BottomActionSheet<TemplateListAction>(
+              actions: actions,
+              title: S.of(context).selectAction.titleCase,
+            ),
+          )
+              .then((res) {
+            if (!context.mounted) return;
+            if (res == TemplateListAction.create) {
+              AddTemplateRoute(AddTemplateRoute.newItemParam)
+                  .push<void>(context);
+            } else if (res == TemplateListAction.import) {
+              final userID = ref.read(authUserProvider).id;
+              final speciality = ref
+                  .read(dbProvider)
+                  .userCollection
+                  .getSingle(userID)
+                  ?.speciality;
 
-            if (speciality != null) {
-              SharedTemplatesRoute(speciality).push<void>(context);
+              if (speciality != null) {
+                SharedTemplatesRoute(speciality).push<void>(context);
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(S.of(context).userMustHaveASpeciality),
+                  ),
+                );
+              }
             } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(S.of(context).userMustHaveASpeciality),
-                ),
-              );
+              throw UnknownAppActionFailure();
             }
-          } else {
-            throw UnknownAppActionFailure();
-          }
-        });
-      },),
+          });
+        },
+      ),
     );
   }
 }

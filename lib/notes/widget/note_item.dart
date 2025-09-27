@@ -1,12 +1,10 @@
 import 'package:animations/animations.dart';
 import 'package:data_package/data_package.dart';
-
 import 'package:flutter/material.dart';
 import 'package:l10n_package/l10n_package.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../add_note/add_note.dart';
-import '../notes.dart';
 
 class NoteItem extends StatelessWidget {
   const NoteItem({required this.noteModel, required this.maxLines, super.key});
@@ -17,6 +15,7 @@ class NoteItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OpenContainer<void>(
+      key: Key('__note_item_key_${noteModel.noteID}__'),
       transitionType: ContainerTransitionType.fadeThrough,
       closedColor: context.colorScheme.surface,
       openColor: context.colorScheme.surface,
@@ -92,10 +91,11 @@ class NoteTile extends StatelessWidget {
             maxLines: maxLines,
             overflow: TextOverflow.ellipsis,
           ),
-          VerticalSpacer.sm,
+          VerticalSpacer.xs,
           Text(
             noteModel.timestamp.formatMDY(),
             style: context.textTheme.bodySmall,
+            textAlign: TextAlign.end,
           ),
         ],
       ),

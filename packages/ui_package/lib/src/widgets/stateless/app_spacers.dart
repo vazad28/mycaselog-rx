@@ -4,11 +4,17 @@ import 'app_spacing.dart';
 
 /// Horizontal spacer widgets
 abstract class HorizontalSpacer {
+  static const xs = _XSmallSpacer(axis: Axis.horizontal);
+
   static const sm = _SmallSpacer(axis: Axis.horizontal);
 
   static const md = _Spacer(axis: Axis.horizontal);
 
   static const lg = _LargeSpacer(axis: Axis.horizontal);
+
+  static const xsSliver = SliverToBoxAdapter(
+    child: _XSmallSpacer(axis: Axis.horizontal),
+  );
 
   static const smSliver = SliverToBoxAdapter(
     child: _SmallSpacer(axis: Axis.horizontal),
@@ -25,11 +31,17 @@ abstract class HorizontalSpacer {
 
 /// Vertical spacer widgets.
 abstract class VerticalSpacer {
+  static const xs = _XSmallSpacer(axis: Axis.vertical);
+
   static const sm = _SmallSpacer(axis: Axis.vertical);
 
   static const md = _Spacer(axis: Axis.vertical);
 
   static const lg = _LargeSpacer(axis: Axis.vertical);
+
+  static const xsSliver = SliverToBoxAdapter(
+    child: _XSmallSpacer(axis: Axis.vertical),
+  );
 
   static const smSliver = SliverToBoxAdapter(
     child: _SmallSpacer(axis: Axis.vertical),
@@ -56,6 +68,22 @@ class _Spacer extends StatelessWidget {
     return SizedBox(
       width: axis == Axis.horizontal ? AppSpacing.md : null,
       height: axis == Axis.vertical ? AppSpacing.md : null,
+    );
+  }
+}
+
+class _XSmallSpacer extends StatelessWidget {
+  const _XSmallSpacer({
+    required this.axis,
+  });
+
+  final Axis axis;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: axis == Axis.horizontal ? AppSpacing.xs : null,
+      height: axis == Axis.vertical ? AppSpacing.xs : null,
     );
   }
 }

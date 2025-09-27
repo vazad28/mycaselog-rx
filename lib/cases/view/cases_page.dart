@@ -68,6 +68,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
       floatingActionButton: ScrollReactiveFabButton(
         _scrollController,
         key: const Key('__add_case_fab_button_key__'),
+        heroTag: '__add_case_scroll_reactive_fab_button_hero_tag__',
         title: 'Add Case',
         onTap: () => AddCaseRoute().push<void>(context),
       ),

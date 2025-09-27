@@ -28,9 +28,18 @@ class NoteQuillEditor extends StatelessWidget {
         expands:
             false, // Set to true if you want the editor to expand vertically
         padding: const EdgeInsets.all(8),
-        customStyles: const DefaultStyles(
-          // customStyles is now a top-level property
-          h1: DefaultTextBlockStyle(
+        customStyles: DefaultStyles(
+          paragraph: DefaultTextBlockStyle(
+            Theme.of(context).textTheme.bodyMedium ??
+                const TextStyle(
+                  fontSize: 16,
+                ),
+            const HorizontalSpacing(12, 0),
+            VerticalSpacing.zero,
+            VerticalSpacing.zero,
+            null,
+          ),
+          h1: const DefaultTextBlockStyle(
             TextStyle(
               fontSize: 32,
               height: 1.15,
@@ -41,17 +50,17 @@ class NoteQuillEditor extends StatelessWidget {
             VerticalSpacing.zero,
             null,
           ),
-          sizeSmall: TextStyle(fontSize: 10),
-          subscript: TextStyle(
+          sizeSmall: const TextStyle(fontSize: 10),
+          subscript: const TextStyle(
             fontFamily: 'SF-UI-Display',
             fontFeatures: [FontFeature.subscripts()],
           ),
-          superscript: TextStyle(
+          superscript: const TextStyle(
             fontFamily: 'SF-UI-Display',
             fontFeatures: [FontFeature.superscripts()],
           ),
         ),
-        placeholder: 'Start writing your notes...',
+        placeholder: 'Note...',
       ),
     );
   }
