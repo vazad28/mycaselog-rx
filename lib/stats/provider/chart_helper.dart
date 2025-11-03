@@ -24,8 +24,8 @@ class ChartHelper {
   static FlBorderData get borderData => FlBorderData(
         show: true,
         border: Border(
-          bottom: BorderSide(color: ChartHelper.chartMarkerColor, width: 1),
-          left: BorderSide(color: ChartHelper.chartMarkerColor, width: 1),
+          bottom: BorderSide(color: ChartHelper.chartMarkerColor),
+          left: BorderSide(color: ChartHelper.chartMarkerColor),
         ),
       );
 

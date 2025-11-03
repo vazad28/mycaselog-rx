@@ -21,13 +21,13 @@ class CustomAppBar extends StatelessWidget {
               style: ButtonStyle(
                   shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10))),
+                          borderRadius: BorderRadius.circular(10),),),
                   backgroundColor: WidgetStateProperty.all<Color>(
-                      const Color.fromARGB(255, 57, 56, 78))),
+                      const Color.fromARGB(255, 57, 56, 78),),),
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: const Icon(Icons.arrow_back_ios_new_outlined)),
+              child: const Icon(Icons.arrow_back_ios_new_outlined),),
         ),
         const Expanded(child: SizedBox()),
         Container(
@@ -39,11 +39,11 @@ class CustomAppBar extends StatelessWidget {
               style: ButtonStyle(
                   shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10))),
+                          borderRadius: BorderRadius.circular(10),),),
                   backgroundColor: WidgetStateProperty.all<Color>(
-                      const Color.fromARGB(255, 57, 56, 78))),
+                      const Color.fromARGB(255, 57, 56, 78),),),
               onPressed: onPressed,
-              child: const Text('Save')),
+              child: const Text('Save'),),
         ),
       ],
     );

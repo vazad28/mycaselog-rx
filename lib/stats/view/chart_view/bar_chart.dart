@@ -17,7 +17,7 @@ class StatsBarChart extends ConsumerWidget with StatsMixin {
           alignment: BarChartAlignment.spaceAround,
           maxY: chartData.maxY * 1.2,
           barTouchData: const BarTouchData(
-              enabled: false), // Disable tooltips for a clean look
+              enabled: false,), // Disable tooltips for a clean look
           titlesData: FlTitlesData(
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(

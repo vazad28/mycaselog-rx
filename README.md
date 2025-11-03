@@ -16,6 +16,9 @@ This project is a starting point for a Mycaselog application.
 ## create a new project with command
 flutter create --org com.xxx -i swift -a kotlin --description 'my log of surgeries' mycaselog
 
+## add platforms if needed
+flutter create --platforms=ios,android .
+
 ## add firebase with command
 flutterFire configure -a com.*** project name in your firebase account like flutterFire configure -p mycaselog-vik 
 

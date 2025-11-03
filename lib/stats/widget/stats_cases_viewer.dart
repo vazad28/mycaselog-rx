@@ -119,7 +119,7 @@ class _CasesListViewBuilder extends StatelessWidget {
 }
 
 class _CaseTileWidget extends ConsumerWidget {
-  const _CaseTileWidget({required this.caseModel, super.key});
+  const _CaseTileWidget({required this.caseModel});
 
   final CaseModel caseModel;
 
@@ -142,7 +142,7 @@ class _CaseTileWidget extends ConsumerWidget {
         isThreeLine: true,
         trailing: Text(
           caseModel.surgeryDate.format('MMM dd, yyyy'),
-        ));
+        ),);
   }
 }
 

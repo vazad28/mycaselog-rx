@@ -1,4 +1,3 @@
-import 'string_extensions.dart';
 
 extension EnumIterableX<T extends Enum> on Iterable<T> {
   T? byName(String name) {

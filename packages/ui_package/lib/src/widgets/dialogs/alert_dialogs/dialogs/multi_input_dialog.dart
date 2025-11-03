@@ -42,7 +42,7 @@ class MultiInputDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final form = Form(
-        key: _formKey, child: MultiInputFields(dialogModels: dialogModels));
+        key: _formKey, child: MultiInputFields(dialogModels: dialogModels),);
 
     return AlertDialog.adaptive(
       title: title != null ? Text(title!) : null,

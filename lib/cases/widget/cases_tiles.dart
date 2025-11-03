@@ -82,7 +82,7 @@ class CaseTileAvatar extends StatelessWidget {
 
 class CaseTileFlat extends StatelessWidget {
   const CaseTileFlat(
-      {required this.caseModel, this.showMedia = true, super.key});
+      {required this.caseModel, this.showMedia = true, super.key,});
 
   final CaseModel caseModel;
   final bool showMedia;

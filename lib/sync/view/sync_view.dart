@@ -54,7 +54,7 @@ class SyncView extends ConsumerWidget {
         return ListTile(
           minTileHeight: kToolbarHeight,
           title: Text(
-            dbCollection.name.titleCase,
+            dbCollection.name.camelToSentenseCase,
             style: context.textTheme.titleMedium,
           ),
           trailing: syncState.maybeMap(

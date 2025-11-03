@@ -1,10 +1,8 @@
-import 'package:data_package/data_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../search/search.dart';
-import '../../search/view/search_view.dart';
 import '../media.dart';
 import 'media_count_widget.dart';
 

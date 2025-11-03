@@ -11,7 +11,7 @@ class NoChartData extends StatelessWidget with StatsMixin {
       height: chartHeight(context),
       child: Center(
         child: Text('No chart data available.',
-            style: ChartHelper.chartAxisTextStyle),
+            style: ChartHelper.chartAxisTextStyle,),
       ),
     );
   }

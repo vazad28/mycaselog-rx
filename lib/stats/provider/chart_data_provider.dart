@@ -54,6 +54,6 @@ class ChartDataNotifier extends _$ChartDataNotifier {
 
     // 6. Return the final model for the charts.
     return ChartDataListModel(
-        data: chartDataPoints, maxY: maxY, grouping: grouping);
+        data: chartDataPoints, maxY: maxY, grouping: grouping,);
   }
 }

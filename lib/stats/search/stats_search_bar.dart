@@ -36,7 +36,7 @@ class StatsSearchBar extends ConsumerWidget implements PreferredSizeWidget {
 }
 
 class _StatsSearchBar extends ConsumerStatefulWidget {
-  const _StatsSearchBar({super.key});
+  const _StatsSearchBar();
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>

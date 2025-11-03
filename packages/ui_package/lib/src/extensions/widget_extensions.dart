@@ -15,9 +15,9 @@ extension TappableExtension on Widget {
     Color? splashColor,
     Color? highlightColor,
     EdgeInsetsGeometry margin = const EdgeInsets.symmetric(
-        vertical: AppSpacing.xs, horizontal: AppSpacing.sm),
+        vertical: AppSpacing.xs, horizontal: AppSpacing.sm,),
     EdgeInsetsGeometry padding = const EdgeInsets.symmetric(
-        vertical: AppSpacing.xs, horizontal: AppSpacing.xs),
+        vertical: AppSpacing.xs, horizontal: AppSpacing.xs,),
   }) {
     final theme = Theme.of(context);
 

@@ -8,7 +8,6 @@ import 'package:ui_package/ui_package.dart';
 import '../../add_note/view/add_note_page.dart';
 import '../../core/app_vars.dart';
 import '../../core/widgets/async_widgets.dart';
-import '../../router/routes/notes_routes.dart';
 import '../notes.dart';
 import '../search/notes_search_bar.dart';
 

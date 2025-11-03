@@ -162,8 +162,8 @@ class CasesCollection extends BaseCollection<CaseModel>
       }).join(' OR ');
       return queryParts;
     } on Exception catch (e) {
-      print(e.toString());
-      throw e;
+      print(e);
+      rethrow;
     }
   }
 

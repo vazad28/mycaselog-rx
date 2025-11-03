@@ -36,7 +36,7 @@ class _CaseTimelineItemNotesState extends ConsumerState<CaseTimelineItemNotes>
                           context.openAnimationModal<TimelineNoteModel>(
                               CaseTimelineNoteModal(
                         timelineNoteModel: noteModel,
-                      )),
+                      ),),
                     )
                   // ? OpenContainer<TimelineNoteModel>(
                   //     closedElevation: 0,

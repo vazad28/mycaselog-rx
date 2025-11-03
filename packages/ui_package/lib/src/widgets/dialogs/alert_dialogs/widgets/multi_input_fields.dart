@@ -75,7 +75,7 @@ class MultiInputFields extends StatelessWidget {
               hintText: model.placeholderText,
               filled: true,
               floatingLabelBehavior: FloatingLabelBehavior.never,
-              fillColor: Theme.of(context).colorScheme.surface),
+              fillColor: Theme.of(context).colorScheme.surface,),
           textCapitalization:
               model.textCapitalization ?? TextCapitalization.sentences,
           inputFormatters: model.inputFormatters,

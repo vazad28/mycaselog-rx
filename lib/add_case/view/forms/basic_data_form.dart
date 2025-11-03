@@ -7,9 +7,9 @@ import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
 import '../../../autocomplete/autocomplete.dart';
-import '../../../core/enums/app_enums.dart';
 import '../../../core/app_mixins.dart';
 import '../../../core/app_vars.dart';
+import '../../../core/enums/app_enums.dart';
 import '../../add_case.dart';
 
 class BasicDataForm extends ConsumerWidget with AppMixins {

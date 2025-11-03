@@ -67,7 +67,7 @@ class BottomActionSheet<T> extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         header.paddingSymmetric(
-            vertical: AppSpacing.sm, horizontal: AppSpacing.md),
+            vertical: AppSpacing.sm, horizontal: AppSpacing.md,),
         const SizedBox(height: AppSpacing.sm),
         content,
       ],

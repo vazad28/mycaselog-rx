@@ -81,7 +81,7 @@ class _SelectTemplateBar extends ConsumerWidget {
 
         if (pickedTemplate != null) {
           await _handleTemplateSelection(
-              ref, pickedTemplate, currTemplateModel);
+              ref, pickedTemplate, currTemplateModel,);
         }
       },
       child: SectionHeaderBar(

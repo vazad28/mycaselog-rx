@@ -6,9 +6,9 @@ import 'package:l10n_package/l10n_package.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/enums/app_enums.dart';
 import '../../core/app_mixins.dart';
 import '../../core/app_vars.dart';
+import '../../core/enums/app_enums.dart';
 import '../../core/failure/app_failures.dart';
 import '../../core/providers/providers.dart';
 import '../../core/widgets/unsaved_form_pop_scope.dart';

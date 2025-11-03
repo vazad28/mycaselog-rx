@@ -6,7 +6,7 @@ class NoteHeader extends StatelessWidget {
       {required TextEditingController titleController,
       required this.selected,
       super.key,
-      this.editNoteMod = false})
+      this.editNoteMod = false,})
       : _titleController = titleController;
 
   final TextEditingController _titleController;
@@ -32,15 +32,15 @@ class NoteHeader extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 fontSize: 25,
                 color: Colors.white,
-                fontWeight: FontWeight.w600),
+                fontWeight: FontWeight.w600,),
           ),
           decoration: InputDecoration(
               fillColor: Theme.of(context).primaryColor,
               contentPadding: const EdgeInsets.symmetric(horizontal: 20),
               border: InputBorder.none,
-              hintText: 'Title'),
+              hintText: 'Title',),
         ),
-        Container(
+        SizedBox(
           height: 45,
           child: ListView(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
@@ -66,7 +66,7 @@ class NoteHeader extends StatelessWidget {
                   ),
             ],
           ),
-        )
+        ),
       ],
     );
   }

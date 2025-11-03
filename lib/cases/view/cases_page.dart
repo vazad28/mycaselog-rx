@@ -61,7 +61,7 @@ class _CasesPageState extends ConsumerState<CasesPage> {
           _CasesAppBar(),
           CasesSearchBar(),
           SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sm)),
-          _CasesView()
+          _CasesView(),
         ],
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,

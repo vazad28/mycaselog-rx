@@ -57,7 +57,7 @@ class _MediaPageState extends ConsumerState<MediaPage> {
           _MediaAppBar(),
           MediaSearchBar(),
           SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sm)),
-          _MediaView()
+          _MediaView(),
         ],
       ),
     );

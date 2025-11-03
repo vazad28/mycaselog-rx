@@ -53,7 +53,7 @@ class StatsCasesNotifier extends _$StatsCasesNotifier {
       // Both month and year are selected, query for that month
       final monthNumber = DateFormat.MMM().parse(selectedMonth).month;
       final yearNumber = int.parse(selectedYear);
-      final startDate = DateTime(yearNumber, monthNumber, 1);
+      final startDate = DateTime(yearNumber, monthNumber);
       final endDate = DateTime(yearNumber, monthNumber + 1, 0);
 
       fromTimestamp = startDate.millisecondsSinceEpoch;
@@ -61,7 +61,7 @@ class StatsCasesNotifier extends _$StatsCasesNotifier {
     } else if (selectedYear != null) {
       // Only year is selected, query for the entire year
       final yearNumber = int.parse(selectedYear);
-      final startDate = DateTime(yearNumber, 1, 1);
+      final startDate = DateTime(yearNumber, 1);
       final endDate = DateTime(yearNumber, 12, 31, 23, 59, 59);
 
       fromTimestamp = startDate.millisecondsSinceEpoch;
@@ -94,7 +94,7 @@ class StatsCasesNotifier extends _$StatsCasesNotifier {
     return ref.watch(dbProvider).casesCollection.searchStats(
         fromTimestamp: fromTimestamp,
         toTimestamp: toTimestamp,
-        searchTerm: searchState.searchTerm);
+        searchTerm: searchState.searchTerm,);
   }
 
   /// if both month and year are null we get all  casemodels

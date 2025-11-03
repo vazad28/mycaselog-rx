@@ -24,13 +24,12 @@ class StatsLineChart extends ConsumerWidget {
               color: ChartHelper.chartColor,
               barWidth: 3,
               isStrokeCapRound: true,
-              belowBarData: BarAreaData(show: false),
+              belowBarData: BarAreaData(),
             ),
           ],
           minY: 0,
           maxY: chartData.maxY * 1.2,
           titlesData: FlTitlesData(
-            show: true,
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_package/ui_package.dart';
 
-import '../../core/enums/app_enums.dart';
 import '../../core/app_vars.dart';
+import '../../core/enums/app_enums.dart';
 import '../provider/support_data_provider.dart';
 
 class AnesthesiaBlocksPage extends ConsumerWidget {

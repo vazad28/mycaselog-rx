@@ -8,6 +8,17 @@ extension StringExtensionsX on String {
   }
 
   String get sentenceCase => toBeginningOfSentenceCase(this);
+  
+  String get camelToSentenseCase {
+    if (isEmpty) return this;
+    // Insert spaces before uppercase letters, but not at the very beginning
+  final withSpaces = replaceAllMapped(
+    RegExp('(?<=[a-z])(?=[A-Z])'), // Lookbehind for lowercase, lookahead for uppercase
+    (match) => ' ',
+  );
+
+  return withSpaces.titleCase;
+  }
 
   String get titleCase {
     if (isEmpty) return this;

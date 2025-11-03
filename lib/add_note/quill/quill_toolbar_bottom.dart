@@ -19,7 +19,7 @@ class QuillToolbarBottom extends StatelessWidget {
           child: Row(
             children: childrenBuilder(context, controller),
           ),
-        ));
+        ),);
   }
 
 // class QuillToolbarBottom extends ConsumerWidget {

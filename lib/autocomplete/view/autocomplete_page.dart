@@ -136,7 +136,7 @@ class _AutoCompletePageState extends ConsumerState<AutoCompletePage> {
             },
           ),
         ),
-      ]),
+      ],),
     );
   }
 

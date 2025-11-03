@@ -34,14 +34,14 @@ class TimeSelectionNotifier extends _$TimeSelectionNotifier {
   void updateMonth(String? newMonth) {
     state = state.copyWith(
         selectedMonth: newMonth,
-        selectedYear: state.selectedYear ?? DateTime.now().year.toString());
+        selectedYear: state.selectedYear ?? DateTime.now().year.toString(),);
   }
 
   // updateYear now accepts a nullable String
   void updateYear(String? newYear) {
     state = state.copyWith(
         selectedYear: newYear,
-        selectedMonth: newYear == null ? null : state.selectedMonth);
+        selectedMonth: newYear == null ? null : state.selectedMonth,);
   }
 }
 

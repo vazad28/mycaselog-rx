@@ -8,7 +8,7 @@ class StatsPieChart extends ConsumerWidget {
     final chartData = ref.watch(chartDataNotifierProvider);
     final timeSelectionState = ref.watch(timeSelectionNotifierProvider);
 
-    if (chartData.data.isEmpty) return NoChartData();
+    if (chartData.data.isEmpty) return const NoChartData();
 
     final factor = 250 ~/ chartData.data.length;
 
@@ -34,7 +34,7 @@ class StatsPieChart extends ConsumerWidget {
         titleStyle: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
-            color: context.colorScheme.primary),
+            color: context.colorScheme.primary,),
       );
     }).toList();
 
