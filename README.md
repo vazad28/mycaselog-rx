@@ -6,11 +6,9 @@ A new Flutter project.
 # flutter pub run build_runner watch
 
 # mycaselog
-
 my log of surgeries
 
 ## Getting Started
-
 This project is a starting point for a Mycaselog application.
 
 ## create a new project with command
@@ -20,7 +18,8 @@ flutter create --org com.xxx -i swift -a kotlin --description 'my log of surgeri
 flutter create --platforms=ios,android .
 
 ## add firebase with command
-flutterFire configure -a com.*** project name in your firebase account like flutterFire configure -p mycaselog-vik 
+flutterFire configure -a com.*** project name in your firebase account like 
+flutterFire configure -p mycaselog-vik 
 
 ## update Podfile to add firebase compiled code
 pod 'FirebaseFirestore', :git => 'https://github.com/invertase/firestore-ios-sdk-frameworks.git', :tag => '10.24.0'

@@ -61,7 +61,7 @@ class StatsCasesNotifier extends _$StatsCasesNotifier {
     } else if (selectedYear != null) {
       // Only year is selected, query for the entire year
       final yearNumber = int.parse(selectedYear);
-      final startDate = DateTime(yearNumber, 1);
+      final startDate = DateTime(yearNumber);
       final endDate = DateTime(yearNumber, 12, 31, 23, 59, 59);
 
       fromTimestamp = startDate.millisecondsSinceEpoch;
